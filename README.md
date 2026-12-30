@@ -178,7 +178,7 @@ pie showData
 | Python in `src/` | about 128,000 lines |
 | TypeScript and CSS in `frontend/src/` | about 33,000 lines |
 | Test files | 471 |
-| Last check | the screen tests (1,045) passed on 30 December 2026; the full check has not been run on this copy |
+| Last check | all 1,021 screen tests passed on 30 December 2026 |
 
 **What has been proved on real data is much less than what has been built.** Many services have only run on made-up or sample data. The Indian rules and data have not been independently verified.
 

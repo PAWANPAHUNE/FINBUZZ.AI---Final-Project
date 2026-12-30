@@ -205,77 +205,77 @@
        "26 Dec 2026 15:05",
        "merger or stake",
        "not clear",
-       "Example headline 1",
+       "Example headline 9",
        null,
        null,
        1,
-       "https://example.com/news"
+       "https://example.com/news/9"
       ],
       [
        "INFY",
        "26 Dec 2026 14:46",
        "other",
        "mixed",
-       "Example headline 2",
+       "Example headline 10",
        null,
        null,
        1,
-       "https://example.com/news"
+       "https://example.com/news/10"
       ],
       [
        "INFY",
        "26 Dec 2026 14:26",
        "dividend",
        "good",
-       "Example headline 3",
+       "Example headline 11",
        null,
        null,
        2,
-       "https://example.com/news"
+       "https://example.com/news/11"
       ],
       [
        "INFY",
        "26 Dec 2026 10:57",
        "other",
        "good",
-       "Example headline 4",
+       "Example headline 12",
        null,
        null,
        1,
-       "https://example.com/news"
+       "https://example.com/news/12"
       ],
       [
        "INFY",
        "26 Dec 2026 10:22",
        "other",
        "bad",
-       "Example headline 5",
+       "Example headline 13",
        null,
        null,
        2,
-       "https://example.com/news"
+       "https://example.com/news/13"
       ],
       [
        "INFY",
        "25 Dec 2026 17:57",
        "results",
        "not clear",
-       "Example headline 6",
+       "Example headline 14",
        null,
        null,
        1,
-       "https://example.com/news"
+       "https://example.com/news/14"
       ],
       [
        "INFY",
        "25 Dec 2026 16:19",
        "other",
        "good",
-       "Example headline 7",
+       "Example headline 4",
        null,
        null,
        2,
-       "https://example.com/news"
+       "https://example.com/news/4"
       ]
      ],
      "told": true,

@@ -23,11 +23,11 @@
     "day": "2026-12-26",
     "late": false,
     "news": [
-     "https://example.com/news",
-     "https://example.com/news",
-     "https://example.com/news",
-     "https://example.com/news",
-     "https://example.com/news"
+     "https://example.com/news/4",
+     "https://example.com/news/5",
+     "https://example.com/news/6",
+     "https://example.com/news/7",
+     "https://example.com/news/8"
     ],
     "text": "Nifty 50: level 25,280.4 [1], a move of -0.96% [2].\nS&P 500: level 7,430.93 [3], a move of 0.71% [4].\nBrent crude: level 90.8 [5], a move of 0.17% [6].\nExchange rate: level 92.89 [7], a move of 0.04% [8].\nMarket regime of the Nifty 50, worked out for 24 Dec 2026: at most 40% [9] in shares, worked out from only part of the scores.",
     "dates": [],
@@ -155,55 +155,55 @@
        "25 Dec 2026 16:19",
        "other",
        "good",
-       "Example headline 1",
+       "Example headline 4",
        null,
        null,
        2,
-       "https://example.com/news"
+       "https://example.com/news/4"
       ],
       [
        "INFY",
        "24 Dec 2026 23:22",
        "results",
        "good",
-       "Example headline 2",
+       "Example headline 5",
        null,
        null,
        1,
-       "https://example.com/news"
+       "https://example.com/news/5"
       ],
       [
        "INFY",
        "24 Dec 2026 21:07",
        "other",
        "not clear",
-       "Example headline 3",
+       "Example headline 6",
        null,
        null,
        1,
-       "https://example.com/news"
+       "https://example.com/news/6"
       ],
       [
        "INFY",
        "24 Dec 2026 16:44",
        "results",
        "good",
-       "Example headline 4",
+       "Example headline 7",
        null,
        null,
        1,
-       "https://example.com/news"
+       "https://example.com/news/7"
       ],
       [
        "INFY",
        "24 Dec 2026 15:59",
        "other",
        "not clear",
-       "Example headline 5",
+       "Example headline 8",
        null,
        null,
        1,
-       "https://example.com/news"
+       "https://example.com/news/8"
       ]
      ],
      "told": true,

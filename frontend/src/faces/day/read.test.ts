@@ -81,7 +81,7 @@ describe("what to look at", () => {
   });
 
   it("starts with the newest story of substance and ends with the ceiling of the method", () => {
-    expect(view.looks[0]).toMatchObject({ what: "Infosys stock: Three US units to merge into healthcare IT arm" });
+    expect(view.looks[0]).toMatchObject({ what: "Example headline 9" });
     expect(view.looks.at(-1)).toMatchObject({ what: "At most 40% in shares" });
     expect(view.looks.at(-1)!.why).toContain("only part of the scores");
   });
