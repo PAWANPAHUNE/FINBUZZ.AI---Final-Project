@@ -1,0 +1,157 @@
+{
+ "capability": "risk.posture",
+ "run_id": "88c796f9-9c25-4438-b473-a537ce554c84",
+ "made": "2026-12-26 01:44:53.585225+05:30",
+ "given": {
+  "slow": false,
+  "asked": "",
+  "given": {
+   "ftd": null,
+   "theme": null,
+   "market": "IN",
+   "regime": "80",
+   "sector": null,
+   "status": null,
+   "breadth": "70",
+   "resumed": false,
+   "uptrend": "60",
+   "top_risk": "65",
+   "institutional": "50",
+   "days_since_ftd": null
+  },
+  "explain": false,
+  "user_class": "founder"
+ },
+ "result": {
+  "as_of": "2026-12-25T20:14:54.384040Z",
+  "market": "IN",
+  "run_id": "88c796f9-9c25-4438-b473-a537ce554c84",
+  "status": "ok",
+  "payload": {
+   "data": {
+    "score": 67.64705882352942,
+    "ceiling": 73,
+    "missing": [
+     "sector",
+     "theme",
+     "ftd"
+    ],
+    "posture": "NEW_ENTRY_ALLOWED"
+   },
+   "facts": [
+    {
+     "how": "",
+     "unit": "%",
+     "label": "Most in shares",
+     "value": 73
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Posture",
+     "value": "NEW_ENTRY_ALLOWED"
+    },
+    {
+     "how": "weighted average, less 10 for each main score that is missing",
+     "unit": "",
+     "label": "Total score",
+     "value": 67.6
+    }
+   ],
+   "files": [],
+   "notes": [
+    "The weights and limits are the original author's choice for the US market. They are not tested for India.",
+    "Not given: sector, theme, ftd."
+   ],
+   "charts": [],
+   "market": "IN",
+   "tables": [
+    {
+     "rows": [
+      [
+       "regime",
+       80.0,
+       25
+      ],
+      [
+       "top_risk",
+       65.0,
+       20
+      ],
+      [
+       "breadth",
+       70.0,
+       15
+      ],
+      [
+       "uptrend",
+       60.0,
+       15
+      ],
+      [
+       "institutional",
+       50.0,
+       10
+      ],
+      [
+       "sector",
+       null,
+       5
+      ],
+      [
+       "theme",
+       null,
+       5
+      ],
+      [
+       "ftd",
+       null,
+       5
+      ]
+     ],
+     "told": false,
+     "title": "Scores",
+     "units": [
+      "",
+      "",
+      "%"
+     ],
+     "columns": [
+      "Score",
+      "Value",
+      "Weight"
+     ]
+    }
+   ],
+   "headline": "At most 73% in shares, from 5 of 8 scores; new positions are allowed.",
+   "reason_code": "",
+   "output_class": "security_opinion"
+  },
+  "sources": [
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": false,
+     "display_others": false
+    },
+    "dataset": "the values you entered",
+    "provider": "you",
+    "licence_id": "own",
+    "retrieved_at": "2026-12-25T20:14:54.383692Z"
+   }
+  ],
+  "capability": "risk.posture@1",
+  "reason_code": "",
+  "output_class": "security_opinion",
+  "schema_version": 1,
+  "provenance_kind": "byok"
+ }
+}

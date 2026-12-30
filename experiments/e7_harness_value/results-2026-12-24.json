@@ -1,0 +1,203 @@
+[
+ {
+  "question": "I bought 137 shares at ₹1,284.65 and sold them at ₹1,417.30. What is my profit in rupees before charges?",
+  "want": "18173.0500",
+  "plain": {
+   "text": "**Profit** = (₹1,417.30 − ₹1,284.65) × 137  \n= ₹132.65 × 137  \n= **₹18,173.05** (₹18,173.05).",
+   "ms": 664,
+   "tokens": 288,
+   "right": true
+  },
+  "harness": {
+   "run": "dab5f2fb-9a0a-46ef-98a9-bb3c56055d14",
+   "text": "**Answer:** Your profit before charges is **₹18,173.05**.",
+   "ms": 1455,
+   "tokens": 1099,
+   "model": [
+    "openai/gpt-oss-120b"
+   ],
+   "right": true
+  }
+ },
+ {
+  "question": "My portfolio grew from ₹7,43,250 to ₹12,18,900 in 4 years. What was the yearly compound growth rate, in percent to two decimals?",
+  "want": "13.1640",
+  "plain": {
+   "text": "The yearly compound growth rate is **13.15 %**.",
+   "ms": 869,
+   "tokens": 487,
+   "right": false
+  },
+  "harness": {
+   "run": "3cd5dffc-0978-4a0f-a3f4-0f5b4c110c4e",
+   "text": "**Answer:** The portfolio’s yearly compound growth rate was **13.16 %**.",
+   "ms": 1368,
+   "tokens": 1154,
+   "model": [
+    "openai/gpt-oss-120b"
+   ],
+   "right": true
+  }
+ },
+ {
+  "question": "I invest ₹17,500 at the start of every month for 84 months at 11.4% a year, compounded monthly. How many rupees will I have at the end?",
+  "want": "2255224.9707",
+  "plain": {
+   "text": "The future value of an annuity‑due is  \n\n\\[\nFV = P\\;\\frac{(1+r)^{n}-1}{r}\\;(1+r)\n\\]\n\nwhere  \n\n* \\(P = ₹17,500\\) (monthly deposit)  \n* \\(r = \\dfrac{11.4\\%}{12}=0.0095\\) (monthly rate)  \n* \\(n = 84\\) months.\n\n\\[\n(1+r)^{n}= (1.0095)^{84}\\approx 2.213\n\\]\n\n\\[\n\\frac{(1+r)^{n}-1}{r}= \\frac{2.213-1}{0.0095}\\approx 127.68\n\\]\n\n\\[\nFV = 17,500 \\times 127.68 \\times 1.0095 \\approx 2,255,575\n\\]\n\n**≈ ₹2,255,575** (Indian format: **₹22,55,575**).",
+   "ms": 986,
+   "tokens": 583,
+   "right": false
+  },
+  "harness": {
+   "run": "46c3765f-c14e-4db4-8212-7ea0410955cd",
+   "text": "**Answer:**  \n\n1. Monthly interest rate:  \n\n   `calculate({\"expression\":\"0.114/12\"})` → **0.0095**  \n\n2. Future‑value factor for an ordinary annuity of 84 monthly deposits:  \n\n   `calculate({\"expression\":\"((1+0.0095)**84 - 1)/0.0095\"})` → **127.657254409**  \n\n3. Final amount after 84 months (₹17,500 each month):  \n\n   `calculate({\"expression\":\"17500 * 127.657254409\"})` → **2,234,001.9521575**  \n\nRounded to the nearest rupee, you will have **₹22,34,002** at the end of the 84‑month period.",
+   "ms": 2927,
+   "tokens": 4078,
+   "model": [
+    "openai/gpt-oss-120b"
+   ],
+   "right": false
+  }
+ },
+ {
+  "question": "A loan of ₹23,70,000 at 9.15% a year for 156 monthly payments. What is the monthly payment in rupees?",
+  "want": "26029.8832",
+  "plain": {
+   "text": "The monthly EMI works out to about **₹ 26,040** (rounded to the nearest rupee).",
+   "ms": 479,
+   "tokens": 366,
+   "right": false
+  },
+  "harness": {
+   "run": "cd0dc480-6960-44f4-a807-1f9871564dad",
+   "text": "**Answer:** The monthly payment is approximately **₹26,030**.",
+   "ms": 873,
+   "tokens": 1236,
+   "model": [
+    "openai/gpt-oss-120b"
+   ],
+   "right": true
+  }
+ },
+ {
+  "question": "I hold 215 shares bought at ₹642.80. I buy 340 more at ₹571.35. What is my average price, to two decimals?",
+  "want": "599.0288",
+  "plain": {
+   "text": "Average price = ₹599.03.",
+   "ms": 713,
+   "tokens": 490,
+   "right": true
+  },
+  "harness": {
+   "run": "e703be88-c036-4e3e-b1ba-89d85626acfa",
+   "text": "Your average price is ₹599.03 per share.",
+   "ms": 7827,
+   "tokens": 1115,
+   "model": [
+    "openai/gpt-oss-120b"
+   ],
+   "right": true
+  }
+ },
+ {
+  "question": "Capital ₹8,65,000, risk 0.75% on one trade, entry ₹1,312.40, stop ₹1,268.90. How many whole shares may I buy at most?",
+  "want": "149.0000",
+  "plain": {
+   "text": "Maximum whole shares = ⌊ 0.75 % of ₹8,65,000 ÷ (₹1,312.40 − ₹1,268.90) ⌋  \n= ⌊ ₹6,487.5 ÷ ₹43.50 ⌋ = 149 shares.",
+   "ms": 539,
+   "tokens": 414,
+   "right": true
+  },
+  "harness": {
+   "run": "8b6b5894-2256-49f1-aef5-e446f2d43636",
+   "text": "**Answer:** You can buy up to **149 whole shares**.",
+   "ms": 30227,
+   "tokens": 3460,
+   "model": [
+    "openai/gpt-oss-120b"
+   ],
+   "right": true
+  }
+ },
+ {
+  "question": "A share pays ₹18.75 a year in dividends and costs ₹2,436.90. What is the dividend yield in percent, to two decimals?",
+  "want": "0.7694",
+  "plain": {
+   "text": "The dividend yield is **0.77 %**.",
+   "ms": 1731,
+   "tokens": 211,
+   "right": true
+  },
+  "harness": {
+   "run": "d2918831-109c-43c5-b142-dd9a3484dfae",
+   "text": "**Answer:** The dividend yield is **0.77 %** (to two decimal places).",
+   "ms": 9886,
+   "tokens": 1095,
+   "model": [
+    "openai/gpt-oss-120b"
+   ],
+   "right": true
+  }
+ },
+ {
+  "question": "Prices rise 6.3% a year. How many rupees will I need in 17 years to buy what ₹54,000 buys today?",
+  "want": "152566.5258",
+  "plain": {
+   "text": "₹1,52,604.",
+   "ms": 634,
+   "tokens": 224,
+   "right": false
+  },
+  "harness": {
+   "run": "c534f111-22ee-4a04-9360-a9487267ba93",
+   "text": "**Answer:** You’ll need about **₹1,52,567** in 17 years to purchase the same goods that ₹54,000 buys today, assuming prices keep rising at 6.3 % per year.",
+   "ms": 15766,
+   "tokens": 1809,
+   "model": [
+    "openai/gpt-oss-120b"
+   ],
+   "right": true
+  }
+ },
+ {
+  "question": "My sell value is ₹4,87,350. Brokerage is ₹20, securities transaction tax is 0.1% and the exchange fee is 0.00297%. What are the total charges in rupees, to two decimals?",
+  "want": "521.8243",
+  "plain": {
+   "text": "**Total charges:** ₹5 21.82.",
+   "ms": 838,
+   "tokens": 467,
+   "right": true
+  },
+  "harness": {
+   "run": "76e08569-eb31-407f-8080-8059c8b75216",
+   "text": "**Total charges are ₹521.82.**\n\n| Charge | Amount |\n|---|---|\n| Brokerage | ₹20 |\n| Securities transaction tax (0.1% of ₹4,87,350) | ₹487.35 |\n| Exchange fee (0.00297% of ₹4,87,350) | about ₹14.47 |\n| **Total** | **₹521.82** |\n\nThis covers only the three charges you listed. A real contract note may include others, such as GST or regulatory fees, and I don't have those rates.",
+   "ms": 15571,
+   "tokens": 5257,
+   "model": [
+    "claude-sonnet-5-6",
+    "openai/gpt-oss-120b"
+   ],
+   "right": true
+  }
+ },
+ {
+  "question": "A fund went from NAV 48.7213 to 61.0984 in 517 days. What is the yearly growth rate using 365 days, in percent to two decimals?",
+  "want": "17.3295",
+  "plain": {
+   "text": "The yearly growth rate is **17.35 %**.",
+   "ms": 537,
+   "tokens": 314,
+   "right": false
+  },
+  "harness": {
+   "run": "830d32bd-4d99-4268-9884-72648c877a58",
+   "text": "The yearly growth rate (CAGR) is **17.33%**.\n\nIt is worked out as (61.0984 ÷ 48.7213) ^ (365 ÷ 517) − 1. This is the compounded yearly rate that would take the NAV from 48.7213 to 61.0984 over 517 days.",
+   "ms": 4832,
+   "tokens": 3717,
+   "model": [
+    "claude-sonnet-5-6"
+   ],
+   "right": true
+  }
+ }
+]

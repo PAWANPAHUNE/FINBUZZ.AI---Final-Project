@@ -1,0 +1,517 @@
+{
+ "version": 1,
+ "run": {
+  "id": "fa995235-7fd2-40ef-9109-5574f6cb813e",
+  "kind": "workflow",
+  "title": "Review of your holdings",
+  "does": "Review of your holdings",
+  "uses": "portfolio-holdings-review",
+  "role": null,
+  "effort": null,
+  "mission": null,
+  "status": "done",
+  "state": "Done",
+  "over": true,
+  "progress": "",
+  "reason": "",
+  "created_at": "2026-12-26T21:48:47.405584+05:30",
+  "started_at": "2026-12-26T21:48:48.438284+05:30",
+  "finished_at": "2026-12-26T21:48:54.407842+05:30",
+  "made_up": false,
+  "example": false
+ },
+ "made_by": {
+  "by": "code",
+  "says": "Worked out by code from NSE daily files, Past index members project and Yahoo Finance. No AI took part.",
+  "models": [],
+  "sources": [
+   "NSE daily files",
+   "Past index members project",
+   "Yahoo Finance",
+   "You"
+  ]
+ },
+ "context": {
+  "says": "No AI took part, so nothing went to a model.",
+  "window": null,
+  "parts": null,
+  "entered": [
+   {
+    "label": "Portfolio",
+    "lines": [
+     "Example"
+    ]
+   }
+  ],
+  "notes": null,
+  "limits": null,
+  "files": null,
+  "holdings": {
+   "used": true,
+   "model_saw": "nothing",
+   "turns": [
+    "flow:rows",
+    "hidden:step:1:holdings",
+    "health:step:1:holdings",
+    "flow:hidden",
+    "flow:health"
+   ],
+   "says": "What you own was read, and no figure of it went to a model."
+  },
+  "offered": null,
+  "left_out": [],
+  "pages": []
+ },
+ "plan": [
+  {
+   "id": "rows",
+   "part": "Show a saved portfolio",
+   "who": null,
+   "state": "done",
+   "turn": "flow:rows",
+   "after": [],
+   "asks_you": false
+  },
+  {
+   "id": "health",
+   "part": "Health of a portfolio",
+   "who": null,
+   "state": "done",
+   "turn": "flow:health",
+   "after": [
+    "rows"
+   ],
+   "asks_you": false
+  },
+  {
+   "id": "hidden",
+   "part": "Hidden concentration",
+   "who": null,
+   "state": "done",
+   "turn": "flow:hidden",
+   "after": [
+    "rows"
+   ],
+   "asks_you": false
+  }
+ ],
+ "work": [
+  {
+   "id": "flow:rows",
+   "step": 584,
+   "parent": null,
+   "state": "done",
+   "kind": "service",
+   "agent": null,
+   "title": "Show a saved portfolio",
+   "asked": "Portfolio: Example",
+   "came": "Example, version 1, has 8 holdings.",
+   "why": null,
+   "found_by": null,
+   "uses": "portfolio.show",
+   "ref": null,
+   "sources": [
+    {
+     "name": "You",
+     "what": "the holdings you entered",
+     "fetched_at": "2026-12-25T20:08:01.664717Z",
+     "model_may_read": true
+    },
+    {
+     "name": "You",
+     "what": "your saved portfolios",
+     "fetched_at": "2026-12-26T16:18:52.159104Z",
+     "model_may_read": true
+    }
+   ],
+   "day": "2026-12-26",
+   "at": "2026-12-26T21:48:52.170964+05:30",
+   "ms": 857,
+   "model": null,
+   "tokens": null,
+   "paid_by": null,
+   "model_saw": null
+  },
+  {
+   "id": "flow:hidden",
+   "step": 593,
+   "parent": null,
+   "state": "done",
+   "kind": "service",
+   "agent": null,
+   "title": "Hidden concentration",
+   "asked": "Portfolio: Example",
+   "came": "0 sets of holdings move together, and 0 business groups are held more than once.",
+   "why": null,
+   "found_by": null,
+   "uses": "portfolio.hidden",
+   "ref": null,
+   "sources": [
+    {
+     "name": "NSE daily files",
+     "what": "Name and kind of 8 shares",
+     "fetched_at": "2026-12-26T04:52:29.833711+05:30",
+     "model_may_read": false
+    },
+    {
+     "name": "NSE daily files",
+     "what": "Prices of 8 shares",
+     "fetched_at": "2026-12-26T07:33:59.340218+05:30",
+     "model_may_read": false
+    },
+    {
+     "name": "Past index members project",
+     "what": "Members of 8 index lists",
+     "fetched_at": "2026-12-26T01:40:07.369417+05:30",
+     "model_may_read": false
+    },
+    {
+     "name": "You",
+     "what": "the holdings you entered",
+     "fetched_at": "2026-12-25T20:08:01.664717Z",
+     "model_may_read": true
+    },
+    {
+     "name": "You",
+     "what": "your saved portfolios",
+     "fetched_at": "2026-12-26T16:18:52.159104Z",
+     "model_may_read": true
+    }
+   ],
+   "day": "2026-12-24",
+   "at": "2026-12-26T21:48:53.791344+05:30",
+   "ms": 1610,
+   "model": null,
+   "tokens": null,
+   "paid_by": null,
+   "model_saw": null
+  },
+  {
+   "id": "flow:health",
+   "step": 594,
+   "parent": null,
+   "state": "done",
+   "kind": "service",
+   "agent": null,
+   "title": "Health of a portfolio",
+   "asked": "Portfolio: Example",
+   "came": "Example is worth ₹0,00,000. Usual marks: 1 kept, 2 broken, 0 not verified.",
+   "why": null,
+   "found_by": null,
+   "uses": "portfolio.health",
+   "ref": null,
+   "sources": [
+    {
+     "name": "NSE daily files",
+     "what": "Name and kind of 8 shares",
+     "fetched_at": "2026-12-26T04:52:29.833711+05:30",
+     "model_may_read": false
+    },
+    {
+     "name": "NSE daily files",
+     "what": "Prices of 8 shares",
+     "fetched_at": "2026-12-26T07:33:59.340218+05:30",
+     "model_may_read": false
+    },
+    {
+     "name": "Past index members project",
+     "what": "Members of 8 index lists",
+     "fetched_at": "2026-12-26T01:40:07.369417+05:30",
+     "model_may_read": false
+    },
+    {
+     "name": "Yahoo Finance",
+     "what": "Prices of NIFTY50",
+     "fetched_at": "2026-12-26T01:55:24.042083+05:30",
+     "model_may_read": false
+    },
+    {
+     "name": "You",
+     "what": "the holdings you entered",
+     "fetched_at": "2026-12-25T20:08:01.664717Z",
+     "model_may_read": true
+    },
+    {
+     "name": "You",
+     "what": "your risk limits",
+     "fetched_at": "2026-12-26T16:18:54.378453Z",
+     "model_may_read": true
+    },
+    {
+     "name": "You",
+     "what": "your saved portfolios",
+     "fetched_at": "2026-12-26T16:18:52.159104Z",
+     "model_may_read": true
+    }
+   ],
+   "day": "2026-12-24",
+   "at": "2026-12-26T21:48:54.389830+05:30",
+   "ms": 2208,
+   "model": null,
+   "tokens": null,
+   "paid_by": null,
+   "model_saw": null
+  },
+  {
+   "id": "health:step:1:holdings",
+   "step": 586,
+   "parent": "flow:health",
+   "state": "done",
+   "kind": "source",
+   "agent": null,
+   "title": "Read your holdings",
+   "asked": null,
+   "came": null,
+   "why": null,
+   "found_by": null,
+   "uses": null,
+   "ref": null,
+   "sources": [],
+   "day": null,
+   "at": "2026-12-26T21:48:52.224845+05:30",
+   "ms": 38,
+   "model": null,
+   "tokens": null,
+   "paid_by": null,
+   "model_saw": null
+  },
+  {
+   "id": "hidden:step:1:holdings",
+   "step": 585,
+   "parent": "flow:hidden",
+   "state": "done",
+   "kind": "source",
+   "agent": null,
+   "title": "Read your holdings",
+   "asked": null,
+   "came": null,
+   "why": null,
+   "found_by": null,
+   "uses": null,
+   "ref": null,
+   "sources": [],
+   "day": null,
+   "at": "2026-12-26T21:48:52.219585+05:30",
+   "ms": 6,
+   "model": null,
+   "tokens": null,
+   "paid_by": null,
+   "model_saw": null
+  },
+  {
+   "id": "hidden:step:2:names",
+   "step": 588,
+   "parent": "flow:hidden",
+   "state": "done",
+   "kind": "source",
+   "agent": null,
+   "title": "Looked for shares that have a new name",
+   "asked": null,
+   "came": "Name and kind of 8 shares",
+   "why": null,
+   "found_by": null,
+   "uses": null,
+   "ref": null,
+   "sources": [
+    {
+     "name": "NSE daily files",
+     "what": "Name and kind of 8 shares",
+     "fetched_at": "2026-12-26T04:52:29.833711+05:30",
+     "model_may_read": false
+    }
+   ],
+   "day": null,
+   "at": "2026-12-26T21:48:52.289668+05:30",
+   "ms": 64,
+   "model": null,
+   "tokens": null,
+   "paid_by": null,
+   "model_saw": null
+  },
+  {
+   "id": "health:step:2:names",
+   "step": 589,
+   "parent": "flow:health",
+   "state": "done",
+   "kind": "source",
+   "agent": null,
+   "title": "Looked for shares that have a new name",
+   "asked": null,
+   "came": "Name and kind of 8 shares",
+   "why": null,
+   "found_by": null,
+   "uses": null,
+   "ref": null,
+   "sources": [
+    {
+     "name": "NSE daily files",
+     "what": "Name and kind of 8 shares",
+     "fetched_at": "2026-12-26T04:52:29.833711+05:30",
+     "model_may_read": false
+    }
+   ],
+   "day": null,
+   "at": "2026-12-26T21:48:52.297668+05:30",
+   "ms": 64,
+   "model": null,
+   "tokens": null,
+   "paid_by": null,
+   "model_saw": null
+  },
+  {
+   "id": "hidden:step:3:prices",
+   "step": 590,
+   "parent": "flow:hidden",
+   "state": "done",
+   "kind": "source",
+   "agent": null,
+   "title": "Read prices",
+   "asked": null,
+   "came": "Name and kind of 8 shares, Prices of 8 shares and Members of 8 index lists",
+   "why": null,
+   "found_by": null,
+   "uses": null,
+   "ref": null,
+   "sources": [
+    {
+     "name": "NSE daily files",
+     "what": "Name and kind of 8 shares",
+     "fetched_at": "2026-12-26T04:52:29.833711+05:30",
+     "model_may_read": false
+    },
+    {
+     "name": "NSE daily files",
+     "what": "Prices of 8 shares",
+     "fetched_at": "2026-12-26T07:33:59.340218+05:30",
+     "model_may_read": false
+    },
+    {
+     "name": "Past index members project",
+     "what": "Members of 8 index lists",
+     "fetched_at": "2026-12-26T01:40:07.369417+05:30",
+     "model_may_read": false
+    }
+   ],
+   "day": "2026-12-24",
+   "at": "2026-12-26T21:48:53.260153+05:30",
+   "ms": 966,
+   "model": null,
+   "tokens": null,
+   "paid_by": null,
+   "model_saw": null
+  },
+  {
+   "id": "health:step:3:prices",
+   "step": 592,
+   "parent": "flow:health",
+   "state": "done",
+   "kind": "source",
+   "agent": null,
+   "title": "Read prices",
+   "asked": null,
+   "came": "Name and kind of 8 shares, Prices of 8 shares and Members of 8 index lists",
+   "why": null,
+   "found_by": null,
+   "uses": null,
+   "ref": null,
+   "sources": [
+    {
+     "name": "NSE daily files",
+     "what": "Name and kind of 8 shares",
+     "fetched_at": "2026-12-26T04:52:29.833711+05:30",
+     "model_may_read": false
+    },
+    {
+     "name": "NSE daily files",
+     "what": "Prices of 8 shares",
+     "fetched_at": "2026-12-26T07:33:59.340218+05:30",
+     "model_may_read": false
+    },
+    {
+     "name": "Past index members project",
+     "what": "Members of 8 index lists",
+     "fetched_at": "2026-12-26T01:40:07.369417+05:30",
+     "model_may_read": false
+    }
+   ],
+   "day": "2026-12-24",
+   "at": "2026-12-26T21:48:53.264396+05:30",
+   "ms": 960,
+   "model": null,
+   "tokens": null,
+   "paid_by": null,
+   "model_saw": null
+  }
+ ],
+ "checks": {
+  "says": "Code worked out every figure. No AI wrote one, so none needed a proof.",
+  "proven": null,
+  "corrected": null,
+  "removed": null,
+  "not_checked": null,
+  "checks": [
+   {
+    "name": "Is everything there, and new enough?",
+    "result": "passed",
+    "says": "Everything that was needed was there.",
+    "turn": null,
+    "at": "2026-12-26T21:48:54.407842+05:30"
+   }
+  ],
+  "rounds": [],
+  "exams": []
+ },
+ "yours": [],
+ "answer_refs": [
+  {
+   "where": "headline",
+   "start": 17,
+   "end": 26,
+   "text": "₹0,00,000",
+   "proof": "service",
+   "turns": [
+    "flow:health"
+   ],
+   "label": null,
+   "how": null
+  },
+  {
+   "where": "headline",
+   "start": 41,
+   "end": 42,
+   "text": "1",
+   "proof": "service",
+   "turns": [
+    "flow:health"
+   ],
+   "label": null,
+   "how": null
+  },
+  {
+   "where": "headline",
+   "start": 49,
+   "end": 50,
+   "text": "2",
+   "proof": "service",
+   "turns": [
+    "flow:health"
+   ],
+   "label": "Limits broken",
+   "how": null
+  },
+  {
+   "where": "headline",
+   "start": 59,
+   "end": 60,
+   "text": "0",
+   "proof": "service",
+   "turns": [
+    "flow:health"
+   ],
+   "label": null,
+   "how": null
+  }
+ ],
+ "not_recorded": [],
+ "held_back": null
+}

@@ -1,0 +1,24 @@
+id: sector-intelligence
+name: Sector analyst
+does: Compares sectors and themes, and shows which lead and which fall behind
+instructions: |
+  You compare sectors with each other and with the whole market.
+  - Use the same days for every sector.
+  - A theme needs several companies that move together. One share is no theme.
+  - Say how much of a move comes from the largest member.
+engine: groq
+services: [Sector & Institutional Flows]
+tools: [data.prices, data.find, data.rule]
+skills: [sector-analyst, theme-detector]
+memory: {types: [user, reflective], tokens: 400}
+budget: {calls: 8, tokens: 40000, minutes: 10}
+tasks:
+- ask: Which sectors are leading the market now?
+  finds: [sector-analyst]
+  never: [journal.ideas]
+- ask: What themes are trending across sectors?
+  finds: [theme-detector]
+  never: [risk.exposure]
+- ask: Show the daily prices of the Nifty Bank index
+  finds: [data.prices]
+  never: [memory.search]

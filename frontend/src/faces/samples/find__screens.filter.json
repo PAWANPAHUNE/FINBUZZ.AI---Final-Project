@@ -1,0 +1,6455 @@
+{
+ "capability": "screens.filter",
+ "run_id": "39762512-cc1e-4973-a3c2-856082ee13cc",
+ "made": "2026-12-26 16:06:47.195642+05:30",
+ "given": {
+  "slow": true,
+  "asked": "Example: Filter shares by your rules",
+  "given": {
+   "on": null,
+   "top": 50,
+   "index": "NIFTY50",
+   "ready": "",
+   "rules": "Price on profit below 25\nReturn on equity above 15",
+   "market": "IN",
+   "sort_by": "",
+   "symbols": []
+  },
+  "explain": false,
+  "user_class": "founder"
+ },
+ "result": {
+  "as_of": "2026-12-24T00:00:00Z",
+  "market": "IN",
+  "run_id": "39762512-cc1e-4973-a3c2-856082ee13cc",
+  "status": "partial",
+  "payload": {
+   "data": {
+    "day": "2026-12-24",
+    "fits": [
+     "TMPV",
+     "COALINDIA",
+     "INFY",
+     "JSWSTEEL",
+     "POWERGRID",
+     "SHRIRAMFIN",
+     "ITC",
+     "TCS",
+     "HCLTECH",
+     "M&M"
+    ],
+    "rules": [
+     "Price on profit below 25x",
+     "Return on equity above 15%"
+    ],
+    "values": {
+     "ITC": {
+      "pe": 17.95593280297417,
+      "roe": 28.534326888465024
+     },
+     "M&M": {
+      "pe": 24.165527718507384,
+      "roe": 18.366831782341627
+     },
+     "TCS": {
+      "pe": 18.196311315379397,
+      "roe": 45.887728459530024
+     },
+     "INFY": {
+      "pe": 14.248376079558447,
+      "roe": 33.85448600040875
+     },
+     "TMPV": {
+      "pe": 1.1162444427227212,
+      "roe": 73.51786415390656
+     },
+     "HCLTECH": {
+      "pe": 22.664576368922006,
+      "roe": 22.14062396061997
+     },
+     "JSWSTEEL": {
+      "pe": 14.321647415024199,
+      "roe": 22.30417878524382
+     },
+     "COALINDIA": {
+      "pe": 7.5908629823707185,
+      "roe": 26.107374244300413
+     },
+     "POWERGRID": {
+      "pe": 15.637302369282928,
+      "roe": 15.849647984064328
+     },
+     "SHRIRAMFIN": {
+      "pe": 16.373336749645855,
+      "roe": 15.206878666549148
+     }
+    },
+    "unknown": {
+     "NESTLEIND": "price on profit: no shares; return on equity: no net profit"
+    },
+    "left_out": {},
+    "looked_at": 50
+   },
+   "facts": [
+    {
+     "how": "",
+     "unit": "",
+     "label": "Shares that fit",
+     "value": 10
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Day",
+     "value": "2026-12-24"
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Shares looked at",
+     "value": 50
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "With enough data",
+     "value": 50
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Left out",
+     "value": 0
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Could not be judged",
+     "value": 1
+    }
+   ],
+   "files": [],
+   "notes": [
+    "Figures from accounts are those of the last yearly report that was public that day.",
+    "INFY: The accounts are in USD. To set them against the price, all years are turned into INR at the rate of 24 Dec 2026, 92.89, so growth is the growth in USD.",
+    "The holidays of 2026 are not yet compared with the exchange's own list.",
+    "Members are those of the newest list known on that day. Shares that left the exchange are in it only if that list was saved then."
+   ],
+   "charts": [],
+   "market": "IN",
+   "tables": [
+    {
+     "rows": [
+      [
+       "TMPV",
+       249.75,
+       1.12,
+       73.52
+      ],
+      [
+       "COALINDIA",
+       383.0,
+       7.59,
+       26.11
+      ],
+      [
+       "INFY",
+       1083.5,
+       14.25,
+       33.85
+      ],
+      [
+       "JSWSTEEL",
+       1309.4,
+       14.32,
+       22.3
+      ],
+      [
+       "POWERGRID",
+       267.8,
+       15.64,
+       15.85
+      ],
+      [
+       "SHRIRAMFIN",
+       872.3,
+       16.37,
+       15.21
+      ],
+      [
+       "ITC",
+       296.5,
+       17.96,
+       28.53
+      ],
+      [
+       "TCS",
+       2474.9,
+       18.2,
+       45.89
+      ],
+      [
+       "HCLTECH",
+       1394.0,
+       22.66,
+       22.14
+      ],
+      [
+       "M&M",
+       3442.0,
+       24.17,
+       18.37
+      ]
+     ],
+     "told": false,
+     "title": "Shares that fit",
+     "units": [],
+     "columns": [
+      "Share",
+      "Close",
+      "Price on profit x",
+      "Return on equity %"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "Price on profit below 25x",
+       29
+      ],
+      [
+       "Return on equity above 15%",
+       10
+      ]
+     ],
+     "told": false,
+     "title": "First rule that each other share broke",
+     "units": [],
+     "columns": [
+      "Rule",
+      "Shares"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "NESTLEIND",
+       "price on profit: no shares; return on equity: no net profit"
+      ]
+     ],
+     "told": false,
+     "title": "Could not be judged",
+     "units": [],
+     "columns": [
+      "Share",
+      "What is missing"
+     ]
+    }
+   ],
+   "headline": "10 of 49 shares that could be judged fit all your rules on 24 Dec 2026. For 1 a figure is missing.",
+   "reason_code": "not_all_judged",
+   "output_class": "calculation"
+  },
+  "sources": [
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "members:NIFTY50 (with nse_files)",
+    "provider": "index_history",
+    "licence_id": "index_history:2026-12-24",
+    "retrieved_at": "2026-12-26T01:38:51.834672+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:ADANIENT (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:ADANIPORTS (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:APOLLOHOSP (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:ASIANPAINT (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:AXISBANK (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:BAJAJ-AUTO (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:BAJAJFINSV (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:BAJFINANCE (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:BEL (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:BHARTIARTL (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:BSE (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:CIPLA (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:COALINDIA (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:DRREDDY (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:EICHERMOT (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:ETERNAL (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:GRASIM (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:HCLTECH (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:HDFCBANK (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:HDFCLIFE (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:HINDALCO (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:HINDUNILVR (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:ICICIBANK (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:INDIGO (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:INFY (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:ITC (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:JIOFIN (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:JSWSTEEL (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:KOTAKBANK (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:LT (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:M&M (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:MARUTI (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:MAXHEALTH (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:NESTLEIND (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:NTPC (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:ONGC (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:POWERGRID (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:RELIANCE (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:SBILIFE (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:SBIN (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:SHRIRAMFIN (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:SUNPHARMA (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:TATACONSUM (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:TATASTEEL (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:TCS (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:TECHM (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:TITAN (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:TMPV (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:TRENT (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:ULTRACEMCO (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:ADANIENT",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "15df5e9adfd5cdfe",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:ADANIENT",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:25.089596+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:ADANIENT",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:ADANIENT (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:ADANIENT",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:58:33.893255+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:ADANIENT (with nse_files)",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:58:33.893255+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:ADANIENT",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:ADANIPORTS",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "9fd92027bf884a42",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:ADANIPORTS",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:25.783846+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:ADANIPORTS",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:ADANIPORTS",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:58:34.835126+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:ADANIPORTS",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:APOLLOHOSP",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "77d358fc134d4c4d",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:APOLLOHOSP",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:26.482068+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:APOLLOHOSP",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:APOLLOHOSP",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:58:36.918927+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:APOLLOHOSP",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:ASIANPAINT",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "97da5a9199f5f7c8",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:ASIANPAINT",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:27.180333+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:ASIANPAINT",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:ASIANPAINT",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:58:38.228770+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:ASIANPAINT",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:AXISBANK",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "e29559992062482e",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:AXISBANK",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:27.932031+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:AXISBANK",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:AXISBANK",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:58:39.921896+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:AXISBANK",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:BAJAJ-AUTO",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "d74ce462d82706f1",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:BAJAJ-AUTO",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:28.698111+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:BAJAJ-AUTO",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:BAJAJ-AUTO",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:58:41.038935+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:BAJAJ-AUTO",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:BAJAJFINSV",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "98d26c1909a01774",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:BAJAJFINSV",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:30.229287+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:BAJAJFINSV",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:BAJAJFINSV (with nse_files)",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:58:41.688165+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:BAJAJFINSV",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:BAJFINANCE",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "304e7a179dad0c5a",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:BAJFINANCE",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:31.105790+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:BAJFINANCE",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:BAJFINANCE (with nse_files)",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:58:42.608344+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:BAJFINANCE (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:BAJFINANCE",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:BEL",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "380c1ae1cf4daa26",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:BEL",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:31.851777+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:BEL",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:BEL",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:32.974686+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:BEL",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:BHARTIARTL (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "96a59ee252b8e700",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:BHARTIARTL",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:33.709537+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:BHARTIARTL",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:BHARTIARTL (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:BHARTIARTL (with nse_files)",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:58:43.850019+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:BHARTIARTL",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:58:43.850019+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:BHARTIARTL",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:BSE",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "adb7561153bbdd07",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:BSE",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:34.490207+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:BSE",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:BSE",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:35.264368+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:BSE",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:BSE (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:CIPLA",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "5db8f2bd52155d1e",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:CIPLA",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:36.070053+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:CIPLA",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:CIPLA",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:58:47.881554+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:CIPLA",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:COALINDIA",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "7ed7d31dc9fdfc53",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:COALINDIA",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:36.753025+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:COALINDIA",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:COALINDIA",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:58:48.739272+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:COALINDIA",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:DRREDDY",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "70ef50cc09077dea",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:DRREDDY",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:37.445708+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:DRREDDY",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:DRREDDY",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:58:50.608244+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:DRREDDY",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:DRREDDY (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:EICHERMOT",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "390b7234a795e0c9",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:EICHERMOT",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:38.130922+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:EICHERMOT",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:EICHERMOT",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:58:51.504329+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:EICHERMOT",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:ETERNAL",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "2ec07418e44aed62",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:ETERNAL",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:38.809731+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:ETERNAL",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:ETERNAL (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:ETERNAL (with nse_files)",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:39.635448+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:GRASIM",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "dc5a7a95b48338be",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:GRASIM",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:40.422867+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:GRASIM",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:GRASIM (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:GRASIM (with nse_files)",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:58:53.421163+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:GRASIM",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:GRASIM",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:58:53.421163+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:HCLTECH",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "790c628a0bf25026",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:HCLTECH",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:55:07.755510+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:HCLTECH",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:HCLTECH",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:55:06.457701+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:HCLTECH",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:HDFCBANK (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "09ca0fff0bb90737",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:HDFCBANK",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:41.267946+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:HDFCBANK",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:HDFCBANK",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:38:29.029270+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:HDFCBANK",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:HDFCBANK (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:HDFCLIFE",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "899cc4cf4a686c3b",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:HDFCLIFE",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:42.087538+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:HDFCLIFE",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:HDFCLIFE",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:58:14.751903+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:HDFCLIFE",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:HINDALCO",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "bfc4fd67a8e0d764",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:HINDALCO",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:42.946244+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:HINDALCO",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:HINDALCO",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:58:56.304610+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:HINDALCO",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:HINDUNILVR",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "37900c80866de1b1",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:HINDUNILVR",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:43.723695+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:HINDUNILVR",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:HINDUNILVR",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:58:58.250262+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:HINDUNILVR",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:ICICIBANK (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "2128af897d8b07c5",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:ICICIBANK",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:44.455869+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:ICICIBANK",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:ICICIBANK",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:58:59.295765+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:ICICIBANK",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:INDIGO",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "611aba8be8f60b78",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:INDIGO",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:45.139155+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:INDIGO",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:INDIGO",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:INDIGO",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:46.368260+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:INFY (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "69435fa38fb3fae9",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:INFY",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:55:03.521248+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:INFY",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:INFY",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:38:20.006353+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:INFY (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:INFY",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "99fe294b5bb12142",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:fx.usdinr",
+    "provider": "frankfurter",
+    "licence_id": "frankfurter:2026-12-24",
+    "retrieved_at": "2026-12-26T15:56:40.118994+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:ITC (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "4a26883c86bf60d9",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:ITC",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:47.059474+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:ITC",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:ITC (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:ITC (with nse_files)",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:55:01.244873+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:ITC",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:55:01.244873+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:ITC",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:JIOFIN",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "15912c7cc9b838e2",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:JIOFIN",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:47.746644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:JIOFIN",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:JIOFIN",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:JSWSTEEL",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "14cacac7d02f3e50",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:JSWSTEEL",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:49.123296+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:JSWSTEEL",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:JSWSTEEL",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:59:03.263468+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:JSWSTEEL",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:KOTAKBANK",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "3489a7ace8d06f91",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:KOTAKBANK",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:49.860235+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:KOTAKBANK",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:KOTAKBANK",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:59:04.272490+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:KOTAKBANK",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:KOTAKBANK (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:LT (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "6f15206fb5071d00",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:LT",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:50.751714+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:LT",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:LT (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:LT",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:59:05.132765+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:LT",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:M&M",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "a61797de04032697",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:M&M",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:51.429619+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:M&M",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:M&M",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:59:07.114343+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:M&M",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:MARUTI",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "194ffa3611320422",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:MARUTI",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:52.339220+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:MARUTI",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:MARUTI",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:59:07.944915+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:MARUTI",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:MAXHEALTH",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "7c16cb9ea6f15293",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:MAXHEALTH",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:53.039295+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:MAXHEALTH",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:MAXHEALTH",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:53.799082+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:MAXHEALTH",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:NESTLEIND",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "5124ba265e36bdc8",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:NESTLEIND",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:54.492358+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:NESTLEIND",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:NESTLEIND",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:59:08.825345+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:NESTLEIND",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:NESTLEIND (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:NTPC",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "272cbfd370bc1df7",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:NTPC",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:55.215975+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:NTPC",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:NTPC",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:59:09.644858+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:NTPC",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:ONGC",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "992f5bd16f67363e",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:ONGC",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:55.918350+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:ONGC",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:ONGC",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:59:10.549596+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:ONGC",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:POWERGRID",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "c88b24015c72ee83",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:POWERGRID",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:56.759741+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:POWERGRID",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:POWERGRID",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:59:11.425535+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:POWERGRID",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:RELIANCE (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "dba9d02dbcb5f2e5",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:RELIANCE",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T15:57:27.370173+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:RELIANCE",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:RELIANCE (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:RELIANCE (with nse_files)",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:38:34.340415+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:RELIANCE",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:38:34.340415+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:RELIANCE",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:SBILIFE",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "7c91e89e7774b124",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:SBILIFE",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:57.494639+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:SBILIFE",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:SBILIFE",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:58:26.661290+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:SBILIFE",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:SBIN",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "cb768ae6948e75b3",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:SBIN",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:58.228891+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:SBIN",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:SBIN",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:59:14.189467+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:SBIN",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:SHRIRAMFIN",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "084292008e6c0bc4",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:SHRIRAMFIN",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:01:58.968904+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:SHRIRAMFIN",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:SHRIRAMFIN (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:SHRIRAMFIN (with nse_files)",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:02:00.153133+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:SHRIRAMFIN",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:02:00.153133+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:SHRIRAMFIN",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:SUNPHARMA (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "8c1495518a2b213e",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:SUNPHARMA",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:02:00.747077+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:SUNPHARMA",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:SUNPHARMA",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:59:25.697397+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:SUNPHARMA",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:TATACONSUM",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "bcf5ead417217546",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:TATACONSUM",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:02:01.545962+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:TATACONSUM",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:TATACONSUM",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:59:26.726010+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:TATACONSUM",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:TATASTEEL",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "883d9fc3d421e8d7",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:TATASTEEL",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:02:02.363928+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:TATASTEEL",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:TATASTEEL (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:TATASTEEL (with nse_files)",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:59:27.610833+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:TATASTEEL",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:59:27.610833+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:TATASTEEL",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:TCS",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "17c7ad78708c6082",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:TCS",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:55:04.247899+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:TCS",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:TCS",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:54:54.349130+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:TCS",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:TECHM",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "d6d3daa33a664c13",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:TECHM",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:02:03.050744+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:TECHM",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:TECHM",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:59:28.454538+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:TECHM",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:TECHM (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:TITAN",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "565a648af91d28c4744575b42954d3d0ba8be53c528831e7d5d0ae27f3516fa5",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": false,
+     "display_others": false
+    },
+    "dataset": "your html file 7a3c6ab7",
+    "provider": "you",
+    "licence_id": "own",
+    "retrieved_at": "2026-12-26T09:45:42.642272+05:30"
+   },
+   {
+    "hash": "41a361d46ce46f3d",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:TITAN",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T09:44:48.780471+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:TITAN",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:TITAN",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:59:29.387509+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:TITAN",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:TMPV",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "2fc721fe4eb0d7e0",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:TMPV",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:07:10.613896+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:TMPV",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:TMPV",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:59:30.280162+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:TMPV",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:TRENT",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "d7f2f5633d929e3e",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:TRENT",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:07:11.412247+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:TRENT",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:TRENT",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:07:13.323500+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:TRENT (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:TRENT",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:ULTRACEMCO",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "56a19678b8a8ec90",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:ULTRACEMCO",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T16:07:14.061963+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:ULTRACEMCO",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:ULTRACEMCO",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:59:31.309260+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:ULTRACEMCO",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   }
+  ],
+  "capability": "screens.filter@1",
+  "reason_code": "not_all_judged",
+  "output_class": "calculation",
+  "schema_version": 1,
+  "provenance_kind": "byok"
+ }
+}

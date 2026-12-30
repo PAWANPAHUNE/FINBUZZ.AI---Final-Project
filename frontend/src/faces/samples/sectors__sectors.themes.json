@@ -1,0 +1,1722 @@
+{
+ "capability": "sectors.themes",
+ "run_id": "8c48b33a-e2b3-484b-9da6-778ebe0fc656",
+ "made": "2026-12-26 16:07:51.567355+05:30",
+ "given": {
+  "slow": true,
+  "asked": "",
+  "given": {
+   "on": null,
+   "name": null,
+   "shares": [],
+   "only_mine": false
+  },
+  "explain": false,
+  "user_class": "founder"
+ },
+ "result": {
+  "as_of": "2026-12-24T00:00:00Z",
+  "market": "IN",
+  "run_id": "8c48b33a-e2b3-484b-9da6-778ebe0fc656",
+  "status": "ok",
+  "payload": {
+   "data": {
+    "day": "2026-12-24",
+    "score": 43,
+    "themes": {
+     "Defence": {
+      "age": 25.0,
+      "heat": 31.65,
+      "move": -2.89,
+      "stage": "Accelerating"
+     },
+     "Railways": {
+      "age": 50.0,
+      "heat": 54.5,
+      "move": -11.68,
+      "stage": "Trending"
+     },
+     "Hospitals": {
+      "age": 35.71,
+      "heat": 21.97,
+      "move": 2.12,
+      "stage": "Accelerating"
+     },
+     "Clean energy": {
+      "age": 72.62,
+      "heat": 55.57,
+      "move": -15.72,
+      "stage": "Mature"
+     },
+     "Power equipment": {
+      "age": 16.67,
+      "heat": 21.43,
+      "move": -4.9,
+      "stage": "Emerging"
+     },
+     "State-owned banks": {
+      "age": 25.0,
+      "heat": 12.32,
+      "move": 4.55,
+      "stage": "Accelerating"
+     },
+     "Travel and hotels": {
+      "age": 35.71,
+      "heat": 6.15,
+      "move": 2.82,
+      "stage": "Accelerating"
+     },
+     "Electronics makers": {
+      "age": 26.19,
+      "heat": 13.33,
+      "move": -0.06,
+      "stage": "Accelerating"
+     },
+     "Specialty chemicals": {
+      "age": 53.57,
+      "heat": 39.19,
+      "move": -4.5,
+      "stage": "Trending"
+     },
+     "Exchanges and brokers": {
+      "age": 61.9,
+      "heat": 38.66,
+      "move": 10.71,
+      "stage": "Mature"
+     }
+    }
+   },
+   "facts": [
+    {
+     "how": "",
+     "unit": "",
+     "label": "Hottest theme",
+     "value": "Clean energy"
+    },
+    {
+     "how": "0 to 100; also hot when it falls fast",
+     "unit": "",
+     "label": "Its heat",
+     "value": 55.6
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Rising themes",
+     "value": 4
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Themes read",
+     "value": 10
+    }
+   ],
+   "files": [],
+   "notes": [
+    "The method and its limits come from claude-trading-skills and were chosen on the US market. They are not calibrated for India, so read the direction rather than the exact score.",
+    "The lists of shares are Finbuzz's own choice of today, so past moves look better than they were. They are in services/sectors/themes.yaml and can be changed.",
+    "Price against profit and the number of funds are not read, so the age rests on how long and how far the theme has moved."
+   ],
+   "charts": [],
+   "market": "IN",
+   "tables": [
+    {
+     "rows": [
+      [
+       "Clean energy",
+       "falling",
+       55.6,
+       "Mature",
+       -15.7,
+       "INOXWIND",
+       7
+      ],
+      [
+       "Railways",
+       "falling",
+       54.5,
+       "Trending",
+       -11.7,
+       "TITAGARH",
+       8
+      ],
+      [
+       "Specialty chemicals",
+       "falling",
+       39.2,
+       "Trending",
+       -4.5,
+       "PIIND",
+       7
+      ],
+      [
+       "Exchanges and brokers",
+       "rising",
+       38.7,
+       "Mature",
+       10.7,
+       "BSE",
+       7
+      ],
+      [
+       "Defence",
+       "falling",
+       31.7,
+       "Accelerating",
+       -2.9,
+       "COCHINSHIP",
+       8
+      ],
+      [
+       "Hospitals",
+       "rising",
+       22.0,
+       "Accelerating",
+       2.1,
+       "ASTERDM",
+       7
+      ],
+      [
+       "Power equipment",
+       "falling",
+       21.4,
+       "Emerging",
+       -4.9,
+       "CGPOWER",
+       7
+      ],
+      [
+       "Electronics makers",
+       "falling",
+       13.3,
+       "Accelerating",
+       -0.1,
+       "KAYNES",
+       7
+      ],
+      [
+       "State-owned banks",
+       "rising",
+       12.3,
+       "Accelerating",
+       4.6,
+       "BANKBARODA",
+       7
+      ],
+      [
+       "Travel and hotels",
+       "rising",
+       6.2,
+       "Accelerating",
+       2.8,
+       "INDHOTEL",
+       7
+      ]
+     ],
+     "told": false,
+     "title": "Themes, hottest first",
+     "units": [
+      "",
+      "",
+      "",
+      "",
+      "%",
+      "",
+      "shares"
+     ],
+     "columns": [
+      "Theme",
+      "Direction",
+      "Heat",
+      "Stage",
+      "Move of all spans",
+      "Strongest mover",
+      "Shares read"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "Clean energy",
+       52.2,
+       41.8,
+       100.0,
+       19.7
+      ],
+      [
+       "Railways",
+       38.6,
+       0,
+       100.0,
+       80.0
+      ],
+      [
+       "Specialty chemicals",
+       10.6,
+       60.7,
+       85.7,
+       9.6
+      ],
+      [
+       "Exchanges and brokers",
+       34.9,
+       42.1,
+       28.6,
+       54.4
+      ],
+      [
+       "Defence",
+       5.6,
+       54.3,
+       75.0,
+       0.4
+      ],
+      [
+       "Hospitals",
+       3.7,
+       8.2,
+       48.6,
+       34.5
+      ],
+      [
+       "Power equipment",
+       12.0,
+       18.5,
+       51.4,
+       3.5
+      ],
+      [
+       "Electronics makers",
+       0.4,
+       9.8,
+       37.1,
+       9.6
+      ],
+      [
+       "State-owned banks",
+       10.8,
+       39.3,
+       0,
+       3.5
+      ],
+      [
+       "Travel and hotels",
+       5.4,
+       0,
+       14.3,
+       3.5
+      ]
+     ],
+     "told": false,
+     "title": "Parts of the heat",
+     "units": [],
+     "columns": [
+      "Theme",
+      "Size of the move",
+      "Volume",
+      "Shares in an uptrend",
+      "Shares that move along"
+     ]
+    }
+   ],
+   "headline": "Clean energy is the hottest theme on 24 Dec 2026: falling, heat 56 of 100, mature.",
+   "reason_code": "",
+   "output_class": "calculation"
+  },
+  "sources": [
+   {
+    "hash": "f0d295fdebebb5e9",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:NIFTY50",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:55:24.042083+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:AARTIIND (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:ABB (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:ADANIGREEN (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:AMBER (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:ANGELONE (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:APOLLOHOSP (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:ASTERDM (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:ATUL (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:AVALON (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:BANKBARODA (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:BANKINDIA (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:BDL (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:BEL (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:BHEL (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:BSE (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:CAMS (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:CANBK (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:CDSL (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:CGPOWER (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:CHALET (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:COCHINSHIP (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:CYIENTDLM (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:DATAPATTNS (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:DEEPAKNTR (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:DIXON (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:EIHOTEL (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:FORTIS (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:GRSE (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:GVT&D (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:HAL (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:INDHOTEL (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:INDIANB (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:INDIGO (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:INOXWIND (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:IRCON (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:IRCTC (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:IRFC (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:JWL (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:KAYNES (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:KFINTECH (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:KIMS (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:KPIGREEN (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:LEMONTREE (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:MAXHEALTH (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:MAZDOCK (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:MCX (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:MOTILALOFS (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:NAVINFLUOR (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:NH (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:NHPC (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:PGEL (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:PIIND (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:PNB (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:POWERINDIA (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:RAILTEL (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:RAINBOW (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:RITES (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:RVNL (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:SBIN (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:SIEMENS (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:SJVN (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:SOLARINDS (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:SRF (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:SUZLON (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:SYRMA (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:TATAPOWER (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:TEXRAIL (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:THOMASCOOK (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:TITAGARH (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:TRITURBINE (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:UNIONBANK (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:VINATIORGA (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   }
+  ],
+  "capability": "sectors.themes@1",
+  "reason_code": "",
+  "output_class": "calculation",
+  "schema_version": 1,
+  "provenance_kind": "byok"
+ }
+}

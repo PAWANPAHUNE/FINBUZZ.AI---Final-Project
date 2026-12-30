@@ -1,0 +1,40 @@
+id: backtest-robust
+title: Backtest a strategy and check whether it is luck
+does: Tests the rules of a strategy on past prices, checks the result with other numbers, higher costs and other days, says in one word whether it is more than luck, and keeps a report with its proof
+items: [N-19, X-AF-3, X-AT-045, X-CV-3, X-DIV-15]
+inputs:
+  strategy: {type: string, minLength: 1, maxLength: 20000, widget: long, description: The name of a strategy you saved, or the whole text of a strategy file}
+  start: {type: string, format: date, description: First day of the test}
+  end: {type: string, format: date, description: Last day. The last fifth of the first test is held back}
+  cash: {type: number, exclusiveMinimum: 0, default: 1000000, description: "Money at the beginning, in rupees or for US shares dollars"}
+required: [strategy, start, end]
+example:
+  start: "2018-01-01"
+  end: "2024-12-31"
+  cash: 1000000
+  strategy: |
+    id: shares-gold-or-cash
+    title: Shares, gold or cash
+    market: IN
+    universe:
+      symbols: [NIFTYBEES, GOLDBEES, LIQUIDBEES]
+    params:
+      days: 120
+    enter: rank(change(close, days)) == 1
+    exit:
+      when: rank(change(close, days)) > 1
+    size:
+      weight_percent: 98
+    limits:
+      positions: 1
+      most_in_one_percent: 98
+    costs:
+      broker: {flat: 20}
+steps:
+  - id: test
+    uses: backtest.run
+    given: {strategy: $input.strategy, start: $input.start, end: $input.end, cash: $input.cash}
+  - {id: check, uses: backtest.robust, given: {try_id: $test.try_id}}
+  - {id: report, uses: report.make, given: {languages: [en]}, after: [test, check], if_missing: skip}
+shows: [check, test, report]
+headline: check

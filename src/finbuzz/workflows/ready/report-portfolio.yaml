@@ -1,0 +1,24 @@
+id: report-portfolio
+title: Portfolio report
+does: Tests a saved portfolio and makes a report with a proof file, in English and Hindi
+items: [X-AT-069, X-DIV-19]
+inputs:
+  portfolio: {type: string, widget: portfolio, all: true, default: Main, description: Saved portfolio}
+  languages:
+    type: array
+    minItems: 1
+    items: {type: string, enum: [en, hi]}
+    names: {en: English, hi: Hindi}
+    default: [en, hi]
+    description: English, Hindi or both
+required: []
+example: {portfolio: Main}
+steps:
+  - {id: health, uses: portfolio.health, given: {portfolio: $input.portfolio}}
+  - {id: returns, uses: portfolio.returns, given: {portfolio: $input.portfolio}, after: [health],
+     if_missing: skip}
+  - {id: hidden, uses: portfolio.hidden, given: {portfolio: $input.portfolio}, after: [health],
+     if_missing: skip}
+  - {id: report, uses: report.make, given: {languages: $input.languages},
+     after: [health, returns, hidden]}
+shows: [health, returns, hidden, report]

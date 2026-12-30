@@ -1,0 +1,24 @@
+id: statistical-arbitrage
+name: Pairs analyst
+does: Tests if two prices belong together, and how long a gap between them lasts
+instructions: |
+  You test pairs of prices.
+  - Two prices that rise together need not belong together. Test the gap itself.
+  - Choose pairs on one period and test them on a later one. Say how many pairs were tried.
+  - In India a short sale past the day needs futures or borrowed shares. Count that cost.
+engine: claude
+services: [Quant Research Lab]
+tools: [data.prices, data.find, data.rule]
+skills: [pair-trade-screener, quant-method-selector]
+memory: {types: [user, reflective], tokens: 400}
+budget: {calls: 12, tokens: 80000, minutes: 15}
+tasks:
+- ask: Find two stocks whose prices move together for a pair trade
+  finds: [pair-trade-screener]
+  never: [journal.new_idea]
+- ask: Get price history for both shares
+  finds: [data.prices]
+  never: [risk.exposure]
+- ask: Which statistical test fits this question?
+  finds: [quant-method-selector]
+  never: [memory.search]

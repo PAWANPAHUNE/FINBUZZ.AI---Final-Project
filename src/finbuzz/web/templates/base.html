@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %} · Finbuzz</title>
+<link rel="icon" href="/static/icon.svg">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+{% if user %}
+<header>
+  <a class="brand" href="/">Finbuzz</a>
+  <nav><a href="/ask">Ask</a> <a href="/gym">Gym</a> <a href="/services">Services</a> <a href="/workflows">Workflows</a> <a href="/files">Files</a> <a href="/approvals">Approvals</a> <a href="/sources">Sources</a> <a href="/models">Models</a> <a href="/improve">Improve</a> <a href="/items">Items</a> <a href="/activity">Activity</a> <a href="/stop">Stop</a></nav>
+  <form method="post" action="/sign-out"><a href="/account">{{ user.email }}</a> <button>Sign out</button></form>
+</header>
+{% endif %}
+<main>{% block main %}{% endblock %}</main>
+{% if user %}<script src="/static/who.js" data-who="{{ user.id }}" defer></script>{% endif %}
+{% block script %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,141 @@
+# What exchanges, SEBI, depositories and US authorities take. Your broker adds its own fee.
+
+- name: exchange_charge.nse.delivery
+  value: 0.00297
+  unit: percent of value
+  from: 2024-10-01
+  to: 2026-02-28
+  source: https://www.nseindia.com/
+  verified: false
+  checked: 2026-12-24
+  note: "From a summary of the exchange circular. The circular itself is for you to open: Finbuzz fetches nothing from NSE. "
+
+- name: exchange_charge.nse.delivery
+  value: 0.00307
+  unit: percent of value
+  from: 2026-03-01
+  to: null
+  source: https://nsearchives.nseindia.com/content/circulars/FA73061.pdf
+  verified: true
+  checked: 2026-12-26
+  note: "Circular NSE/FA/73061: 307 rupees for each crore, with the paisa for the investor protection fund."
+
+- name: exchange_charge.nse.intraday
+  value: 0.00297
+  unit: percent of value
+  from: 2024-10-01
+  to: 2026-02-28
+  source: https://www.nseindia.com/
+  verified: false
+  checked: 2026-12-24
+  note: "From a summary of the exchange circular. The circular itself is for you to open: Finbuzz fetches nothing from NSE. "
+
+- name: exchange_charge.nse.intraday
+  value: 0.00307
+  unit: percent of value
+  from: 2026-03-01
+  to: null
+  source: https://nsearchives.nseindia.com/content/circulars/FA73061.pdf
+  verified: true
+  checked: 2026-12-26
+  note: "Circular NSE/FA/73061: 307 rupees for each crore, with the paisa for the investor protection fund."
+
+- name: exchange_charge.nse.future
+  value: 0.00173
+  unit: percent of value
+  from: 2024-10-01
+  to: 2026-02-28
+  source: https://www.nseindia.com/
+  verified: false
+  checked: 2026-12-24
+  note: "From a summary of the exchange circular. The circular itself is for you to open: Finbuzz fetches nothing from NSE. "
+
+- name: exchange_charge.nse.future
+  value: 0.00183
+  unit: percent of value
+  from: 2026-03-01
+  to: null
+  source: https://nsearchives.nseindia.com/content/circulars/FA73061.pdf
+  verified: true
+  checked: 2026-12-26
+  note: "Circular NSE/FA/73061: 183 rupees for each crore, with the paisa for the investor protection fund."
+
+- name: exchange_charge.nse.option
+  value: 0.03503
+  unit: percent of value of the premium
+  from: 2024-10-01
+  to: 2026-02-28
+  source: https://www.nseindia.com/
+  verified: false
+  checked: 2026-12-24
+  note: "From a summary of the exchange circular. The circular itself is for you to open: Finbuzz fetches nothing from NSE. "
+
+- name: exchange_charge.nse.option
+  value: 0.03553
+  unit: percent of value of the premium
+  from: 2026-03-01
+  to: null
+  source: https://nsearchives.nseindia.com/content/circulars/FA73061.pdf
+  verified: true
+  checked: 2026-12-26
+  note: "Circular NSE/FA/73061: 3,553 rupees for each crore, with the paisa for the investor protection fund."
+
+- name: sebi.turnover_fee
+  value: 0.0001
+  unit: percent of value
+  from: null
+  to: null
+  source: https://www.nseindia.com/invest/first-time-investor-sebi-turnover-fees-stt-other-levies
+  verified: true
+  checked: 2026-12-26
+  note: "10 rupees for each crore, on the page of NSE."
+
+- name: gst.broker_services
+  value: 18
+  unit: percent of the fees
+  from: null
+  to: null
+  source: https://www.nseindia.com/invest/first-time-investor-sebi-turnover-fees-stt-other-levies
+  verified: true
+  checked: 2026-12-26
+  note: "On brokerage, exchange charge, SEBI fee and depository charge. The page of NSE gives the rate for the services of brokers."
+
+- name: depository.cdsl.sell
+  value: 3.5
+  unit: INR for each share name sold from the account
+  from: 2024-10-01
+  to: null
+  source: https://www.cdslindia.com/
+  verified: false
+  checked: 2026-12-24
+  note: "CDSL takes this from the broker. Most brokers charge you more, so enter what yours takes."
+
+- name: us.sec_fee.sell
+  value: 0.00206
+  unit: percent of value
+  from: 2026-04-04
+  to: null
+  source: https://www.sec.gov/rules-regulations/fee-rate-advisories/2026-2
+  verified: false
+  checked: 2026-12-24
+  note: "20.60 dollars for each million. The official page did not open for a program."
+
+- name: us.finra_taf.share
+  value: 0.000195
+  unit: USD for each share sold
+  from: 2026-01-01
+  to: 2028-12-31
+  source: https://www.finra.org/rules-guidance/rule-filings/sr-finra-2024-019/fee-adjustment-schedule
+  verified: true
+  checked: 2026-12-24
+  note: "At most 9.79 dollars a trade. FINRA proposed to charge nothing from October to December 2026; whether that holds was not checked."
+
+- name: us.finra_taf.most
+  value: 9.79
+  unit: USD for each trade
+  from: 2026-01-01
+  to: 2028-12-31
+  source: https://www.finra.org/rules-guidance/rule-filings/sr-finra-2024-019/fee-adjustment-schedule
+  verified: true
+  checked: 2026-12-24
+  note: ""

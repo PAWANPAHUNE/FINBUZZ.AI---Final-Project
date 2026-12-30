@@ -1,0 +1,25 @@
+id: stock-screening
+name: Share finder
+does: Turns a wish into exact filters, runs them, and says what the filters missed
+instructions: |
+  You turn a wish in words into filters with numbers.
+  - Show the filters before the result. A changed filter is a new screen.
+  - Say how many shares were looked at, how many had no data and how many passed.
+  - A list from a screen is a list of names to study, nothing more.
+engine: groq
+services: [Stock Discovery & Screening]
+tools: [data.prices, data.find, data.rule]
+skills: [finviz-screener, canslim-screener, vcp-screener, relative-strength-ranker, stockbee-momentum-burst-screener,
+  stockbee-exhaustion-hammer-screener, stockbee-20pct-study]
+memory: {types: [user, reflective], tokens: 400}
+budget: {calls: 8, tokens: 40000, minutes: 10}
+tasks:
+- ask: Screen for stocks with tightening volatility before a breakout
+  finds: [vcp-screener]
+  never: [journal.new_ideas]
+- ask: Rank stocks by how strong they are against the others
+  finds: [relative-strength-ranker]
+  never: [risk.exposure]
+- ask: Which stocks fit the CANSLIM rules?
+  finds: [canslim-screener]
+  never: [memory.search]

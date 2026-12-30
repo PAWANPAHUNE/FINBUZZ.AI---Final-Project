@@ -1,0 +1,27 @@
+id: stockbee-fluency-loop
+title: Learn to see setups
+does: Keeps the shares that fit a pattern today with what you decide about each, shows what came of the older ones, and keeps the lesson you write
+items: ["workflow:stockbee-fluency-loop"]
+inputs:
+  index: {type: string, maxLength: 30, description: "All members of this index, such as NIFTY50"}
+  symbols: {type: array, items: {type: string}, maxItems: 1000, description: "Or your own list of exchange symbols"}
+  market: {type: string, enum: [IN, US], default: IN, description: "IN for India, US for the United States"}
+  pattern: {type: string, enum: [momentum burst, contraction], description: "momentum burst: a jump out of a quiet stretch. contraction: swings that get smaller below one price"}
+  decisions: {type: array, items: {type: object, properties: {symbol: {type: string, description: Share}, decision: {type: string, enum: [enter, wait, pass], description: "enter, wait or pass"}, why: {type: string, description: Why in one line}}, required: [symbol, decision, why], additionalProperties: false}, description: "What you decide about each share that fits, before the next session opens. Needed for contraction"}
+  market_allows: {type: boolean, description: "Does your own check of the whole market allow new trades? Needed with decisions"}
+  after: {type: integer, enum: [3, 5], default: 5, description: Judge a setup this many trading days later}
+  lesson: {type: string, maxLength: 2000, description: "What you learn from it, in your own words"}
+required: [pattern]
+example: {index: NIFTY50, pattern: momentum burst}
+steps:
+  - {id: keep, uses: screens.keep_setups, given: {index: $input.index, symbols: $input.symbols, market: $input.market, pattern: $input.pattern, decisions: $input.decisions, market_allows: $input.market_allows}, says: "Keep today's setups to study?"}
+  - {id: results, uses: screens.setup_results, given: {market: $input.market, after: $input.after}, after: [keep], if_missing: skip}
+  - id: note
+    uses: memory.save
+    when: {value: $input.lesson, is: present}
+    given: {title: Lesson from my setups, text: $input.lesson, kind: lesson}
+    after: [results]
+    says: "Keep this lesson in your notes: {text}?"
+    if_missing: skip
+shows: [keep, results, note]
+headline: keep

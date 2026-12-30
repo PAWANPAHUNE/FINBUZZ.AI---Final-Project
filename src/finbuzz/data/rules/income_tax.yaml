@@ -1,0 +1,263 @@
+# Tax on gains and income of a person living in India. Not tax advice.
+
+- name: tax.equity.short_term
+  value: 15
+  unit: percent of the gain
+  from: 2018-04-01
+  to: 2024-07-22
+  source: https://www.indiabudget.gov.in/budget2024-25/doc/memo.pdf
+  verified: true
+  checked: 2026-12-24
+  note: "Shares and equity funds on which transaction tax was paid. The first day is not in the memorandum."
+
+- name: tax.equity.short_term
+  value: 20
+  unit: percent of the gain
+  from: 2024-07-23
+  to: null
+  source: https://www.indiabudget.gov.in/budget2024-25/doc/memo.pdf
+  verified: true
+  checked: 2026-12-24
+  note: "Shares and equity funds on which transaction tax was paid. Since April 2026 it stands in the Income-tax Act, 2025."
+
+- name: tax.equity.long_term
+  value: 10
+  unit: percent of the gain above the free amount
+  from: 2018-04-01
+  to: 2024-07-22
+  source: https://www.indiabudget.gov.in/budget2024-25/doc/memo.pdf
+  verified: true
+  checked: 2026-12-24
+  note: ""
+
+- name: tax.equity.long_term
+  value: 12.5
+  unit: percent of the gain above the free amount
+  from: 2024-07-23
+  to: null
+  source: https://www.indiabudget.gov.in/budget2024-25/doc/memo.pdf
+  verified: true
+  checked: 2026-12-24
+  note: ""
+
+- name: tax.equity.long_term_free
+  value: 100000
+  unit: INR a year
+  from: 2018-04-01
+  to: 2024-03-31
+  source: https://www.indiabudget.gov.in/budget2024-25/doc/memo.pdf
+  verified: true
+  checked: 2026-12-24
+  note: ""
+
+- name: tax.equity.long_term_free
+  value: 125000
+  unit: INR a year
+  from: 2024-04-01
+  to: null
+  source: https://www.indiabudget.gov.in/budget2024-25/doc/memo.pdf
+  verified: true
+  checked: 2026-12-24
+  note: "For the whole year 2024-25."
+
+- name: tax.equity.long_term_after
+  value: 12
+  unit: months held
+  from: null
+  to: null
+  source: https://www.indiabudget.gov.in/budget2024-25/doc/memo.pdf
+  verified: true
+  checked: 2026-12-24
+  note: "Listed shares and equity funds."
+
+- name: tax.gold.long_term_after
+  value: 24
+  unit: months held
+  from: 2024-07-23
+  to: null
+  source: https://www.indiabudget.gov.in/budget2024-25/doc/memo.pdf
+  verified: true
+  checked: 2026-12-24
+  note: "Gold you hold yourself. Listed gold ETFs: 12 months."
+
+- name: tax.other.long_term
+  value: 12.5
+  unit: percent of the gain
+  from: 2024-07-23
+  to: null
+  source: https://www.indiabudget.gov.in/budget2024-25/doc/memo.pdf
+  verified: true
+  checked: 2026-12-24
+  note: "No correction for inflation."
+
+- name: tax.debt_fund
+  value: "slab"
+  unit: how the gain is taxed
+  from: 2023-04-01
+  to: null
+  source: https://www.amfiindia.com/investor/knowledge-center-info?zoneName=TaxRegimeForMutualFunds
+  verified: true
+  checked: 2026-12-26
+  note: "Units bought since then: the gain is taxed like other income, however long they were held. Older units held for more than 24 months: 12.5 percent."
+  not_used: "Told only. The rule that decides is tax.specified_fund, which finance/tax.py reads."
+
+- name: tax.dividend
+  value: "slab"
+  unit: how it is taxed
+  from: 2020-04-01
+  to: null
+  source: https://www.indiabudget.gov.in/doc/memo.pdf
+  verified: true
+  checked: 2026-12-26
+  note: "Dividends count as other income. The first day is not in the memorandum."
+  not_used: "Told only. services/tax adds dividends to the income taxed at your own rate, without asking this rule."
+
+- name: tax.dividend_deducted
+  value: 10
+  unit: percent taken off before payment
+  from: 2020-04-01
+  to: 2020-05-13
+  source: https://www.indiabudget.gov.in/budget2020-21/doc/memo.pdf
+  verified: false
+  checked: 2026-12-24
+  note: "Only when one company pays you more than the free amount in a year. The official page did not open for a program; the figure is from a search engine's extract of it."
+
+- name: tax.dividend_deducted
+  value: 7.5
+  unit: percent taken off before payment
+  from: 2020-05-14
+  to: 2021-03-31
+  source: https://www.pib.gov.in/PressReleasePage.aspx?PRID=1623745
+  verified: false
+  checked: 2026-12-24
+  note: "Only when one company pays you more than the free amount in a year. Lowered for this time because of the pandemic. The official page did not open for a program; the figure is from a search engine's extract of it."
+
+- name: tax.dividend_deducted
+  value: 10
+  unit: percent taken off before payment
+  from: 2021-04-01
+  to: null
+  source: https://www.indiabudget.gov.in/budget2025-26/doc/memo.pdf
+  verified: false
+  checked: 2026-12-24
+  note: "Only when one company pays you more than the free amount in a year. The official page did not open for a program; the figure is from a search engine's extract of it."
+
+- name: tax.dividend_deducted_above
+  value: 5000
+  unit: INR a year from one company
+  from: 2020-04-01
+  to: 2025-03-31
+  source: https://www.indiabudget.gov.in/budget2020-21/doc/memo.pdf
+  verified: false
+  checked: 2026-12-24
+  note: "The official page did not open for a program; the figure is from a search engine's extract of it."
+
+- name: tax.dividend_deducted_above
+  value: 10000
+  unit: INR a year from one company
+  from: 2025-04-01
+  to: null
+  source: https://www.indiabudget.gov.in/budget2025-26/doc/memo.pdf
+  verified: true
+  checked: 2026-12-26
+  note: "The memorandum of 2025 has the change from 5,000 to 10,000 rupees."
+
+- name: tax.buyback
+  value: "dividend"
+  unit: how it is taxed
+  from: 2024-10-01
+  to: 2026-03-31
+  source: https://www.indiabudget.gov.in/doc/memo.pdf
+  verified: true
+  checked: 2026-12-24
+  note: "The whole payment counted as a dividend, and the cost of the shares as a loss. The first day is not in the memorandum."
+
+- name: tax.buyback
+  value: "capital_gain"
+  unit: how it is taxed
+  from: 2026-04-01
+  to: null
+  source: https://www.indiabudget.gov.in/doc/memo.pdf
+  verified: true
+  checked: 2026-12-24
+  note: "For people who are not promoters of the company."
+
+- name: tax.new_regime.slabs
+  value: [[300000, 0], [700000, 5], [1000000, 10], [1200000, 15], [1500000, 20], [null, 30]]
+  unit: "[yearly income up to INR, percent]"
+  from: 2024-04-01
+  to: 2025-03-31
+  source: https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-3
+  verified: true
+  checked: 2026-12-24
+  note: "The usual regime. The page of the tax department for assessment year 2025-26, that is income of 2024-25."
+
+- name: tax.new_regime.slabs
+  value: [[400000, 0], [800000, 5], [1200000, 10], [1600000, 15], [2000000, 20], [2400000, 25], [null, 30]]
+  unit: "[yearly income up to INR, percent]"
+  from: 2025-04-01
+  to: 2027-03-31
+  source: https://www.indiabudget.gov.in/doc/memo.pdf
+  verified: true
+  checked: 2026-12-24
+  note: "The usual regime. Read for the years 2025-26 and 2026-27."
+
+- name: tax.new_regime.surcharge
+  value: [[5000000, 0], [10000000, 10], [20000000, 15], [null, 25]]
+  unit: "[yearly income up to INR, percent of the tax]"
+  from: 2024-04-01
+  to: 2025-03-31
+  source: https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-3
+  verified: true
+  checked: 2026-12-24
+  note: "At most 15% on dividends and on gains from listed shares. The page of the tax department for assessment year 2025-26, that is income of 2024-25."
+
+- name: tax.new_regime.surcharge
+  value: [[5000000, 0], [10000000, 10], [20000000, 15], [null, 25]]
+  unit: "[yearly income up to INR, percent of the tax]"
+  from: 2025-04-01
+  to: 2027-03-31
+  source: https://www.indiabudget.gov.in/doc/memo.pdf
+  verified: true
+  checked: 2026-12-24
+  note: "At most 15% on dividends and on gains from listed shares."
+
+- name: tax.cess
+  value: 4
+  unit: percent of tax and surcharge
+  from: 2024-04-01
+  to: 2025-03-31
+  source: https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-3
+  verified: true
+  checked: 2026-12-24
+  note: "The page of the tax department for assessment year 2025-26, that is income of 2024-25."
+
+- name: tax.cess
+  value: 4
+  unit: percent of tax and surcharge
+  from: 2025-04-01
+  to: 2027-03-31
+  source: https://www.indiabudget.gov.in/doc/memo.pdf
+  verified: true
+  checked: 2026-12-24
+  note: ""
+
+- name: tax.new_regime.rebate_up_to
+  value: 700000
+  unit: INR of yearly income
+  from: 2024-04-01
+  to: 2025-03-31
+  source: https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-3
+  verified: true
+  checked: 2026-12-24
+  note: "No tax up to this income for people living in India. The page of the tax department for assessment year 2025-26, that is income of 2024-25."
+
+- name: tax.new_regime.rebate_up_to
+  value: 1200000
+  unit: INR of yearly income
+  from: 2025-04-01
+  to: null
+  source: https://www.indiabudget.gov.in/budget2025-26/doc/memo.pdf
+  verified: true
+  checked: 2026-12-26
+  note: "No tax up to this income for people living in India, but gains taxed at rates of their own do not get the rebate."

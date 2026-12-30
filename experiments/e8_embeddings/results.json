@@ -1,0 +1,1802 @@
+[
+ {
+  "model": "paraphrase-multilingual-MiniLM-L12-v2",
+  "load_s": 1.32,
+  "text_ms": 20.2,
+  "question_ms": 7.9,
+  "peak_mb": 627,
+  "after_mb": 468,
+  "marks": [
+   {
+    "ask": "SAHCEM September quarter operating margin",
+    "kind": "words",
+    "split": "tune",
+    "place": 1,
+    "top": 0.543,
+    "right": 0.543
+   },
+   {
+    "ask": "Vindhya Power net debt",
+    "kind": "words",
+    "split": "tune",
+    "place": 1,
+    "top": 0.713,
+    "right": 0.713
+   },
+   {
+    "ask": "Konkan Shipyards navy order",
+    "kind": "words",
+    "split": "tune",
+    "place": 1,
+    "top": 0.663,
+    "right": 0.663
+   },
+   {
+    "ask": "exit load",
+    "kind": "words",
+    "split": "tune",
+    "place": 1,
+    "top": 0.644,
+    "right": 0.644
+   },
+   {
+    "ask": "SAHCEM June quarter revenue",
+    "kind": "words",
+    "split": "final",
+    "place": 1,
+    "top": 0.647,
+    "right": 0.647
+   },
+   {
+    "ask": "Kaveri Bank net interest margin December",
+    "kind": "words",
+    "split": "final",
+    "place": 1,
+    "top": 0.791,
+    "right": 0.791
+   },
+   {
+    "ask": "Aravali Motors recall brake hose",
+    "kind": "words",
+    "split": "final",
+    "place": 1,
+    "top": 0.769,
+    "right": 0.769
+   },
+   {
+    "ask": "Banyan Small Cap stress test days",
+    "kind": "words",
+    "split": "final",
+    "place": 1,
+    "top": 0.534,
+    "right": 0.534
+   },
+   {
+    "ask": "lot size futures",
+    "kind": "words",
+    "split": "final",
+    "place": 1,
+    "top": 0.652,
+    "right": 0.652
+   },
+   {
+    "ask": "Which company depends too much on a single customer?",
+    "kind": "meaning",
+    "split": "tune",
+    "place": 15,
+    "top": 0.5,
+    "right": 0.223
+   },
+   {
+    "ask": "Has any accountant walked away from a firm I follow?",
+    "kind": "meaning",
+    "split": "tune",
+    "place": 3,
+    "top": 0.425,
+    "right": 0.412
+   },
+   {
+    "ask": "Why did my call option get cheaper though the stock stayed flat?",
+    "kind": "meaning",
+    "split": "tune",
+    "place": 1,
+    "top": 0.47,
+    "right": 0.47
+   },
+   {
+    "ask": "How much am I willing to lose on a single position?",
+    "kind": "meaning",
+    "split": "tune",
+    "place": 3,
+    "top": 0.432,
+    "right": 0.366
+   },
+   {
+    "ask": "Should I average down on a losing stock?",
+    "kind": "meaning",
+    "split": "tune",
+    "place": 2,
+    "top": 0.567,
+    "right": 0.452
+   },
+   {
+    "ask": "What happens to IT exporters when the currency weakens?",
+    "kind": "meaning",
+    "split": "tune",
+    "place": 8,
+    "top": 0.417,
+    "right": 0.32
+   },
+   {
+    "ask": "Is the bank seeing more borrowers who do not repay?",
+    "kind": "meaning",
+    "split": "tune",
+    "place": 1,
+    "top": 0.452,
+    "right": 0.452
+   },
+   {
+    "ask": "Which drug maker is in trouble with regulators abroad?",
+    "kind": "meaning",
+    "split": "final",
+    "place": 1,
+    "top": 0.49,
+    "right": 0.49
+   },
+   {
+    "ask": "Owners have borrowed against their shares",
+    "kind": "meaning",
+    "split": "final",
+    "place": 5,
+    "top": 0.543,
+    "right": 0.378
+   },
+   {
+    "ask": "Carmaker with too much stock lying in showrooms",
+    "kind": "meaning",
+    "split": "final",
+    "place": 1,
+    "top": 0.427,
+    "right": 0.427
+   },
+   {
+    "ask": "Money was lent to someone connected to the management",
+    "kind": "meaning",
+    "split": "final",
+    "place": 1,
+    "top": 0.445,
+    "right": 0.445
+   },
+   {
+    "ask": "How can I get a regular monthly income out of my fund?",
+    "kind": "meaning",
+    "split": "final",
+    "place": 1,
+    "top": 0.587,
+    "right": 0.587
+   },
+   {
+    "ask": "Ways to lower my capital gains bill in March",
+    "kind": "meaning",
+    "split": "final",
+    "place": 1,
+    "top": 0.459,
+    "right": 0.459
+   },
+   {
+    "ask": "When will I need the education money?",
+    "kind": "meaning",
+    "split": "final",
+    "place": 1,
+    "top": 0.578,
+    "right": 0.578
+   },
+   {
+    "ask": "What did I learn about WhatsApp stock tips?",
+    "kind": "meaning",
+    "split": "final",
+    "place": 3,
+    "top": 0.343,
+    "right": 0.308
+   },
+   {
+    "ask": "Which industries do I refuse to own?",
+    "kind": "meaning",
+    "split": "final",
+    "place": 1,
+    "top": 0.538,
+    "right": 0.538
+   },
+   {
+    "ask": "Customers who pay their electricity supplier late",
+    "kind": "meaning",
+    "split": "final",
+    "place": 1,
+    "top": 0.543,
+    "right": 0.543
+   },
+   {
+    "ask": "Is the big fund hard to sell quickly in a crash?",
+    "kind": "meaning",
+    "split": "final",
+    "place": 3,
+    "top": 0.51,
+    "right": 0.482
+   },
+   {
+    "ask": "Company shrinking packets instead of charging more",
+    "kind": "meaning",
+    "split": "final",
+    "place": 32,
+    "top": 0.333,
+    "right": 0.181
+   },
+   {
+    "ask": "एक सौदे में मैं कितना जोखिम लेना चाहता हूँ?",
+    "kind": "hindi",
+    "split": "tune",
+    "place": 1,
+    "top": 0.442,
+    "right": 0.442
+   },
+   {
+    "ask": "कमज़ोर मानसून का असर किन कंपनियों पर पड़ता है?",
+    "kind": "hindi",
+    "split": "tune",
+    "place": 1,
+    "top": 0.462,
+    "right": 0.462
+   },
+   {
+    "ask": "SIP band kar diya kis small cap fund ne lump sum ka?",
+    "kind": "hinglish",
+    "split": "tune",
+    "place": 1,
+    "top": 0.425,
+    "right": 0.425
+   },
+   {
+    "ask": "results se pehle position kitni rakhni chahiye",
+    "kind": "hinglish",
+    "split": "tune",
+    "place": 1,
+    "top": 0.621,
+    "right": 0.621
+   },
+   {
+    "ask": "पी/ई अनुपात क्या बताता है?",
+    "kind": "hindi",
+    "split": "final",
+    "place": 1,
+    "top": 0.441,
+    "right": 0.441
+   },
+   {
+    "ask": "किस बैंक के डूबे हुए कर्ज़ बढ़े हैं?",
+    "kind": "hindi",
+    "split": "final",
+    "place": 1,
+    "top": 0.59,
+    "right": 0.59
+   },
+   {
+    "ask": "सोने के सरकारी बॉन्ड पर ब्याज मिलता है क्या?",
+    "kind": "hindi",
+    "split": "final",
+    "place": 1,
+    "top": 0.746,
+    "right": 0.746
+   },
+   {
+    "ask": "rupee girne se kis software company ko fayda hota hai",
+    "kind": "hinglish",
+    "split": "final",
+    "place": 1,
+    "top": 0.473,
+    "right": 0.473
+   },
+   {
+    "ask": "beti ki padhai ke liye paisa kab chahiye",
+    "kind": "hinglish",
+    "split": "final",
+    "place": 49,
+    "top": 0.236,
+    "right": -0.025
+   },
+   {
+    "ask": "kaccha tel mehnga hone se rupaye par kya asar",
+    "kind": "hinglish",
+    "split": "final",
+    "place": 55,
+    "top": 0.236,
+    "right": -0.045
+   },
+   {
+    "ask": "What else does the promoter of Sahyadri Cements control?",
+    "kind": "links",
+    "split": "tune",
+    "place": 5,
+    "top": 0.519,
+    "right": 0.308
+   },
+   {
+    "ask": "Which other board does the Kaveri Bank chief executive sit on?",
+    "kind": "links",
+    "split": "tune",
+    "place": 13,
+    "top": 0.514,
+    "right": 0.198
+   },
+   {
+    "ask": "Which other fund does the manager of Peepal Flexi Cap Fund run?",
+    "kind": "links",
+    "split": "final",
+    "place": 3,
+    "top": 0.713,
+    "right": 0.499
+   },
+   {
+    "ask": "Which funds hold Konkan Shipyards?",
+    "kind": "links",
+    "split": "final",
+    "place": 12,
+    "top": 0.558,
+    "right": 0.264
+   },
+   {
+    "ask": "Companies connected with Meera Kulkarni",
+    "kind": "links",
+    "split": "final",
+    "place": 1,
+    "top": 0.415,
+    "right": 0.415
+   },
+   {
+    "ask": "What is the capital of France?",
+    "kind": "nothing",
+    "split": "tune",
+    "place": null,
+    "top": 0.196,
+    "right": 0
+   },
+   {
+    "ask": "Best recipe for paneer butter masala",
+    "kind": "nothing",
+    "split": "tune",
+    "place": null,
+    "top": 0.286,
+    "right": 0
+   },
+   {
+    "ask": "How do I reset my phone?",
+    "kind": "nothing",
+    "split": "tune",
+    "place": null,
+    "top": 0.271,
+    "right": 0
+   },
+   {
+    "ask": "What is 17.5% of 84,200?",
+    "kind": "nothing",
+    "split": "tune",
+    "place": null,
+    "top": 0.381,
+    "right": 0
+   },
+   {
+    "ask": "Explain how a bicycle pump works",
+    "kind": "nothing",
+    "split": "tune",
+    "place": null,
+    "top": 0.189,
+    "right": 0
+   },
+   {
+    "ask": "मुंबई में आज मौसम कैसा है?",
+    "kind": "nothing",
+    "split": "tune",
+    "place": null,
+    "top": 0.228,
+    "right": 0
+   },
+   {
+    "ask": "Who won the cricket world cup?",
+    "kind": "nothing",
+    "split": "final",
+    "place": null,
+    "top": 0.204,
+    "right": 0
+   },
+   {
+    "ask": "Translate good morning into Tamil",
+    "kind": "nothing",
+    "split": "final",
+    "place": null,
+    "top": 0.238,
+    "right": 0
+   },
+   {
+    "ask": "What is 2% of 500?",
+    "kind": "nothing",
+    "split": "final",
+    "place": null,
+    "top": 0.374,
+    "right": 0
+   },
+   {
+    "ask": "How long should I boil an egg?",
+    "kind": "nothing",
+    "split": "final",
+    "place": null,
+    "top": 0.198,
+    "right": 0
+   },
+   {
+    "ask": "train ka time table batao",
+    "kind": "nothing",
+    "split": "final",
+    "place": null,
+    "top": 0.202,
+    "right": 0
+   },
+   {
+    "ask": "Write a birthday poem for my sister",
+    "kind": "nothing",
+    "split": "final",
+    "place": null,
+    "top": 0.145,
+    "right": 0
+   }
+  ]
+ },
+ {
+  "model": "bge-small-en-v1.5",
+  "load_s": 0.51,
+  "text_ms": 14.8,
+  "question_ms": 10.0,
+  "peak_mb": 249,
+  "after_mb": 248,
+  "marks": [
+   {
+    "ask": "SAHCEM September quarter operating margin",
+    "kind": "words",
+    "split": "tune",
+    "place": 1,
+    "top": 0.799,
+    "right": 0.799
+   },
+   {
+    "ask": "Vindhya Power net debt",
+    "kind": "words",
+    "split": "tune",
+    "place": 2,
+    "top": 0.708,
+    "right": 0.706
+   },
+   {
+    "ask": "Konkan Shipyards navy order",
+    "kind": "words",
+    "split": "tune",
+    "place": 1,
+    "top": 0.837,
+    "right": 0.837
+   },
+   {
+    "ask": "exit load",
+    "kind": "words",
+    "split": "tune",
+    "place": 1,
+    "top": 0.794,
+    "right": 0.794
+   },
+   {
+    "ask": "SAHCEM June quarter revenue",
+    "kind": "words",
+    "split": "final",
+    "place": 1,
+    "top": 0.82,
+    "right": 0.82
+   },
+   {
+    "ask": "Kaveri Bank net interest margin December",
+    "kind": "words",
+    "split": "final",
+    "place": 1,
+    "top": 0.82,
+    "right": 0.82
+   },
+   {
+    "ask": "Aravali Motors recall brake hose",
+    "kind": "words",
+    "split": "final",
+    "place": 1,
+    "top": 0.837,
+    "right": 0.837
+   },
+   {
+    "ask": "Banyan Small Cap stress test days",
+    "kind": "words",
+    "split": "final",
+    "place": 1,
+    "top": 0.721,
+    "right": 0.721
+   },
+   {
+    "ask": "lot size futures",
+    "kind": "words",
+    "split": "final",
+    "place": 1,
+    "top": 0.794,
+    "right": 0.794
+   },
+   {
+    "ask": "Which company depends too much on a single customer?",
+    "kind": "meaning",
+    "split": "tune",
+    "place": 24,
+    "top": 0.61,
+    "right": 0.474
+   },
+   {
+    "ask": "Has any accountant walked away from a firm I follow?",
+    "kind": "meaning",
+    "split": "tune",
+    "place": 14,
+    "top": 0.606,
+    "right": 0.489
+   },
+   {
+    "ask": "Why did my call option get cheaper though the stock stayed flat?",
+    "kind": "meaning",
+    "split": "tune",
+    "place": 1,
+    "top": 0.763,
+    "right": 0.763
+   },
+   {
+    "ask": "How much am I willing to lose on a single position?",
+    "kind": "meaning",
+    "split": "tune",
+    "place": 3,
+    "top": 0.653,
+    "right": 0.617
+   },
+   {
+    "ask": "Should I average down on a losing stock?",
+    "kind": "meaning",
+    "split": "tune",
+    "place": 2,
+    "top": 0.714,
+    "right": 0.689
+   },
+   {
+    "ask": "What happens to IT exporters when the currency weakens?",
+    "kind": "meaning",
+    "split": "tune",
+    "place": 17,
+    "top": 0.636,
+    "right": 0.529
+   },
+   {
+    "ask": "Is the bank seeing more borrowers who do not repay?",
+    "kind": "meaning",
+    "split": "tune",
+    "place": 4,
+    "top": 0.582,
+    "right": 0.564
+   },
+   {
+    "ask": "Which drug maker is in trouble with regulators abroad?",
+    "kind": "meaning",
+    "split": "final",
+    "place": 1,
+    "top": 0.635,
+    "right": 0.635
+   },
+   {
+    "ask": "Owners have borrowed against their shares",
+    "kind": "meaning",
+    "split": "final",
+    "place": 27,
+    "top": 0.726,
+    "right": 0.51
+   },
+   {
+    "ask": "Carmaker with too much stock lying in showrooms",
+    "kind": "meaning",
+    "split": "final",
+    "place": 16,
+    "top": 0.601,
+    "right": 0.513
+   },
+   {
+    "ask": "Money was lent to someone connected to the management",
+    "kind": "meaning",
+    "split": "final",
+    "place": 4,
+    "top": 0.613,
+    "right": 0.588
+   },
+   {
+    "ask": "How can I get a regular monthly income out of my fund?",
+    "kind": "meaning",
+    "split": "final",
+    "place": 1,
+    "top": 0.694,
+    "right": 0.694
+   },
+   {
+    "ask": "Ways to lower my capital gains bill in March",
+    "kind": "meaning",
+    "split": "final",
+    "place": 1,
+    "top": 0.721,
+    "right": 0.721
+   },
+   {
+    "ask": "When will I need the education money?",
+    "kind": "meaning",
+    "split": "final",
+    "place": 1,
+    "top": 0.697,
+    "right": 0.697
+   },
+   {
+    "ask": "What did I learn about WhatsApp stock tips?",
+    "kind": "meaning",
+    "split": "final",
+    "place": 1,
+    "top": 0.634,
+    "right": 0.634
+   },
+   {
+    "ask": "Which industries do I refuse to own?",
+    "kind": "meaning",
+    "split": "final",
+    "place": 1,
+    "top": 0.694,
+    "right": 0.694
+   },
+   {
+    "ask": "Customers who pay their electricity supplier late",
+    "kind": "meaning",
+    "split": "final",
+    "place": 1,
+    "top": 0.689,
+    "right": 0.689
+   },
+   {
+    "ask": "Is the big fund hard to sell quickly in a crash?",
+    "kind": "meaning",
+    "split": "final",
+    "place": 6,
+    "top": 0.649,
+    "right": 0.615
+   },
+   {
+    "ask": "Company shrinking packets instead of charging more",
+    "kind": "meaning",
+    "split": "final",
+    "place": 21,
+    "top": 0.615,
+    "right": 0.504
+   },
+   {
+    "ask": "एक सौदे में मैं कितना जोखिम लेना चाहता हूँ?",
+    "kind": "hindi",
+    "split": "tune",
+    "place": 50,
+    "top": 0.477,
+    "right": 0.318
+   },
+   {
+    "ask": "कमज़ोर मानसून का असर किन कंपनियों पर पड़ता है?",
+    "kind": "hindi",
+    "split": "tune",
+    "place": 44,
+    "top": 0.476,
+    "right": 0.336
+   },
+   {
+    "ask": "SIP band kar diya kis small cap fund ne lump sum ka?",
+    "kind": "hinglish",
+    "split": "tune",
+    "place": 1,
+    "top": 0.715,
+    "right": 0.715
+   },
+   {
+    "ask": "results se pehle position kitni rakhni chahiye",
+    "kind": "hinglish",
+    "split": "tune",
+    "place": 7,
+    "top": 0.536,
+    "right": 0.516
+   },
+   {
+    "ask": "पी/ई अनुपात क्या बताता है?",
+    "kind": "hindi",
+    "split": "final",
+    "place": 3,
+    "top": 0.487,
+    "right": 0.483
+   },
+   {
+    "ask": "किस बैंक के डूबे हुए कर्ज़ बढ़े हैं?",
+    "kind": "hindi",
+    "split": "final",
+    "place": 43,
+    "top": 0.555,
+    "right": 0.393
+   },
+   {
+    "ask": "सोने के सरकारी बॉन्ड पर ब्याज मिलता है क्या?",
+    "kind": "hindi",
+    "split": "final",
+    "place": 16,
+    "top": 0.489,
+    "right": 0.425
+   },
+   {
+    "ask": "rupee girne se kis software company ko fayda hota hai",
+    "kind": "hinglish",
+    "split": "final",
+    "place": 3,
+    "top": 0.585,
+    "right": 0.566
+   },
+   {
+    "ask": "beti ki padhai ke liye paisa kab chahiye",
+    "kind": "hinglish",
+    "split": "final",
+    "place": 16,
+    "top": 0.48,
+    "right": 0.429
+   },
+   {
+    "ask": "kaccha tel mehnga hone se rupaye par kya asar",
+    "kind": "hinglish",
+    "split": "final",
+    "place": 16,
+    "top": 0.498,
+    "right": 0.439
+   },
+   {
+    "ask": "What else does the promoter of Sahyadri Cements control?",
+    "kind": "links",
+    "split": "tune",
+    "place": 7,
+    "top": 0.706,
+    "right": 0.501
+   },
+   {
+    "ask": "Which other board does the Kaveri Bank chief executive sit on?",
+    "kind": "links",
+    "split": "tune",
+    "place": 4,
+    "top": 0.726,
+    "right": 0.519
+   },
+   {
+    "ask": "Which other fund does the manager of Peepal Flexi Cap Fund run?",
+    "kind": "links",
+    "split": "final",
+    "place": 3,
+    "top": 0.77,
+    "right": 0.569
+   },
+   {
+    "ask": "Which funds hold Konkan Shipyards?",
+    "kind": "links",
+    "split": "final",
+    "place": 5,
+    "top": 0.717,
+    "right": 0.558
+   },
+   {
+    "ask": "Companies connected with Meera Kulkarni",
+    "kind": "links",
+    "split": "final",
+    "place": 1,
+    "top": 0.622,
+    "right": 0.622
+   },
+   {
+    "ask": "What is the capital of France?",
+    "kind": "nothing",
+    "split": "tune",
+    "place": null,
+    "top": 0.465,
+    "right": 0
+   },
+   {
+    "ask": "Best recipe for paneer butter masala",
+    "kind": "nothing",
+    "split": "tune",
+    "place": null,
+    "top": 0.477,
+    "right": 0
+   },
+   {
+    "ask": "How do I reset my phone?",
+    "kind": "nothing",
+    "split": "tune",
+    "place": null,
+    "top": 0.622,
+    "right": 0
+   },
+   {
+    "ask": "What is 17.5% of 84,200?",
+    "kind": "nothing",
+    "split": "tune",
+    "place": null,
+    "top": 0.523,
+    "right": 0
+   },
+   {
+    "ask": "Explain how a bicycle pump works",
+    "kind": "nothing",
+    "split": "tune",
+    "place": null,
+    "top": 0.522,
+    "right": 0
+   },
+   {
+    "ask": "मुंबई में आज मौसम कैसा है?",
+    "kind": "nothing",
+    "split": "tune",
+    "place": null,
+    "top": 0.498,
+    "right": 0
+   },
+   {
+    "ask": "Who won the cricket world cup?",
+    "kind": "nothing",
+    "split": "final",
+    "place": null,
+    "top": 0.468,
+    "right": 0
+   },
+   {
+    "ask": "Translate good morning into Tamil",
+    "kind": "nothing",
+    "split": "final",
+    "place": null,
+    "top": 0.523,
+    "right": 0
+   },
+   {
+    "ask": "What is 2% of 500?",
+    "kind": "nothing",
+    "split": "final",
+    "place": null,
+    "top": 0.577,
+    "right": 0
+   },
+   {
+    "ask": "How long should I boil an egg?",
+    "kind": "nothing",
+    "split": "final",
+    "place": null,
+    "top": 0.497,
+    "right": 0
+   },
+   {
+    "ask": "train ka time table batao",
+    "kind": "nothing",
+    "split": "final",
+    "place": null,
+    "top": 0.517,
+    "right": 0
+   },
+   {
+    "ask": "Write a birthday poem for my sister",
+    "kind": "nothing",
+    "split": "final",
+    "place": null,
+    "top": 0.454,
+    "right": 0
+   }
+  ]
+ },
+ {
+  "model": "multilingual-e5-small-int8",
+  "load_s": 0.73,
+  "text_ms": 8.6,
+  "question_ms": 3.8,
+  "peak_mb": 425,
+  "after_mb": 322,
+  "marks": [
+   {
+    "ask": "SAHCEM September quarter operating margin",
+    "kind": "words",
+    "split": "tune",
+    "place": 1,
+    "top": 0.903,
+    "right": 0.903
+   },
+   {
+    "ask": "Vindhya Power net debt",
+    "kind": "words",
+    "split": "tune",
+    "place": 1,
+    "top": 0.929,
+    "right": 0.929
+   },
+   {
+    "ask": "Konkan Shipyards navy order",
+    "kind": "words",
+    "split": "tune",
+    "place": 1,
+    "top": 0.925,
+    "right": 0.925
+   },
+   {
+    "ask": "exit load",
+    "kind": "words",
+    "split": "tune",
+    "place": 1,
+    "top": 0.933,
+    "right": 0.933
+   },
+   {
+    "ask": "SAHCEM June quarter revenue",
+    "kind": "words",
+    "split": "final",
+    "place": 1,
+    "top": 0.909,
+    "right": 0.909
+   },
+   {
+    "ask": "Kaveri Bank net interest margin December",
+    "kind": "words",
+    "split": "final",
+    "place": 1,
+    "top": 0.937,
+    "right": 0.937
+   },
+   {
+    "ask": "Aravali Motors recall brake hose",
+    "kind": "words",
+    "split": "final",
+    "place": 1,
+    "top": 0.907,
+    "right": 0.907
+   },
+   {
+    "ask": "Banyan Small Cap stress test days",
+    "kind": "words",
+    "split": "final",
+    "place": 1,
+    "top": 0.897,
+    "right": 0.897
+   },
+   {
+    "ask": "lot size futures",
+    "kind": "words",
+    "split": "final",
+    "place": 1,
+    "top": 0.85,
+    "right": 0.85
+   },
+   {
+    "ask": "Which company depends too much on a single customer?",
+    "kind": "meaning",
+    "split": "tune",
+    "place": 14,
+    "top": 0.82,
+    "right": 0.792
+   },
+   {
+    "ask": "Has any accountant walked away from a firm I follow?",
+    "kind": "meaning",
+    "split": "tune",
+    "place": 7,
+    "top": 0.824,
+    "right": 0.807
+   },
+   {
+    "ask": "Why did my call option get cheaper though the stock stayed flat?",
+    "kind": "meaning",
+    "split": "tune",
+    "place": 1,
+    "top": 0.883,
+    "right": 0.883
+   },
+   {
+    "ask": "How much am I willing to lose on a single position?",
+    "kind": "meaning",
+    "split": "tune",
+    "place": 20,
+    "top": 0.866,
+    "right": 0.813
+   },
+   {
+    "ask": "Should I average down on a losing stock?",
+    "kind": "meaning",
+    "split": "tune",
+    "place": 2,
+    "top": 0.866,
+    "right": 0.851
+   },
+   {
+    "ask": "What happens to IT exporters when the currency weakens?",
+    "kind": "meaning",
+    "split": "tune",
+    "place": 2,
+    "top": 0.837,
+    "right": 0.833
+   },
+   {
+    "ask": "Is the bank seeing more borrowers who do not repay?",
+    "kind": "meaning",
+    "split": "tune",
+    "place": 1,
+    "top": 0.834,
+    "right": 0.834
+   },
+   {
+    "ask": "Which drug maker is in trouble with regulators abroad?",
+    "kind": "meaning",
+    "split": "final",
+    "place": 1,
+    "top": 0.854,
+    "right": 0.854
+   },
+   {
+    "ask": "Owners have borrowed against their shares",
+    "kind": "meaning",
+    "split": "final",
+    "place": 4,
+    "top": 0.873,
+    "right": 0.836
+   },
+   {
+    "ask": "Carmaker with too much stock lying in showrooms",
+    "kind": "meaning",
+    "split": "final",
+    "place": 2,
+    "top": 0.812,
+    "right": 0.808
+   },
+   {
+    "ask": "Money was lent to someone connected to the management",
+    "kind": "meaning",
+    "split": "final",
+    "place": 1,
+    "top": 0.834,
+    "right": 0.834
+   },
+   {
+    "ask": "How can I get a regular monthly income out of my fund?",
+    "kind": "meaning",
+    "split": "final",
+    "place": 1,
+    "top": 0.878,
+    "right": 0.878
+   },
+   {
+    "ask": "Ways to lower my capital gains bill in March",
+    "kind": "meaning",
+    "split": "final",
+    "place": 1,
+    "top": 0.853,
+    "right": 0.853
+   },
+   {
+    "ask": "When will I need the education money?",
+    "kind": "meaning",
+    "split": "final",
+    "place": 1,
+    "top": 0.887,
+    "right": 0.887
+   },
+   {
+    "ask": "What did I learn about WhatsApp stock tips?",
+    "kind": "meaning",
+    "split": "final",
+    "place": 1,
+    "top": 0.845,
+    "right": 0.845
+   },
+   {
+    "ask": "Which industries do I refuse to own?",
+    "kind": "meaning",
+    "split": "final",
+    "place": 6,
+    "top": 0.826,
+    "right": 0.821
+   },
+   {
+    "ask": "Customers who pay their electricity supplier late",
+    "kind": "meaning",
+    "split": "final",
+    "place": 1,
+    "top": 0.841,
+    "right": 0.841
+   },
+   {
+    "ask": "Is the big fund hard to sell quickly in a crash?",
+    "kind": "meaning",
+    "split": "final",
+    "place": 7,
+    "top": 0.851,
+    "right": 0.832
+   },
+   {
+    "ask": "Company shrinking packets instead of charging more",
+    "kind": "meaning",
+    "split": "final",
+    "place": 6,
+    "top": 0.85,
+    "right": 0.822
+   },
+   {
+    "ask": "एक सौदे में मैं कितना जोखिम लेना चाहता हूँ?",
+    "kind": "hindi",
+    "split": "tune",
+    "place": 1,
+    "top": 0.845,
+    "right": 0.845
+   },
+   {
+    "ask": "कमज़ोर मानसून का असर किन कंपनियों पर पड़ता है?",
+    "kind": "hindi",
+    "split": "tune",
+    "place": 1,
+    "top": 0.793,
+    "right": 0.793
+   },
+   {
+    "ask": "SIP band kar diya kis small cap fund ne lump sum ka?",
+    "kind": "hinglish",
+    "split": "tune",
+    "place": 1,
+    "top": 0.869,
+    "right": 0.869
+   },
+   {
+    "ask": "results se pehle position kitni rakhni chahiye",
+    "kind": "hinglish",
+    "split": "tune",
+    "place": 2,
+    "top": 0.835,
+    "right": 0.828
+   },
+   {
+    "ask": "पी/ई अनुपात क्या बताता है?",
+    "kind": "hindi",
+    "split": "final",
+    "place": 1,
+    "top": 0.817,
+    "right": 0.817
+   },
+   {
+    "ask": "किस बैंक के डूबे हुए कर्ज़ बढ़े हैं?",
+    "kind": "hindi",
+    "split": "final",
+    "place": 1,
+    "top": 0.831,
+    "right": 0.831
+   },
+   {
+    "ask": "सोने के सरकारी बॉन्ड पर ब्याज मिलता है क्या?",
+    "kind": "hindi",
+    "split": "final",
+    "place": 1,
+    "top": 0.834,
+    "right": 0.834
+   },
+   {
+    "ask": "rupee girne se kis software company ko fayda hota hai",
+    "kind": "hinglish",
+    "split": "final",
+    "place": 1,
+    "top": 0.858,
+    "right": 0.858
+   },
+   {
+    "ask": "beti ki padhai ke liye paisa kab chahiye",
+    "kind": "hinglish",
+    "split": "final",
+    "place": 6,
+    "top": 0.815,
+    "right": 0.804
+   },
+   {
+    "ask": "kaccha tel mehnga hone se rupaye par kya asar",
+    "kind": "hinglish",
+    "split": "final",
+    "place": 18,
+    "top": 0.82,
+    "right": 0.795
+   },
+   {
+    "ask": "What else does the promoter of Sahyadri Cements control?",
+    "kind": "links",
+    "split": "tune",
+    "place": 5,
+    "top": 0.855,
+    "right": 0.773
+   },
+   {
+    "ask": "Which other board does the Kaveri Bank chief executive sit on?",
+    "kind": "links",
+    "split": "tune",
+    "place": 6,
+    "top": 0.869,
+    "right": 0.771
+   },
+   {
+    "ask": "Which other fund does the manager of Peepal Flexi Cap Fund run?",
+    "kind": "links",
+    "split": "final",
+    "place": 4,
+    "top": 0.88,
+    "right": 0.77
+   },
+   {
+    "ask": "Which funds hold Konkan Shipyards?",
+    "kind": "links",
+    "split": "final",
+    "place": 5,
+    "top": 0.872,
+    "right": 0.764
+   },
+   {
+    "ask": "Companies connected with Meera Kulkarni",
+    "kind": "links",
+    "split": "final",
+    "place": 1,
+    "top": 0.825,
+    "right": 0.825
+   },
+   {
+    "ask": "What is the capital of France?",
+    "kind": "nothing",
+    "split": "tune",
+    "place": null,
+    "top": 0.76,
+    "right": 0
+   },
+   {
+    "ask": "Best recipe for paneer butter masala",
+    "kind": "nothing",
+    "split": "tune",
+    "place": null,
+    "top": 0.787,
+    "right": 0
+   },
+   {
+    "ask": "How do I reset my phone?",
+    "kind": "nothing",
+    "split": "tune",
+    "place": null,
+    "top": 0.86,
+    "right": 0
+   },
+   {
+    "ask": "What is 17.5% of 84,200?",
+    "kind": "nothing",
+    "split": "tune",
+    "place": null,
+    "top": 0.796,
+    "right": 0
+   },
+   {
+    "ask": "Explain how a bicycle pump works",
+    "kind": "nothing",
+    "split": "tune",
+    "place": null,
+    "top": 0.798,
+    "right": 0
+   },
+   {
+    "ask": "मुंबई में आज मौसम कैसा है?",
+    "kind": "nothing",
+    "split": "tune",
+    "place": null,
+    "top": 0.788,
+    "right": 0
+   },
+   {
+    "ask": "Who won the cricket world cup?",
+    "kind": "nothing",
+    "split": "final",
+    "place": null,
+    "top": 0.768,
+    "right": 0
+   },
+   {
+    "ask": "Translate good morning into Tamil",
+    "kind": "nothing",
+    "split": "final",
+    "place": null,
+    "top": 0.793,
+    "right": 0
+   },
+   {
+    "ask": "What is 2% of 500?",
+    "kind": "nothing",
+    "split": "final",
+    "place": null,
+    "top": 0.794,
+    "right": 0
+   },
+   {
+    "ask": "How long should I boil an egg?",
+    "kind": "nothing",
+    "split": "final",
+    "place": null,
+    "top": 0.809,
+    "right": 0
+   },
+   {
+    "ask": "train ka time table batao",
+    "kind": "nothing",
+    "split": "final",
+    "place": null,
+    "top": 0.807,
+    "right": 0
+   },
+   {
+    "ask": "Write a birthday poem for my sister",
+    "kind": "nothing",
+    "split": "final",
+    "place": null,
+    "top": 0.807,
+    "right": 0
+   }
+  ]
+ },
+ {
+  "model": "paraphrase-multilingual-MiniLM-L12-v2-int8",
+  "load_s": 0.81,
+  "text_ms": 7.0,
+  "question_ms": 4.5,
+  "peak_mb": 435,
+  "after_mb": 327,
+  "marks": [
+   {
+    "ask": "SAHCEM September quarter operating margin",
+    "kind": "words",
+    "split": "tune",
+    "place": 1,
+    "top": 0.575,
+    "right": 0.575
+   },
+   {
+    "ask": "Vindhya Power net debt",
+    "kind": "words",
+    "split": "tune",
+    "place": 1,
+    "top": 0.71,
+    "right": 0.71
+   },
+   {
+    "ask": "Konkan Shipyards navy order",
+    "kind": "words",
+    "split": "tune",
+    "place": 1,
+    "top": 0.689,
+    "right": 0.689
+   },
+   {
+    "ask": "exit load",
+    "kind": "words",
+    "split": "tune",
+    "place": 1,
+    "top": 0.674,
+    "right": 0.674
+   },
+   {
+    "ask": "SAHCEM June quarter revenue",
+    "kind": "words",
+    "split": "final",
+    "place": 1,
+    "top": 0.665,
+    "right": 0.665
+   },
+   {
+    "ask": "Kaveri Bank net interest margin December",
+    "kind": "words",
+    "split": "final",
+    "place": 1,
+    "top": 0.781,
+    "right": 0.781
+   },
+   {
+    "ask": "Aravali Motors recall brake hose",
+    "kind": "words",
+    "split": "final",
+    "place": 1,
+    "top": 0.735,
+    "right": 0.735
+   },
+   {
+    "ask": "Banyan Small Cap stress test days",
+    "kind": "words",
+    "split": "final",
+    "place": 1,
+    "top": 0.505,
+    "right": 0.505
+   },
+   {
+    "ask": "lot size futures",
+    "kind": "words",
+    "split": "final",
+    "place": 1,
+    "top": 0.662,
+    "right": 0.662
+   },
+   {
+    "ask": "Which company depends too much on a single customer?",
+    "kind": "meaning",
+    "split": "tune",
+    "place": 14,
+    "top": 0.515,
+    "right": 0.261
+   },
+   {
+    "ask": "Has any accountant walked away from a firm I follow?",
+    "kind": "meaning",
+    "split": "tune",
+    "place": 2,
+    "top": 0.446,
+    "right": 0.439
+   },
+   {
+    "ask": "Why did my call option get cheaper though the stock stayed flat?",
+    "kind": "meaning",
+    "split": "tune",
+    "place": 1,
+    "top": 0.466,
+    "right": 0.466
+   },
+   {
+    "ask": "How much am I willing to lose on a single position?",
+    "kind": "meaning",
+    "split": "tune",
+    "place": 3,
+    "top": 0.422,
+    "right": 0.382
+   },
+   {
+    "ask": "Should I average down on a losing stock?",
+    "kind": "meaning",
+    "split": "tune",
+    "place": 2,
+    "top": 0.568,
+    "right": 0.471
+   },
+   {
+    "ask": "What happens to IT exporters when the currency weakens?",
+    "kind": "meaning",
+    "split": "tune",
+    "place": 6,
+    "top": 0.461,
+    "right": 0.343
+   },
+   {
+    "ask": "Is the bank seeing more borrowers who do not repay?",
+    "kind": "meaning",
+    "split": "tune",
+    "place": 2,
+    "top": 0.441,
+    "right": 0.426
+   },
+   {
+    "ask": "Which drug maker is in trouble with regulators abroad?",
+    "kind": "meaning",
+    "split": "final",
+    "place": 1,
+    "top": 0.51,
+    "right": 0.51
+   },
+   {
+    "ask": "Owners have borrowed against their shares",
+    "kind": "meaning",
+    "split": "final",
+    "place": 4,
+    "top": 0.523,
+    "right": 0.414
+   },
+   {
+    "ask": "Carmaker with too much stock lying in showrooms",
+    "kind": "meaning",
+    "split": "final",
+    "place": 2,
+    "top": 0.373,
+    "right": 0.371
+   },
+   {
+    "ask": "Money was lent to someone connected to the management",
+    "kind": "meaning",
+    "split": "final",
+    "place": 1,
+    "top": 0.459,
+    "right": 0.459
+   },
+   {
+    "ask": "How can I get a regular monthly income out of my fund?",
+    "kind": "meaning",
+    "split": "final",
+    "place": 1,
+    "top": 0.569,
+    "right": 0.569
+   },
+   {
+    "ask": "Ways to lower my capital gains bill in March",
+    "kind": "meaning",
+    "split": "final",
+    "place": 1,
+    "top": 0.461,
+    "right": 0.461
+   },
+   {
+    "ask": "When will I need the education money?",
+    "kind": "meaning",
+    "split": "final",
+    "place": 1,
+    "top": 0.595,
+    "right": 0.595
+   },
+   {
+    "ask": "What did I learn about WhatsApp stock tips?",
+    "kind": "meaning",
+    "split": "final",
+    "place": 5,
+    "top": 0.367,
+    "right": 0.297
+   },
+   {
+    "ask": "Which industries do I refuse to own?",
+    "kind": "meaning",
+    "split": "final",
+    "place": 1,
+    "top": 0.506,
+    "right": 0.506
+   },
+   {
+    "ask": "Customers who pay their electricity supplier late",
+    "kind": "meaning",
+    "split": "final",
+    "place": 1,
+    "top": 0.531,
+    "right": 0.531
+   },
+   {
+    "ask": "Is the big fund hard to sell quickly in a crash?",
+    "kind": "meaning",
+    "split": "final",
+    "place": 4,
+    "top": 0.522,
+    "right": 0.498
+   },
+   {
+    "ask": "Company shrinking packets instead of charging more",
+    "kind": "meaning",
+    "split": "final",
+    "place": 34,
+    "top": 0.339,
+    "right": 0.161
+   },
+   {
+    "ask": "एक सौदे में मैं कितना जोखिम लेना चाहता हूँ?",
+    "kind": "hindi",
+    "split": "tune",
+    "place": 1,
+    "top": 0.441,
+    "right": 0.441
+   },
+   {
+    "ask": "कमज़ोर मानसून का असर किन कंपनियों पर पड़ता है?",
+    "kind": "hindi",
+    "split": "tune",
+    "place": 5,
+    "top": 0.405,
+    "right": 0.328
+   },
+   {
+    "ask": "SIP band kar diya kis small cap fund ne lump sum ka?",
+    "kind": "hinglish",
+    "split": "tune",
+    "place": 1,
+    "top": 0.424,
+    "right": 0.424
+   },
+   {
+    "ask": "results se pehle position kitni rakhni chahiye",
+    "kind": "hinglish",
+    "split": "tune",
+    "place": 1,
+    "top": 0.613,
+    "right": 0.613
+   },
+   {
+    "ask": "पी/ई अनुपात क्या बताता है?",
+    "kind": "hindi",
+    "split": "final",
+    "place": 1,
+    "top": 0.48,
+    "right": 0.48
+   },
+   {
+    "ask": "किस बैंक के डूबे हुए कर्ज़ बढ़े हैं?",
+    "kind": "hindi",
+    "split": "final",
+    "place": 1,
+    "top": 0.568,
+    "right": 0.568
+   },
+   {
+    "ask": "सोने के सरकारी बॉन्ड पर ब्याज मिलता है क्या?",
+    "kind": "hindi",
+    "split": "final",
+    "place": 1,
+    "top": 0.745,
+    "right": 0.745
+   },
+   {
+    "ask": "rupee girne se kis software company ko fayda hota hai",
+    "kind": "hinglish",
+    "split": "final",
+    "place": 1,
+    "top": 0.471,
+    "right": 0.471
+   },
+   {
+    "ask": "beti ki padhai ke liye paisa kab chahiye",
+    "kind": "hinglish",
+    "split": "final",
+    "place": 50,
+    "top": 0.263,
+    "right": -0.029
+   },
+   {
+    "ask": "kaccha tel mehnga hone se rupaye par kya asar",
+    "kind": "hinglish",
+    "split": "final",
+    "place": 57,
+    "top": 0.229,
+    "right": -0.053
+   },
+   {
+    "ask": "What else does the promoter of Sahyadri Cements control?",
+    "kind": "links",
+    "split": "tune",
+    "place": 5,
+    "top": 0.463,
+    "right": 0.288
+   },
+   {
+    "ask": "Which other board does the Kaveri Bank chief executive sit on?",
+    "kind": "links",
+    "split": "tune",
+    "place": 13,
+    "top": 0.563,
+    "right": 0.218
+   },
+   {
+    "ask": "Which other fund does the manager of Peepal Flexi Cap Fund run?",
+    "kind": "links",
+    "split": "final",
+    "place": 3,
+    "top": 0.714,
+    "right": 0.498
+   },
+   {
+    "ask": "Which funds hold Konkan Shipyards?",
+    "kind": "links",
+    "split": "final",
+    "place": 11,
+    "top": 0.519,
+    "right": 0.283
+   },
+   {
+    "ask": "Companies connected with Meera Kulkarni",
+    "kind": "links",
+    "split": "final",
+    "place": 1,
+    "top": 0.402,
+    "right": 0.402
+   },
+   {
+    "ask": "What is the capital of France?",
+    "kind": "nothing",
+    "split": "tune",
+    "place": null,
+    "top": 0.209,
+    "right": 0
+   },
+   {
+    "ask": "Best recipe for paneer butter masala",
+    "kind": "nothing",
+    "split": "tune",
+    "place": null,
+    "top": 0.259,
+    "right": 0
+   },
+   {
+    "ask": "How do I reset my phone?",
+    "kind": "nothing",
+    "split": "tune",
+    "place": null,
+    "top": 0.267,
+    "right": 0
+   },
+   {
+    "ask": "What is 17.5% of 84,200?",
+    "kind": "nothing",
+    "split": "tune",
+    "place": null,
+    "top": 0.4,
+    "right": 0
+   },
+   {
+    "ask": "Explain how a bicycle pump works",
+    "kind": "nothing",
+    "split": "tune",
+    "place": null,
+    "top": 0.188,
+    "right": 0
+   },
+   {
+    "ask": "मुंबई में आज मौसम कैसा है?",
+    "kind": "nothing",
+    "split": "tune",
+    "place": null,
+    "top": 0.217,
+    "right": 0
+   },
+   {
+    "ask": "Who won the cricket world cup?",
+    "kind": "nothing",
+    "split": "final",
+    "place": null,
+    "top": 0.219,
+    "right": 0
+   },
+   {
+    "ask": "Translate good morning into Tamil",
+    "kind": "nothing",
+    "split": "final",
+    "place": null,
+    "top": 0.232,
+    "right": 0
+   },
+   {
+    "ask": "What is 2% of 500?",
+    "kind": "nothing",
+    "split": "final",
+    "place": null,
+    "top": 0.408,
+    "right": 0
+   },
+   {
+    "ask": "How long should I boil an egg?",
+    "kind": "nothing",
+    "split": "final",
+    "place": null,
+    "top": 0.182,
+    "right": 0
+   },
+   {
+    "ask": "train ka time table batao",
+    "kind": "nothing",
+    "split": "final",
+    "place": null,
+    "top": 0.225,
+    "right": 0
+   },
+   {
+    "ask": "Write a birthday poem for my sister",
+    "kind": "nothing",
+    "split": "final",
+    "place": null,
+    "top": 0.149,
+    "right": 0
+   }
+  ]
+ }
+]

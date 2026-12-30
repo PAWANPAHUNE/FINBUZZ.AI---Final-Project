@@ -1,0 +1,112 @@
+.face { composes: face from "../portfolio/frame.module.css"; }
+.verdict { composes: verdict from "../portfolio/frame.module.css"; margin-bottom: 10px !important; }
+.big { composes: big from "../portfolio/frame.module.css"; }
+.sub { composes: sub from "../portfolio/frame.module.css"; }
+.quiet { composes: quiet from "../portfolio/frame.module.css"; margin-top: 10px !important; }
+.more { composes: more from "../portfolio/frame.module.css"; }
+
+.head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 20px; }
+.lights { display: grid; grid-template-columns: repeat(20, 12px); gap: 6px; }
+.lights i { width: 12px; height: 12px; border-radius: 50%; background: var(--c-sheet-3); box-shadow: inset 0 1px 2px var(--c-land); }
+.lights i[data-lit] { background: var(--gold-bead); box-shadow: 0 0 9px color-mix(in srgb, var(--c-yours) 45%, transparent);
+  animation: on 0.3s var(--ease) calc(var(--at) * 6ms) backwards; }
+.picture { display: flex; flex-direction: column; margin-top: 12px; }
+.take { margin: auto; min-height: 52px; padding: 0 28px; border: 1px solid var(--c-press); border-radius: 99px; background: var(--c-press-tint); color: var(--c-press); font-weight: var(--w-strong, 700); }
+
+.plot { position: relative; flex: 1 1 auto; min-height: 9rem; }
+.plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.plot[data-read] { cursor: crosshair; touch-action: pan-y; }
+.plot p { position: absolute; line-height: 1.22; font-size: 17px; pointer-events: none; }
+.plot p span { display: block; font-size: 15px; color: var(--c-ink-2); }
+.plot b { display: block; font-size: 15px; font-weight: var(--w-strong, 700); }
+/* Room for the words at the end of the cone. */
+.plot[data-far], .axis[data-far] { margin-right: 11.5rem; }
+.beamFrom { stop-color: var(--c-ink); stop-opacity: 0.04; }
+.beamTo { stop-color: var(--c-ink); stop-opacity: 0.55; }
+.endShort { stroke: var(--c-loss); stroke-width: 5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.middle, .edge, .lowEdge, .endBar, .goalLine, .drop, .cursor, .zero { fill: none; vector-effect: non-scaling-stroke; }
+.middle { stroke: var(--c-ink); stroke-width: 2.5; filter: drop-shadow(0 0 6px var(--c-ink-2)); }
+.edge { stroke: var(--c-ink-2); stroke-width: 1.5; }
+.lowEdge { stroke: var(--c-loss); stroke-width: 1.5; }
+.endBar { stroke: var(--c-ink); stroke-width: 4; stroke-linecap: round; }
+.goalLine { stroke: var(--c-yours); stroke-width: 3; filter: drop-shadow(0 0 7px var(--c-yours)); }
+.drop { stroke: var(--c-yours); stroke-width: 1; stroke-dasharray: 4 6; }
+.cursor { stroke: var(--c-ink-2); stroke-width: 1; stroke-dasharray: 3 4; }
+.zero { stroke: var(--c-line-2); stroke-width: 1.5; }
+.grow { animation: open 0.8s var(--ease) backwards; }
+
+.plot .goalName { transform: translateY(calc(-100% - 6px)); color: var(--c-yours); white-space: nowrap; }
+.plot .goalName span, .plot .goalName b, .plot .farGoal span, .plot .farGoal b { display: inline; margin-right: 10px; }
+.plot .goalName span, .plot .farGoal span { margin: 0 0 0 10px; }
+.plot .end { transform: translate(14px, -50%); white-space: nowrap; }
+.plot .end span { display: inline-block; min-width: 6em; }
+.plot .end[data-short] span { color: var(--c-loss); }
+.plot .farGoal { transform: translate(-100%, 16px); padding-right: 10px; text-align: right; color: var(--c-yours); white-space: nowrap; }
+.flag { position: absolute; width: 20px; height: 20px; margin: -10px; border-radius: 50%; background: var(--metal-bead); box-shadow: 0 0 18px color-mix(in srgb, var(--c-metal-shade) 70%, transparent); }
+.dot { position: absolute; width: 11px; height: 11px; margin: -5.5px; border-radius: 50%; background: var(--c-ink); box-shadow: 0 0 10px var(--c-ink); pointer-events: none; }
+.dot[data-k="low"] { background: var(--c-loss); box-shadow: 0 0 10px var(--c-loss); }
+
+.axis { position: relative; height: 24px; margin-top: 8px; border-top: 1px solid var(--c-line); font-size: 15px; color: var(--c-ink-2); }
+.axis span { position: absolute; top: 3px; white-space: nowrap; }
+.axis span:not(:first-child) { transform: translateX(-50%); }
+.axis span[data-last] { transform: translateX(calc(-100% - var(--corner, 0px))); }
+/* What the futures hold at the age one points at, in the corner that the cone leaves empty. */
+.reading { position: absolute; top: 0; left: 0; display: grid; gap: 2px; pointer-events: none; }
+.reading div { display: grid; grid-template-columns: 6.5em auto; gap: 0 12px; align-items: baseline; }
+.reading dt { font-size: 16px; color: var(--c-ink-2); }
+.reading dd { font-size: 20px; line-height: 1.3; }
+.reading [data-low] dd { color: var(--c-loss); }
+
+.monthly { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 20px; min-height: 48px; margin-top: 8px; padding-right: var(--corner, 0px); }
+.monthly label { font-size: 16px; color: var(--c-ink-2); }
+.monthly output { display: inline-block; min-width: 4.6em; margin-left: 6px; font-size: 24px; font-weight: var(--w-light, 300); color: var(--c-yours); }
+.pull { position: relative; display: block; }
+.pull input { display: block; width: 100%; height: 44px; accent-color: var(--c-press); cursor: pointer; }
+.pull i { position: absolute; top: 8px; bottom: 8px; left: calc(8px + (100% - 16px) * var(--part)); width: 2px; margin-left: -1px; border-radius: 2px; background: var(--c-ink); pointer-events: none; }
+.monthly button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 99px; background: none; color: var(--c-press) !important; font-weight: var(--w-strong, 700); }
+.monthly button:hover { background: var(--c-press-tint); }
+.monthly p { min-width: 12em; text-align: right; color: var(--c-ink-2); }
+
+.sum { position: relative; display: flex; flex-direction: column-reverse; flex: 1 1 auto; min-height: 150px; width: 100%; max-width: 520px; margin: 0 auto; gap: 3px; }
+.sum div { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 68px; flex-basis: 0; border-radius: 16px; transform-origin: bottom; animation: rise 0.7s var(--ease) backwards; color: var(--c-on-press); }
+.sum b { font-size: 34px; font-weight: var(--w-normal, 400); }
+.putIn { background: var(--metal); }
+.sum[data-forged] .putIn { background: none; }
+.sum .growth { color: var(--c-yours); border: 2px dashed var(--c-yours); background: color-mix(in srgb, var(--c-yours) 13%, transparent); animation-delay: 0.15s; }
+
+.plot[data-record] { margin-top: 12px; min-height: 200px; }
+.band { fill: color-mix(in srgb, var(--c-ink) 26%, transparent); stroke: var(--c-ink-2); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.columns { display: grid; margin-top: 14px; text-align: center; }
+.columns div { display: grid; gap: 4px; }
+.columns dt { font-size: 15px; color: var(--c-ink-2); padding-bottom: 6px; border-top: 1px solid var(--c-line); padding-top: 8px; }
+.columns dd { font-size: 18px; }
+.columns dd[data-loss] { color: var(--c-loss); }
+
+.rounds { display: block; width: 100%; max-width: 520px; margin: 0 auto; }
+.round { fill: color-mix(in srgb, var(--c-yours) 34%, transparent); stroke: var(--c-yours); stroke-width: 2; }
+.pair { display: flex; justify-content: space-between; max-width: 520px; margin: 8px auto 0; font-size: 18px; color: var(--c-yours); }
+.shared { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; margin-top: 16px !important; font-size: 18px; }
+.shared span { margin-left: 8px; font-size: 15px; color: var(--c-ink-2); }
+
+@container (max-width: 640px) {
+  .plot[data-far], .axis[data-far] { margin-right: 6rem; }
+  .lights { grid-template-columns: repeat(20, minmax(0, 1fr)); width: 100%; gap: 4px; }
+  .lights i { width: 100%; height: auto; aspect-ratio: 1; }
+  .plot { flex: none; height: 440px; }
+  .sum { flex: none; height: 340px; }
+  .plot p { font-size: 15px; }
+  .plot .goalName b, .plot .farGoal b, .plot .goalName span, .plot .farGoal span { display: block; margin: 0; }
+  .plot .end span { display: block; min-width: 0; }
+  .plot .farGoal { top: auto !important; bottom: 10px; transform: translateX(-100%); margin-left: -8px; }
+  .plot .end { transform: translate(8px, -50%); }
+  .columns dd { font-size: 15px; }
+  .reading dd { font-size: 17px; }
+  .head { grid-template-columns: minmax(0, 1fr); }
+  .monthly { grid-template-columns: minmax(0, 1fr); padding-right: 0; }
+  .monthly button { justify-self: start; padding: 0; }
+  .monthly p { min-width: 0; text-align: left; }
+  .sum b { font-size: 28px; }
+}
+@keyframes open { from { opacity: 0; clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% -10% -10% -10%); } }
+@keyframes on { from { opacity: 0; transform: scale(0.4); } }
+@keyframes rise { from { opacity: 0; transform: scaleY(0.2); } }

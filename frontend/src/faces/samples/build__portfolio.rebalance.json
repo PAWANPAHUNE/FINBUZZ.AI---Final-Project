@@ -1,0 +1,35 @@
+{
+ "capability": "portfolio.rebalance",
+ "run_id": "7b4508c7-1614-48b7-9868-e7ac7ad5ca76",
+ "made": "2026-12-26 03:40:08.565741+05:30",
+ "given": {
+  "slow": false,
+  "asked": "",
+  "given": {
+   "band": "5",
+   "rates": null,
+   "anyway": false,
+   "broker": null,
+   "shares": [],
+   "save_as": "",
+   "targets": [],
+   "cash_left": null,
+   "portfolio": "Example"
+  },
+  "explain": false,
+  "user_class": "founder"
+ },
+ "result": {
+  "as_of": "2026-12-25T22:10:09.455522Z",
+  "market": "NONE",
+  "run_id": "7b4508c7-1614-48b7-9868-e7ac7ad5ca76",
+  "status": "not_evaluable",
+  "payload": null,
+  "sources": [],
+  "capability": "portfolio.rebalance@1",
+  "reason_code": "no_targets",
+  "output_class": "data",
+  "schema_version": 1,
+  "provenance_kind": "byok"
+ }
+}

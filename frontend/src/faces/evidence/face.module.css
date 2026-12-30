@@ -1,0 +1,57 @@
+/* A sheet of paper in a dark room, what was said beside it, and a thread from one to the other. The
+   sheet gives way to the window; what lies below its edge is pulled up by hand. */
+.desk { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); align-items: center; gap: 20px clamp(48px, 8cqi, 112px); margin-top: 8px; }
+.said { min-width: 0; }
+.said p { font-size: clamp(19px, 1.9cqi, 24px); line-height: 1.7; color: var(--c-ink-2); text-wrap: pretty; overflow-wrap: anywhere; max-height: max(196px, 100vh - 604px); overflow-y: auto; }
+.said p button { padding: 1px 4px; margin: 0 -4px; border: 0; border-radius: 8px; background: none; color: var(--c-press); font: inherit; font-weight: var(--w-strong); cursor: pointer; transition: background-color var(--m-fast); }
+.said p button:hover { background: var(--c-press-tint); }
+.said p button[aria-pressed="true"] { background: color-mix(in srgb, var(--c-press) 24%, transparent); }
+.said p button[data-state="wrong"] { text-decoration: line-through 2.5px var(--c-loss); }
+.said p button[data-state="open"] { color: var(--c-ink); text-decoration: underline dotted 2px var(--c-doubt); text-underline-offset: 5px; }
+.all { min-height: 44px; margin-top: 8px; padding: 0 18px; border: 0; border-radius: var(--r-drop); background: var(--c-press-tint); color: var(--c-press); cursor: pointer; }
+
+.places { list-style: none; padding: 0; display: grid; gap: 4px; min-width: 0; }
+.places button { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); align-items: baseline; gap: 12px; width: 100%; min-height: 48px; padding: 9px 16px; border: 0; border-radius: 14px; background: none; color: var(--c-ink-2); text-align: left; cursor: pointer; transition: background-color var(--m-fast); }
+.places button:hover { background: var(--c-press-tint); }
+.places button[aria-pressed="true"] { background: color-mix(in srgb, var(--c-press) 18%, transparent); }
+.places b { color: var(--c-press); font-size: 20px; font-weight: var(--w-strong); }
+.places span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+/* Another sheet lies under it: a report has more than one page. */
+.sheets { position: relative; min-width: 0; }
+.sheets::before { content: ""; position: absolute; inset: 10px -7px 26px 9px; rotate: 1.1deg; border-radius: 4px; background: color-mix(in oklab, var(--c-ink-3) 60%, var(--c-sheet)); }
+.paper { position: relative; height: clamp(196px, 100vh - 604px, 520px); overflow: auto; overscroll-behavior: contain; padding: 24px clamp(20px, 4cqi, 48px); border-radius: 4px; color: var(--c-land);
+  background: linear-gradient(170deg, var(--c-ink), color-mix(in oklab, var(--c-ink) 84%, var(--c-ink-3))); box-shadow: 0 30px 60px -22px #000c, 0 0 90px -30px color-mix(in oklab, var(--c-ink) 50%, transparent); }
+.paper h3 { margin: 0 0 12px; font-size: 21px; font-weight: 640; letter-spacing: -.01em; }
+.paper p { margin: 0 0 14px; font-size: 17px; line-height: 1.6; overflow-wrap: anywhere; color: color-mix(in oklab, var(--c-land) 82%, var(--c-ink-3)); }
+.paper .blank { margin: 90px 0 0; text-align: center; }
+.paper mark { padding: 3px 5px; margin: -3px -5px; border-radius: 4px; color: var(--c-land); background: linear-gradient(var(--c-yours), var(--c-yours)) 0 0 / 100% 100% no-repeat; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.paper p mark { background-image: linear-gradient(color-mix(in oklab, var(--c-yours) 62%, var(--c-ink)), color-mix(in oklab, var(--c-yours) 62%, var(--c-ink))); }
+.arrive mark { animation: marks 700ms var(--m-curve) 420ms both; }
+@keyframes marks { from { background-size: 0 100%; } }
+.paper table { width: 100%; margin: 4px 0 18px; border-collapse: collapse; font-size: 17px; font-variant-numeric: tabular-nums; }
+.paper td { padding: 9px 6px; border-bottom: 1px solid color-mix(in oklab, var(--c-land) 16%, transparent); }
+.paper td + td { text-align: right; white-space: nowrap; }
+.paper tr:first-child td { border-bottom: 1.5px solid var(--c-land); font-size: 15px; }
+.paper tr:has(mark) td { font-weight: var(--w-strong); }
+.unread { display: grid; gap: 13px; margin: 4px 0 24px; }
+.unread i { height: 9px; border-radius: 5px; background: color-mix(in oklab, var(--c-land) 13%, transparent); }
+.unread i:last-child { width: 62%; }
+.foot { position: relative; display: flex; min-height: 38px; flex-wrap: wrap; justify-content: space-between; gap: 2px 20px; padding-top: 14px; font-size: 15px; color: var(--c-ink-2); }
+
+.thread { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.thread path { fill: none; stroke: var(--c-press); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.drawn path { stroke-dasharray: 1; animation: draws 620ms var(--m-curve) both; }
+@keyframes draws { from { stroke-dashoffset: 1; } }
+.warn { margin-top: 10px !important; text-align: center; color: var(--c-doubt); }
+
+/* In a small window the Core of the question rests in this corner. */
+@media (min-width: 48rem) and (max-width: 1400px) { .desk { margin-right: 52px; } }
+@container (max-width: 47rem) {
+  .desk { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .said p { max-height: none; }
+  .paper { height: auto; max-height: 460px; padding: 22px 18px; }
+  .paper table { font-size: 15px; }
+  .paper td { padding: 9px 3px; }
+}
+@media (prefers-reduced-motion: reduce) { .arrive mark, .drawn path { animation: none; } }

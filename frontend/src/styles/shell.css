@@ -1,0 +1,104 @@
+/* The frame: six places, what must not be missed, the page, and the ask bar over it. */
+#root { min-height: 100vh; }
+/* The grade of the room: over the canvas of the light (-2), under the page. */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(64rem 38rem at 88% -14%, color-mix(in srgb, var(--grade) var(--grade-most), transparent), transparent 72%), radial-gradient(44rem 30rem at -8% 108%, color-mix(in srgb, var(--grade) calc(var(--grade-most) * .5), transparent), transparent 70%); }
+body:has(.places a[aria-current="page"][href^="/app/agents"]) { --grade: var(--grade-agents); }
+body:has(.places a[aria-current="page"][href^="/app/research"]) { --grade: var(--grade-research); }
+body:has(.places a[aria-current="page"][href^="/app/portfolio"]) { --grade: var(--grade-portfolio); }
+body:has(.places a[aria-current="page"][href^="/app/lab"]) { --grade: var(--grade-lab); }
+body:has(.places a[aria-current="page"][href^="/app/harness"]) { --grade: var(--grade-harness); }
+.top { position: sticky; top: 0; z-index: 7; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--s-4); height: var(--h-top); padding: 0 clamp(var(--s-4), 2.8vw, 2.5rem); view-transition-name: top; }
+/* The page fades away under it, it is not cut. */
+.top::before { content: ""; position: absolute; inset: 0 0 -1.25rem; z-index: -1; pointer-events: none; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); background: linear-gradient(color-mix(in srgb, var(--c-land) 70%, transparent), color-mix(in srgb, var(--c-land) 0%, transparent)); mask-image: linear-gradient(#000 62%, transparent); -webkit-mask-image: linear-gradient(#000 62%, transparent); }
+/* Its own name for the change of a page keeps the blur from what lies under it. So the band closes as
+   soon as the page moves, and no word is read through the places. At the top it is as light as before. */
+@supports (animation-timeline: scroll()) {
+  .top::after { content: ""; position: absolute; inset: 0 0 -1.25rem; z-index: -1; pointer-events: none; background: linear-gradient(var(--c-land) 68%, transparent); opacity: 0; animation: top-closes linear both; animation-timeline: scroll(root); animation-range: 0 5rem; }
+  @keyframes top-closes { to { opacity: .97; } }
+}
+.top ul, .under ul, .everything ul { list-style: none; }
+.brand { justify-self: start; font-size: 1.375rem; font-weight: 700; letter-spacing: -.02em; color: var(--c-ink); text-decoration: none; }
+.brand:hover { color: #fff; }
+.places ul { display: flex; gap: 2px; padding: 4px; border-radius: var(--r-drop); background: color-mix(in srgb, var(--c-glow) 7%, transparent); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--c-glow) 10%, transparent); }
+.top a:not(.brand), .under nav a { display: flex; align-items: center; gap: var(--s-2); min-height: 2.5rem; padding: 0 1.125rem; border-radius: var(--r-drop); color: var(--c-ink-2); font-size: 1rem; font-weight: 460; text-decoration: none; white-space: nowrap; transition: color var(--m-fast), background-color var(--m-fast), scale var(--m-fast) var(--m-curve); }
+.top a:not(.brand):hover, .under nav a:hover { color: var(--c-ink); background: color-mix(in srgb, var(--c-glow) 11%, transparent); }
+.top a:not(.brand):active, .under nav a:active { scale: .97; background: color-mix(in srgb, var(--c-glow) 18%, transparent); }
+.places a[aria-current="page"] { color: var(--c-on-press); font-weight: 580; background: var(--metal); box-shadow: inset 0 1px 0 #ffe9b0, inset 0 -2px 5px color-mix(in srgb, var(--c-metal-shade) 50%, transparent), 0 8px 18px -8px #000c; view-transition-name: place-now; }
+.places a[aria-current="page"]:hover { color: var(--c-on-press); background: var(--metal); }
+.foot { display: flex; justify-content: flex-end; gap: 0; }
+.top .foot a { padding: 0 var(--s-3); font-size: .9375rem; }
+.top .foot a[aria-current="page"] { color: var(--c-ink); background: color-mix(in srgb, var(--c-glow) 18%, transparent); }
+.top .foot .waits { color: var(--c-ink); }
+.count { min-width: 1.625rem; padding: 0 var(--s-2); border-radius: var(--r-drop); background: var(--gold-bead); color: #1c1203; font-size: var(--t-table); font-weight: 660; text-align: center; line-height: 1.625rem; }
+.count.none { min-width: 0; padding: 0; background: none; color: inherit; font-weight: inherit; }
+
+.under { position: relative; display: flex; justify-content: center; align-items: center; gap: var(--s-4); min-height: 2.75rem; padding: 0 clamp(var(--s-4), 2.8vw, 2.5rem); }
+.top .on-phone { display: none; }
+/* A place without pages of its own keeps no empty row for them. */
+.under:not(:has(nav)) { min-height: 1rem; }
+.under nav ul { display: flex; gap: 2px; }
+.under nav a { min-height: 2.25rem; padding: 0 var(--s-4); font-size: .9375rem; }
+.under nav a[aria-current="page"] { color: var(--c-ink); background: color-mix(in srgb, var(--c-glow) 16%, transparent); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--c-glow) 16%, transparent); }
+.under .state { position: absolute; right: clamp(var(--s-4), 2.8vw, 2.5rem); display: flex; gap: var(--s-2); }
+.under .chip .icon { color: inherit; }
+
+.sheet { width: min(var(--w-sheet), 100% - 2 * clamp(var(--s-4), 2.8vw, 2.5rem)); min-height: calc(100vh - 14rem); margin-inline: auto; padding: var(--s-6) 0 10rem; }
+/* Without the ask bar the page may use the foot of the screen; only the corner stays free. */
+.sheet.to-foot { min-height: calc(100vh - 7.25rem); padding-bottom: 6rem; }
+/* The glow of the one main button reaches 26 pixels over it: never over the edge of the window. */
+@media (min-width: 48rem) and (max-width: 58rem) { .sheet { width: min(var(--w-sheet), 100% - 3.5rem); } }
+.sheet:focus { outline: none; }
+.sheet[aria-busy="true"] { cursor: progress; }
+/* The page also fades away under the ask bar, and every page ends above it. */
+.foot-fade { position: fixed; inset: auto 0 0; z-index: 6; height: 5.75rem; pointer-events: none; background: linear-gradient(transparent, color-mix(in srgb, var(--c-land) 94%, transparent) 1.75rem, var(--c-land)); view-transition-name: foot-fade; }
+.tray, .everything { display: none; }
+
+@media (max-width: 82rem) {
+  .top .foot a { padding: 0 var(--s-2); }
+  .places a { padding-inline: var(--s-3) !important; }
+}
+@media (max-width: 74.99rem) {
+  .top { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .places { justify-self: center; max-width: 100%; overflow-x: auto; scrollbar-width: none; border-radius: var(--r-drop); }
+  .foot li:not(:first-child) { display: none; }
+  .under { flex-wrap: wrap; }
+  .under nav { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .under .state { position: static; }
+}
+@media (max-width: 47.99rem) {
+  :root { --h-top: 3.5rem; }
+  .top { grid-template-columns: 1fr auto; }
+  .places { display: none; }
+  .top .foot a { font-size: var(--t-table); }
+  .top { grid-template-columns: auto 1fr auto; gap: var(--s-3); }
+  .top .on-phone { display: inline-flex; justify-self: start; font-size: .8125rem; }
+  /* What must not be missed has a line of its own; beside the pages it would lie over their names. */
+  .under { justify-content: flex-start; flex-wrap: wrap; gap: var(--s-2); min-height: 0; padding-right: 0; }
+  .under .state:not(:has(.loss)), .under .made-up { display: none; }
+  .under .state { width: 100%; }
+  .top:has(.on-phone) .more-words { display: none; }
+  .top:has(.on-phone) .your-yes { display: inline-block; }
+  .top:has(.on-phone) .your-yes::first-letter { text-transform: uppercase; }
+  /* A word at either end fades out, so one sees that the row goes on. */
+  .under nav { order: 2; width: 100%; margin-left: calc(-1 * var(--s-3)); mask-image: linear-gradient(90deg, transparent, #000 1.25rem calc(100% - 2rem), transparent); }
+  .under nav ul { width: max-content; padding: 0 2rem 0 var(--s-3); }
+  .sheet, .sheet.to-foot { padding: var(--s-4) 0 8rem; }
+  .tray { position: fixed; inset: auto 0 0; z-index: 10; display: grid; grid-template-columns: repeat(5, 1fr); align-items: end; padding: 0 var(--s-2) env(safe-area-inset-bottom); background: linear-gradient(color-mix(in srgb, var(--c-sheet-2) 94%, transparent), var(--c-sheet)); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--c-glow) 20%, transparent), 0 -20px 40px -10px #000b; view-transition-name: tray; }
+  .tray a, .tray button { position: relative; display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 4.25rem; padding: 0; border: 0; background: none; color: var(--c-ink-2); font: 480 .8125rem/1.2 var(--f-sans); text-decoration: none; cursor: pointer; }
+  .tray a[aria-current="page"], .tray button:is([aria-expanded="true"], [aria-current]) { color: var(--c-ink); font-weight: 620; }
+  .tray a[aria-current="page"]::before, .tray button[aria-current]::before { content: ""; position: absolute; top: 0; width: 2.25rem; height: 3px; border-radius: 0 0 3px 3px; background: var(--c-press); }
+  .tray .tray-core { margin-top: -1.25rem; min-height: 4.75rem; }
+  .tray .count { position: absolute; top: .5rem; left: calc(50% + .375rem); }
+  .tray .count.none { display: none; }
+  .everything { display: grid; gap: var(--s-5); align-content: start; position: fixed; inset: 0 0 4.25rem; z-index: 9; padding: var(--s-6) var(--s-5) var(--s-7); overflow-y: auto; background: linear-gradient(var(--c-sheet-2), var(--c-land)); }
+  .everything h2 a { display: flex; align-items: center; min-height: 2.75rem; color: var(--c-ink); text-decoration: none; }
+  .everything ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--s-4); }
+  .everything li a { display: flex; align-items: center; gap: var(--s-2); min-height: 2.75rem; color: var(--c-ink-2); text-decoration: none; }
+  .everything li a[aria-current="page"] { color: var(--c-ink); font-weight: 600; }
+}
+@media (forced-colors: active) {
+  .top a[aria-current="page"], .under a[aria-current="page"], .tray a[aria-current="page"] { outline: 2px solid; }
+}
+@media (prefers-reduced-transparency: reduce) { .top::before { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--c-land); } }
+@media print { .top, .under, .tray, .foot-fade, body::before { display: none; } }
+@media (forced-colors: active) { body::before { display: none; } }

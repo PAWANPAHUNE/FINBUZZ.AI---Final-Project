@@ -1,0 +1,40 @@
+/* What a person gives, as one sentence. Amber words can be changed. */
+.form { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s-3) var(--s-6); }
+.says { font-size: clamp(1.1875rem, 1rem + .55vw, 1.5rem); font-weight: 450; line-height: 1.8; color: var(--c-ink-2); text-wrap: pretty; }
+.press { display: grid; justify-items: end; gap: var(--s-2); }
+.wrong { grid-column: 1 / -1; display: grid; gap: var(--s-2); }
+.waits { min-height: 3.5rem; }
+.under { grid-column: 1 / -1; display: grid; gap: var(--s-2); color: var(--c-ink-2); }
+.off { display: flex; gap: var(--s-2); color: var(--c-doubt); }
+
+.blank { position: relative; display: inline-flex; align-items: baseline; padding: 0 .2rem; margin-inline: .05em; border-radius: .5rem; line-height: 1.5; color: var(--c-yours); font-weight: var(--w-strong); white-space: nowrap; vertical-align: baseline;
+  background: linear-gradient(color-mix(in srgb, var(--c-press) 70%, transparent), color-mix(in srgb, var(--c-press) 70%, transparent)) .2rem calc(100% - 1px) / calc(100% - .4rem) 1.5px no-repeat; transition: background-color var(--m-fast); }
+.blank:hover { background-color: var(--c-press-tint); }
+.blank:focus-within { background-color: var(--c-press-tint); box-shadow: 0 0 0 2px var(--c-press); }
+.blank[data-wrong] { color: var(--c-loss); box-shadow: 0 0 0 2px var(--c-loss); }
+/* The boxes of the forms, without their frame: here they are words. */
+.blank :global(.input) { width: calc(var(--long) * 1ch + .3ch); min-width: .7ch; max-width: min(30ch, 68vw); min-height: 0; height: 1.6em; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; outline: 0; color: inherit; font: inherit; text-align: left; font-variant-numeric: proportional-nums; }
+.blank[data-wide] :global(.input) { max-width: min(46ch, 78vw); }
+@supports (field-sizing: content) { .blank :global(.input) { width: auto; field-sizing: content; } }
+.blank :global(.input::placeholder) { color: var(--c-ink-3); font-weight: 450; }
+.blank :global(.with-unit), .blank :global(.select) { display: inline-flex; }
+.blank :global(.select > select) { padding-right: 1.15em; text-overflow: ellipsis; }
+.blank :global(.select > .icon) { right: 0; width: .8em; height: .8em; color: var(--c-press); }
+.blank[data-kind="date"] :global(.input) { width: 7em; color-scheme: dark; }
+.blank[data-kind="date"] :global(.input)::-webkit-calendar-picker-indicator { margin-left: 2px; padding: 0; width: .8em; cursor: pointer; opacity: .75; }
+
+/* A share is found by its name: the search of the forms, as a sign beside the word. */
+.blank :global(input[role]), .blank > div { display: inline-block; }
+.blank > div > span { display: inline-flex; align-items: center; gap: .1rem; }
+.blank :global(.button) { min-height: 0; width: 1.5rem; height: 1.5rem; padding: 0; border: 0; background: none; box-shadow: none; color: var(--c-press); font-size: 0; gap: 0; }
+.blank :global(.button .icon) { width: 1.05rem; height: 1.05rem; }
+.blank :global(.found) { width: min(24rem, 80vw); font-size: 1rem; font-weight: 450; white-space: normal; color: var(--c-ink); }
+.blank :global(.found small) { display: block; color: var(--c-ink-2); font-size: var(--t-table); }
+.open { padding: 0 .2rem; border: 0; border-radius: .5rem; background: none; color: var(--c-yours); font: inherit; font-weight: var(--w-strong); text-decoration: underline 1.5px color-mix(in srgb, var(--c-press) 70%, transparent); text-underline-offset: .3em; cursor: pointer; }
+.open:hover { background: var(--c-press-tint); }
+.chip { margin-left: .6rem; vertical-align: .1em; }
+
+@media (max-width: 47.99rem) {
+  .form { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+  .press { justify-items: start; }
+}

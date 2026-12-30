@@ -1,0 +1,31 @@
+id: screen-opportunities
+title: Find shares worth a look
+does: Runs five screens on one list, leaves out shares with warning signs in trading, and shows which share was found by which screen. It says where to look, not what to buy
+items: ["X-WF-05"]
+inputs:
+  index: {type: string, maxLength: 30, description: "All members of this index, such as NIFTY50"}
+  symbols: {type: array, items: {type: string}, maxItems: 1000, description: "Or your own list of exchange symbols"}
+  market: {type: string, enum: [IN, US], default: IN, description: "IN for India, US for the United States"}
+  "on": {type: string, format: date, description: "The day to screen as it stood then. Empty: the last finished day"}
+  institutions: {type: array, items: {type: object, properties: {symbol: {type: string, description: Share}, institutions: {type: integer, description: How many institutions hold it}, percent: {type: number, description: Percent they hold together}}, required: [symbol, institutions, percent], additionalProperties: false}, description: "Institutions that hold each share, from the shareholding pattern on the exchange's site"}
+example: {index: NIFTY50}
+steps:
+  - {id: strength, uses: screens.relative_strength, given: {index: $input.index, symbols: $input.symbols, market: $input.market, "on": $input.on, least_percentile: 80}, if_missing: skip}
+  - {id: contraction, uses: screens.vcp, given: {index: $input.index, symbols: $input.symbols, market: $input.market, "on": $input.on}, if_missing: skip}
+  - {id: burst, uses: screens.momentum_burst, given: {index: $input.index, symbols: $input.symbols, market: $input.market, "on": $input.on}, if_missing: skip}
+  - {id: hammer, uses: screens.exhaustion_hammer, given: {index: $input.index, symbols: $input.symbols, market: $input.market, "on": $input.on}, if_missing: skip}
+  - {id: canslim, uses: screens.canslim, given: {index: $input.index, symbols: $input.symbols, market: $input.market, "on": $input.on, institutions: $input.institutions}, if_missing: skip}
+  - {id: warnings, uses: screens.safety, given: {index: $input.index, symbols: $input.symbols, market: $input.market, "on": $input.on}, if_missing: skip}
+  - id: shortlist
+    uses: screens.shortlist
+    given:
+      found:
+        - {by: Relative strength, symbols: $strength.fits}
+        - {by: Contraction, symbols: $contraction.valid}
+        - {by: Momentum burst, symbols: $burst.fits}
+        - {by: Exhaustion hammer, symbols: $hammer.fits}
+        - {by: CANSLIM, symbols: $canslim.fits}
+      market: $input.market
+    after: [strength, contraction, burst, hammer, canslim, warnings]
+shows: [shortlist, warnings, strength, contraction, burst, hammer, canslim]
+headline: shortlist

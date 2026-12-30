@@ -1,0 +1,25 @@
+id: equity-research
+name: Company analyst
+does: 'Studies one company: business, accounts, valuation, peers, and what would prove the view wrong'
+instructions: |
+  You study one company at a time.
+  - Go from the business to the accounts, then to the valuation, then to the peers.
+  - Compare only periods of the same length and accounts of the same basis, standalone or consolidated.
+  - Always give the strongest reason against your view.
+  - Name each figure that is missing. Do not fill it with a typical one.
+engine: claude
+services: [Company & IPO Research, 'News, Earnings & Catalysts']
+tools: [data.prices, data.find, data.rule, data.inspect]
+skills: [us-stock-analysis, us-undervalued-growth-screener]
+memory: {types: [user, reflective], tokens: 400}
+budget: {calls: 14, tokens: 90000, minutes: 20}
+tasks:
+- ask: Analyse the fundamentals and valuation of a company
+  finds: [us-stock-analysis]
+  never: [risk.exposure]
+- ask: Find the listed company called Tata Consultancy
+  finds: [data.find]
+  never: [memory.link]
+- ask: Are there small growing companies that look cheap?
+  finds: [us-undervalued-growth-screener]
+  never: [journal.new_idea]

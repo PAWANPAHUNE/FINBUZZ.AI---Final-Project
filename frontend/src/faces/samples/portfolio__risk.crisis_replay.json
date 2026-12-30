@@ -1,0 +1,1230 @@
+{
+ "capability": "risk.crisis_replay",
+ "run_id": "bbc9ee27-d1fb-45bb-b953-1cf8ea1722a8",
+ "made": "2026-12-26",
+ "given": {
+  "portfolio": "Example",
+  "crisis": "all"
+ },
+ "result": {
+  "as_of": "2026-12-24T00:00:00Z",
+  "market": "IN",
+  "run_id": "bbc9ee27-d1fb-45bb-b953-1cf8ea1722a8",
+  "status": "ok",
+  "payload": {
+   "data": {
+    "gaps": {},
+    "total": 353047.0,
+    "replays": [
+     {
+      "end": "2008-10-27",
+      "loss": -157717.70463688998,
+      "name": "Financial crisis 2008",
+      "start": "2008-01-08",
+      "lowest": -0.4494498028399144,
+      "changes": {
+       "LT": [
+        -0.6663977022156149,
+        "its own prices"
+       ],
+       "ITC": [
+        -0.35497816425051276,
+        "its own prices"
+       ],
+       "INFY": [
+        -0.24692434952624454,
+        "its own prices"
+       ],
+       "HDFCBANK": [
+        -0.45662246830832,
+        "its own prices"
+       ],
+       "RELIANCE": [
+        -0.6474227777112813,
+        "its own prices"
+       ],
+       "ICICIBANK": [
+        -0.7640956752117616,
+        "its own prices"
+       ],
+       "SUNPHARMA": [
+        0.06161479476770415,
+        "its own prices"
+       ],
+       "BHARTIARTL": [
+        -0.4214570848071201,
+        "its own prices"
+       ]
+      },
+      "covered": 1.0,
+      "unknown": [],
+      "with_stand_in": -157717.70463688998
+     },
+     {
+      "end": "2016-02-25",
+      "loss": -63865.735099580896,
+      "name": "China scare 2015 to 2016",
+      "start": "2015-03-03",
+      "lowest": -0.20278714962637112,
+      "changes": {
+       "LT": [
+        -0.4132530445818594,
+        "its own prices"
+       ],
+       "ITC": [
+        -0.16205546215881184,
+        "its own prices"
+       ],
+       "INFY": [
+        -0.03361842445684349,
+        "its own prices"
+       ],
+       "HDFCBANK": [
+        -0.12987492500115383,
+        "its own prices"
+       ],
+       "RELIANCE": [
+        0.048068376259317036,
+        "its own prices"
+       ],
+       "ICICIBANK": [
+        -0.47511831349490885,
+        "its own prices"
+       ],
+       "SUNPHARMA": [
+        -0.0717883463231005,
+        "its own prices"
+       ],
+       "BHARTIARTL": [
+        -0.07644963323326903,
+        "its own prices"
+       ]
+      },
+      "covered": 1.0,
+      "unknown": [],
+      "with_stand_in": -63865.735099580896
+     },
+     {
+      "end": "2018-10-26",
+      "loss": -40882.012636999236,
+      "name": "Credit scare 2018",
+      "start": "2018-08-28",
+      "lowest": -0.12216312875048041,
+      "changes": {
+       "LT": [
+        -0.11666420773089403,
+        "its own prices"
+       ],
+       "ITC": [
+        -0.09866824395811291,
+        "its own prices"
+       ],
+       "INFY": [
+        -0.11054958938723947,
+        "its own prices"
+       ],
+       "HDFCBANK": [
+        -0.06379936206414005,
+        "its own prices"
+       ],
+       "RELIANCE": [
+        -0.20780902299816517,
+        "its own prices"
+       ],
+       "ICICIBANK": [
+        -0.06860430805547357,
+        "its own prices"
+       ],
+       "SUNPHARMA": [
+        -0.10809723116548631,
+        "its own prices"
+       ],
+       "BHARTIARTL": [
+        -0.20926235991352016,
+        "its own prices"
+       ]
+      },
+      "covered": 1.0,
+      "unknown": [],
+      "with_stand_in": -40882.012636999236
+     },
+     {
+      "end": "2020-03-23",
+      "loss": -128755.51444325816,
+      "name": "Pandemic 2020",
+      "start": "2020-01-14",
+      "lowest": -0.368967528299204,
+      "changes": {
+       "LT": [
+        -0.454000452454566,
+        "its own prices"
+       ],
+       "ITC": [
+        -0.3656731806594483,
+        "its own prices"
+       ],
+       "INFY": [
+        -0.32127892735125374,
+        "its own prices"
+       ],
+       "HDFCBANK": [
+        -0.40166731291198143,
+        "its own prices"
+       ],
+       "RELIANCE": [
+        -0.4219628348650456,
+        "its own prices"
+       ],
+       "ICICIBANK": [
+        -0.47172619047619047,
+        "its own prices"
+       ],
+       "SUNPHARMA": [
+        -0.2724215246636771,
+        "its own prices"
+       ],
+       "BHARTIARTL": [
+        -0.13209737436680635,
+        "its own prices"
+       ]
+      },
+      "covered": 1.0,
+      "unknown": [],
+      "with_stand_in": -128755.51444325816
+     },
+     {
+      "end": "2022-06-17",
+      "loss": -38608.46042480818,
+      "name": "Rate rises 2021 to 2022",
+      "start": "2021-10-18",
+      "lowest": -0.1339622817643883,
+      "changes": {
+       "LT": [
+        -0.16690430260840394,
+        "its own prices"
+       ],
+       "ITC": [
+        0.0028566523768123186,
+        "its own prices"
+       ],
+       "INFY": [
+        -0.2259018497335603,
+        "its own prices"
+       ],
+       "HDFCBANK": [
+        -0.22783332335508588,
+        "its own prices"
+       ],
+       "RELIANCE": [
+        -0.04343335278022531,
+        "its own prices"
+       ],
+       "ICICIBANK": [
+        -0.07861023542826484,
+        "its own prices"
+       ],
+       "SUNPHARMA": [
+        -0.05084340232085183,
+        "its own prices"
+       ],
+       "BHARTIARTL": [
+        -0.054290332059947155,
+        "its own prices"
+       ]
+      },
+      "covered": 1.0,
+      "unknown": [],
+      "with_stand_in": -38608.46042480818
+     },
+     {
+      "end": "2025-03-04",
+      "loss": -47378.536311819895,
+      "name": "Fall of 2024 to 2025",
+      "start": "2024-09-26",
+      "lowest": -0.13419894889864503,
+      "changes": {
+       "LT": [
+        -0.1459670667038795,
+        "its own prices"
+       ],
+       "ITC": [
+        -0.2155775061613152,
+        "its own prices"
+       ],
+       "INFY": [
+        -0.11153795553216683,
+        "its own prices"
+       ],
+       "HDFCBANK": [
+        -0.041184221592979964,
+        "its own prices"
+       ],
+       "RELIANCE": [
+        -0.22433993123936047,
+        "its own prices"
+       ],
+       "ICICIBANK": [
+        -0.08927429366840967,
+        "its own prices"
+       ],
+       "SUNPHARMA": [
+        -0.1748314369995786,
+        "its own prices"
+       ],
+       "BHARTIARTL": [
+        -0.11052453277624075,
+        "its own prices"
+       ]
+      },
+      "covered": 1.0,
+      "unknown": [],
+      "with_stand_in": -47378.536311819895
+     }
+    ]
+   },
+   "facts": [
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Value today",
+     "value": 353047.0
+    },
+    {
+     "how": "value today x price change from high to low of the index",
+     "unit": "INR",
+     "label": "Worst loss of shares that existed then",
+     "value": -157717.7
+    },
+    {
+     "how": "in the fall named above",
+     "unit": "%",
+     "label": "Part of the value that existed then",
+     "value": 100.0
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Saved portfolio used",
+     "value": "Example, version 1, counted on 26 Dec 2026"
+    }
+   ],
+   "files": [],
+   "notes": [
+    "Past price changes on the value of your holdings. The next fall will look different.",
+    "Dividends and charges are not counted.",
+    "The first and last day of each fall are not yet checked against index prices."
+   ],
+   "charts": [],
+   "market": "IN",
+   "tables": [
+    {
+     "rows": [
+      [
+       "Financial crisis 2008",
+       "2008-01-08",
+       "2008-10-27",
+       -157717.7,
+       100.0,
+       -157717.7,
+       -44.94
+      ],
+      [
+       "China scare 2015 to 2016",
+       "2015-03-03",
+       "2016-02-25",
+       -63865.74,
+       100.0,
+       -63865.74,
+       -20.28
+      ],
+      [
+       "Credit scare 2018",
+       "2018-08-28",
+       "2018-10-26",
+       -40882.01,
+       100.0,
+       -40882.01,
+       -12.22
+      ],
+      [
+       "Pandemic 2020",
+       "2020-01-14",
+       "2020-03-23",
+       -128755.51,
+       100.0,
+       -128755.51,
+       -36.9
+      ],
+      [
+       "Rate rises 2021 to 2022",
+       "2021-10-18",
+       "2022-06-17",
+       -38608.46,
+       100.0,
+       -38608.46,
+       -13.4
+      ],
+      [
+       "Fall of 2024 to 2025",
+       "2024-09-26",
+       "2025-03-04",
+       -47378.54,
+       100.0,
+       -47378.54,
+       -13.42
+      ]
+     ],
+     "told": false,
+     "title": "Falls",
+     "units": [
+      "",
+      "",
+      "",
+      "INR",
+      "%",
+      "INR",
+      "%"
+     ],
+     "columns": [
+      "Fall",
+      "From",
+      "To",
+      "Loss of shares listed then",
+      "Part listed then",
+      "Loss with an index for the rest",
+      "Lowest point on the way"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "Financial crisis 2008",
+       "INFY",
+       -24.69,
+       "its own prices"
+      ],
+      [
+       "Financial crisis 2008",
+       "HDFCBANK",
+       -45.66,
+       "its own prices"
+      ],
+      [
+       "Financial crisis 2008",
+       "ICICIBANK",
+       -76.41,
+       "its own prices"
+      ],
+      [
+       "Financial crisis 2008",
+       "RELIANCE",
+       -64.74,
+       "its own prices"
+      ],
+      [
+       "Financial crisis 2008",
+       "ITC",
+       -35.5,
+       "its own prices"
+      ],
+      [
+       "Financial crisis 2008",
+       "SUNPHARMA",
+       6.16,
+       "its own prices"
+      ],
+      [
+       "Financial crisis 2008",
+       "LT",
+       -66.64,
+       "its own prices"
+      ],
+      [
+       "Financial crisis 2008",
+       "BHARTIARTL",
+       -42.15,
+       "its own prices"
+      ],
+      [
+       "China scare 2015 to 2016",
+       "INFY",
+       -3.36,
+       "its own prices"
+      ],
+      [
+       "China scare 2015 to 2016",
+       "HDFCBANK",
+       -12.99,
+       "its own prices"
+      ],
+      [
+       "China scare 2015 to 2016",
+       "ICICIBANK",
+       -47.51,
+       "its own prices"
+      ],
+      [
+       "China scare 2015 to 2016",
+       "RELIANCE",
+       4.81,
+       "its own prices"
+      ],
+      [
+       "China scare 2015 to 2016",
+       "ITC",
+       -16.21,
+       "its own prices"
+      ],
+      [
+       "China scare 2015 to 2016",
+       "SUNPHARMA",
+       -7.18,
+       "its own prices"
+      ],
+      [
+       "China scare 2015 to 2016",
+       "LT",
+       -41.33,
+       "its own prices"
+      ],
+      [
+       "China scare 2015 to 2016",
+       "BHARTIARTL",
+       -7.64,
+       "its own prices"
+      ],
+      [
+       "Credit scare 2018",
+       "INFY",
+       -11.05,
+       "its own prices"
+      ],
+      [
+       "Credit scare 2018",
+       "HDFCBANK",
+       -6.38,
+       "its own prices"
+      ],
+      [
+       "Credit scare 2018",
+       "ICICIBANK",
+       -6.86,
+       "its own prices"
+      ],
+      [
+       "Credit scare 2018",
+       "RELIANCE",
+       -20.78,
+       "its own prices"
+      ],
+      [
+       "Credit scare 2018",
+       "ITC",
+       -9.87,
+       "its own prices"
+      ],
+      [
+       "Credit scare 2018",
+       "SUNPHARMA",
+       -10.81,
+       "its own prices"
+      ],
+      [
+       "Credit scare 2018",
+       "LT",
+       -11.67,
+       "its own prices"
+      ],
+      [
+       "Credit scare 2018",
+       "BHARTIARTL",
+       -20.93,
+       "its own prices"
+      ],
+      [
+       "Pandemic 2020",
+       "INFY",
+       -32.13,
+       "its own prices"
+      ],
+      [
+       "Pandemic 2020",
+       "HDFCBANK",
+       -40.17,
+       "its own prices"
+      ],
+      [
+       "Pandemic 2020",
+       "ICICIBANK",
+       -47.17,
+       "its own prices"
+      ],
+      [
+       "Pandemic 2020",
+       "RELIANCE",
+       -42.2,
+       "its own prices"
+      ],
+      [
+       "Pandemic 2020",
+       "ITC",
+       -36.57,
+       "its own prices"
+      ],
+      [
+       "Pandemic 2020",
+       "SUNPHARMA",
+       -27.24,
+       "its own prices"
+      ],
+      [
+       "Pandemic 2020",
+       "LT",
+       -45.4,
+       "its own prices"
+      ],
+      [
+       "Pandemic 2020",
+       "BHARTIARTL",
+       -13.21,
+       "its own prices"
+      ],
+      [
+       "Rate rises 2021 to 2022",
+       "INFY",
+       -22.59,
+       "its own prices"
+      ],
+      [
+       "Rate rises 2021 to 2022",
+       "HDFCBANK",
+       -22.78,
+       "its own prices"
+      ],
+      [
+       "Rate rises 2021 to 2022",
+       "ICICIBANK",
+       -7.86,
+       "its own prices"
+      ],
+      [
+       "Rate rises 2021 to 2022",
+       "RELIANCE",
+       -4.34,
+       "its own prices"
+      ],
+      [
+       "Rate rises 2021 to 2022",
+       "ITC",
+       0.29,
+       "its own prices"
+      ],
+      [
+       "Rate rises 2021 to 2022",
+       "SUNPHARMA",
+       -5.08,
+       "its own prices"
+      ],
+      [
+       "Rate rises 2021 to 2022",
+       "LT",
+       -16.69,
+       "its own prices"
+      ],
+      [
+       "Rate rises 2021 to 2022",
+       "BHARTIARTL",
+       -5.43,
+       "its own prices"
+      ],
+      [
+       "Fall of 2024 to 2025",
+       "INFY",
+       -11.15,
+       "its own prices"
+      ],
+      [
+       "Fall of 2024 to 2025",
+       "HDFCBANK",
+       -4.12,
+       "its own prices"
+      ],
+      [
+       "Fall of 2024 to 2025",
+       "ICICIBANK",
+       -8.93,
+       "its own prices"
+      ],
+      [
+       "Fall of 2024 to 2025",
+       "RELIANCE",
+       -22.43,
+       "its own prices"
+      ],
+      [
+       "Fall of 2024 to 2025",
+       "ITC",
+       -21.56,
+       "its own prices"
+      ],
+      [
+       "Fall of 2024 to 2025",
+       "SUNPHARMA",
+       -17.48,
+       "its own prices"
+      ],
+      [
+       "Fall of 2024 to 2025",
+       "LT",
+       -14.6,
+       "its own prices"
+      ],
+      [
+       "Fall of 2024 to 2025",
+       "BHARTIARTL",
+       -11.05,
+       "its own prices"
+      ]
+     ],
+     "told": false,
+     "title": "Each holding",
+     "units": [
+      "",
+      "",
+      "%",
+      ""
+     ],
+     "columns": [
+      "Fall",
+      "Symbol",
+      "Change",
+      "From"
+     ]
+    }
+   ],
+   "headline": "Financial crisis 2008 would have taken ₹1,57,718 of ₹3,53,047.",
+   "reason_code": "",
+   "output_class": "calculation"
+  },
+  "sources": [
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": false,
+     "display_others": false
+    },
+    "dataset": "the holdings you entered",
+    "provider": "you",
+    "licence_id": "own",
+    "retrieved_at": "2026-12-25T20:08:01.664717Z"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": false,
+     "display_others": false
+    },
+    "dataset": "your saved portfolios",
+    "provider": "you",
+    "licence_id": "own",
+    "retrieved_at": "2026-12-26T16:19:04.043622Z"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:BHARTIARTL (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:HDFCBANK (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:ICICIBANK (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:INFY (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:ITC (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:LT (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:RELIANCE (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:SUNPHARMA (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:BHARTIARTL (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:HDFCBANK (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:ICICIBANK (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:INFY (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:ITC (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:LT (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:RELIANCE (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:SUNPHARMA (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "members:NIFTYAUTO (with nse_files)",
+    "provider": "index_history",
+    "licence_id": "index_history:2026-12-24",
+    "retrieved_at": "2026-12-26T01:40:09.479699+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "members:NIFTYBANK (with nse_files)",
+    "provider": "index_history",
+    "licence_id": "index_history:2026-12-24",
+    "retrieved_at": "2026-12-26T01:40:10.889225+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "members:NIFTYFMCG (with nse_files)",
+    "provider": "index_history",
+    "licence_id": "index_history:2026-12-24",
+    "retrieved_at": "2026-12-26T01:40:16.834953+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "members:NIFTYIT (with nse_files)",
+    "provider": "index_history",
+    "licence_id": "index_history:2026-12-24",
+    "retrieved_at": "2026-12-26T01:40:07.369417+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "members:NIFTYMEDIA (with nse_files)",
+    "provider": "index_history",
+    "licence_id": "index_history:2026-12-24",
+    "retrieved_at": "2026-12-26T01:40:14.898481+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "members:NIFTYMETAL (with nse_files)",
+    "provider": "index_history",
+    "licence_id": "index_history:2026-12-24",
+    "retrieved_at": "2026-12-26T01:40:20.106271+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "members:NIFTYPHARMA (with nse_files)",
+    "provider": "index_history",
+    "licence_id": "index_history:2026-12-24",
+    "retrieved_at": "2026-12-26T01:40:18.202713+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "members:NIFTYPSUBANK (with nse_files)",
+    "provider": "index_history",
+    "licence_id": "index_history:2026-12-24",
+    "retrieved_at": "2026-12-26T01:40:12.236717+05:30"
+   },
+   {
+    "hash": "f0d295fdebebb5e9",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:NIFTY50",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:55:24.042083+05:30"
+   }
+  ],
+  "capability": "risk.crisis_replay@1",
+  "reason_code": "",
+  "output_class": "calculation",
+  "schema_version": 1,
+  "provenance_kind": "byok"
+ }
+}

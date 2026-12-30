@@ -1,0 +1,44 @@
+/* What only the pages of Research need. */
+.box { position: relative; width: min(100%, 17rem); }
+.box > :global(.icon) { position: absolute; z-index: 1; left: var(--s-4); top: 50%; translate: 0 -50%; color: var(--c-ink-2); pointer-events: none; }
+.box :global(.input) { padding-left: 2.75rem; border-radius: var(--r-drop); }
+.found { position: absolute; z-index: 5; top: calc(100% + var(--s-1)); left: 0; right: 0; max-height: 22rem; overflow-y: auto; }
+.found li { grid-template-columns: minmax(0, 1fr); }
+.found[hidden] { display: none; }
+.big { width: min(100%, 34rem); }
+.big :global(.input) { min-height: 4rem; padding-left: 3.5rem; font-size: 1.375rem; }
+.big > :global(.icon) { left: 1.25rem; width: 1.5rem; height: 1.5rem; }
+
+.choose { display: grid; justify-items: center; gap: var(--s-6); padding-top: clamp(var(--s-4), 6vh, var(--s-7)); }
+.mine { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3); max-width: 52rem; }
+.mine a { display: inline-flex; align-items: center; min-height: var(--h-control); padding: 0 1.25rem; border-radius: var(--r-drop); color: var(--c-yours); text-decoration: none; border: 1px solid color-mix(in srgb, var(--c-yours) 38%, transparent); background: color-mix(in srgb, var(--c-yours) 8%, transparent); transition: background-color var(--m-fast), border-color var(--m-fast); }
+.mine a:hover { background: color-mix(in srgb, var(--c-yours) 18%, transparent); border-color: var(--c-yours); }
+
+.own { display: inline-flex; align-items: center; min-height: var(--h-control); padding: 0 1.25rem; border-radius: var(--r-drop); color: var(--c-yours); text-decoration: none; border: 1px solid color-mix(in srgb, var(--c-yours) 38%, transparent); background: color-mix(in srgb, var(--c-yours) 8%, transparent); }
+.own:hover { color: var(--c-yours); border-color: var(--c-yours); background: color-mix(in srgb, var(--c-yours) 18%, transparent); }
+
+.warnings { display: grid; gap: var(--s-4); }
+.warnings > li { list-style: none; max-width: var(--measure); }
+.warnings h3 { margin-bottom: var(--s-1); }
+.warnings p { color: var(--c-ink-2); }
+
+@media (max-width: 47.99rem) { .box { width: 100%; } }
+
+/* The rules that were read from a person's words. */
+.understood { display: grid; gap: var(--s-4); margin: var(--s-6) 0 0; padding: 0; list-style: none; }
+.understood li { padding: var(--s-4) 0; border-bottom: 1px solid var(--c-line-2); font-size: clamp(1.5rem, 1rem + 2vw, 2.5rem); font-weight: var(--w-light); letter-spacing: -.02em; color: var(--c-yours); }
+
+/* Words of any length in a sentence, and the paper that is not there yet. */
+.long { display: inline-block; field-sizing: content; max-width: 100%; min-width: 6ch; max-height: 8.5em; margin-block: .25em; border: 0; font: inherit; font-weight: var(--w-strong); line-height: 1.45; white-space: pre-wrap; resize: none; outline: 0; vertical-align: top; }
+/* At rest it is one line: a long text is read in the picture below. */
+.long:not(:focus) { margin-block: 0; vertical-align: -.5em; max-width: min(100%, 21em); height: 1.6em; overflow: hidden; white-space: nowrap; }
+.long[data-cut]:not(:focus) { mask: linear-gradient(90deg, #000 calc(100% - 3em), #0000 calc(100% - 2px)); }
+@supports not (field-sizing: content) { .long { width: 100%; } }
+.inline { display: inline-flex; margin-left: var(--s-2); font-size: var(--t-body); }
+.drop { display: grid; justify-items: center; align-content: center; gap: var(--s-3); width: min(100%, 34rem); min-height: 20rem; border-radius: 6px; color: var(--c-land); background: linear-gradient(170deg, var(--c-ink), color-mix(in oklab, var(--c-ink) 84%, var(--c-ink-3))); box-shadow: 0 30px 60px -22px #000c; transition: scale var(--m-fast); }
+.drop[data-over] { scale: 1.02; }
+.drop p { font-size: var(--t-says); }
+/* Quiet on the paper: the one full amber button of this screen stands in the sentence. */
+.drop :global(.button) { margin-top: var(--s-3); color: var(--c-land); background: none; border-color: color-mix(in srgb, var(--c-land) 45%, transparent); }
+.drop :global(.button):hover { color: var(--c-on-press); background: var(--c-press); border-color: transparent; }
+.none { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--s-4); font-size: var(--t-written); color: var(--c-ink-2); text-align: center; }

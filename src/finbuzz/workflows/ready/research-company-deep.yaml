@@ -1,0 +1,25 @@
+id: research-company-deep
+title: One company in depth
+does: Figures of several years, warning signs in the accounts, a range for the value, what your saved filings say with their pages, and which promises were kept
+items: ["X-WF-04"]
+inputs:
+  symbol: {type: string, description: "Exchange symbol, such as INFY"}
+  market: {type: string, enum: [IN, US], default: IN, description: "IN for India, US for the United States"}
+  known_on: {type: string, format: date, description: "Only what was public on this day. Empty: today"}
+  peers: {type: array, items: {type: string}, maxItems: 10, description: Companies to compare it with}
+  question: {type: string, maxLength: 500, description: "A question to your saved filings, such as: who are the largest customers?"}
+  debate: {type: boolean, default: false, description: "Let the reasons for and against be written by a model, from the figures and filings above"}
+required: [symbol]
+example: {symbol: INFY, question: "Who are the largest customers?"}
+steps:
+  - {id: company, uses: research.company, given: {symbol: $input.symbol, market: $input.market, known_on: $input.known_on, peers: $input.peers}, if_missing: skip}
+  - {id: signs, uses: research.forensic, given: {symbol: $input.symbol, market: $input.market, known_on: $input.known_on}, if_missing: skip}
+  - {id: value, uses: research.fair_value, given: {symbol: $input.symbol, market: $input.market, known_on: $input.known_on, peers: $input.peers}, if_missing: skip}
+  - {id: filings, uses: research.filings, given: {symbols: [$input.symbol], known_on: $input.known_on}, if_missing: skip}
+  - {id: timeline, uses: research.timeline, given: {symbol: $input.symbol}, if_missing: skip}
+  - {id: promises, uses: research.promises, given: {symbol: $input.symbol, known_on: $input.known_on}, if_missing: skip}
+  - {id: passages, uses: research.find_in_filings, given: {symbols: [$input.symbol], known_on: $input.known_on, question: $input.question}, when: {value: $input.question, is: present}, if_missing: skip}
+  - {id: answer, uses: research.ask_filings, given: {symbols: [$input.symbol], known_on: $input.known_on, question: $input.question}, when: {value: $input.question, is: present}, after: [passages], if_missing: skip}
+  - {id: debate, uses: research.debate, given: {symbol: $input.symbol, known_on: $input.known_on}, when: {value: $input.debate, is: "==", than: true}, after: [company, filings], if_missing: skip}
+shows: [company, signs, value, filings, timeline, promises, passages, answer, debate]
+headline: company

@@ -1,0 +1,60 @@
+{
+ "id": "39e89179-50f7-4878-8b67-2872b9976861",
+ "tenant_id": "00000000-0000-0000-0000-000000000000",
+ "user_id": "00000000-0000-0000-0000-000000000000",
+ "kind": "service",
+ "title": "Property and infrastructure trusts",
+ "input": {
+  "slow": true,
+  "asked": "",
+  "given": {
+   "file": null,
+   "parts": [],
+   "holdings": [
+    {
+     "name": "",
+     "symbol": "EMBASSY",
+     "quantity": "200",
+     "average_cost": "360"
+    },
+    {
+     "name": "",
+     "symbol": "PGINVIT",
+     "quantity": "500",
+     "average_cost": "100"
+    }
+   ]
+  },
+  "explain": false,
+  "user_class": "founder"
+ },
+ "privacy": "personal",
+ "status": "done",
+ "reason_code": "",
+ "reason": "no trust of yours has a price here. EMBASSY: EMBASSY is not known in IN: Yahoo Finance: not found; PGINVIT: PGINVIT is not known in IN: Yahoo Finance: not found",
+ "resume_at": null,
+ "wanted": null,
+ "progress": "",
+ "partial": "",
+ "result": {
+  "as_of": "2026-12-25T20:24:59.826007Z",
+  "market": "NONE",
+  "run_id": "39e89179-50f7-4878-8b67-2872b9976861",
+  "status": "not_evaluable",
+  "payload": null,
+  "sources": [],
+  "capability": "income.trusts@1",
+  "reason_code": "no_price",
+  "output_class": "data",
+  "schema_version": 1,
+  "provenance_kind": "byok"
+ },
+ "created_at": "2026-12-26T01:54:42.500933+05:30",
+ "finished_at": "2026-12-26T01:54:59.826596+05:30",
+ "turn": 1,
+ "ref": "income.trusts",
+ "parent_id": null,
+ "steps": [],
+ "has_answer": false,
+ "state": "No answer"
+}

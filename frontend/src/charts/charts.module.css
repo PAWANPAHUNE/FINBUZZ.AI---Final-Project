@@ -1,0 +1,57 @@
+/* What only the charts need. The rest of their look stands in styles/parts.css under "Charts". */
+.chart { gap: var(--s-3); grid-template-columns: minmax(0, 1fr); }
+.chart :global(svg.plot) { display: block; max-width: 100%; touch-action: pan-y pinch-zoom; }
+
+.canvas { height: 17rem; touch-action: pan-y; }
+.canvas.tall { height: 25rem; }
+.waiting { display: grid; place-content: center; min-height: 17rem; border-block: 1px solid var(--c-line); }
+.waiting.tall { min-height: 25rem; }
+
+/* In a room with a height: a column whose drawing gives way, down to what can still be read. */
+.fits { display: flex; flex-direction: column; gap: var(--s-2); height: 100%; }
+.fits > * { flex: none; }
+.fits > :global(.plot-box) { position: relative; flex: 1 1 19rem; min-height: 7rem; overflow: hidden auto; }
+.fits .canvas, .fits .canvas.tall { position: absolute; inset: 0; height: auto; }
+.fits .drawn { height: 100%; }
+
+.periods { flex-wrap: wrap; border-bottom: 0; }
+.period { padding: 0 var(--s-2); font-size: var(--t-table); }
+.period[aria-pressed="true"] { color: var(--c-ink); font-weight: var(--w-strong); border-bottom-color: var(--c-press); }
+
+.under { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-1) var(--s-4); }
+.under > :first-child { flex: 1 1 20rem; }
+.credit { font-size: var(--t-table); }
+.credit a { color: inherit; }
+
+.pie { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-6); }
+.pie :global(svg.plot) { width: 200px; height: 200px; }
+.parts { list-style: none; flex: 1 1 14rem; max-width: 26rem; }
+.parts li { display: flex; align-items: center; gap: var(--s-2); min-height: var(--h-row); padding: 0 var(--s-2); border-bottom: 1px solid var(--c-line); }
+.parts li :global(svg.plot) { flex: none; width: 1.25rem; height: .75rem; }
+.parts .figure { margin-left: auto; font-variant-numeric: tabular-nums; }
+.read { background: var(--c-sheet-3); }
+
+/* Words for a screen reader inside must scroll with the table, not widen the page. */
+.frame { position: relative; }
+.heat th:first-child { white-space: nowrap; }
+.unknown { color: var(--c-ink-2); }
+
+/* Parts of a drawing in SVG. */
+.chart :global(.s-fall) { --s: var(--chart-down); }
+.chart :global(.s-price) { --s: var(--chart-price); }
+.chart :global(.under) { fill: var(--s); opacity: .16; }
+.chart :global(.part) { fill: var(--s); stroke: var(--chart-ground); stroke-width: 2; }
+.chart :global(.part.is-read) { stroke: var(--c-ink); }
+.chart :global(.spot.is-read) { fill: var(--chart-grid); }
+.chart :global(.name) { fill: var(--c-ink); }
+.chart :global(.is-yours) { --m: var(--chart-yours); }
+.chart :global(.is-event) { --m: var(--chart-event); }
+.chart :global(.is-yours) :global(.level), .chart :global(.is-event) :global(.level), .chart :global(.is-event) :global(.event), .chart :global(.is-yours) :global(.event) { stroke: var(--m); }
+.chart :global(.diamond) { fill: var(--m); stroke: var(--chart-ground); stroke-width: 2; }
+.chart :global(.is-event) :global(.diamond) { fill: var(--chart-ground); stroke: var(--m); }
+.chart :global(.plot) :global(text.note) { fill: var(--m); font-weight: var(--w-strong); paint-order: stroke; stroke: var(--chart-ground); stroke-width: 4px; }
+.mine svg { color: var(--c-yours); }
+
+@media (max-width: 40rem) {
+  .canvas.tall, .waiting.tall { height: 20rem; min-height: 0; }
+}

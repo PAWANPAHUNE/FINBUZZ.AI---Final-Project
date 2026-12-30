@@ -1,0 +1,528 @@
+# Words that people use without a figure, and what each can mean exactly.
+#
+# These are definitions and no advice: the order says nothing, and none is marked as better. A person
+# chooses; nothing is filled in for them. The sentence beside each formula is made by quant.say.
+#
+# said: the words, as a pattern on said.plain (small letters, Hindi in Latin letters).
+# kind: rule (true or false), figure (the highest is meant most), index, or part (of the strategy).
+# options: rule or figure: a formula. index: the name of an index. {n} is the person's own figure.
+#   needs: a figure or names that the person types: percent, days, money or symbols.
+#   market: only for this market.
+# from: where this reading comes from.
+# exact_with: with a figure of the person in one of these functions the word needs no choice.
+
+golden-cross:
+  what: golden cross
+  said: 'golden[- ]?cross\w*|sunahra cross'
+  kind: rule
+  exact_with: [sma, ema]
+  question: Which averages cross, the faster one from below?
+  options:
+    50-over-200:
+      name: 50 days over 200 days
+      gives: sma(close, 50) > sma(close, 200) and lag(sma(close, 50), 1) <= lag(sma(close, 200), 1)
+      from: The usual meaning, as in Wikipedia under "Moving average crossover"
+    20-over-50:
+      name: 20 days over 50 days
+      gives: sma(close, 20) > sma(close, 50) and lag(sma(close, 20), 1) <= lag(sma(close, 50), 1)
+      from: The same crossing with shorter averages, for trades of some weeks
+    ema-50-over-200:
+      name: 50 days over 200 days, smoothed (EMA)
+      gives: ema(close, 50) > ema(close, 200) and lag(ema(close, 50), 1) <= lag(ema(close, 200), 1)
+      from: The usual periods with averages that count the newest days more
+
+death-cross:
+  what: death cross
+  said: 'death[- ]?cross\w*|maut ka cross'
+  kind: rule
+  exact_with: [sma, ema]
+  question: Which averages cross, the faster one from above?
+  options:
+    50-under-200:
+      name: 50 days under 200 days
+      gives: sma(close, 50) < sma(close, 200) and lag(sma(close, 50), 1) >= lag(sma(close, 200), 1)
+      from: The usual meaning, as in Wikipedia under "Moving average crossover"
+    20-under-50:
+      name: 20 days under 50 days
+      gives: sma(close, 20) < sma(close, 50) and lag(sma(close, 20), 1) >= lag(sma(close, 50), 1)
+      from: The same crossing with shorter averages, for trades of some weeks
+    ema-50-under-200:
+      name: 50 days under 200 days, smoothed (EMA)
+      gives: ema(close, 50) < ema(close, 200) and lag(ema(close, 50), 1) >= lag(ema(close, 200), 1)
+      from: The usual periods with averages that count the newest days more
+
+macd-cross:
+  what: MACD cross, upwards
+  said: '\bmacd\b(?![^,.;]{0,30}\b(?:signal|zero|0)\b)[^,.;]{0,30}\b(?:cross\w*|bullish|positive|upar|buy signal)'
+  kind: rule
+  question: What does the MACD cross on its way up?
+  options:
+    signal-line:
+      name: Its signal line
+      gives: ema(close, 12) - ema(close, 26) > ema(ema(close, 12) - ema(close, 26), 9) and lag(ema(close, 12) - ema(close, 26), 1) <= lag(ema(ema(close, 12) - ema(close, 26), 9), 1)
+      from: Gerald Appel's MACD with the usual 12, 26 and 9 days, and its 9-day average as the signal
+    zero-line:
+      name: The zero line
+      gives: ema(close, 12) > ema(close, 26) and lag(ema(close, 12), 1) <= lag(ema(close, 26), 1)
+      from: The MACD is above zero when its 12-day average is above its 26-day average
+
+macd-cross-down:
+  what: MACD cross, downwards
+  said: '\bmacd\b(?![^,.;]{0,30}\b(?:signal|zero|0)\b)[^,.;]{0,30}\b(?:cross\w*|bearish|negative|neeche|niche|sell signal)'
+  kind: rule
+  question: What does the MACD cross on its way down?
+  options:
+    signal-line:
+      name: Its signal line
+      gives: ema(close, 12) - ema(close, 26) < ema(ema(close, 12) - ema(close, 26), 9) and lag(ema(close, 12) - ema(close, 26), 1) >= lag(ema(ema(close, 12) - ema(close, 26), 9), 1)
+      from: Gerald Appel's MACD with the usual 12, 26 and 9 days, and its 9-day average as the signal
+    zero-line:
+      name: The zero line
+      gives: ema(close, 12) < ema(close, 26) and lag(ema(close, 12), 1) >= lag(ema(close, 26), 1)
+      from: The MACD is below zero when its 12-day average is below its 26-day average
+
+oversold:
+  what: oversold
+  said: 'over[- ]?sold'
+  kind: rule
+  exact_with: [rsi, zscore, stdev]
+  question: When does a share count as oversold?
+  options:
+    rsi-14-under-30:
+      name: RSI of 14 days below 30
+      gives: rsi(close, 14) < 30
+      from: Welles Wilder, who made the RSI, with his 14 days and his level
+    rsi-2-under-10:
+      name: RSI of 2 days below 10
+      gives: rsi(close, 2) < 10
+      from: Larry Connors, for falls of a few days
+    under-the-band:
+      name: Below the lower Bollinger band
+      gives: close < sma(close, 20) - 2 * stdev(close, 20)
+      from: John Bollinger's bands with their usual 20 days and 2 standard deviations
+
+overbought:
+  what: overbought
+  said: 'over[- ]?bought'
+  kind: rule
+  exact_with: [rsi, zscore, stdev]
+  question: When does a share count as overbought?
+  options:
+    rsi-14-over-70:
+      name: RSI of 14 days above 70
+      gives: rsi(close, 14) > 70
+      from: Welles Wilder, who made the RSI, with his 14 days and his level
+    rsi-2-over-90:
+      name: RSI of 2 days above 90
+      gives: rsi(close, 2) > 90
+      from: Larry Connors, for rises of a few days
+    over-the-band:
+      name: Above the upper Bollinger band
+      gives: close > sma(close, 20) + 2 * stdev(close, 20)
+      from: John Bollinger's bands with their usual 20 days and 2 standard deviations
+
+breakout:
+  what: breakout
+  said: 'break(?:s|ing)?[- ]?(?:out|outs)\b|\bbreaks? (?:its |the )?resistance|\bnaya high\b|\bnew highs?\b'
+  kind: rule
+  exact_with: [highest]
+  question: Above the highest price of how many days before?
+  options:
+    20-days:
+      name: The highest price of 20 days
+      gives: close > lag(highest(high, 20), 1)
+      from: Richard Donchian's four weeks, and the first system of the Turtle traders
+    55-days:
+      name: The highest price of 55 days
+      gives: close > lag(highest(high, 55), 1)
+      from: The second system of the Turtle traders
+    a-year:
+      name: The highest price of a year
+      gives: close > lag(highest(high, 252), 1)
+      from: The 52-week high that exchanges and newspapers list, counted as 252 trading days
+
+near-high:
+  what: near its high
+  said: '\b(?:near|close to|around|ke paas|ke kareeb|nazdeek)\b[^,.;]{0,20}\bhighs?\b|\bhighs?\b[^,.;]{0,12}\b(?:ke paas|ke kareeb|ke nazdeek)\b'
+  kind: rule
+  exact_with: [highest]
+  question: How near, and to which high?
+  options:
+    5-percent-of-a-year:
+      name: Within 5% of the high of a year
+      gives: close >= 0.95 * highest(high, 252)
+      from: No fixed meaning; the distance from the 52-week high is what George and Hwang measured in 2004
+    10-percent-of-a-year:
+      name: Within 10% of the high of a year
+      gives: close >= 0.9 * highest(high, 252)
+      from: The same distance, wider
+    3-percent-of-20-days:
+      name: Within 3% of the high of 20 days
+      gives: close >= 0.97 * highest(high, 20)
+      from: The same distance for trades of some weeks
+
+more-volume:
+  what: more volume than usual
+  said: '(?<!week )(?<!day )(?<!month )(?<!year )(?<!\dw )(?<!\dd )\b(?:more|higher|high|heavy|strong|good|big|rising|zyada|jyada|accha|badhiya)\b(?:(?!\b(?:and|or|aur|ya|with|but)\b)[^,.;]){0,14}\bvolumes?\b|\bvolumes?\b(?:(?!\b(?:and|or|aur|ya|with|but)\b)[^,.;]){0,24}\b(?:more|higher|high|above (?:usual|normal)|zyada|jyada|spikes?|surges?|than usual|breakout|confirmation|badh\w*)\b|\bwith (?:good )?volumes?\b(?! (?:\w+ ){0,3}(?:\d|average|avg))'
+  kind: rule
+  exact_with: [volume_ratio, volume]
+  question: How much more than on which days before?
+  options:
+    above-20-days:
+      name: Above the average of 20 days
+      gives: volume_ratio(20) > 1
+      from: Any day above its own average, over the usual month of 20 days
+    half-more-than-50-days:
+      name: At least one and a half times the average of 50 days
+      gives: volume_ratio(50) >= 1.5
+      from: William O'Neil's followers want about half more than the 50-day average on a breakout
+    double-20-days:
+      name: At least double the average of 20 days
+      gives: volume_ratio(20) >= 2
+      from: A common screen for unusual volume
+
+pullback:
+  what: pullback
+  said: 'pull(?:s|ed|ing)?[- ]?backs?\b|retrace\w*|\bbuy(?:ing)? (?:the |on |on the )?dips?\b|\bdips? (?:pe|par|mein|me)\b'
+  kind: rule
+  exact_with: [change, highest, lag]
+  question: How far back, and from where?
+  options:
+    under-20-over-50:
+      name: Below the 20-day average and still above the 50-day average
+      gives: close < sma(close, 20) and close > sma(close, 50)
+      from: The usual picture of a pullback in a rise, with the two averages most charts show
+    5-percent-from-20-days:
+      name: 5% or more below the high of 20 days
+      gives: close <= 0.95 * highest(high, 20)
+      from: The fall counted from the newest high
+    three-lower-closes:
+      name: Three lower closes one after the other
+      gives: close < lag(close, 1) and lag(close, 1) < lag(close, 2) and lag(close, 2) < lag(close, 3)
+      from: The fall counted in days
+
+fall:
+  what: a fall of {n}%
+  kind: rule
+  question: A fall of {n}% counted from what?
+  options:
+    one-day:
+      name: From one close to the next
+      gives: change(close, 1) <= -{n}
+      from: Your {n}%, over one trading day
+    one-week:
+      name: Over five trading days
+      gives: change(close, 5) <= -{n}
+      from: Your {n}%, over a week
+    from-20-days:
+      name: From the high of 20 days
+      gives: 100 * (close / highest(high, 20) - 1) <= -{n}
+      from: Your {n}%, from the highest price of about a month
+    from-a-year:
+      name: From the high of a year
+      gives: 100 * (close / highest(high, 252) - 1) <= -{n}
+      from: Your {n}%, from the highest price of 252 trading days
+
+rise:
+  what: a rise of {n}%
+  kind: rule
+  question: A rise of {n}% counted from what?
+  options:
+    one-day:
+      name: From one close to the next
+      gives: change(close, 1) >= {n}
+      from: Your {n}%, over one trading day
+    one-week:
+      name: Over five trading days
+      gives: change(close, 5) >= {n}
+      from: Your {n}%, over a week
+    from-20-days:
+      name: From the low of 20 days
+      gives: 100 * (close / lowest(low, 20) - 1) >= {n}
+      from: Your {n}%, from the lowest price of about a month
+
+uptrend:
+  what: uptrend
+  said: 'up[- ]?trend\w*|\btrending up\b|\bbullish\b(?! (?:macd|cross))|\btrend (?:is )?up\b|\brising trend\b'
+  kind: rule
+  exact_with: [sma, ema]
+  question: When does a share count as rising?
+  options:
+    over-200-days:
+      name: Above its 200-day average
+      gives: close > sma(close, 200)
+      from: The oldest simple test of a long rise
+    50-over-200:
+      name: Its 50-day average above its 200-day average
+      gives: sma(close, 50) > sma(close, 200)
+      from: The state after a golden cross
+    higher-highs-and-lows:
+      name: A higher high and a higher low than 20 days before
+      gives: highest(high, 20) > lag(highest(high, 20), 20) and lowest(low, 20) > lag(lowest(low, 20), 20)
+      from: Charles Dow's picture of a rise, over two months of 20 days each
+
+downtrend:
+  what: downtrend
+  said: 'down[- ]?trend\w*|\btrending down\b|\bbearish\b(?! (?:macd|cross))|\btrend (?:is )?down\b|\bfalling trend\b'
+  kind: rule
+  exact_with: [sma, ema]
+  question: When does a share count as falling?
+  options:
+    under-200-days:
+      name: Below its 200-day average
+      gives: close < sma(close, 200)
+      from: The oldest simple test of a long fall
+    50-under-200:
+      name: Its 50-day average below its 200-day average
+      gives: sma(close, 50) < sma(close, 200)
+      from: The state after a death cross
+    lower-highs-and-lows:
+      name: A lower high and a lower low than 20 days before
+      gives: highest(high, 20) < lag(highest(high, 20), 20) and lowest(low, 20) < lag(lowest(low, 20), 20)
+      from: Charles Dow's picture of a fall, over two months of 20 days each
+
+momentum:
+  what: momentum
+  said: 'momentum'
+  kind: figure
+  exact_with: [change, above_index]
+  question: The rise over which time?
+  options:
+    6-months:
+      name: The rise over 6 months
+      gives: change(close, 126)
+      from: One of the two returns that NSE's Nifty200 Momentum 30 index uses, without its share of volatility
+    12-months:
+      name: The rise over 12 months
+      gives: change(close, 252)
+      from: The other return of that index, without its share of volatility
+    12-months-but-one:
+      name: The rise over 12 months without the last one
+      gives: lag(change(close, 231), 21)
+      from: The usual measure in studies since Jegadeesh and Titman, which leaves the newest month out
+
+low-volatility:
+  what: low volatility
+  said: '\b(?:low|lowest|least|less|kam|sabse kam)\b[- ]?(?:the )?(?:volatil\w*|vol\b)|\b(?:calm(?:est)?|stable|steady) (?:shares|stocks)|\bleast volatile\b'
+  kind: figure
+  exact_with: [stdev, atr]
+  question: Volatility counted how?
+  options:
+    a-year:
+      name: The daily changes of a year
+      gives: -stdev(change(close, 1), 252)
+      from: As NSE's Nifty100 Low Volatility 30 index counts it, over one year; with plain changes and not their logarithms
+    a-month:
+      name: The daily changes of 20 days
+      gives: -stdev(change(close, 1), 20)
+      from: The same, over the newest month
+    average-range:
+      name: The average daily range against the price
+      gives: -atr(14) / close
+      from: Welles Wilder's average range over 14 days, as a part of the price
+
+weekly-chart:
+  what: weekly or monthly candles
+  said: '\b(?:weekly|monthly)\s+(?:time ?frame|charts?|candles?|bars?|close|closing|rsi|macd|ema|sma|dma|breakout|crossover|supertrend)\b|\bon (?:the )?(?:weekly|monthly)\b(?! basis)'
+  kind: part
+  question: Rules here read daily prices, not weekly or monthly candles. What shall happen?
+  options:
+    daily:
+      name: Read the same rule on daily prices
+      says: The rule stays as it is, and every number of candles counts trading days
+      from: Weekly and monthly candles are not known here
+
+weekday:
+  what: bought on {day}
+  kind: rule
+  name: day_to_buy
+  question: Rules are read after the close, and it is bought at the next opening. Which one do you mean?
+  options:
+    bought-then:
+      name: Bought at the opening of {day}
+      gives: weekday() == {before}
+      from: Decided after the close of the trading day before. In a week with a holiday it can be another day
+    decided-then:
+      name: Decided after the close of {day}
+      gives: weekday() == {n}
+      from: Bought at the opening of the trading day after it
+
+weekday-sold:
+  what: sold on {day}
+  kind: rule
+  name: day_to_sell
+  question: Rules are read after the close, and it is sold at the next opening. Which one do you mean?
+  options:
+    sold-then:
+      name: Sold at the opening of {day}
+      gives: weekday() == {before}
+      from: Decided after the close of the trading day before. In a week with a holiday it can be another day
+    decided-then:
+      name: Decided after the close of {day}
+      gives: weekday() == {n}
+      from: Sold at the opening of the trading day after it
+
+large-companies:
+  what: large companies
+  said: '\b(?:large|big|bade)[- ]?(?:caps?\b|companies|company|stocks|shares)|\bblue[- ]?chips?\b'
+  kind: index
+  question: Which companies count as large?
+  options:
+    nifty-100:
+      name: The Nifty 100
+      gives: NIFTY100
+      market: IN
+      from: India's regulator SEBI calls the 100 largest companies large; this index of NSE is near that list
+    nifty-50:
+      name: The Nifty 50
+      gives: NIFTY50
+      market: IN
+      from: The 50 shares of NSE's main index
+    sp-500:
+      name: The S&P 500
+      gives: SP500
+      market: US
+      from: The usual list of large companies in the United States
+    own:
+      name: Shares that you name
+      needs: symbols
+      from: Your own list
+
+mid-companies:
+  what: mid-sized companies
+  said: '\bmid[- ]?(?:caps?\b|sized? compan\w+)'
+  kind: index
+  question: Which companies count as mid-sized?
+  options:
+    nifty-midcap-150:
+      name: The Nifty Midcap 150
+      gives: NIFTYMIDCAP150
+      market: IN
+      from: SEBI calls the 101st to the 250th company mid-sized; this index of NSE follows that part of the market
+    own:
+      name: Shares that you name
+      needs: symbols
+      from: Your own list
+
+small-companies:
+  what: small companies
+  said: '\bsmall[- ]?(?:caps?\b|sized? compan\w+|companies)|\bchot[ei] (?:shares?|stocks?|compan\w+)'
+  kind: index
+  question: Which companies count as small?
+  options:
+    nifty-smallcap-250:
+      name: The Nifty Smallcap 250
+      gives: NIFTYSMALLCAP250
+      market: IN
+      from: SEBI calls every company after the 250th small; this index of NSE holds the first 250 of them
+    russell-2000:
+      name: The Russell 2000
+      gives: RUSSELL2000
+      market: US
+      from: The usual list of small companies in the United States
+    own:
+      name: Shares that you name
+      needs: symbols
+      from: Your own list
+
+shares:
+  what: which shares
+  kind: index
+  question: No shares were found in your words. Which ones shall be looked at?
+  options:
+    nifty-50:
+      name: The Nifty 50
+      gives: NIFTY50
+      market: IN
+      from: The 50 shares of NSE's main index
+    nifty-100:
+      name: The Nifty 100
+      gives: NIFTY100
+      market: IN
+      from: The 100 largest that NSE follows
+    nifty-500:
+      name: The Nifty 500
+      gives: NIFTY500
+      market: IN
+      from: Nearly the whole Indian market by value
+    sp-500:
+      name: The S&P 500
+      gives: SP500
+      market: US
+      from: The usual list of large companies in the United States
+    own:
+      name: Shares that you name
+      needs: symbols
+      from: Your own list
+
+equal-money:
+  what: equal money in each
+  said: '\bequal(?:ly)?[- ]?(?:money|weight\w*|amounts?|parts?|size\w*|share|capital|allocation)\b|\b(?:barabar|same) (?:paisa|money|amount)\b'
+  kind: part
+  question: The same part of the account, or the same sum?
+  options:
+    equal-part:
+      name: An equal part of the account
+      from: Equal weight, as in the equal weight indices. It grows and shrinks with the account
+    fixed-sum:
+      name: The same sum of money each time
+      needs: money
+      from: The sum that you type. It stays the same
+
+hold-long:
+  what: hold long
+  said: '\bhold(?:ing)? (?:it |them |for (?:the )?|on )?(?:very )?long(?:[- ]term|er)?\b|\blong[- ]term\b(?! (?:average|avg|trend|[sed]?ma\b|high|low|moving|return))|\bhold (?:for ?ever|karo)\b|\blambe (?:samay|time)\b'
+  kind: part
+  question: How long is long?
+  options:
+    a-year:
+      name: Sell after a year
+      gives: {after_days: 252}
+      from: Shares held for more than 12 months count as long-term for Indian income tax; 252 trading days are about a year
+    three-years:
+      name: Sell after three years
+      gives: {after_days: 756}
+      from: 756 trading days are about three years
+    while-over-200-days:
+      name: Hold while it is above its 200-day average
+      gives: {sell_when: "close < sma(close, 200)"}
+      from: The holding ends with the long rise and not with a day
+    days:
+      name: Sell after a number of days
+      needs: days
+      gives: {after_days: "{typed}"}
+      from: The number that you type
+
+sell:
+  what: when to sell
+  kind: part
+  question: No sale was found in your words, and a test needs one. When shall it sell?
+  options:
+    opposite:
+      name: When the reason to buy is gone
+      from: The rule to buy, turned round
+    stop:
+      name: A fixed stop
+      needs: percent
+      gives: {stop_percent: "{typed}"}
+      from: The percentage that you type, below the price paid
+    trailing-stop:
+      name: A stop that follows the price
+      needs: percent
+      gives: {trail_percent: "{typed}"}
+      from: The percentage that you type, below the highest close since the purchase
+    days:
+      name: After a number of days
+      needs: days
+      gives: {after_days: "{typed}"}
+      from: The number that you type, in trading days
+
+opposite-bet:
+  what: short sale
+  kind: part
+  question: A short sale cannot be tested here. Shall the same signal be tested as a purchase?
+  options:
+    buy-instead:
+      name: Buy at that signal and see how the share did after it
+      says: This is the opposite bet. A purchase gains when the share rises, your short sale when it falls
+      from: Your signal, unchanged

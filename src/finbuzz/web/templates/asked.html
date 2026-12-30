@@ -1,0 +1,4 @@
+{% from "said.html" import given %}
+{% for a in asked %}<article class="box"><p><strong>{{ a.says | exact }}</strong></p>
+{% if a.given %}{{ given(a | said) }}{% endif %}
+<form class="buttons" method="post" action="/approvals/{{ a.id }}"><input type="hidden" name="back" value="{{ "/gym/" if run.kind == "gym" else "/runs/" }}{{ run.id }}"><button name="answer" value="yes">Yes, do exactly this</button> <button class="second" name="answer" value="no">No</button></form></article>{% endfor %}

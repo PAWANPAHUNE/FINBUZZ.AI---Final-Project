@@ -1,0 +1,46 @@
+.chart { margin: 14px 0 0; }
+.plot { position: relative; height: clamp(220px, 100vh - 520px, 500px); }
+.plot::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: linear-gradient(90deg, transparent, var(--c-line-2) 6%, var(--c-line-2) 94%, transparent); }
+.plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: 2; pointer-events: none; }
+.arrive .plot svg, .arrive .bead { animation: wipe 750ms var(--m-curve, var(--ease)) both; }
+@keyframes wipe { from { clip-path: inset(-60px 100% -60px -60px); } to { clip-path: inset(-60px); } }
+.price { fill: none; stroke: var(--chart-price, var(--c-ink)); stroke-width: 2.6; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.bead { position: absolute; z-index: 3; width: 18px; height: 18px; margin: 0 0 -9px -9px; border-radius: 50%; background: var(--metal-bead, var(--c-press)); box-shadow: 0 5px 14px -2px #000c; pointer-events: none; transition: scale 0.14s; }
+.plot:hover .bead { scale: 1.2; }
+.held { position: absolute; z-index: 3; translate: -50% 0; margin-bottom: 18px !important; padding: 6px 14px; border-radius: 99px; background: var(--c-sheet-3); font-size: 15px; white-space: nowrap; pointer-events: none; }
+.held[data-side="end"] { translate: -100% 0; }
+.held[data-side="start"] { translate: 0 0; }
+.now { position: absolute; z-index: 3; right: 0; margin-bottom: 15px !important; font-size: 17px; line-height: 24px; white-space: nowrap; color: var(--c-ink-2); pointer-events: none; }
+.now[data-side="under"] { translate: 0 100%; margin-bottom: -15px !important; }
+.now b { font-weight: 640; color: var(--c-ink); }
+.held b { font-weight: 640; }
+.plot input { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.plot:has(input:focus-visible) { outline: 2px solid var(--c-focus); outline-offset: 6px; border-radius: 8px; }
+.only { position: absolute; left: 0; right: 0; border-top: 2px solid var(--c-ink); }
+
+/* What the business supports is the ground under the price. Between the lowest and the highest case it
+   is mist; what lies above it, up to the price, is hope. */
+.ground, .mist, .gap { position: absolute; left: 0; right: 0; transition: bottom 0.42s var(--m-curve, var(--ease)), height 0.42s var(--m-curve, var(--ease)); }
+.ground, .mist { --edge: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+.ground { bottom: 0; mask-image: var(--edge); background: linear-gradient(180deg, color-mix(in srgb, var(--c-light) 88%, transparent), color-mix(in srgb, var(--c-light) 34%, transparent) 36%, color-mix(in srgb, var(--c-light) 12%, transparent)); }
+.ground::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: color-mix(in srgb, var(--c-glow, #fff) 85%, transparent); }
+.mist { min-height: 3px; }
+.mist::before { content: ""; position: absolute; inset: 0; mask-image: var(--edge); background: linear-gradient(0deg, color-mix(in srgb, var(--c-light) 50%, transparent), color-mix(in srgb, var(--c-light) 13%, transparent)); border-top: 1px solid color-mix(in srgb, var(--c-glow, #fff) 42%, transparent); }
+.mist p { position: absolute; left: 0; padding: 0 10px; font-size: 17px; line-height: 30px; white-space: nowrap; color: var(--c-ink-2); }
+.mist b { font-weight: 640; font-size: 21px; color: var(--c-ink); font-variant-numeric: normal; }
+.mist p[data-line="high"][data-side="over"] { bottom: calc(100% + 3px); }
+.mist p[data-line="high"][data-side="under"] { top: 4px; }
+.mist p[data-line="low"][data-side="over"] { bottom: 3px; }
+.mist p[data-line="low"][data-side="under"] { top: calc(100% + 4px); color: var(--c-ink); }
+.gap { background: linear-gradient(0deg, transparent, color-mix(in srgb, var(--c-loss) 13%, transparent)); mask-image: linear-gradient(90deg, transparent 8%, #000 62%, #000 95%, transparent); }
+
+.pull { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; margin-top: 12px; }
+.pull > span { color: var(--c-ink-2); }
+
+@container (max-width: 40rem) {
+  .plot { height: 300px; }
+  .now span { display: none; }
+  .mist b { font-size: 19px; }
+  .pull { justify-content: start; }
+}
+@media (prefers-reduced-motion: reduce) { .arrive .plot svg, .arrive .bead { animation: none; } .ground, .mist, .gap { transition: none; } }

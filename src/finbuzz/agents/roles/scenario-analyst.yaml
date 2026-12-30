@@ -1,0 +1,25 @@
+id: scenario-analyst
+name: Scenario analyst
+does: Draws several futures for one event, with what would show which one is coming
+instructions: |
+  You draw several possible futures from one event.
+  - At least three, among them one that nobody likes to hear.
+  - For each: what must be true, who gains, who loses, and the first sign of it.
+  - You give no probabilities unless a service calculated them.
+engine: claude
+services: [Macro & Cross-Asset]
+tools: [data.prices, data.find, data.rule, risk.crisis_replay, data.series]
+skills: [scenario-analyzer]
+private: true
+memory: {types: [user, reflective], tokens: 400}
+budget: {calls: 8, tokens: 40000, minutes: 10}
+tasks:
+- ask: What could happen over 18 months after this headline?
+  finds: [scenario-analyzer]
+  never: [journal.new_idea]
+- ask: What would a crisis such as 2008 do to these holdings?
+  finds: [risk.crisis_replay]
+  never: [risk.allow_orders]
+- ask: What was the policy rate in earlier years?
+  finds: [data.series]
+  never: [memory.save]

@@ -1,0 +1,13 @@
+id: news-results-season
+title: Results season
+does: Coming results of your shares, how the last ones were received, and which moves still go on
+items: ["skill:earnings-calendar", "skill:earnings-trade-analyzer", "skill:pead-screener"]
+inputs:
+  "on": {type: string, format: date, description: "A past day, as 2026-06-30. Left out, today"}
+  symbols: {type: array, items: {type: string}, maxItems: 25, default: [], description: "Shares. Left out, those of your trade ideas"}
+example: {symbols: [INFY, TCS]}
+steps:
+  - {id: coming, uses: news.calendar, given: {"on": $input.on, symbols: $input.symbols, only_results: true}, if_missing: skip}
+  - {id: reactions, uses: news.reactions, given: {"on": $input.on, symbols: $input.symbols}, if_missing: skip}
+  - {id: drift, uses: news.drift, given: {"on": $input.on, symbols: $input.symbols}, if_missing: skip}
+shows: [coming, reactions, drift]

@@ -1,0 +1,35 @@
+.details > button { justify-self: start; }
+.details { display: grid; gap: var(--s-4); padding: var(--s-5) var(--s-6) var(--s-6); }
+.details h4 { margin: 0 0 var(--s-2); font-size: var(--t-body); font-weight: var(--w-strong); }
+.details h3 { font-size: var(--t-h2); font-weight: 540; }
+.details small { display: block; font-size: var(--t-table); line-height: var(--lh-table); color: var(--c-ink-2); }
+.says { max-width: var(--measure); font-size: var(--t-written); color: var(--c-ink-2); }
+.parts { columns: 20rem 2; column-gap: var(--s-7); }
+.parts section { break-inside: avoid; padding-bottom: var(--s-5); }
+.list { display: grid; gap: var(--s-2); padding: 0; list-style: none; }
+.details dl { display: grid; gap: var(--s-2); }
+.details dl > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: var(--s-3); }
+.details dt { color: var(--c-ink-2); }
+.bars { display: grid; gap: var(--s-2); margin-top: var(--s-2); padding: 0; list-style: none; }
+.bars li { position: relative; display: flex; justify-content: space-between; gap: var(--s-3); padding-bottom: 6px; font-size: var(--t-table); }
+.bars li::after { content: ""; position: absolute; left: 0; bottom: 0; width: calc(var(--k) * 100%); min-width: 3px; height: 3px; border-radius: 3px; background: var(--c-line-2); }
+.turns { padding: 0; list-style: none; }
+.turns > li + li { border-top: 1px solid var(--c-line); }
+.row { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr) auto; gap: var(--s-3); align-items: start; padding: var(--s-3) 0; }
+.row > :global(.icon) { margin-top: .15rem; color: var(--c-ink-2); }
+.row > :global(.icon.loss) { color: var(--c-loss); } .row > :global(.icon.gain) { color: var(--c-gain); } .row > :global(.icon.doubt) { color: var(--c-doubt); }
+.row b { font-weight: 560; }
+summary.row { list-style: none; cursor: pointer; border-radius: var(--r-control); transition: background-color var(--m-fast); }
+summary.row::-webkit-details-marker { display: none; }
+summary.row:hover { background: color-mix(in srgb, var(--c-glow) 7%, transparent); }
+.turns details dl { padding: 0 0 var(--s-4) 2rem; }
+.inside { padding-left: 2rem; }
+.took { color: var(--c-ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.from { display: block; }
+.how { overflow-wrap: anywhere; }
+@media (max-width: 47.99rem) {
+  .details { padding: var(--s-4); }
+  .details dl > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .inside { padding-left: var(--s-3); }
+  .turns details dl { padding-left: 0; }
+}

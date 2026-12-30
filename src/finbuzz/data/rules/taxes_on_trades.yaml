@@ -1,0 +1,201 @@
+# Securities transaction tax and stamp duty. See README.md for the format.
+
+- name: stt.delivery.buy
+  value: 0.1
+  unit: percent of value
+  from: 2013-06-01
+  to: null
+  source: https://www.indiabudget.gov.in/budget2024-25/doc/memo.pdf
+  verified: true
+  checked: 2026-12-24
+  note: "The memorandum of July 2024 gives the rate; the first day is not in it."
+
+- name: stt.delivery.sell
+  value: 0.1
+  unit: percent of value
+  from: 2013-06-01
+  to: null
+  source: https://www.indiabudget.gov.in/budget2024-25/doc/memo.pdf
+  verified: true
+  checked: 2026-12-24
+  note: "The memorandum of July 2024 gives the rate; the first day is not in it."
+
+- name: stt.etf.buy
+  value: 0
+  unit: percent of value
+  from: 2013-06-01
+  to: null
+  source: https://www.indiabudget.gov.in/budget2013-2014/ub2013-14/mem/mem1.pdf
+  verified: false
+  checked: 2026-12-25
+  note: "For funds that hold mostly Indian shares, kept overnight. The official pages of the budget and of the tax department refused to be read by a program; a search for them showed the rate."
+
+- name: stt.etf.sell
+  value: 0.001
+  unit: percent of value
+  from: 2013-06-01
+  to: null
+  source: https://www.indiabudget.gov.in/budget2013-2014/ub2013-14/mem/mem1.pdf
+  verified: false
+  checked: 2026-12-25
+  note: "For funds that hold mostly Indian shares, kept overnight. The official pages of the budget and of the tax department refused to be read by a program; a search for them showed the rate."
+
+- name: stt.intraday.buy
+  value: 0
+  unit: percent of value
+  from: null
+  to: null
+  source: https://www.nseindia.com/invest/first-time-investor-sebi-turnover-fees-stt-other-levies
+  verified: true
+  checked: 2026-12-26
+  note: "Buying is free when the shares are sold the same day."
+
+- name: stt.intraday.sell
+  value: 0.025
+  unit: percent of value
+  from: null
+  to: null
+  source: https://www.nseindia.com/invest/first-time-investor-sebi-turnover-fees-stt-other-levies
+  verified: true
+  checked: 2026-12-26
+  note: "The page of NSE gives the rate; the first day is not in it."
+
+- name: stt.future.buy
+  value: 0
+  unit: percent of value
+  from: null
+  to: null
+  source: https://www.indiabudget.gov.in/doc/memo.pdf
+  verified: true
+  checked: 2026-12-24
+  note: "The tax is on the sale only."
+
+- name: stt.future.sell
+  value: 0.0125
+  unit: percent of value
+  from: 2023-04-01
+  to: 2024-09-30
+  source: https://www.indiabudget.gov.in/budget2024-25/doc/memo.pdf
+  verified: true
+  checked: 2026-12-24
+  note: "The first day is not in the memorandum."
+
+- name: stt.future.sell
+  value: 0.02
+  unit: percent of value
+  from: 2024-10-01
+  to: 2026-03-31
+  source: https://www.indiabudget.gov.in/budget2024-25/doc/memo.pdf
+  verified: true
+  checked: 2026-12-24
+  note: ""
+
+- name: stt.future.sell
+  value: 0.05
+  unit: percent of value
+  from: 2026-04-01
+  to: null
+  source: https://www.indiabudget.gov.in/doc/memo.pdf
+  verified: true
+  checked: 2026-12-24
+  note: ""
+
+- name: stt.option.buy
+  value: 0
+  unit: percent of value of the premium
+  from: null
+  to: null
+  source: https://www.indiabudget.gov.in/doc/memo.pdf
+  verified: true
+  checked: 2026-12-24
+  note: "The tax is on the sale. An option that is exercised is taxed separately."
+
+- name: stt.option.sell
+  value: 0.0625
+  unit: percent of value of the premium
+  from: 2023-04-01
+  to: 2024-09-30
+  source: https://www.indiabudget.gov.in/budget2024-25/doc/memo.pdf
+  verified: true
+  checked: 2026-12-24
+  note: "The first day is not in the memorandum."
+
+- name: stt.option.sell
+  value: 0.1
+  unit: percent of value of the premium
+  from: 2024-10-01
+  to: 2026-03-31
+  source: https://www.indiabudget.gov.in/budget2024-25/doc/memo.pdf
+  verified: true
+  checked: 2026-12-24
+  note: ""
+
+- name: stt.option.sell
+  value: 0.15
+  unit: percent of value of the premium
+  from: 2026-04-01
+  to: null
+  source: https://www.indiabudget.gov.in/doc/memo.pdf
+  verified: true
+  checked: 2026-12-24
+  note: ""
+
+- name: stt.option.exercise
+  value: 0.125
+  unit: percent of the amount in the money
+  from: 2019-09-01
+  to: 2026-03-31
+  source: https://www.indiabudget.gov.in/budget2024-25/doc/memo.pdf
+  verified: true
+  checked: 2026-12-24
+  note: "Paid by the buyer. The first day is not in the memorandum."
+
+- name: stt.option.exercise
+  value: 0.15
+  unit: percent of the amount in the money
+  from: 2026-04-01
+  to: null
+  source: https://www.indiabudget.gov.in/doc/memo.pdf
+  verified: true
+  checked: 2026-12-24
+  note: "Paid by the buyer."
+
+- name: stamp_duty.delivery.buy
+  value: 0.015
+  unit: percent of value
+  from: 2020-07-01
+  to: null
+  source: https://www.nseindia.com/invest/first-time-investor-sebi-turnover-fees-stt-other-levies
+  verified: true
+  checked: 2026-12-26
+  note: "On the page of NSE, with the day."
+
+- name: stamp_duty.intraday.buy
+  value: 0.003
+  unit: percent of value
+  from: 2020-07-01
+  to: null
+  source: https://www.nseindia.com/invest/first-time-investor-sebi-turnover-fees-stt-other-levies
+  verified: true
+  checked: 2026-12-26
+  note: "On the page of NSE, with the day."
+
+- name: stamp_duty.future.buy
+  value: 0.002
+  unit: percent of value
+  from: 2020-07-01
+  to: null
+  source: https://www.nseindia.com/invest/first-time-investor-sebi-turnover-fees-stt-other-levies
+  verified: true
+  checked: 2026-12-26
+  note: "On the page of NSE, with the day."
+
+- name: stamp_duty.option.buy
+  value: 0.003
+  unit: percent of value of the premium
+  from: 2020-07-01
+  to: null
+  source: https://www.nseindia.com/invest/first-time-investor-sebi-turnover-fees-stt-other-levies
+  verified: true
+  checked: 2026-12-26
+  note: "On the page of NSE, with the day."

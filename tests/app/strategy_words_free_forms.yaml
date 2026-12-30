@@ -1,0 +1,196 @@
+# What a good model fills in for the forty descriptions of strategy_words_free.yaml. Written by hand;
+# the tests play it back. A real model is judged by `out`, `rules` and `points` there.
+# A description that code refuses before a model is asked has no form.
+
+sbi-rsi:
+  shares: [{symbol: SBIN, words: sbi}]
+  buy: {rule: "rsi(close, 14) < 30", words: [rsi below 30]}
+  sell_when: {rule: "rsi(close, 14) > 70", words: [sell above 70, rsi]}
+both-crosses:
+  shares: [{symbol: INFY, words: infy}, {symbol: TCS, words: tcs}]
+  buy: {rule: golden_cross, words: [golden cross]}
+  sell_when: {rule: death_cross, words: [exit on death cross]}
+hinglish-high:
+  index: {name: NIFTY50, words: nifty 50 stocks}
+  buy: {rule: "close > lag(highest(high, 252), 1)", words: [52 week high tode]}
+  trail_percent: {value: 8, words: 8% trailing sl}
+swing-44-ema:
+  index: {name: NIFTY200, words: nifty 200}
+  buy: {rule: "close > ema(close, 44) and more_volume", words: [price above 44 ema, volume more than usual]}
+  target_percent: {value: 8, words: target 8}
+  stop_percent: {value: 4, words: sl 4}
+  left_over: [swing trade]
+momentum-top-10:
+  index: {name: NIFTY500, words: nifty 500}
+  buy: {rule: rank(momentum) <= 10, words: [momentum strategy, top 10 stocks]}
+  choose: {every: month, words: rebalance monthly}
+macd-hinglish:
+  shares: [{symbol: RELIANCE, words: Reliance}]
+  buy: {rule: macd_cross, words: [MACD crossover ho]}
+  sell_when: {rule: macd_cross_down, words: [MACD neeche cross kare to becho]}
+banks-oversold:
+  shares: [{symbol: HDFCBANK, words: hdfc bank}, {symbol: ICICIBANK, words: icici bank},
+           {symbol: AXISBANK, words: axis bank}]
+  buy: {rule: oversold, words: [oversold]}
+  sell_when: {rule: overbought, words: [sell when overbought]}
+  amount: {value: 100000, words: 1 lakh each}
+dip-from-the-high:
+  index: {name: NIFTYNEXT50, words: nifty next 50}
+  buy: {rule: "close <= highest(high, 20) * 0.9", words: [down 10% from 20 day high]}
+  target_percent: {value: 10, words: book 10% profit}
+  stop_percent: {value: 5, words: 5% loss}
+  after_days: {value: 30, words: after 30 days}
+  left_over: [Dip buying]
+only-in-a-good-market:
+  index: {name: NIFTY500, words: nifty 500}
+  market: {name: NIFTY50, words: nifty}
+  only_when: {rule: "close > sma(close, 200)", words: [only when nifty is above 200 dma]}
+  buy: {rule: "close > lag(highest(high, 126), 1)", words: [making new 6 month high]}
+  sell_when: {rule: "close < sma(close, 50)", words: [exit below 50 dma]}
+  positions: {value: 15, words: max 15 stocks}
+small-caps-two-stops:
+  index: {name: SMALL_COMPANIES, words: small cap stocks}
+  buy: {rule: "rsi(close, 14) > 60 and close > ema(close, 20)", words: [rsi above 60, price above 20 ema]}
+  stop_percent: {value: 7, words: stop loss 7%}
+  trail_percent: {value: 10, words: trail sl 10%}
+short-tcs:
+  shares: [{symbol: TCS, words: TCS}]
+  buy: {rule: "close < sma(close, 50)", words: [50 dma ke neeche jaye]}
+  cannot: [{words: short, why: short_or_options}]
+monday-to-friday:
+  index: {name: NIFTY50, words: nifty 50}
+  buy: {rule: weekday() == 1, words: [buy on monday]}
+  sell_when: {rule: weekday() == 5, words: [sell on friday]}
+  positions: {value: 20, words: 20 stocks}
+calm-shares:
+  index: {name: NIFTY100, words: nifty 100}
+  buy: {rule: rank(low_volatility) <= 10, words: [Low volatility, 10 stocks]}
+  positions: {value: 10, words: 10 stocks}
+  choose: {every: month, words: monthly}
+five-percent-down:
+  index: {name: NIFTY50, words: nifty 50}
+  buy: {rule: "change(close, 1) <= -5", words: [5% gire to kharido]}
+  target_percent: {value: 5, words: 5% badhe to becho}
+weekly-breakout:
+  index: {name: NIFTYMIDCAP150, words: nifty midcap 150}
+  buy: {rule: breakout, words: [weekly chart pe breakout]}
+  stop_percent: {value: 10, words: sl 10%}
+  left_over: [positional]
+three-green:
+  shares: [{symbol: KOTAKBANK, words: kotak bank}]
+  buy: {rule: "close > open and lag(close, 1) > lag(open, 1) and lag(close, 2) > lag(open, 2)",
+        words: [3 green candles in a row]}
+  after_days: {value: 5, words: sell after 5 days}
+hundred-day-average:
+  shares: [{symbol: WIPRO, words: wipro}, {symbol: HCLTECH, words: hcl tech}]
+  buy: {rule: "close > sma(close, 100)", words: [buy above 100 dma]}
+  sell_when: {rule: "close < sma(close, 100)", words: [sell below it, 100 dma]}
+  amount: {value: 25000, words: 25k in each}
+bank-nifty-rsi:
+  index: {name: NIFTYBANK, words: Bank nifty ke stocks}
+  buy: {rule: "rsi(close, 14) < 40", words: [RSI 40 se neeche jaye to lo]}
+  sell_when: {rule: "rsi(close, 14) >= 60", words: [60 pe becho, RSI]}
+  stop_percent: {value: 5, words: sl 5%}
+crosses-turned-round:
+  index: {name: NIFTY50, words: nifty 50}
+  buy: {rule: golden_cross, words: [golden cross pe kharido]}
+  sell_when: {rule: death_cross, words: [death cross pe becho]}
+bollinger:
+  index: {name: NIFTY100, words: nifty 100 stocks}
+  buy: {rule: "low <= sma(close, 20) - 2 * stdev(close, 20)", words: [bollinger band lower touch buy]}
+  sell_when: {rule: "close >= sma(close, 20)", words: [middle band exit, bollinger band]}
+  positions: {value: 5, words: max 5}
+quality-large-caps:
+  index: {name: LARGE_COMPANIES, words: largecap stocks}
+  buy: {rule: uptrend, words: [in uptrend]}
+  cannot: [{words: quality, why: not_exact}]
+strong-and-near-the-high:
+  index: {name: NIFTY500, words: nifty 500}
+  buy: {rule: "change(close, 63) > 20 and close >= highest(high, 252) * 0.95",
+        words: [up more than 20% in last 3 months, not more than 5% below 52w high]}
+  sell_when: {rule: "close < sma(close, 50)", words: [falls under 50 dma]}
+  positions: {value: 10, words: 10 stocks}
+  weight_percent: {value: 10, words: 10% each}
+  choose: {every: week, words: weekly check}
+monthly-into-itc:
+  shares: [{symbol: ITC, words: itc}]
+  cannot: [{words: sip 5000 every month, why: buying_again}]
+adx:
+  index: {name: NIFTY50, words: nifty 50}
+  buy: {rule: "ema(close, 12) - ema(close, 26) > 0", words: [macd > 0]}
+  cannot: [{words: adx > 25, why: other}]
+pullback-in-a-rise:
+  index: {name: NIFTYNEXT50, words: nifty next 50 stocks}
+  buy: {rule: "close > sma(close, 200) and pullback", words: [200 dma ke upar, pullback pe buy]}
+  target_percent: {value: 12, words: target 12%}
+  stop_percent: {value: 6, words: sl 6%}
+two-day-rsi:
+  index: {name: NASDAQ100, words: Nasdaq 100 stocks}
+  buy: {rule: "rsi(close, 2) < 5 and close > sma(close, 200)", words: ["RSI(2) under 5", above 200 day]}
+  sell_when: {rule: "close > sma(close, 5)", words: [sell when close over 5 day average]}
+momentum-mid-caps:
+  index: {name: MID_COMPANIES, words: midcap}
+  buy: {rule: rank(momentum) <= 10, words: [momentum midcap 10 stocks]}
+  sell_when: {rule: rank(momentum) > 20, words: [sell if out of top 20, momentum]}
+  positions: {value: 10, words: 10 stocks}
+  choose: {every: month, words: monthly rebalance}
+weekly-rsi:
+  shares: [{symbol: AXISBANK, words: axis bank}]
+  buy: {rule: "rsi(close, 14) < 30", words: [weekly rsi below 30]}
+four-days-down:
+  index: {name: NIFTY50, words: nifty 50}
+  buy: {rule: "close < lag(close, 1) and lag(close, 1) < lag(close, 2) and lag(close, 2) < lag(close, 3) and lag(close, 3) < lag(close, 4) and close > sma(close, 200)",
+        words: [falls for 4 days straight, above 200dma]}
+  sell_when: {rule: close > open, words: [sell on first green day]}
+  risk_percent: {value: 2, words: 2% risk}
+  stop_atr: {value: 2, words: sl 2 atr}
+two-prices:
+  shares: [{symbol: HDFCBANK, words: hdfcbank}]
+  buy: {rule: price <= 1500, words: [1500 pe buy]}
+  sell_when: {rule: price >= 1600, words: [1600 pe sell]}
+cup-and-handle:
+  index: {name: SMALL_COMPANIES, words: smallcaps}
+  buy: {rule: breakout, words: [breakout]}
+  cannot: [{words: cup and handle, why: not_exact}]
+nse-with-turnover:
+  buy: {rule: "sma(close * volume, 20) > 100000000 and close > lag(highest(high, 100), 1)",
+        words: [avg daily turnover above 10 crore, new 100 day high]}
+  trail_atr: {value: 3, words: trail 3 atr}
+  risk_percent: {value: 1, words: risk 1%}
+fastest-of-three-months:
+  index: {name: NIFTY200, words: nifty 200}
+  buy: {rule: "rank(change(close, 63)) <= 5", words: [3 mahine me sabse zyada bhaga ho top 5 lo]}
+  sell_when: {rule: "rank(change(close, 63)) > 15",
+              words: [top 15 se bahar ho to becho, 3 mahine me sabse zyada bhaga]}
+  positions: {value: 5, words: top 5 lo}
+  choose: {every: month, words: har mahine}
+lead-trailing:
+  index: {name: NIFTY100, words: Nifty 100 stock}
+  buy: {rule: "close > lag(close, 1) and lag(close, 1) > lag(close, 2) and lag(close, 2) > lag(close, 3) and close > 0.95 * highest(high, 252)",
+        words: [gone up three days in a row, less than 5 percent below its yearly high]}
+  trail_percent: {value: 7, words: 7% trailing stop}
+  after_days: {value: 42, words: after 2 months}
+  amount: {value: 50000, words: "buy it with 50,000 rupees"}
+lead-sip:
+  index: {name: NIFTY50, words: Nifty 50 stocks}
+  buy: {rule: "rank(-stdev(change(close, 1), 252)) <= 3",
+        words: [buy the 3 Nifty 50 stocks with the lowest volatility over the past year]}
+  sell_when: {rule: "rank(-stdev(change(close, 1), 252)) > 10",
+              words: [drop out of the lowest 10, lowest volatility over the past year]}
+  positions: {value: 3, words: buy the 3 Nifty 50 stocks}
+  choose: {every: month, words: every month}
+  left_over: [SIP type strategy]
+lead-short:
+  shares: [{symbol: RELIANCE, words: Reliance}]
+  buy: {rule: "close < sma(close, 20)", words: [falls below 20 DMA]}
+  left_over: [I want to]
+lead-golden-cross:
+  shares: [{symbol: TATAMOTORS, words: tata motors}]
+  buy: {rule: golden_cross, words: [golden cross]}
+lead-midcaps:
+  index: {name: MID_COMPANIES, words: Midcap stocks}
+  buy: {rule: "ema(close, 12) - ema(close, 26) > ema(ema(close, 12) - ema(close, 26), 9) and lag(ema(close, 12) - ema(close, 26), 1) <= lag(ema(ema(close, 12) - ema(close, 26), 9), 1) and more_volume",
+        words: [macd crosses above signal, volume is higher than usual]}
+  target_percent: {value: 10, words: book profit at 10 percent}
+  stop_percent: {value: 4, words: stoploss 4 percent}
+  positions: {value: 6, words: max 6 stocks}

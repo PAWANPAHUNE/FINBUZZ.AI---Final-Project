@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "field.html" import boxes %}
+{% block title %}{{ held.title }}{% endblock %}
+{% block main %}
+<h1>{{ held.title }}</h1>
+<p>{{ held.does }}.</p>
+{% if wrong %}<p class="error" role="alert">This cannot run today: {{ wrong | join("; ") }}.</p>{% endif %}
+{% if problems %}<div role="alert" class="error">{% for p in problems %}<p>{{ p }}</p>{% endfor %}</div>{% endif %}
+<h2>What it does</h2>
+<ol>{% for s in steps %}<li>{{ s.title }}{% if s.does %}: {{ s.does }}{% endif %}.{% if s.asks %} <strong>It asks you first.</strong>{% endif %}{% if s.sometimes %} Only if it is needed.{% endif %}</li>{% endfor %}</ol>
+{% if files is defined %}<p class="quiet">Add a file on the <a href="/files">Files</a> page.</p>{% endif %}
+<form class="note" method="post" action="/workflows/{{ held.id }}">
+{{ form_key() }}
+{{ boxes(fields, files if files is defined else []) }}
+<button>Start</button>
+</form>
+{% if private %}{% include "kept.html" %}{% endif %}
+{% if example %}<h2>Example</h2>
+<p class="quiet">Only to show the form of the values. Nothing of it is used.</p>
+<dl>{% for n, v in example.items() %}<dt>{{ n | replace("_", " ") }}</dt><dd>{{ v }}</dd>{% endfor %}</dl>{% endif %}
+{% endblock %}

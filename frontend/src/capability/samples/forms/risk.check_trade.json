@@ -1,0 +1,2135 @@
+{
+ "id": "risk.check_trade",
+ "service": "Risk & Position Sizing",
+ "title": "Check before a trade",
+ "does": "Checks plan, stop, size, loss stop, a recent loss, events and your own rules",
+ "items": [
+  "skill:pre-trade-discipline-gate",
+  "X-AT-058"
+ ],
+ "writes": true,
+ "private": true,
+ "explains": true,
+ "example": {
+  "posture": "NEW_ENTRY_ALLOWED",
+  "only_in_journal": true,
+  "broker": {
+   "flat": 20
+  },
+  "orders": [
+   {
+    "symbol": "INFY",
+    "in_plan": true,
+    "entry": 1500,
+    "stop": 1425,
+    "quantity": 60,
+    "planned_risk": 5000
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "orders",
+   "path": "orders",
+   "label": "Orders",
+   "widget": "cards",
+   "help": "What you want to do",
+   "options": null,
+   "required": true,
+   "must": true,
+   "empty": false,
+   "items": "object",
+   "whole": false,
+   "usual": null,
+   "start": null,
+   "yours": "",
+   "cards": [
+    [
+     {
+      "name": "symbol",
+      "path": "orders.0.symbol",
+      "label": "Symbol",
+      "widget": "text",
+      "help": "Exchange symbol, such as INFY",
+      "options": null,
+      "required": true,
+      "must": true,
+      "empty": false,
+      "items": null,
+      "whole": false,
+      "usual": null,
+      "start": null,
+      "yours": ""
+     },
+     {
+      "name": "action",
+      "path": "orders.0.action",
+      "label": "Action",
+      "widget": "choice",
+      "help": "order: you want to place it now. watch: only on your list",
+      "options": [
+       "order",
+       "watch"
+      ],
+      "required": false,
+      "must": false,
+      "empty": true,
+      "items": null,
+      "whole": false,
+      "usual": "order",
+      "start": null,
+      "yours": ""
+     },
+     {
+      "name": "in_plan",
+      "path": "orders.0.in_plan",
+      "label": "In plan",
+      "widget": "tick",
+      "help": "Tick if this entry was written down elsewhere before. An idea in your journal with this entry and stop is found by itself",
+      "options": null,
+      "required": false,
+      "must": false,
+      "empty": true,
+      "items": null,
+      "whole": false,
+      "usual": false,
+      "start": null,
+      "yours": ""
+     },
+     {
+      "name": "entry",
+      "path": "orders.0.entry",
+      "label": "Entry",
+      "widget": "number",
+      "help": "Price you would pay",
+      "options": null,
+      "required": false,
+      "must": false,
+      "empty": true,
+      "items": null,
+      "whole": false,
+      "usual": null,
+      "start": null,
+      "yours": ""
+     },
+     {
+      "name": "stop",
+      "path": "orders.0.stop",
+      "label": "Stop",
+      "widget": "number",
+      "help": "Price at which you give up",
+      "options": null,
+      "required": false,
+      "must": false,
+      "empty": true,
+      "items": null,
+      "whole": false,
+      "usual": null,
+      "start": null,
+      "yours": ""
+     },
+     {
+      "name": "quantity",
+      "path": "orders.0.quantity",
+      "label": "Quantity",
+      "widget": "number",
+      "help": "Shares, or units for a future",
+      "options": null,
+      "required": false,
+      "must": false,
+      "empty": true,
+      "items": null,
+      "whole": false,
+      "usual": null,
+      "start": null,
+      "yours": ""
+     },
+     {
+      "name": "short",
+      "path": "orders.0.short",
+      "label": "Short",
+      "widget": "tick",
+      "help": "Tick if you sell first",
+      "options": null,
+      "required": false,
+      "must": false,
+      "empty": true,
+      "items": null,
+      "whole": false,
+      "usual": false,
+      "start": null,
+      "yours": ""
+     },
+     {
+      "name": "planned_risk",
+      "path": "orders.0.planned_risk",
+      "label": "Planned risk",
+      "widget": "number",
+      "help": "Loss you planned for, in money, without charges. Left out, it is worked out",
+      "options": null,
+      "required": false,
+      "must": false,
+      "empty": true,
+      "items": null,
+      "whole": false,
+      "usual": null,
+      "start": null,
+      "yours": ""
+     },
+     {
+      "name": "band",
+      "path": "orders.0.band",
+      "label": "Band",
+      "widget": "number",
+      "help": "Price band of the share today, in percent, as the exchange shows it",
+      "options": null,
+      "required": false,
+      "must": false,
+      "empty": true,
+      "items": null,
+      "whole": false,
+      "usual": null,
+      "start": null,
+      "yours": ""
+     },
+     {
+      "name": "idea",
+      "path": "orders.0.idea",
+      "label": "Idea",
+      "widget": "idea",
+      "help": "The idea in your journal, if there is one",
+      "options": null,
+      "required": false,
+      "must": false,
+      "empty": true,
+      "items": null,
+      "whole": false,
+      "usual": null,
+      "start": null,
+      "yours": "",
+      "ideas": [
+       {
+        "id": "9e89b79d-2604-459d-830e-5e734999c63d",
+        "text": "RELIANCE, closed, 26 Dec 2026"
+       },
+       {
+        "id": "64a5f626-3d9a-4712-970b-fef2cb093c02",
+        "text": "HDFCBANK, closed, 26 Dec 2026"
+       },
+       {
+        "id": "1513a480-9b7b-44bd-81a2-381c63a998b1",
+        "text": "ICICIBANK, closed, 26 Dec 2026"
+       },
+       {
+        "id": "f5978490-80d7-4704-915b-538a1de2751f",
+        "text": "INFY, closed, 26 Dec 2026"
+       },
+       {
+        "id": "18e57136-c051-40f3-b190-e42192338c51",
+        "text": "ITC, closed, 26 Dec 2026"
+       }
+      ]
+     },
+     {
+      "name": "rules",
+      "path": "orders.0.rules",
+      "label": "Rules",
+      "widget": "rules",
+      "help": "Your answer to each of your own rules",
+      "options": null,
+      "required": false,
+      "must": false,
+      "empty": true,
+      "items": "object",
+      "whole": false,
+      "usual": [],
+      "start": null,
+      "yours": "",
+      "fields": [
+       {
+        "help": "",
+        "required": false,
+        "must": false,
+        "empty": true,
+        "start": null,
+        "usual": null,
+        "name": "no-averaging-down",
+        "path": "orders.0.rules.no-averaging-down",
+        "label": "I never add to a losing trade",
+        "widget": "boxes",
+        "fields": [
+         {
+          "help": "",
+          "required": false,
+          "must": false,
+          "empty": true,
+          "start": null,
+          "usual": null,
+          "name": "answer",
+          "path": "orders.0.rules.no-averaging-down.answer",
+          "label": "Your answer",
+          "widget": "choice",
+          "options": [
+           "followed",
+           "not_applicable",
+           "exception"
+          ]
+         },
+         {
+          "help": "",
+          "required": false,
+          "must": false,
+          "empty": true,
+          "start": null,
+          "usual": null,
+          "name": "note",
+          "path": "orders.0.rules.no-averaging-down.note",
+          "widget": "text",
+          "label": "Why, for an exception"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "name": "symbol",
+      "path": "orders.1.symbol",
+      "label": "Symbol",
+      "widget": "text",
+      "help": "Exchange symbol, such as INFY",
+      "options": null,
+      "required": true,
+      "must": false,
+      "empty": false,
+      "items": null,
+      "whole": false,
+      "usual": null,
+      "start": null,
+      "yours": ""
+     },
+     {
+      "name": "action",
+      "path": "orders.1.action",
+      "label": "Action",
+      "widget": "choice",
+      "help": "order: you want to place it now. watch: only on your list",
+      "options": [
+       "order",
+       "watch"
+      ],
+      "required": false,
+      "must": false,
+      "empty": true,
+      "items": null,
+      "whole": false,
+      "usual": "order",
+      "start": null,
+      "yours": ""
+     },
+     {
+      "name": "in_plan",
+      "path": "orders.1.in_plan",
+      "label": "In plan",
+      "widget": "tick",
+      "help": "Tick if this entry was written down elsewhere before. An idea in your journal with this entry and stop is found by itself",
+      "options": null,
+      "required": false,
+      "must": false,
+      "empty": true,
+      "items": null,
+      "whole": false,
+      "usual": false,
+      "start": null,
+      "yours": ""
+     },
+     {
+      "name": "entry",
+      "path": "orders.1.entry",
+      "label": "Entry",
+      "widget": "number",
+      "help": "Price you would pay",
+      "options": null,
+      "required": false,
+      "must": false,
+      "empty": true,
+      "items": null,
+      "whole": false,
+      "usual": null,
+      "start": null,
+      "yours": ""
+     },
+     {
+      "name": "stop",
+      "path": "orders.1.stop",
+      "label": "Stop",
+      "widget": "number",
+      "help": "Price at which you give up",
+      "options": null,
+      "required": false,
+      "must": false,
+      "empty": true,
+      "items": null,
+      "whole": false,
+      "usual": null,
+      "start": null,
+      "yours": ""
+     },
+     {
+      "name": "quantity",
+      "path": "orders.1.quantity",
+      "label": "Quantity",
+      "widget": "number",
+      "help": "Shares, or units for a future",
+      "options": null,
+      "required": false,
+      "must": false,
+      "empty": true,
+      "items": null,
+      "whole": false,
+      "usual": null,
+      "start": null,
+      "yours": ""
+     },
+     {
+      "name": "short",
+      "path": "orders.1.short",
+      "label": "Short",
+      "widget": "tick",
+      "help": "Tick if you sell first",
+      "options": null,
+      "required": false,
+      "must": false,
+      "empty": true,
+      "items": null,
+      "whole": false,
+      "usual": false,
+      "start": null,
+      "yours": ""
+     },
+     {
+      "name": "planned_risk",
+      "path": "orders.1.planned_risk",
+      "label": "Planned risk",
+      "widget": "number",
+      "help": "Loss you planned for, in money, without charges. Left out, it is worked out",
+      "options": null,
+      "required": false,
+      "must": false,
+      "empty": true,
+      "items": null,
+      "whole": false,
+      "usual": null,
+      "start": null,
+      "yours": ""
+     },
+     {
+      "name": "band",
+      "path": "orders.1.band",
+      "label": "Band",
+      "widget": "number",
+      "help": "Price band of the share today, in percent, as the exchange shows it",
+      "options": null,
+      "required": false,
+      "must": false,
+      "empty": true,
+      "items": null,
+      "whole": false,
+      "usual": null,
+      "start": null,
+      "yours": ""
+     },
+     {
+      "name": "idea",
+      "path": "orders.1.idea",
+      "label": "Idea",
+      "widget": "idea",
+      "help": "The idea in your journal, if there is one",
+      "options": null,
+      "required": false,
+      "must": false,
+      "empty": true,
+      "items": null,
+      "whole": false,
+      "usual": null,
+      "start": null,
+      "yours": "",
+      "ideas": [
+       {
+        "id": "9e89b79d-2604-459d-830e-5e734999c63d",
+        "text": "RELIANCE, closed, 26 Dec 2026"
+       },
+       {
+        "id": "64a5f626-3d9a-4712-970b-fef2cb093c02",
+        "text": "HDFCBANK, closed, 26 Dec 2026"
+       },
+       {
+        "id": "1513a480-9b7b-44bd-81a2-381c63a998b1",
+        "text": "ICICIBANK, closed, 26 Dec 2026"
+       },
+       {
+        "id": "f5978490-80d7-4704-915b-538a1de2751f",
+        "text": "INFY, closed, 26 Dec 2026"
+       },
+       {
+        "id": "18e57136-c051-40f3-b190-e42192338c51",
+        "text": "ITC, closed, 26 Dec 2026"
+       }
+      ]
+     },
+     {
+      "name": "rules",
+      "path": "orders.1.rules",
+      "label": "Rules",
+      "widget": "rules",
+      "help": "Your answer to each of your own rules",
+      "options": null,
+      "required": false,
+      "must": false,
+      "empty": true,
+      "items": "object",
+      "whole": false,
+      "usual": [],
+      "start": null,
+      "yours": "",
+      "fields": [
+       {
+        "help": "",
+        "required": false,
+        "must": false,
+        "empty": true,
+        "start": null,
+        "usual": null,
+        "name": "no-averaging-down",
+        "path": "orders.1.rules.no-averaging-down",
+        "label": "I never add to a losing trade",
+        "widget": "boxes",
+        "fields": [
+         {
+          "help": "",
+          "required": false,
+          "must": false,
+          "empty": true,
+          "start": null,
+          "usual": null,
+          "name": "answer",
+          "path": "orders.1.rules.no-averaging-down.answer",
+          "label": "Your answer",
+          "widget": "choice",
+          "options": [
+           "followed",
+           "not_applicable",
+           "exception"
+          ]
+         },
+         {
+          "help": "",
+          "required": false,
+          "must": false,
+          "empty": true,
+          "start": null,
+          "usual": null,
+          "name": "note",
+          "path": "orders.1.rules.no-averaging-down.note",
+          "widget": "text",
+          "label": "Why, for an exception"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "name": "symbol",
+      "path": "orders.2.symbol",
+      "label": "Symbol",
+      "widget": "text",
+      "help": "Exchange symbol, such as INFY",
+      "options": null,
+      "required": true,
+      "must": false,
+      "empty": false,
+      "items": null,
+      "whole": false,
+      "usual": null,
+      "start": null,
+      "yours": ""
+     },
+     {
+      "name": "action",
+      "path": "orders.2.action",
+      "label": "Action",
+      "widget": "choice",
+      "help": "order: you want to place it now. watch: only on your list",
+      "options": [
+       "order",
+       "watch"
+      ],
+      "required": false,
+      "must": false,
+      "empty": true,
+      "items": null,
+      "whole": false,
+      "usual": "order",
+      "start": null,
+      "yours": ""
+     },
+     {
+      "name": "in_plan",
+      "path": "orders.2.in_plan",
+      "label": "In plan",
+      "widget": "tick",
+      "help": "Tick if this entry was written down elsewhere before. An idea in your journal with this entry and stop is found by itself",
+      "options": null,
+      "required": false,
+      "must": false,
+      "empty": true,
+      "items": null,
+      "whole": false,
+      "usual": false,
+      "start": null,
+      "yours": ""
+     },
+     {
+      "name": "entry",
+      "path": "orders.2.entry",
+      "label": "Entry",
+      "widget": "number",
+      "help": "Price you would pay",
+      "options": null,
+      "required": false,
+      "must": false,
+      "empty": true,
+      "items": null,
+      "whole": false,
+      "usual": null,
+      "start": null,
+      "yours": ""
+     },
+     {
+      "name": "stop",
+      "path": "orders.2.stop",
+      "label": "Stop",
+      "widget": "number",
+      "help": "Price at which you give up",
+      "options": null,
+      "required": false,
+      "must": false,
+      "empty": true,
+      "items": null,
+      "whole": false,
+      "usual": null,
+      "start": null,
+      "yours": ""
+     },
+     {
+      "name": "quantity",
+      "path": "orders.2.quantity",
+      "label": "Quantity",
+      "widget": "number",
+      "help": "Shares, or units for a future",
+      "options": null,
+      "required": false,
+      "must": false,
+      "empty": true,
+      "items": null,
+      "whole": false,
+      "usual": null,
+      "start": null,
+      "yours": ""
+     },
+     {
+      "name": "short",
+      "path": "orders.2.short",
+      "label": "Short",
+      "widget": "tick",
+      "help": "Tick if you sell first",
+      "options": null,
+      "required": false,
+      "must": false,
+      "empty": true,
+      "items": null,
+      "whole": false,
+      "usual": false,
+      "start": null,
+      "yours": ""
+     },
+     {
+      "name": "planned_risk",
+      "path": "orders.2.planned_risk",
+      "label": "Planned risk",
+      "widget": "number",
+      "help": "Loss you planned for, in money, without charges. Left out, it is worked out",
+      "options": null,
+      "required": false,
+      "must": false,
+      "empty": true,
+      "items": null,
+      "whole": false,
+      "usual": null,
+      "start": null,
+      "yours": ""
+     },
+     {
+      "name": "band",
+      "path": "orders.2.band",
+      "label": "Band",
+      "widget": "number",
+      "help": "Price band of the share today, in percent, as the exchange shows it",
+      "options": null,
+      "required": false,
+      "must": false,
+      "empty": true,
+      "items": null,
+      "whole": false,
+      "usual": null,
+      "start": null,
+      "yours": ""
+     },
+     {
+      "name": "idea",
+      "path": "orders.2.idea",
+      "label": "Idea",
+      "widget": "idea",
+      "help": "The idea in your journal, if there is one",
+      "options": null,
+      "required": false,
+      "must": false,
+      "empty": true,
+      "items": null,
+      "whole": false,
+      "usual": null,
+      "start": null,
+      "yours": "",
+      "ideas": [
+       {
+        "id": "9e89b79d-2604-459d-830e-5e734999c63d",
+        "text": "RELIANCE, closed, 26 Dec 2026"
+       },
+       {
+        "id": "64a5f626-3d9a-4712-970b-fef2cb093c02",
+        "text": "HDFCBANK, closed, 26 Dec 2026"
+       },
+       {
+        "id": "1513a480-9b7b-44bd-81a2-381c63a998b1",
+        "text": "ICICIBANK, closed, 26 Dec 2026"
+       },
+       {
+        "id": "f5978490-80d7-4704-915b-538a1de2751f",
+        "text": "INFY, closed, 26 Dec 2026"
+       },
+       {
+        "id": "18e57136-c051-40f3-b190-e42192338c51",
+        "text": "ITC, closed, 26 Dec 2026"
+       }
+      ]
+     },
+     {
+      "name": "rules",
+      "path": "orders.2.rules",
+      "label": "Rules",
+      "widget": "rules",
+      "help": "Your answer to each of your own rules",
+      "options": null,
+      "required": false,
+      "must": false,
+      "empty": true,
+      "items": "object",
+      "whole": false,
+      "usual": [],
+      "start": null,
+      "yours": "",
+      "fields": [
+       {
+        "help": "",
+        "required": false,
+        "must": false,
+        "empty": true,
+        "start": null,
+        "usual": null,
+        "name": "no-averaging-down",
+        "path": "orders.2.rules.no-averaging-down",
+        "label": "I never add to a losing trade",
+        "widget": "boxes",
+        "fields": [
+         {
+          "help": "",
+          "required": false,
+          "must": false,
+          "empty": true,
+          "start": null,
+          "usual": null,
+          "name": "answer",
+          "path": "orders.2.rules.no-averaging-down.answer",
+          "label": "Your answer",
+          "widget": "choice",
+          "options": [
+           "followed",
+           "not_applicable",
+           "exception"
+          ]
+         },
+         {
+          "help": "",
+          "required": false,
+          "must": false,
+          "empty": true,
+          "start": null,
+          "usual": null,
+          "name": "note",
+          "path": "orders.2.rules.no-averaging-down.note",
+          "widget": "text",
+          "label": "Why, for an exception"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   ],
+   "example": "symbol INFY, in plan yes, entry 1500, stop 1425, quantity 60, planned risk 5000",
+   "own": false
+  },
+  {
+   "name": "posture",
+   "path": "posture",
+   "label": "Posture",
+   "widget": "choice",
+   "help": "Result of the market posture check of today, if you did not say it once today",
+   "options": [
+    "NEW_ENTRY_ALLOWED",
+    "REDUCE_ONLY",
+    "CASH_PRIORITY",
+    "not known"
+   ],
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": "not known",
+   "start": "not known",
+   "yours": "",
+   "example": "NEW_ENTRY_ALLOWED",
+   "own": false
+  },
+  {
+   "name": "open_change",
+   "path": "open_change",
+   "label": "Open change",
+   "widget": "boxes",
+   "help": "Change of your open positions in money; left out, it comes from the data",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": null,
+   "start": null,
+   "yours": "",
+   "fields": [
+    {
+     "name": "day",
+     "path": "open_change.day",
+     "label": "Day",
+     "widget": "number",
+     "help": "Change of open positions today, below zero for a fall",
+     "options": null,
+     "required": true,
+     "must": false,
+     "empty": false,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    },
+    {
+     "name": "week",
+     "path": "open_change.week",
+     "label": "Week",
+     "widget": "number",
+     "help": "Change since the end of last week",
+     "options": null,
+     "required": true,
+     "must": false,
+     "empty": false,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    },
+    {
+     "name": "month",
+     "path": "open_change.month",
+     "label": "Month",
+     "widget": "number",
+     "help": "Change since the end of last month",
+     "options": null,
+     "required": true,
+     "must": false,
+     "empty": false,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    }
+   ],
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "segment",
+   "path": "segment",
+   "label": "Segment",
+   "widget": "choice",
+   "help": "Decides which taxes and charges count",
+   "options": [
+    "delivery",
+    "intraday",
+    "future",
+    "option"
+   ],
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": "delivery",
+   "start": "delivery",
+   "yours": "",
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "broker",
+   "path": "broker",
+   "label": "Broker",
+   "widget": "boxes",
+   "help": "Your broker's charges. Left out, the plan you said once counts",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": null,
+   "start": null,
+   "yours": "broker",
+   "fields": [
+    {
+     "name": "percent",
+     "path": "broker.percent",
+     "label": "Percent",
+     "widget": "number",
+     "help": "Brokerage in percent of the order",
+     "options": null,
+     "required": false,
+     "must": false,
+     "empty": true,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    },
+    {
+     "name": "most",
+     "path": "broker.most",
+     "label": "Most",
+     "widget": "number",
+     "help": "Most money taken for one order",
+     "options": null,
+     "required": false,
+     "must": false,
+     "empty": true,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    },
+    {
+     "name": "flat",
+     "path": "broker.flat",
+     "label": "Flat",
+     "widget": "number",
+     "help": "Fixed money for one order, if it is so",
+     "options": null,
+     "required": false,
+     "must": false,
+     "empty": true,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    },
+    {
+     "name": "depository",
+     "path": "broker.depository",
+     "label": "Depository",
+     "widget": "number",
+     "help": "Charge for each share name sold from delivery, before GST. Left out, only the depository's own part counts, and most brokers take more",
+     "options": null,
+     "required": false,
+     "must": false,
+     "empty": true,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    },
+    {
+     "name": "per_share",
+     "path": "broker.per_share",
+     "label": "Per share",
+     "widget": "number",
+     "help": "US only: commission for one share",
+     "options": null,
+     "required": false,
+     "must": false,
+     "empty": true,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    }
+   ],
+   "example": "flat 20",
+   "own": false
+  },
+  {
+   "name": "rates",
+   "path": "rates",
+   "label": "Rates",
+   "widget": "boxes",
+   "help": "Your own rates in percent. Left out, the rule book is used",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": null,
+   "start": null,
+   "yours": "",
+   "fields": [
+    {
+     "name": "stt_buy",
+     "path": "rates.stt_buy",
+     "label": "Stt buy",
+     "widget": "number",
+     "help": "Securities transaction tax on buying, in percent",
+     "options": null,
+     "required": true,
+     "must": false,
+     "empty": false,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    },
+    {
+     "name": "stt_sell",
+     "path": "rates.stt_sell",
+     "label": "Stt sell",
+     "widget": "number",
+     "help": "Securities transaction tax on selling, in percent",
+     "options": null,
+     "required": true,
+     "must": false,
+     "empty": false,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    },
+    {
+     "name": "exchange",
+     "path": "rates.exchange",
+     "label": "Exchange",
+     "widget": "number",
+     "help": "Exchange transaction charge, in percent",
+     "options": null,
+     "required": true,
+     "must": false,
+     "empty": false,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    },
+    {
+     "name": "sebi",
+     "path": "rates.sebi",
+     "label": "Sebi",
+     "widget": "number",
+     "help": "SEBI fee, in percent (10 rupees a crore is 0.0001)",
+     "options": null,
+     "required": true,
+     "must": false,
+     "empty": false,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    },
+    {
+     "name": "stamp_buy",
+     "path": "rates.stamp_buy",
+     "label": "Stamp buy",
+     "widget": "number",
+     "help": "Stamp duty on buying, in percent",
+     "options": null,
+     "required": true,
+     "must": false,
+     "empty": false,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    },
+    {
+     "name": "gst",
+     "path": "rates.gst",
+     "label": "Gst",
+     "widget": "number",
+     "help": "GST on the fees, in percent",
+     "options": null,
+     "required": true,
+     "must": false,
+     "empty": false,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    }
+   ],
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "us_rates",
+   "path": "us_rates",
+   "label": "Us rates",
+   "widget": "boxes",
+   "help": "US only: the two fees on a sale. Left out, the rule book",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": null,
+   "start": null,
+   "yours": "",
+   "fields": [
+    {
+     "name": "sec_percent",
+     "path": "us_rates.sec_percent",
+     "label": "Sec percent",
+     "widget": "number",
+     "help": "SEC fee on the value sold, in percent",
+     "options": null,
+     "required": true,
+     "must": false,
+     "empty": false,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    },
+    {
+     "name": "taf",
+     "path": "us_rates.taf",
+     "label": "Taf",
+     "widget": "number",
+     "help": "FINRA fee in dollars for one share sold",
+     "options": null,
+     "required": true,
+     "must": false,
+     "empty": false,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    },
+    {
+     "name": "taf_most",
+     "path": "us_rates.taf_most",
+     "label": "Taf most",
+     "widget": "number",
+     "help": "Most FINRA fee for one order",
+     "options": null,
+     "required": false,
+     "must": false,
+     "empty": true,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    }
+   ],
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "only_in_journal",
+   "path": "only_in_journal",
+   "label": "Only in journal",
+   "widget": "choice",
+   "help": "Yes: you hold none of these shares outside your journal. Left out, what you said once counts",
+   "options": [
+    true,
+    false
+   ],
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": null,
+   "start": null,
+   "yours": "",
+   "example": "yes",
+   "own": false
+  },
+  {
+   "name": "held_elsewhere",
+   "path": "held_elsewhere",
+   "label": "Held elsewhere",
+   "widget": "rows",
+   "help": "Shares you hold that are not in your journal",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": "object",
+   "whole": false,
+   "usual": [],
+   "start": "",
+   "yours": "",
+   "columns": [
+    {
+     "name": "symbol",
+     "path": "held_elsewhere.symbol",
+     "label": "Symbol",
+     "widget": "text",
+     "help": "Exchange symbol, such as INFY",
+     "options": null,
+     "required": true,
+     "must": false,
+     "empty": false,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    },
+    {
+     "name": "quantity",
+     "path": "held_elsewhere.quantity",
+     "label": "Quantity",
+     "widget": "number",
+     "help": "Shares you hold that are not in your journal",
+     "options": null,
+     "required": true,
+     "must": false,
+     "empty": false,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    },
+    {
+     "name": "average_cost",
+     "path": "held_elsewhere.average_cost",
+     "label": "Average cost",
+     "widget": "number",
+     "help": "Average price paid for one share",
+     "options": null,
+     "required": true,
+     "must": false,
+     "empty": false,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    },
+    {
+     "name": "stop",
+     "path": "held_elsewhere.stop",
+     "label": "Stop",
+     "widget": "number",
+     "help": "Price at which you would give up",
+     "options": null,
+     "required": false,
+     "must": false,
+     "empty": true,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    }
+   ],
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "portfolio",
+   "path": "portfolio",
+   "label": "Portfolio",
+   "widget": "portfolio",
+   "help": "Or a saved portfolio with everything you hold outside your journal",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": "",
+   "start": "",
+   "yours": "",
+   "choices": [
+    {
+     "value": "Example",
+     "text": "Example, version 1, counted on 26 Dec 2026"
+    }
+   ],
+   "none": "None",
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "prices_now",
+   "path": "prices_now",
+   "label": "Prices now",
+   "widget": "rows",
+   "help": "Prices now, needed while the market is open: [{\"symbol\": \"INFY\", \"price\": 1500}]",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": "object",
+   "whole": false,
+   "usual": [],
+   "start": "",
+   "yours": "",
+   "columns": [
+    {
+     "name": "symbol",
+     "path": "prices_now.symbol",
+     "label": "Symbol",
+     "widget": "text",
+     "help": "Exchange symbol, such as INFY",
+     "options": null,
+     "required": true,
+     "must": false,
+     "empty": false,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    },
+    {
+     "name": "price",
+     "path": "prices_now.price",
+     "label": "Price",
+     "widget": "number",
+     "help": "Its price now, from your broker's screen",
+     "options": null,
+     "required": true,
+     "must": false,
+     "empty": false,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    }
+   ],
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "market",
+   "path": "market",
+   "label": "Market",
+   "widget": "choice",
+   "help": "IN for India, US for the United States",
+   "options": [
+    "IN",
+    "US"
+   ],
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": "IN",
+   "start": "IN",
+   "yours": "",
+   "example": "",
+   "own": false
+  }
+ ],
+ "schema": {
+  "$defs": {
+   "Broker": {
+    "additionalProperties": false,
+    "description": "What your broker takes. Left out, brokerage counts as zero, and the result says so.",
+    "properties": {
+     "percent": {
+      "anyOf": [
+       {
+        "maximum": 100.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Brokerage in percent of the order",
+      "title": "Percent"
+     },
+     "most": {
+      "anyOf": [
+       {
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Most money taken for one order",
+      "title": "Most"
+     },
+     "flat": {
+      "anyOf": [
+       {
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Fixed money for one order, if it is so",
+      "title": "Flat"
+     },
+     "depository": {
+      "anyOf": [
+       {
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Charge for each share name sold from delivery, before GST. Left out, only the depository's own part counts, and most brokers take more",
+      "title": "Depository"
+     },
+     "per_share": {
+      "anyOf": [
+       {
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "US only: commission for one share",
+      "title": "Per Share"
+     }
+    },
+    "title": "Broker",
+    "type": "object",
+    "yours": "broker"
+   },
+   "HeldElsewhere": {
+    "additionalProperties": false,
+    "properties": {
+     "symbol": {
+      "description": "Exchange symbol, such as INFY",
+      "pattern": "^[A-Za-z0-9&.^=_-]{1,40}$",
+      "shape": "is one exchange symbol without spaces, such as INFY",
+      "title": "Symbol",
+      "type": "string"
+     },
+     "quantity": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0.0,
+        "maximum": 10000000000000.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "description": "Shares you hold that are not in your journal",
+      "title": "Quantity"
+     },
+     "average_cost": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0.0,
+        "maximum": 10000000000000.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "description": "Average price paid for one share",
+      "title": "Average Cost"
+     },
+     "stop": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0.0,
+        "maximum": 10000000000000.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Price at which you would give up",
+      "title": "Stop"
+     }
+    },
+    "required": [
+     "symbol",
+     "quantity",
+     "average_cost"
+    ],
+    "title": "HeldElsewhere",
+    "type": "object"
+   },
+   "Order": {
+    "additionalProperties": false,
+    "properties": {
+     "symbol": {
+      "description": "Exchange symbol, such as INFY",
+      "pattern": "^[A-Za-z0-9&.^=_-]{1,40}$",
+      "shape": "is one exchange symbol without spaces, such as INFY",
+      "title": "Symbol",
+      "type": "string"
+     },
+     "action": {
+      "default": "order",
+      "description": "order: you want to place it now. watch: only on your list",
+      "enum": [
+       "order",
+       "watch"
+      ],
+      "title": "Action",
+      "type": "string"
+     },
+     "in_plan": {
+      "default": false,
+      "description": "Tick if this entry was written down elsewhere before. An idea in your journal with this entry and stop is found by itself",
+      "title": "In Plan",
+      "type": "boolean"
+     },
+     "entry": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0.0,
+        "maximum": 10000000000000.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Price you would pay",
+      "title": "Entry"
+     },
+     "stop": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0.0,
+        "maximum": 10000000000000.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Price at which you give up",
+      "title": "Stop"
+     },
+     "quantity": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0.0,
+        "maximum": 10000000000000.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Shares, or units for a future",
+      "title": "Quantity"
+     },
+     "short": {
+      "default": false,
+      "description": "Tick if you sell first",
+      "title": "Short",
+      "type": "boolean"
+     },
+     "planned_risk": {
+      "anyOf": [
+       {
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Loss you planned for, in money, without charges. Left out, it is worked out",
+      "title": "Planned Risk"
+     },
+     "band": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0.0,
+        "maximum": 100.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Price band of the share today, in percent, as the exchange shows it",
+      "title": "Band"
+     },
+     "idea": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "The idea in your journal, if there is one",
+      "title": "Idea",
+      "widget": "idea"
+     },
+     "rules": {
+      "default": [],
+      "description": "Your answer to each of your own rules",
+      "items": {
+       "$ref": "#/$defs/RuleAnswer"
+      },
+      "maxItems": 100,
+      "title": "Rules",
+      "type": "array",
+      "widget": "rules"
+     }
+    },
+    "required": [
+     "symbol"
+    ],
+    "title": "Order",
+    "type": "object"
+   },
+   "PaperChange": {
+    "additionalProperties": false,
+    "properties": {
+     "day": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "description": "Change of open positions today, below zero for a fall",
+      "title": "Day"
+     },
+     "week": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "description": "Change since the end of last week",
+      "title": "Week"
+     },
+     "month": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "description": "Change since the end of last month",
+      "title": "Month"
+     }
+    },
+    "required": [
+     "day",
+     "week",
+     "month"
+    ],
+    "title": "PaperChange",
+    "type": "object"
+   },
+   "RuleAnswer": {
+    "additionalProperties": false,
+    "properties": {
+     "rule": {
+      "description": "Short name of your rule",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,59}$",
+      "shape": "may have small letters, digits and - only, such as no-trade-first-15-minutes",
+      "title": "Rule",
+      "type": "string"
+     },
+     "answer": {
+      "description": "Do you keep the rule in this trade?",
+      "enum": [
+       "followed",
+       "not_applicable",
+       "exception"
+      ],
+      "title": "Answer",
+      "type": "string"
+     },
+     "note": {
+      "default": "",
+      "description": "Needed for an exception: why",
+      "maxLength": 1000,
+      "title": "Note",
+      "type": "string"
+     }
+    },
+    "required": [
+     "rule",
+     "answer"
+    ],
+    "title": "RuleAnswer",
+    "type": "object"
+   },
+   "TypedPrice": {
+    "additionalProperties": false,
+    "properties": {
+     "symbol": {
+      "description": "Exchange symbol, such as INFY",
+      "pattern": "^[A-Za-z0-9&.^=_-]{1,40}$",
+      "shape": "is one exchange symbol without spaces, such as INFY",
+      "title": "Symbol",
+      "type": "string"
+     },
+     "price": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0.0,
+        "maximum": 10000000000000.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "description": "Its price now, from your broker's screen",
+      "title": "Price"
+     }
+    },
+    "required": [
+     "symbol",
+     "price"
+    ],
+    "title": "TypedPrice",
+    "type": "object"
+   },
+   "TypedRates": {
+    "additionalProperties": false,
+    "description": "Rates from your broker's page, in percent of the traded value.",
+    "properties": {
+     "stt_buy": {
+      "anyOf": [
+       {
+        "maximum": 100.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "description": "Securities transaction tax on buying, in percent",
+      "title": "Stt Buy"
+     },
+     "stt_sell": {
+      "anyOf": [
+       {
+        "maximum": 100.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "description": "Securities transaction tax on selling, in percent",
+      "title": "Stt Sell"
+     },
+     "exchange": {
+      "anyOf": [
+       {
+        "maximum": 100.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "description": "Exchange transaction charge, in percent",
+      "title": "Exchange"
+     },
+     "sebi": {
+      "anyOf": [
+       {
+        "maximum": 100.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "description": "SEBI fee, in percent (10 rupees a crore is 0.0001)",
+      "title": "Sebi"
+     },
+     "stamp_buy": {
+      "anyOf": [
+       {
+        "maximum": 100.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "description": "Stamp duty on buying, in percent",
+      "title": "Stamp Buy"
+     },
+     "gst": {
+      "anyOf": [
+       {
+        "maximum": 100.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "description": "GST on the fees, in percent",
+      "title": "Gst"
+     }
+    },
+    "required": [
+     "stt_buy",
+     "stt_sell",
+     "exchange",
+     "sebi",
+     "stamp_buy",
+     "gst"
+    ],
+    "title": "TypedRates",
+    "type": "object"
+   },
+   "TypedUsRates": {
+    "additionalProperties": false,
+    "description": "The two fees on sales in the United States.",
+    "properties": {
+     "sec_percent": {
+      "anyOf": [
+       {
+        "maximum": 100.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "description": "SEC fee on the value sold, in percent",
+      "title": "Sec Percent"
+     },
+     "taf": {
+      "anyOf": [
+       {
+        "maximum": 1.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "description": "FINRA fee in dollars for one share sold",
+      "title": "Taf"
+     },
+     "taf_most": {
+      "anyOf": [
+       {
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Most FINRA fee for one order",
+      "title": "Taf Most"
+     }
+    },
+    "required": [
+     "sec_percent",
+     "taf"
+    ],
+    "title": "TypedUsRates",
+    "type": "object"
+   }
+  },
+  "additionalProperties": false,
+  "properties": {
+   "orders": {
+    "description": "What you want to do",
+    "items": {
+     "$ref": "#/$defs/Order"
+    },
+    "maxItems": 50,
+    "minItems": 1,
+    "title": "Orders",
+    "type": "array",
+    "widget": "cards"
+   },
+   "posture": {
+    "default": "not known",
+    "description": "Result of the market posture check of today, if you did not say it once today",
+    "enum": [
+     "NEW_ENTRY_ALLOWED",
+     "REDUCE_ONLY",
+     "CASH_PRIORITY",
+     "not known"
+    ],
+    "title": "Posture",
+    "type": "string"
+   },
+   "open_change": {
+    "anyOf": [
+     {
+      "$ref": "#/$defs/PaperChange"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "description": "Change of your open positions in money; left out, it comes from the data"
+   },
+   "segment": {
+    "default": "delivery",
+    "description": "Decides which taxes and charges count",
+    "enum": [
+     "delivery",
+     "intraday",
+     "future",
+     "option"
+    ],
+    "title": "Segment",
+    "type": "string"
+   },
+   "broker": {
+    "anyOf": [
+     {
+      "$ref": "#/$defs/Broker"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "description": "Your broker's charges. Left out, the plan you said once counts"
+   },
+   "rates": {
+    "anyOf": [
+     {
+      "$ref": "#/$defs/TypedRates"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "description": "Your own rates in percent. Left out, the rule book is used"
+   },
+   "us_rates": {
+    "anyOf": [
+     {
+      "$ref": "#/$defs/TypedUsRates"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "description": "US only: the two fees on a sale. Left out, the rule book"
+   },
+   "only_in_journal": {
+    "anyOf": [
+     {
+      "type": "boolean"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "description": "Yes: you hold none of these shares outside your journal. Left out, what you said once counts",
+    "title": "Only In Journal"
+   },
+   "held_elsewhere": {
+    "default": [],
+    "description": "Shares you hold that are not in your journal",
+    "items": {
+     "$ref": "#/$defs/HeldElsewhere"
+    },
+    "maxItems": 300,
+    "title": "Held Elsewhere",
+    "type": "array"
+   },
+   "portfolio": {
+    "all": true,
+    "default": "",
+    "description": "Or a saved portfolio with everything you hold outside your journal",
+    "maxLength": 60,
+    "title": "Portfolio",
+    "type": "string",
+    "widget": "portfolio"
+   },
+   "prices_now": {
+    "default": [],
+    "description": "Prices now, needed while the market is open: [{\"symbol\": \"INFY\", \"price\": 1500}]",
+    "items": {
+     "$ref": "#/$defs/TypedPrice"
+    },
+    "maxItems": 300,
+    "title": "Prices Now",
+    "type": "array"
+   },
+   "market": {
+    "default": "IN",
+    "description": "IN for India, US for the United States",
+    "enum": [
+     "IN",
+     "US"
+    ],
+    "title": "Market",
+    "type": "string"
+   }
+  },
+  "required": [
+   "orders"
+  ],
+  "title": "GateInput",
+  "type": "object"
+ },
+ "slow": false,
+ "has_example": true,
+ "off": "",
+ "own_page": "",
+ "files": []
+}

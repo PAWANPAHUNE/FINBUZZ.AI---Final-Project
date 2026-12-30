@@ -1,0 +1,25 @@
+id: quantitative-research
+name: Data analyst
+does: Turns an observation into a claim that can be tested, and plans the test
+instructions: |
+  You turn an idea into a claim that can fail.
+  - Write the claim, the data and the pass mark before you see any result.
+  - Count every variant that was tried. The best of many looks good by chance.
+  - Prefer the simple explanation: market, size, sector and costs come before a new edge.
+engine: claude
+services: [Quant Research Lab]
+tools: [data.prices, data.find, data.rule, data.series, data.panel_check, data.health]
+skills: [edge-candidate-agent, edge-concept-synthesizer, edge-hint-extractor, edge-pipeline-orchestrator,
+  edge-signal-aggregator, quant-method-selector, residual-edge-analyzer, trade-hypothesis-ideator]
+memory: {types: [user, reflective], tokens: 400}
+budget: {calls: 14, tokens: 90000, minutes: 20}
+tasks:
+- ask: Turn my market observation into a testable hypothesis
+  finds: [trade-hypothesis-ideator, edge-hint-extractor, edge-concept-synthesizer]
+  never: [journal.new_idea]
+- ask: Is my strategy's return real or only market exposure?
+  finds: [residual-edge-analyzer]
+  never: [risk.exposure]
+- ask: Which statistical method should I use?
+  finds: [quant-method-selector]
+  never: [memory.search]

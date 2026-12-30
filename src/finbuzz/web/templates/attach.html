@@ -1,0 +1,7 @@
+<fieldset><legend>Add a file (optional)</legend>
+  <label>File <input type="file" name="file"></label>
+  <label>Password of the file, if it is locked <input type="password" name="password" maxlength="128" autocomplete="off"></label>
+  <label class="tick"><input type="checkbox" name="model_may_read"> Groq or Claude may read this file. Without this they get placeholders, and Finbuzz fills in the figures on this computer.</label>
+  {% if my_files %}<details{% if typed.files %} open{% endif %}><summary>Or use files that you added before</summary>
+  {% for f in my_files %}<label class="tick"><input type="checkbox" name="files" value="{{ f.id }}"{% if f.id | string in (typed.files or []) %} checked{% endif %}> {{ f.name | exact }} <span class="quiet">{{ "Groq and Claude may read it" if f.privacy == "model" else "only this computer" }}</span></label>{% endfor %}</details>{% endif %}
+</fieldset>

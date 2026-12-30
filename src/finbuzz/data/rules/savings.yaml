@@ -1,0 +1,95 @@
+# Gold bonds, funds and regular investing.
+
+- name: sgb.interest
+  value: 2.5
+  unit: percent a year of the issue price
+  from: null
+  to: null
+  source: https://www.rbi.org.in/commonman/english/scripts/FAQs.aspx?Id=1658
+  verified: true
+  checked: 2026-12-24
+  note: "Paid every half year. New bonds have not been issued since February 2024; old ones trade on the exchange."
+
+- name: sgb.years
+  value: 8
+  unit: years
+  from: null
+  to: null
+  source: https://www.rbi.org.in/commonman/english/scripts/FAQs.aspx?Id=1658
+  verified: true
+  checked: 2026-12-24
+  note: ""
+
+- name: sgb.early_exit_after
+  value: 5
+  unit: years, on an interest day
+  from: null
+  to: null
+  source: https://www.rbi.org.in/commonman/english/scripts/FAQs.aspx?Id=1658
+  verified: true
+  checked: 2026-12-24
+  note: ""
+  not_used: "Told only. The tax page asks whether a bond was kept to its end and does not judge the day."
+
+- name: sgb.most_a_year
+  value: 4000
+  unit: grams for one person
+  from: null
+  to: null
+  source: https://www.rbi.org.in/commonman/english/scripts/FAQs.aspx?Id=1658
+  verified: true
+  checked: 2026-12-24
+  note: ""
+  not_used: "Only told when somebody asks for it; no service of Finbuzz calculates with it."
+
+- name: sgb.redemption_tax_free
+  value: "everyone who holds it at redemption"
+  unit: who pays no tax on the gain
+  from: null
+  to: 2026-03-31
+  source: https://www.indiabudget.gov.in/doc/memo.pdf
+  verified: true
+  checked: 2026-12-24
+  note: ""
+
+- name: sgb.redemption_tax_free
+  value: "only who bought it at issue and kept it to the end"
+  unit: who pays no tax on the gain
+  from: 2026-04-01
+  to: null
+  source: https://www.indiabudget.gov.in/doc/memo.pdf
+  verified: true
+  checked: 2026-12-24
+  note: ""
+
+- name: elss.lock_in
+  value: 3
+  unit: years for each payment
+  from: null
+  to: null
+  source: https://www.amfiindia.com/
+  verified: false
+  checked: 2026-12-24
+  note: "With a monthly plan every payment has three years of its own."
+  not_used: "Told only. The tax page takes the day of a sale as you give it."
+
+- name: fund.stamp_duty
+  value: 0.005
+  unit: percent of the money put in
+  from: 2020-07-01
+  to: null
+  source: https://dor.gov.in/
+  verified: false
+  checked: 2026-12-24
+  note: "From summaries of the law; the law itself was not opened."
+
+- name: fund.cut_off
+  value: "15:00"
+  unit: Indian time
+  from: 2021-02-01
+  to: null
+  source: https://www.sebi.gov.in/
+  verified: false
+  checked: 2026-12-24
+  note: "You get the value of the day on which your money arrives before this time. Overnight and liquid funds have an earlier time."
+  not_used: "Told only. Which day's value a payment gets is not worked out; a payment counts at the value of its day."

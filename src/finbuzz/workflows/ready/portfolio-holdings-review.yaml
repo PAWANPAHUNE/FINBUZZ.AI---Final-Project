@@ -1,0 +1,15 @@
+id: portfolio-holdings-review
+title: Review of your holdings
+does: Checks the saved rows and shows value, sectors, limits and hidden concentration. Asks no model
+items: ["workflow:portfolio-holdings-review"]
+inputs:
+  portfolio: {type: string, widget: portfolio, default: Main, description: Saved portfolio}
+required: []
+example: {portfolio: Main}
+steps:
+  - {id: rows, uses: portfolio.show, given: {portfolio: $input.portfolio}}
+  - {id: health, uses: portfolio.health, given: {portfolio: $input.portfolio}, after: [rows]}
+  - {id: hidden, uses: portfolio.hidden, given: {portfolio: $input.portfolio}, after: [rows],
+     if_missing: skip}
+shows: [rows, health, hidden]
+headline: health

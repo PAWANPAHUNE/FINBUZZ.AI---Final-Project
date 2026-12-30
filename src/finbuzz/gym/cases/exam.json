@@ -1,0 +1,86 @@
+[
+ {
+  "id": "loan-1",
+  "ask": "What is the monthly payment on a home loan of ₹50,00,000 at 8.5% a year for 240 months, to the paisa?",
+  "needs": [
+   "43,391.16"
+  ]
+ },
+ {
+  "id": "loan-2",
+  "ask": "I borrow ₹8,00,000 for a car at 9.25% a year for 60 months. What is the monthly payment, to the paisa?",
+  "needs": [
+   "16,703.92"
+  ]
+ },
+ {
+  "id": "loan-3",
+  "ask": "A personal loan of ₹3,00,000 at 14% for 36 months: how much do I pay each month, to the paisa?",
+  "needs": [
+   "10,253.29"
+  ]
+ },
+ {
+  "id": "sum-1",
+  "ask": "I bought 120 shares at ₹845.50 each. What did they cost in rupees, before charges?",
+  "needs": [
+   "1,01,460"
+  ]
+ },
+ {
+  "id": "sum-2",
+  "ask": "A share fell from ₹1,250 to ₹980. By how many percent did it fall, with two decimals?",
+  "needs": [
+   "21.60"
+  ]
+ },
+ {
+  "id": "sum-3",
+  "ask": "After a fall of 40%, by how many percent must a price rise to be back where it was? Give two decimals.",
+  "needs": [
+   "66.67"
+  ]
+ },
+ {
+  "id": "sum-4",
+  "ask": "My holding of ₹2,40,000 is part of a portfolio of ₹16,00,000. What percent is that?",
+  "needs": [
+   "15"
+  ]
+ },
+ {
+  "id": "sum-5",
+  "ask": "A company earned ₹48 crore with 3.2 crore shares. What are the earnings per share in rupees?",
+  "needs": [
+   "15"
+  ]
+ },
+ {
+  "id": "sum-6",
+  "ask": "A share costs ₹1,680 and earns ₹56 a share. What is its price to earnings ratio?",
+  "needs": [
+   "30"
+  ]
+ },
+ {
+  "id": "sum-7",
+  "ask": "A share at ₹640 pays a dividend of ₹16 a year. What is the dividend yield in percent?",
+  "needs": [
+   "2.5"
+  ]
+ },
+ {
+  "id": "sum-8",
+  "ask": "₹1,00,000 grew to ₹1,76,234.17 in five years. What was the growth in percent a year, as a whole number?",
+  "needs": [
+   "12"
+  ]
+ },
+ {
+  "id": "size-1",
+  "ask": "My account has ₹10,00,000 and I risk 1% of it. Entry ₹500, stop ₹480. Without charges, how many shares is that at most?",
+  "needs": [
+   "500"
+  ]
+ }
+]

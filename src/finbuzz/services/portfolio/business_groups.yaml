@@ -1,0 +1,52 @@
+# Listed companies that belong to one Indian business group, by exchange symbol.
+# Written down from general knowledge. No line was checked against a filing or an exchange list, and
+# the list is not complete: a share that is not here may still belong to a group. Before `verified`
+# may be true, each line needs the promoter part of a shareholding filing, with its day.
+verified: false
+written_on: 2026-12-25
+groups:
+  Tata:
+    from: general knowledge, not checked (companies promoted by Tata Sons)
+    # Tata Motors was split in 2025: passenger vehicles (TMPV) and commercial vehicles (TMCV).
+    # The old symbol stays for old statements.
+    members: [TCS, TATAMOTORS, TMPV, TMCV, TATASTEEL, TITAN, TATAPOWER,
+              TATACONSUM, INDHOTEL, TRENT, VOLTAS, TATACOMM, TATAELXSI, TATACHEM]
+  Adani:
+    from: general knowledge, not checked (companies promoted by the Adani family)
+    members: [ADANIENT, ADANIPORTS, ADANIPOWER, ADANIGREEN, ADANIENSOL, ATGL, AMBUJACEM, ACC, NDTV]
+  Reliance:
+    from: general knowledge, not checked (companies promoted by the Ambani family of Reliance Industries)
+    members: [RELIANCE, JIOFIN]
+  HDFC:
+    from: general knowledge, not checked (HDFC Bank and its listed subsidiaries)
+    members: [HDFCBANK, HDFCLIFE, HDFCAMC]
+  ICICI:
+    from: general knowledge, not checked (ICICI Bank and its listed subsidiaries)
+    members: [ICICIBANK, ICICIPRULI, ICICIGI]
+  State Bank of India:
+    from: general knowledge, not checked (State Bank of India and its listed subsidiaries)
+    members: [SBIN, SBILIFE, SBICARD]
+  Bajaj:
+    from: general knowledge, not checked (companies promoted by the Bajaj family of Pune)
+    members: [BAJFINANCE, BAJAJFINSV, BAJAJ-AUTO, BAJAJHLDNG]
+  Aditya Birla:
+    from: general knowledge, not checked (companies promoted by the Birla family of Aditya Birla)
+    members: [HINDALCO, GRASIM, ULTRACEMCO, ABCAPITAL, ABFRL, IDEA]
+  Mahindra:
+    from: general knowledge, not checked (Mahindra and Mahindra and its listed companies)
+    members: [M&M, TECHM, M&MFIN, MAHLIFE]
+  Larsen and Toubro:
+    from: general knowledge, not checked (Larsen and Toubro and its listed subsidiaries)
+    members: [LT, LTIM, LTTS, LTF]
+  JSW:
+    from: general knowledge, not checked (companies promoted by the Jindal family of JSW)
+    members: [JSWSTEEL, JSWENERGY, JSWINFRA]
+  Vedanta:
+    from: general knowledge, not checked (Vedanta and its listed subsidiary)
+    members: [VEDL, HINDZINC]
+  Godrej:
+    from: general knowledge, not checked (companies promoted by the Godrej family)
+    members: [GODREJCP, GODREJPROP, GODREJIND]
+  Murugappa:
+    from: general knowledge, not checked (companies promoted by the Murugappa family)
+    members: [CHOLAFIN, CHOLAHLDNG, TIINDIA, COROMANDEL, CGPOWER]

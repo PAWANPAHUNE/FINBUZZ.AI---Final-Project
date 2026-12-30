@@ -1,0 +1,11 @@
+/* Only for the preview: the values of the chosen look (quicksilver and gold) under the names of
+   styles/tokens.css. In the app the real tokens take their place. */
+@font-face { font-family: "Finbuzz Sans"; src: url(./finbuzz-sans.woff2) format("woff2"); font-weight: 200 800; }
+:root { color-scheme: dark;
+  --c-land: #0b0c0e; --c-sheet: #141619; --c-sheet-2: #1c1f23; --c-sheet-3: #282c31;
+  --c-ink: #f8f6f2; --c-ink-2: #cfcecb; --c-ink-3: #a3a4a5; --c-line: #2e3237; --c-line-2: #777c82;
+  --c-press: #ffad1f; --c-on-press: #1d0f00; --c-press-tint: #ffad1f24; --c-focus: #ffffff;
+  --c-yours: #ffc247; --c-yours-tint: #3a2a0d; --c-doubt: #b7c4d3; --c-gain: #74dd96; --c-loss: #ff7d84;
+  --c-hatch: #7d8288; --c-light: #8b9199; --f-sans: "Finbuzz Sans", system-ui, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+body { margin: 0; background: radial-gradient(80rem 50rem at 5% -10%, #33363b, transparent 65%), radial-gradient(60rem 42rem at 106% 106%, #6b3608aa, transparent 62%), var(--c-land); color: var(--c-ink); font: 400 17px/1.45 var(--f-sans); font-feature-settings: "pnum", "lnum"; }

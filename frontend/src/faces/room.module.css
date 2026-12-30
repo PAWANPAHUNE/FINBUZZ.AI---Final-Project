@@ -1,0 +1,8 @@
+/* The room of a Research picture. It has no box of its own: it stands in the light of the page. In
+   sight are one verdict, one figure and the picture; what one can press or pull is amber. */
+.room { container-type: inline-size; position: relative; color: var(--c-ink); }
+.room h2, .room p, .room ul, .room ol { margin: 0; }
+.room button, .room input, .room summary, .room select { font: inherit; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 15px; color: var(--c-ink-2); }
+.warn { display: flex; align-items: center; gap: 10px; font-size: 17px; }
+.warn svg { flex: none; width: 22px; height: 22px; fill: color-mix(in oklab, var(--c-loss) 16%, transparent); stroke: var(--c-loss); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }

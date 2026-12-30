@@ -1,0 +1,44 @@
+.face { composes: face from "../portfolio/frame.module.css"; }
+.verdict { composes: verdict from "../portfolio/frame.module.css"; margin-bottom: 8px !important; }
+.big { composes: big from "../portfolio/frame.module.css"; color: var(--c-loss); }
+.sub { composes: sub from "../portfolio/frame.module.css"; margin-top: 8px !important; }
+.quiet { composes: quiet from "../portfolio/frame.module.css"; }
+.more { composes: more from "../portfolio/frame.module.css"; }
+.warn { composes: quiet from "../portfolio/frame.module.css"; margin-top: 6px !important; padding-left: 12px !important; border-left: 3px solid var(--c-doubt); }
+
+
+.picture { display: flex; flex-direction: column; margin-top: 12px; }
+.plot { position: relative; flex: 1 1 auto; min-height: 140px; cursor: ew-resize; touch-action: pan-y; }
+.plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.gainArea { fill: color-mix(in srgb, var(--c-gain) 30%, transparent); }
+/* Loss and gain are told apart by side of the zero line and by the words, not by colour alone. */
+.lossArea { fill: color-mix(in srgb, var(--c-loss) 38%, transparent); }
+.gainLine, .lossLine, .faint, .zero, .cursor { fill: none; vector-effect: non-scaling-stroke; }
+.gainLine { stroke: var(--c-gain); stroke-width: 4; filter: drop-shadow(0 0 9px color-mix(in srgb, var(--c-gain) 70%, transparent)); }
+.lossLine { stroke: var(--c-loss); stroke-width: 4; filter: drop-shadow(0 0 9px color-mix(in srgb, var(--c-loss) 70%, transparent)); }
+.faint { stroke: var(--c-ink-2); stroke-width: 1.5; stroke-dasharray: 6 6; }
+.zero { stroke: var(--c-ink-2); stroke-width: 1; }
+.cursor { stroke: var(--c-ink); stroke-width: 1.5; }
+.grow { animation: open 0.8s var(--ease) backwards; }
+/* The drop is what one pulls, so it is amber. Its words go along and turn to the side that has room. */
+.knob { position: absolute; width: 28px; height: 28px; margin: -14px; border-radius: 50%; background: var(--metal-bead); box-shadow: 0 0 22px color-mix(in srgb, var(--c-press) 60%, transparent), 0 0 0 5px color-mix(in srgb, var(--c-press) 18%, transparent); pointer-events: none; }
+.plot .says { position: absolute; z-index: 1; padding: 8px 16px; border-radius: 18px; background: color-mix(in srgb, var(--c-land) 80%, transparent); font-size: 16px; line-height: 1.25; color: var(--c-ink-2); white-space: nowrap; pointer-events: none; transform: translate(26px, -50%); }
+.plot .says[data-at="top"] { transform: translate(26px, -8px); }
+.plot .says[data-at="foot"] { transform: translate(26px, calc(-100% + 8px)); }
+.plot .says[data-left] { transform: translate(calc(-100% - 26px), -50%); text-align: right; }
+.plot .says[data-left][data-at="top"] { transform: translate(calc(-100% - 26px), -8px); }
+.plot .says[data-left][data-at="foot"] { transform: translate(calc(-100% - 26px), calc(-100% + 8px)); }
+.says b { display: block; font-size: 30px; line-height: 1.2; font-weight: var(--w-light, 300); color: var(--c-ink); }
+.says[data-side="loss"] b { color: var(--c-loss); }
+.says[data-side="gain"] b { color: var(--c-gain); }
+.side { position: absolute; left: 0; padding-bottom: 4px; transform: translateY(-100%); font-size: 15px; color: var(--c-gain); pointer-events: none; }
+.side[data-loss] { padding: 4px 0 0; transform: none; color: var(--c-loss); }
+.today { position: absolute; left: 3.5rem; transform: translateY(calc(-100% - 8px)); padding: 0 8px; border-radius: 999px; background: var(--c-land); font-size: 15px; color: var(--c-ink-2); pointer-events: none; }
+.axis { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; padding-right: var(--corner, 0px); font-size: 15px; color: var(--c-ink-2); }
+
+@container (max-width: 640px) {
+  .plot { flex: none; height: 360px; }
+  .axis { padding-right: 0; }
+  .says b { font-size: 24px; }
+}
+@keyframes open { from { opacity: 0; clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% -10% -10% -10%); } }

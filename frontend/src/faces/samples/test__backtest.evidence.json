@@ -1,0 +1,754 @@
+{
+ "capability": "backtest.evidence",
+ "run_id": "2b05e731-57c8-4f97-ace0-1c698c5f5bf4",
+ "made": "2026-12-26T22:30:58.653048+05:30",
+ "given": {
+  "slow": false,
+  "asked": "",
+  "given": {
+   "run": null,
+   "name": "Above the 200-day average"
+  },
+  "explain": false,
+  "user_class": "founder"
+ },
+ "result": {
+  "as_of": "2026-12-26T17:00:59.348429Z",
+  "market": "IN",
+  "run_id": "2b05e731-57c8-4f97-ace0-1c698c5f5bf4",
+  "status": "ok",
+  "payload": {
+   "data": {
+    "file": "4eebb137-9a2b-4e47-b5e7-a4fa695d2f02",
+    "mark": "chance",
+    "name": "Above the 200-day average",
+    "tries": 17,
+    "chance": 0.45832998679629533,
+    "looked": false,
+    "try_id": 4,
+    "reasons": [
+     "After everything that was tried, luck alone could well have given this result.",
+     "The rules had a gain of their own in one kind of market at most.",
+     "Some companies or prices are missing, and those that are missing are often the ones that failed."
+    ],
+    "version": 1,
+    "of_family": 17,
+    "version_id": "f88d6668-bb3c-4119-ba9f-17c32c2dcf8e"
+   },
+   "facts": [
+    {
+     "how": "by fixed rules, not by a model",
+     "unit": "",
+     "label": "In one word",
+     "value": "Chance"
+    },
+    {
+     "how": "1 minus the deflated Sharpe ratio (Bailey and Lopez de Prado), after every try of yours. It is worked out twice, for the account itself and for its own part, and the worse one counts",
+     "unit": "%",
+     "label": "Chance of luck",
+     "value": 45.83
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Checked on",
+     "value": "2026-12-26T22:28:36.612526+05:30"
+    },
+    {
+     "how": "every backtest and every variation of it, also under other names",
+     "unit": "",
+     "label": "Tries of this strategy",
+     "value": 17
+    },
+    {
+     "how": "of all your strategies",
+     "unit": "",
+     "label": "Tries in all",
+     "value": 17
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Versions",
+     "value": 1
+    },
+    {
+     "how": "no backtest uses these days",
+     "unit": "",
+     "label": "Held back from",
+     "value": "2022-10-19"
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Held back to",
+     "value": "2023-12-29"
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Unseen days",
+     "value": "not looked at"
+    }
+   ],
+   "files": [
+    "4eebb137-9a2b-4e47-b5e7-a4fa695d2f02"
+   ],
+   "notes": [
+    "This word is about past prices. It is no promise and no advice to trade.",
+    "The chance of luck was worked out again today, after everything you have tried since the check. More tries never make it smaller."
+   ],
+   "charts": [
+    {
+     "x": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      18,
+      19,
+      21
+     ],
+     "kind": "scatter",
+     "unit": "",
+     "marks": [],
+     "title": "Sharpe ratio of each try, oldest first",
+     "series": {
+      "Sharpe ratio": [
+       0.66,
+       0.66,
+       0.66,
+       0.67,
+       0.55,
+       0.71,
+       0.67,
+       0.61,
+       0.66,
+       0.63,
+       0.54,
+       0.78,
+       0.76,
+       0.65,
+       0.53,
+       0.4,
+       0.76
+      ]
+     }
+    }
+   ],
+   "market": "IN",
+   "tables": [
+    {
+     "rows": [
+      [
+       "Twice the costs",
+       "passed",
+       "With twice the costs the rules still gain, and some of it is their own."
+      ],
+      [
+       "Other numbers",
+       "passed",
+       "Other numbers near these gain as well."
+      ],
+      [
+       "Another first day",
+       "passed",
+       "Begun on other days, the rules gained as well."
+      ],
+      [
+       "Days not learned from",
+       "passed",
+       "The rules also gained on days that the choice of numbers had not seen."
+      ],
+      [
+       "Kinds of market",
+       "not passed",
+       "The rules had a gain of their own in one kind of market at most."
+      ],
+      [
+       "The data",
+       "not passed",
+       "Some companies or prices are missing, and those that are missing are often the ones that failed."
+      ]
+     ],
+     "told": false,
+     "title": "What was checked",
+     "units": [],
+     "columns": [
+      "Check",
+      "Result",
+      "Why"
+     ]
+    },
+    {
+     "rows": [
+      [
+       1,
+       "2026-12-26",
+       "you",
+       4,
+       "Chance",
+       "After everything that was tried, luck alone could well have given this result. The rules had a gain of their own in one kind of market at most. Some companies or prices are missing, and those that are missing are often the ones that failed.",
+       4,
+       "2018-01-02",
+       "2022-10-18",
+       ""
+      ]
+     ],
+     "told": false,
+     "title": "Versions, and why each one failed",
+     "units": [],
+     "columns": [
+      "Version",
+      "Saved",
+      "Made by",
+      "Backtests",
+      "In one word",
+      "Why not better",
+      "Checked backtest",
+      "From",
+      "To",
+      "Your note"
+     ]
+    },
+    {
+     "rows": [
+      [
+       21,
+       "2026-12-26",
+       "days not learned from",
+       1,
+       "",
+       61.51,
+       0.76,
+       null,
+       "2018-10-26",
+       "2022-10-18",
+       1000000.0
+      ],
+      [
+       19,
+       "2026-12-26",
+       "other numbers",
+       1,
+       "slow 200, change_days 132",
+       28.52,
+       0.4,
+       116,
+       "2018-01-02",
+       "2022-10-18",
+       1000000.0
+      ],
+      [
+       18,
+       "2026-12-26",
+       "other numbers",
+       1,
+       "slow 200, change_days 108",
+       43.87,
+       0.53,
+       114,
+       "2018-01-02",
+       "2022-10-18",
+       1000000.0
+      ],
+      [
+       15,
+       "2026-12-26",
+       "other numbers",
+       1,
+       "slow 220, change_days 120",
+       59.76,
+       0.65,
+       101,
+       "2018-01-02",
+       "2022-10-18",
+       1000000.0
+      ],
+      [
+       14,
+       "2026-12-26",
+       "other numbers",
+       1,
+       "slow 180, change_days 120",
+       74.77,
+       0.76,
+       125,
+       "2018-01-02",
+       "2022-10-18",
+       1000000.0
+      ],
+      [
+       12,
+       "2026-12-26",
+       "other numbers, in the walk",
+       1,
+       "slow 240, change_days 144",
+       75.78,
+       0.78,
+       85,
+       "2018-01-02",
+       "2022-10-18",
+       1000000.0
+      ],
+      [
+       11,
+       "2026-12-26",
+       "other numbers, in the walk",
+       1,
+       "slow 240, change_days 96",
+       43.24,
+       0.54,
+       94,
+       "2018-01-02",
+       "2022-10-18",
+       1000000.0
+      ],
+      [
+       10,
+       "2026-12-26",
+       "other numbers, in the walk",
+       1,
+       "slow 240, change_days 120",
+       55.41,
+       0.63,
+       84,
+       "2018-01-02",
+       "2022-10-18",
+       1000000.0
+      ],
+      [
+       9,
+       "2026-12-26",
+       "other numbers, in the walk",
+       1,
+       "slow 160, change_days 144",
+       56.66,
+       0.66,
+       155,
+       "2018-01-02",
+       "2022-10-18",
+       1000000.0
+      ],
+      [
+       8,
+       "2026-12-26",
+       "other numbers, in the walk",
+       1,
+       "slow 160, change_days 96",
+       53.64,
+       0.61,
+       148,
+       "2018-01-02",
+       "2022-10-18",
+       1000000.0
+      ],
+      [
+       7,
+       "2026-12-26",
+       "other numbers, in the walk",
+       1,
+       "slow 160, change_days 120",
+       58.83,
+       0.67,
+       144,
+       "2018-01-02",
+       "2022-10-18",
+       1000000.0
+      ],
+      [
+       6,
+       "2026-12-26",
+       "other numbers, in the walk",
+       1,
+       "slow 200, change_days 144",
+       67.22,
+       0.71,
+       110,
+       "2018-01-02",
+       "2022-10-18",
+       1000000.0
+      ],
+      [
+       5,
+       "2026-12-26",
+       "other numbers, in the walk",
+       1,
+       "slow 200, change_days 96",
+       46.57,
+       0.55,
+       110,
+       "2018-01-02",
+       "2022-10-18",
+       1000000.0
+      ],
+      [
+       4,
+       "2026-12-26",
+       "backtest",
+       1,
+       "slow 200",
+       61.45,
+       0.67,
+       114,
+       "2018-01-02",
+       "2022-10-18",
+       1000000.0
+      ],
+      [
+       3,
+       "2026-12-26",
+       "backtest",
+       1,
+       "slow 200",
+       61.09,
+       0.66,
+       114,
+       "2018-01-02",
+       "2022-10-18",
+       1000000.0
+      ],
+      [
+       2,
+       "2026-12-26",
+       "backtest",
+       1,
+       "slow 200",
+       61.09,
+       0.66,
+       114,
+       "2018-01-02",
+       "2022-10-18",
+       1000000.0
+      ],
+      [
+       1,
+       "2026-12-26",
+       "backtest",
+       1,
+       "slow 200",
+       61.09,
+       0.66,
+       114,
+       "2018-01-02",
+       "2022-10-18",
+       1000000.0
+      ]
+     ],
+     "told": false,
+     "title": "Every try",
+     "units": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "%",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "columns": [
+      "Number",
+      "On",
+      "What",
+      "Version",
+      "Numbers",
+      "Change",
+      "Sharpe ratio",
+      "Trades",
+      "From",
+      "To",
+      "Money at first"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "Looks at the members of NIFTY50, as they were on each day, in India. Buys shares to keep and never sells short."
+      ],
+      [
+       "Buys at the opening of the next trading day when the close is above the average of the close over 200 days [slow]."
+      ],
+      [
+       "When more shares fit than there are free places, the highest value of the change of the close over 120 days in percent comes first."
+      ],
+      [
+       "Purchases are chosen after the close of the first trading day of each week."
+      ],
+      [
+       "Sells at the opening of the next trading day when the close is below the average of the close over 200 days [slow]."
+      ],
+      [
+       "Each purchase takes 10% of the account."
+      ],
+      [
+       "Holds at most 10 positions at a time, each worth at most 10% of the account when bought."
+      ],
+      [
+       "Counts taxes and charges by the rule book, and the broker's fees: ₹20 for each order."
+      ],
+      [
+       "Assumes that orders are filled 5 hundredths of a percent worse than the market shows, and trades at most 5% of a day's volume."
+      ],
+      [
+       "Days are trading days."
+      ]
+     ],
+     "told": false,
+     "title": "The rules in words",
+     "units": [],
+     "columns": [
+      "What the strategy does"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "The rules with their digest, and which days to test",
+       "/files/4eebb137-9a2b-4e47-b5e7-a4fa695d2f02"
+      ]
+     ],
+     "told": false,
+     "title": "To repeat it",
+     "units": [],
+     "columns": [
+      "What",
+      "Address"
+     ]
+    }
+   ],
+   "headline": "Above the 200-day average, version 1: Chance, luck explains this result as well as the rules do. The chance of luck is 45.83% by now",
+   "reason_code": "",
+   "output_class": "calculation"
+  },
+  "sources": [
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": false,
+     "display_others": false
+    },
+    "dataset": "their figures",
+    "provider": "your saved tests",
+    "licence_id": "saved-tests",
+    "retrieved_at": "2026-12-26T17:00:59.236678Z"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "members of NIFTY50 (with nse_files)",
+    "provider": "index_history",
+    "licence_id": "index_history:2026-12-24",
+    "retrieved_at": "2026-12-26T01:38:51.834672+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices, splits and dividends of 13 shares",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices, splits and dividends of 13 shares",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:54:54.349130+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices, splits and dividends of 13 shares (with nse_files)",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:59:27.610833+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices, splits and dividends of 13 shares (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices, splits and dividends of 50 shares",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices, splits and dividends of 50 shares",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:38:20.006353+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices, splits and dividends of 50 shares (with nse_files)",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:38:34.340415+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices, splits and dividends of 50 shares (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:NIFTY50",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:55:24.042083+05:30"
+   }
+  ],
+  "capability": "backtest.evidence@1",
+  "reason_code": "",
+  "output_class": "calculation",
+  "schema_version": 1,
+  "provenance_kind": "byok"
+ }
+}

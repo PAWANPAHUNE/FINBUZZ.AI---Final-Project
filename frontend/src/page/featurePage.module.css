@@ -1,0 +1,27 @@
+/* One word for each thing a feature works out. The chosen one is lit, not a second full button. */
+.looks { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 4px; border-radius: 1.6rem; background: color-mix(in srgb, var(--c-land) 50%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-line-2) 30%, transparent); }
+.looks a { display: inline-flex; align-items: center; min-height: var(--h-control); padding: 0 var(--s-4); border-radius: var(--r-drop); color: var(--c-ink-2); font-size: 1rem; text-decoration: none; transition: background-color var(--m-fast), color var(--m-fast); }
+.looks a:hover { color: var(--c-ink); background: color-mix(in srgb, var(--c-glow) 9%, transparent); }
+.looks a[aria-current] { color: var(--c-press); background: var(--c-press-tint); }
+
+/* A picture has no box here: the light of the room stands behind it. */
+/* While a new one is worked out, the old answer steps back and the line of the agents is what is lit. */
+.face > section > * { transition: opacity var(--m-fast); }
+.face[data-old] > section > :not([data-silver]) { opacity: .6; }
+.face > section { padding: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+.empty { display: grid; place-items: center; min-height: 20rem; }
+/* The whole picture on the first screen. A face that can says `data-fits`: its head and its slider keep
+   their height, and the part marked `data-picture` takes what is left. `--top` comes from useFit. An
+   open run view pushes the picture down, and then the picture has its own height again. */
+@media (min-width: 48rem) {
+  .face > section[data-fits] { --fits: 1; display: flex; flex-direction: column; height: max(24rem, 100svh - var(--top, 20rem) - var(--below)); --below: .5rem; }
+  .face > section[data-fits] > * { flex: none; }
+  .face > section[data-fits] > [data-picture] { flex: 1 1 0; min-height: 0; }
+  .face > section[data-fits]:has([data-silver][data-open]) { height: auto; }
+  .face > section[data-fits]:has([data-silver][data-open]) > [data-picture] { flex: none; height: 26rem; }
+}
+/* On a screen with room the next steps stand under the picture at once; else they begin below the screen, never cut. */
+@media (min-width: 48rem) and (min-height: 52rem) { .face > section[data-fits] { --below: 5.25rem; } }
+/* The resting Core stands in the lower right corner. On a smaller screen it reaches over the edge of the
+   page, so the last rows of a picture end before it: `padding-right: var(--corner, 0px)`. */
+@media (min-width: 48rem) and (max-width: 89.99rem) { .face > section[data-fits] { --corner: 3.25rem; } }

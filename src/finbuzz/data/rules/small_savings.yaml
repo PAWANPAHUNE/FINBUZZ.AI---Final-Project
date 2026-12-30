@@ -1,0 +1,511 @@
+# What the state pays on small savings, provident funds and pensions.
+
+- name: ppf.interest
+  value: 7.1
+  unit: percent a year
+  from: 2020-04-01
+  to: 2023-03-31
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23933
+  verified: false
+  checked: 2026-12-24
+  note: "A new rate counts for the whole balance from its first day. Added once a year. RBI's table names this rate for April 2020 and the next one for April 2023; nobody checked the quarters between."
+
+- name: ppf.interest
+  value: 7.1
+  unit: percent a year
+  from: 2023-04-01
+  to: 2026-12-31
+  source: https://www.indiapost.gov.in/banking-services/savings
+  verified: true
+  checked: 2026-12-24
+  note: "A new rate counts for the whole balance from its first day. Added once a year. Declared for each quarter; the next one is not known yet. RBI's table of July 2026 has it. India Post showed the same on 21 December 2026."
+
+- name: ssy.interest
+  value: 7.6
+  unit: percent a year
+  from: 2020-04-01
+  to: 2023-03-31
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23933
+  verified: false
+  checked: 2026-12-24
+  note: "A new rate counts for the whole balance from its first day. Added once a year. RBI's table names this rate for April 2020 and the next one for April 2023; nobody checked the quarters between."
+
+- name: ssy.interest
+  value: 8.0
+  unit: percent a year
+  from: 2023-04-01
+  to: 2023-12-31
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23933
+  verified: true
+  checked: 2026-12-24
+  note: "A new rate counts for the whole balance from its first day. Added once a year. From RBI's table of July 2026."
+
+- name: ssy.interest
+  value: 8.2
+  unit: percent a year
+  from: 2024-01-01
+  to: 2026-12-31
+  source: https://www.indiapost.gov.in/banking-services/savings
+  verified: true
+  checked: 2026-12-24
+  note: "A new rate counts for the whole balance from its first day. Added once a year. Declared for each quarter; the next one is not known yet. RBI's table of July 2026 has it. India Post showed the same on 21 December 2026."
+  not_used: "Only told when somebody asks for it; no service of Finbuzz calculates with it."
+
+- name: scss.interest
+  value: 7.4
+  unit: percent a year
+  from: 2020-04-01
+  to: 2022-09-30
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23933
+  verified: false
+  checked: 2026-12-24
+  note: "Your rate is that of the day you put the money in, until the end. Paid every quarter. RBI's table names this rate for April 2020. Rates rose in October 2022 and January 2023; those two quarters are missing here."
+
+- name: scss.interest
+  value: 8.2
+  unit: percent a year
+  from: 2023-04-01
+  to: 2026-12-31
+  source: https://www.indiapost.gov.in/banking-services/savings
+  verified: true
+  checked: 2026-12-24
+  note: "Your rate is that of the day you put the money in, until the end. Paid every quarter. Declared for each quarter; the next one is not known yet. RBI's table of July 2026 has it. India Post showed the same on 21 December 2026."
+  not_used: "Only told when somebody asks for it; no service of Finbuzz calculates with it."
+
+- name: nsc.interest
+  value: 6.8
+  unit: percent a year
+  from: 2020-04-01
+  to: 2022-09-30
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23933
+  verified: false
+  checked: 2026-12-24
+  note: "Your rate is that of the day you put the money in, until the end. Added once a year and paid at the end. RBI's table names this rate for April 2020. Rates rose in October 2022 and January 2023; those two quarters are missing here."
+
+- name: nsc.interest
+  value: 7.7
+  unit: percent a year
+  from: 2023-04-01
+  to: 2026-12-31
+  source: https://www.indiapost.gov.in/banking-services/savings
+  verified: true
+  checked: 2026-12-24
+  note: "Your rate is that of the day you put the money in, until the end. Added once a year and paid at the end. Declared for each quarter; the next one is not known yet. RBI's table of July 2026 has it. India Post showed the same on 21 December 2026."
+  not_used: "Only told when somebody asks for it; no service of Finbuzz calculates with it."
+
+- name: kvp.interest
+  value: 6.9
+  unit: percent a year
+  from: 2020-04-01
+  to: 2022-09-30
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23933
+  verified: false
+  checked: 2026-12-24
+  note: "Your rate is that of the day you put the money in, until the end. Added once a year and paid at the end. RBI's table names this rate for April 2020. Rates rose in October 2022 and January 2023; those two quarters are missing here."
+
+- name: kvp.interest
+  value: 7.5
+  unit: percent a year
+  from: 2023-04-01
+  to: 2026-12-31
+  source: https://www.indiapost.gov.in/banking-services/savings
+  verified: true
+  checked: 2026-12-24
+  note: "Your rate is that of the day you put the money in, until the end. Added once a year and paid at the end. Declared for each quarter; the next one is not known yet. RBI's table of July 2026 has it. India Post showed the same on 21 December 2026."
+  not_used: "Only told when somebody asks for it; no service of Finbuzz calculates with it."
+
+- name: post_office.savings_account.interest
+  value: 4.0
+  unit: percent a year
+  from: 2020-04-01
+  to: 2023-03-31
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23933
+  verified: false
+  checked: 2026-12-24
+  note: "A new rate counts for the whole balance from its first day. RBI's table names this rate for April 2020 and the next one for April 2023; nobody checked the quarters between."
+
+- name: post_office.savings_account.interest
+  value: 4.0
+  unit: percent a year
+  from: 2023-04-01
+  to: 2026-12-31
+  source: https://www.indiapost.gov.in/banking-services/savings
+  verified: true
+  checked: 2026-12-24
+  note: "A new rate counts for the whole balance from its first day. RBI's table of July 2026 has it. India Post showed the same on 21 December 2026."
+  not_used: "Only told when somebody asks for it; no service of Finbuzz calculates with it."
+
+- name: post_office.monthly_income.interest
+  value: 6.6
+  unit: percent a year
+  from: 2020-04-01
+  to: 2022-09-30
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23933
+  verified: false
+  checked: 2026-12-24
+  note: "Your rate is that of the day you put the money in, until the end. Paid every month. RBI's table names this rate for April 2020. Rates rose in October 2022 and January 2023; those two quarters are missing here."
+
+- name: post_office.monthly_income.interest
+  value: 7.4
+  unit: percent a year
+  from: 2023-04-01
+  to: 2026-12-31
+  source: https://www.indiapost.gov.in/banking-services/savings
+  verified: true
+  checked: 2026-12-24
+  note: "Your rate is that of the day you put the money in, until the end. Paid every month. Declared for each quarter; the next one is not known yet. RBI's table of July 2026 has it. India Post showed the same on 21 December 2026."
+  not_used: "Only told when somebody asks for it; no service of Finbuzz calculates with it."
+
+- name: post_office.recurring_deposit.interest
+  value: 5.8
+  unit: percent a year
+  from: 2020-04-01
+  to: 2022-09-30
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23933
+  verified: false
+  checked: 2026-12-24
+  note: "Your rate is that of the day you put the money in, until the end. Added every quarter. RBI's table names this rate for April 2020. Rates rose in October 2022 and January 2023; those two quarters are missing here."
+
+- name: post_office.recurring_deposit.interest
+  value: 6.2
+  unit: percent a year
+  from: 2023-04-01
+  to: 2023-06-30
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23933
+  verified: true
+  checked: 2026-12-24
+  note: "Your rate is that of the day you put the money in, until the end. Added every quarter. From RBI's table of July 2026."
+
+- name: post_office.recurring_deposit.interest
+  value: 6.5
+  unit: percent a year
+  from: 2023-07-01
+  to: 2023-09-30
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23933
+  verified: true
+  checked: 2026-12-24
+  note: "Your rate is that of the day you put the money in, until the end. Added every quarter. From RBI's table of July 2026."
+
+- name: post_office.recurring_deposit.interest
+  value: 6.7
+  unit: percent a year
+  from: 2023-10-01
+  to: 2026-12-31
+  source: https://www.indiapost.gov.in/banking-services/savings
+  verified: true
+  checked: 2026-12-24
+  note: "Your rate is that of the day you put the money in, until the end. Added every quarter. Declared for each quarter; the next one is not known yet. RBI's table of July 2026 has it. India Post showed the same on 21 December 2026."
+  not_used: "Only told when somebody asks for it; no service of Finbuzz calculates with it."
+
+- name: post_office.time_deposit.1_year.interest
+  value: 5.5
+  unit: percent a year
+  from: 2020-04-01
+  to: 2022-09-30
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23933
+  verified: false
+  checked: 2026-12-24
+  note: "Your rate is that of the day you put the money in, until the end. Counted every quarter, paid once a year. RBI's table names this rate for April 2020. Rates rose in October 2022 and January 2023; those two quarters are missing here."
+
+- name: post_office.time_deposit.1_year.interest
+  value: 6.8
+  unit: percent a year
+  from: 2023-04-01
+  to: 2023-06-30
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23933
+  verified: true
+  checked: 2026-12-24
+  note: "Your rate is that of the day you put the money in, until the end. Counted every quarter, paid once a year. From RBI's table of July 2026."
+
+- name: post_office.time_deposit.1_year.interest
+  value: 6.9
+  unit: percent a year
+  from: 2023-07-01
+  to: 2026-12-31
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23933
+  verified: true
+  checked: 2026-12-24
+  note: "Your rate is that of the day you put the money in, until the end. Counted every quarter, paid once a year. Declared for each quarter; the next one is not known yet. RBI's table of July 2026 has it. A bank's copy of the ministry's note of 30 September 2026 says it stays for October to December."
+  not_used: "Only told when somebody asks for it; no service of Finbuzz calculates with it."
+
+- name: post_office.time_deposit.2_years.interest
+  value: 5.5
+  unit: percent a year
+  from: 2020-04-01
+  to: 2022-09-30
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23933
+  verified: false
+  checked: 2026-12-24
+  note: "Your rate is that of the day you put the money in, until the end. Counted every quarter, paid once a year. RBI's table names this rate for April 2020. Rates rose in October 2022 and January 2023; those two quarters are missing here."
+
+- name: post_office.time_deposit.2_years.interest
+  value: 6.9
+  unit: percent a year
+  from: 2023-04-01
+  to: 2023-06-30
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23933
+  verified: true
+  checked: 2026-12-24
+  note: "Your rate is that of the day you put the money in, until the end. Counted every quarter, paid once a year. From RBI's table of July 2026."
+
+- name: post_office.time_deposit.2_years.interest
+  value: 7.0
+  unit: percent a year
+  from: 2023-07-01
+  to: 2026-09-30
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23933
+  verified: true
+  checked: 2026-12-24
+  note: "Your rate is that of the day you put the money in, until the end. Counted every quarter, paid once a year. RBI's table of July 2026 has it."
+
+- name: post_office.time_deposit.2_years.interest
+  value: 7.0
+  unit: percent a year
+  from: 2026-10-01
+  to: 2026-12-31
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23933
+  verified: false
+  checked: 2026-12-24
+  note: "Your rate is that of the day you put the money in, until the end. Counted every quarter, paid once a year. Declared for each quarter; the next one is not known yet. A bank's copy of the ministry's note of 30 September 2026 says it stays for October to December."
+  not_used: "Only told when somebody asks for it; no service of Finbuzz calculates with it."
+
+- name: post_office.time_deposit.3_years.interest
+  value: 5.5
+  unit: percent a year
+  from: 2020-04-01
+  to: 2022-09-30
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23933
+  verified: false
+  checked: 2026-12-24
+  note: "Your rate is that of the day you put the money in, until the end. Counted every quarter, paid once a year. RBI's table names this rate for April 2020. Rates rose in October 2022 and January 2023; those two quarters are missing here."
+
+- name: post_office.time_deposit.3_years.interest
+  value: 7.0
+  unit: percent a year
+  from: 2023-04-01
+  to: 2023-12-31
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23933
+  verified: true
+  checked: 2026-12-24
+  note: "Your rate is that of the day you put the money in, until the end. Counted every quarter, paid once a year. From RBI's table of July 2026."
+
+- name: post_office.time_deposit.3_years.interest
+  value: 7.1
+  unit: percent a year
+  from: 2024-01-01
+  to: 2026-09-30
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23933
+  verified: true
+  checked: 2026-12-24
+  note: "Your rate is that of the day you put the money in, until the end. Counted every quarter, paid once a year. RBI's table of July 2026 has it."
+
+- name: post_office.time_deposit.3_years.interest
+  value: 7.1
+  unit: percent a year
+  from: 2026-10-01
+  to: 2026-12-31
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23933
+  verified: false
+  checked: 2026-12-24
+  note: "Your rate is that of the day you put the money in, until the end. Counted every quarter, paid once a year. Declared for each quarter; the next one is not known yet. A bank's copy of the ministry's note of 30 September 2026 says it stays for October to December."
+  not_used: "Only told when somebody asks for it; no service of Finbuzz calculates with it."
+
+- name: post_office.time_deposit.5_years.interest
+  value: 6.7
+  unit: percent a year
+  from: 2020-04-01
+  to: 2022-09-30
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23933
+  verified: false
+  checked: 2026-12-24
+  note: "Your rate is that of the day you put the money in, until the end. Counted every quarter, paid once a year. RBI's table names this rate for April 2020. Rates rose in October 2022 and January 2023; those two quarters are missing here."
+
+- name: post_office.time_deposit.5_years.interest
+  value: 7.5
+  unit: percent a year
+  from: 2023-04-01
+  to: 2026-12-31
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23933
+  verified: true
+  checked: 2026-12-24
+  note: "Your rate is that of the day you put the money in, until the end. Counted every quarter, paid once a year. Declared for each quarter; the next one is not known yet. RBI's table of July 2026 has it. A bank's copy of the ministry's note of 30 September 2026 says it stays for October to December."
+  not_used: "Only told when somebody asks for it; no service of Finbuzz calculates with it."
+
+- name: ppf.most_a_year
+  value: 150000
+  unit: INR in a financial year
+  from: 2026-07-31
+  to: null
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23933
+  verified: true
+  checked: 2026-12-24
+  note: "As in RBI's table of July 2026. When it began is not in the table."
+
+- name: ppf.least_a_year
+  value: 500
+  unit: INR in a financial year
+  from: 2026-07-31
+  to: null
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23933
+  verified: true
+  checked: 2026-12-24
+  note: "As in RBI's table of July 2026. When it began is not in the table."
+  not_used: "Told only. Nothing checks whether a yearly payment into PPF is large enough."
+
+- name: ppf.years
+  value: 15
+  unit: years
+  from: 2026-07-31
+  to: null
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23933
+  verified: true
+  checked: 2026-12-24
+  note: "As in RBI's table of July 2026. When it began is not in the table."
+  not_used: "Told only. The plan of PPF runs for the years you enter and names the longer run by ppf.longer_by."
+
+- name: ssy.most_a_year
+  value: 150000
+  unit: INR in a financial year
+  from: 2026-07-31
+  to: null
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23933
+  verified: true
+  checked: 2026-12-24
+  note: "As in RBI's table of July 2026. When it began is not in the table."
+  not_used: "Only told when somebody asks for it; no service of Finbuzz calculates with it."
+
+- name: ssy.years
+  value: 21
+  unit: years
+  from: 2026-07-31
+  to: null
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23933
+  verified: true
+  checked: 2026-12-24
+  note: "As in RBI's table of July 2026. When it began is not in the table. Or until the girl marries after she is 18."
+  not_used: "Only told when somebody asks for it; no service of Finbuzz calculates with it."
+
+- name: scss.most
+  value: 3000000
+  unit: INR
+  from: 2026-07-31
+  to: null
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23933
+  verified: true
+  checked: 2026-12-24
+  note: "As in RBI's table of July 2026. When it began is not in the table."
+  not_used: "Only told when somebody asks for it; no service of Finbuzz calculates with it."
+
+- name: scss.years
+  value: 5
+  unit: years
+  from: 2026-07-31
+  to: null
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23933
+  verified: true
+  checked: 2026-12-24
+  note: "As in RBI's table of July 2026. When it began is not in the table."
+  not_used: "Only told when somebody asks for it; no service of Finbuzz calculates with it."
+
+- name: nsc.years
+  value: 5
+  unit: years
+  from: 2026-07-31
+  to: null
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23933
+  verified: true
+  checked: 2026-12-24
+  note: "As in RBI's table of July 2026. When it began is not in the table."
+  not_used: "Only told when somebody asks for it; no service of Finbuzz calculates with it."
+
+- name: post_office.monthly_income_most
+  value: 900000
+  unit: INR in an account of one person
+  from: 2026-07-31
+  to: null
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23933
+  verified: true
+  checked: 2026-12-24
+  note: "As in RBI's table of July 2026. When it began is not in the table. 1,500,000 in a joint account."
+  not_used: "Only told when somebody asks for it; no service of Finbuzz calculates with it."
+
+- name: epf.interest
+  value: 8.5
+  unit: percent for the financial year
+  from: 2019-04-01
+  to: 2020-03-31
+  source: https://www.epfo.gov.in/
+  verified: false
+  checked: 2026-12-24
+  note: "From other sites. The official page did not open for a program; the figure is from a search engine's extract of it. The rate of a year is declared near its end."
+
+- name: epf.interest
+  value: 8.5
+  unit: percent for the financial year
+  from: 2020-04-01
+  to: 2021-03-31
+  source: https://www.epfo.gov.in/
+  verified: false
+  checked: 2026-12-24
+  note: "The board proposed it in March 2021. The official page did not open for a program; the figure is from a search engine's extract of it. The rate of a year is declared near its end."
+
+- name: epf.interest
+  value: 8.1
+  unit: percent for the financial year
+  from: 2021-04-01
+  to: 2022-03-31
+  source: https://www.pib.gov.in/PressReleasePage.aspx?PRID=1805345
+  verified: false
+  checked: 2026-12-24
+  note: "The official page did not open for a program; the figure is from a search engine's extract of it. The rate of a year is declared near its end."
+
+- name: epf.interest
+  value: 8.15
+  unit: percent for the financial year
+  from: 2022-04-01
+  to: 2023-03-31
+  source: https://www.pib.gov.in/PressReleasePage.aspx?PRID=1911334
+  verified: false
+  checked: 2026-12-24
+  note: "The official page did not open for a program; the figure is from a search engine's extract of it. The rate of a year is declared near its end."
+
+- name: epf.interest
+  value: 8.25
+  unit: percent for the financial year
+  from: 2023-04-01
+  to: 2024-03-31
+  source: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2004768
+  verified: false
+  checked: 2026-12-24
+  note: "The official page did not open for a program; the figure is from a search engine's extract of it. The rate of a year is declared near its end."
+
+- name: epf.interest
+  value: 8.25
+  unit: percent for the financial year
+  from: 2024-04-01
+  to: 2025-03-31
+  source: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2106914
+  verified: false
+  checked: 2026-12-24
+  note: "The official page did not open for a program; the figure is from a search engine's extract of it. The rate of a year is declared near its end."
+
+- name: epf.interest
+  value: 8.25
+  unit: percent for the financial year
+  from: 2025-04-01
+  to: 2026-03-31
+  source: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2234502
+  verified: false
+  checked: 2026-12-24
+  note: "The press says the ministry agreed in June 2026. The official page did not open for a program; the figure is from a search engine's extract of it. The rate of a year is declared near its end."
+
+- name: nps.interest
+  value: "none"
+  unit: NPS has no interest rate
+  from: null
+  to: null
+  source: https://npstrust.org.in/weekly-snapshot-nps-schemes
+  verified: true
+  checked: 2026-12-24
+  note: "What it earns depends on the market; nothing is fixed or guaranteed. The value of its units is published each day."
+  not_used: "Only told when somebody asks for it; no service of Finbuzz calculates with it."

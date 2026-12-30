@@ -1,0 +1,174 @@
+[
+ {
+  "given": {
+   "kind": "lesson",
+   "text": "Long loans cost more",
+   "about": [],
+   "title": "",
+   "privacy": "personal",
+   "true_to": null,
+   "may_leave": false
+  },
+  "said": [
+   {
+    "name": "kind",
+    "text": "lesson"
+   },
+   {
+    "name": "text",
+    "text": "Long loans cost more"
+   },
+   {
+    "name": "about",
+    "text": "none"
+   },
+   {
+    "name": "title",
+    "text": ""
+   },
+   {
+    "name": "privacy",
+    "text": "personal"
+   },
+   {
+    "name": "true to",
+    "text": ""
+   },
+   {
+    "name": "may leave",
+    "text": "no"
+   }
+  ]
+ },
+ {
+  "given": {
+   "text": "two\nlines\tand a \u202etrick\u200b",
+   "look_again": [
+    "price is far",
+    "second"
+   ]
+  },
+  "said": [
+   {
+    "name": "look again",
+    "lines": [
+     "price is far",
+     "second"
+    ]
+   },
+   {
+    "name": "text",
+    "text": "two\u21b5 lines[U+0009]and a [U+202E]trick[U+200B]"
+   }
+  ]
+ },
+ {
+  "given": {
+   "orders": [
+    {
+     "symbol": "INFY",
+     "quantity": 10,
+     "stop": null,
+     "tags": [
+      "a",
+      "b"
+     ]
+    },
+    {
+     "symbol": "TCS",
+     "quantity": 0,
+     "note": {
+      "why": "x",
+      "n": 2
+     }
+    }
+   ],
+   "plan": {
+    "name": "Core",
+    "empty": "",
+    "deep": {
+     "a_b": true
+    }
+   }
+  },
+  "said": [
+   {
+    "name": "orders",
+    "columns": [
+     "symbol",
+     "quantity",
+     "tags",
+     "note"
+    ],
+    "rows": [
+     [
+      "INFY",
+      "10",
+      "a; b",
+      ""
+     ],
+     [
+      "TCS",
+      "0",
+      "",
+      "why x, n 2"
+     ]
+    ]
+   },
+   {
+    "name": "plan",
+    "inside": [
+     {
+      "name": "name",
+      "text": "Core"
+     },
+     {
+      "name": "deep",
+      "inside": [
+       {
+        "name": "a b",
+        "text": "yes"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "given": {
+   "price": "1500.50",
+   "quantity": 100,
+   "rate": 0.26,
+   "on": true,
+   "none": [],
+   "map": {}
+  },
+  "said": [
+   {
+    "name": "price",
+    "text": "1500.50"
+   },
+   {
+    "name": "quantity",
+    "text": "100"
+   },
+   {
+    "name": "rate",
+    "text": "0.26"
+   },
+   {
+    "name": "on",
+    "text": "yes"
+   },
+   {
+    "name": "none",
+    "text": "none"
+   },
+   {
+    "name": "map",
+    "text": ""
+   }
+  ]
+ }
+]

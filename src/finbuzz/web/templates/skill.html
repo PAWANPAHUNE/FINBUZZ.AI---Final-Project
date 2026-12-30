@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ skill }}{% endblock %}
+{% block main %}
+<h1>{{ skill }}</h1>
+{% if held %}<p>In use: {{ held.version }}</p>{% else %}<p>Not in use.</p>{% endif %}
+{% for r in rows %}<article><h2>Version {{ r.version }}: {{ r.state }}{% if r.in_use %}, in use{% endif %}</h2>
+<p>{{ r.line | exact }}</p>
+{% if r.warnings %}<p class="flag"><strong>Look at this first</strong></p><ul>{% for w in r.warnings %}<li>{{ w | exact }}</li>{% endfor %}</ul>{% endif %}
+{% if r.test %}<p>{{ r.test.why }}.</p>{% elif r.origin == "made" and r.state == "quarantine" %}<p class="flag">A drafted skill needs a <a href="/capabilities/studio.test_skill">test</a> before you can release it.</p>{% endif %}
+<details{% if r.state == "quarantine" %} open{% endif %}><summary>Text, fingerprint {{ r.hash[:12] }}</summary><div class="pre box">{{ r.body | signs }}</div>
+{% for path, text in r.files.items() %}<h3>{{ path | exact }}</h3><div class="pre box">{{ text | signs }}</div>{% endfor %}</details>
+{% if r.state == "quarantine" %}<form class="buttons" method="post" action="/skills/{{ skill }}/{{ r.version }}"><input type="hidden" name="mark" value="{{ r.hash }}">
+<button name="answer" value="release">Release exactly this text</button> <button class="second" name="answer" value="refuse">Refuse</button></form>{% endif %}
+{% if r.in_use %}<form method="post" action="/skills/{{ skill }}/undo"><button class="second">Go back to the version before</button></form>{% endif %}
+</article>{% endfor %}
+{% if held and held.overlay %}<h2>What is changed for India</h2><div class="pre box">{{ held.difference() }}</div>{% endif %}
+{% if held and held.origin == "original" %}<h2>The original</h2><div class="pre box">{{ held.body }}</div>{% endif %}
+{% endblock %}

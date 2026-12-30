@@ -1,0 +1,83 @@
+suite	exit	summary
+backtest-expert	0	88 passed, 1 warning in 0.14s
+breadth-chart-analyst	0	213 passed, 1 warning in 1.11s
+breakout-breadth-analyzer	0	142 passed, 1 warning in 12.32s
+breakout-trade-planner	0	87 passed, 1 warning in 4.21s
+canslim-screener	0	714 passed, 1 warning in 4.96s
+contrarian-setup-gate	0	312 passed, 1 warning in 0.34s
+cot-contrarian-detector	0	121 passed, 1 warning in 3.03s
+crypto-regime-analyzer	0	198 passed, 1 warning in 0.44s
+data-quality-checker	0	487 passed, 1 warning in 0.93s
+dividend-growth-pullback-screener	0	296 passed, 1 warning in 0.54s
+dividend-growth-ranker	0	100 passed, 1 warning in 0.36s
+downtrend-duration-analyzer	0	167 passed, 1 skipped, 1 warning in 2.39s
+drawdown-circuit-breaker	0	103 passed, 1 warning in 5.38s
+dual-axis-skill-reviewer	0	33 passed, 1 warning in 0.28s
+earnings-calendar	0	78 passed, 1 warning in 0.23s
+earnings-trade-analyzer	0	174 passed, 1 warning in 66.42s (0:01:06)
+economic-calendar-fetcher	0	122 passed, 1 warning in 2.44s
+edge-candidate-agent	0	184 passed, 17 warnings in 2.90s
+edge-concept-synthesizer	0	38 passed, 1 warning in 0.11s
+edge-hint-extractor	0	29 passed, 1 warning in 0.07s
+edge-pipeline-orchestrator	0	55 passed, 1 warning in 0.24s
+edge-signal-aggregator	0	110 passed, 1 warning in 0.15s
+edge-strategy-designer	0	76 passed, 1 warning in 0.15s
+edge-strategy-reviewer	0	57 passed, 1 warning in 0.26s
+exit-manager	0	53 passed, 1 warning in 0.81s
+exposure-coach	0	412 passed, 1 warning in 8.24s
+finviz-screener	0	89 passed, 1 warning in 0.08s
+ftd-detector	0	487 passed, 1 warning in 56.49s
+futures-position-sizer	0	212 passed, 1 warning in 2.55s
+fxmacrodata-calendar	0	143 passed, 1 warning in 0.65s
+ibd-distribution-day-monitor	0	346 passed, 1 warning in 15.62s
+institutional-flow-tracker	0	112 passed, 1 warning in 0.33s
+kanchi-dividend-review-monitor	0	20 passed, 1 warning in 0.08s
+kanchi-dividend-sop	0	405 passed, 1 warning in 2.30s
+kanchi-dividend-us-tax-accounting	0	42 passed, 1 warning in 0.12s
+macro-regime-detector	0	131 passed, 1 warning, 7 subtests passed in 4.22s
+manifoldbt-backtester	0	59 passed, 1 warning in 0.87s
+market-breadth-analyzer	0	203 passed, 1 warning in 0.32s
+market-environment-analysis	0	50 passed, 1 warning in 7.20s
+market-news-analyst	0	3 passed, 1 warning in 0.04s
+market-top-detector	0	299 passed, 1 warning in 5.17s
+mt5-robot-tester	0	103 passed, 1 warning in 1.32s
+news-reaction-failure-analyzer	0	229 passed, 1 warning in 3.39s
+options-strategy-advisor	0	122 passed, 1 warning in 6.51s
+pair-trade-screener	0	257 passed, 4 warnings in 10.16s
+parabolic-short-trade-planner	0	390 passed, 1 warning in 13.13s
+pead-screener	0	206 passed, 1 warning in 1.31s
+portfolio-manager	0	277 passed, 1 warning in 0.82s
+position-sizer	1	2 failed, 160 passed, 2 warnings in 2.15s
+pre-trade-discipline-gate	0	319 passed, 1 warning in 1.91s
+quant-method-selector	0	7 passed, 1 warning in 0.05s
+relative-strength-ranker	0	72 passed, 1 warning, 38 subtests passed in 0.34s
+residual-edge-analyzer	0	26 passed, 1 warning in 0.42s
+scenario-analyzer	0	3 passed, 1 warning in 0.04s
+sector-analyst	0	47 passed, 1 warning in 0.07s
+signal-postmortem	0	160 passed, 1 warning in 0.36s
+skill-designer	0	15 passed, 1 warning in 0.16s
+skill-idea-miner	0	71 passed, 1 warning in 0.26s
+skill-integration-tester	0	29 passed, 1 warning in 0.10s
+stanley-druckenmiller-investment	0	104 passed, 1 warning in 0.14s
+stockbee-20pct-study	0	67 passed, 1 warning in 0.29s
+stockbee-episodic-pivot-analyzer	0	110 passed, 1 warning in 0.22s
+stockbee-exhaustion-hammer-screener	0	142 passed, 1 warning in 0.50s
+stockbee-momentum-burst-screener	0	236 passed, 1 warning in 23.05s
+stockbee-setup-fluency-trainer	0	275 passed, 1 warning in 1.18s
+strategy-pivot-designer	0	76 passed, 1 warning in 0.27s
+technical-analyst	0	184 passed, 1 warning in 1.39s
+theme-detector	0	669 passed, 1 skipped, 1 warning in 10.00s
+trade-hypothesis-ideator	0	160 passed, 1 warning in 1.69s
+trade-performance-coach	0	82 passed, 1 warning in 0.20s
+trader-memory-core	0	839 passed, 1 warning in 39.60s
+trading-skills-navigator	0	302 passed, 1 warning in 4.90s
+uptrend-analyzer	0	260 passed, 1 warning in 0.41s
+us-market-bubble-detector	0	21 passed, 1 warning in 0.08s
+us-stock-analysis	0	3 passed, 1 warning in 0.04s
+us-undervalued-growth-screener	0	417 passed, 1 warning, 13 subtests passed in 5.39s
+value-dividend-screener	0	370 passed, 1 warning in 0.87s
+vcp-intraday-entry	0	69 passed, 1 warning, 4 subtests passed in 33.66s
+vcp-screener	0	824 passed, 1 warning in 2.56s
+volatility-target-sizer	0	165 passed, 1 skipped, 1 warning in 0.63s
+weekly-performance-digest	0	42 passed, 1 warning in 0.21s
+repo-scripts	1	13 failed, 5485 passed, 3 skipped, 5 warnings in 296.46s (0:04:56)

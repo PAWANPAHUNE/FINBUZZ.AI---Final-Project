@@ -1,0 +1,781 @@
+# Skill audit records: swing-opportunity, trade-planning and advanced-satellite groups.
+# Upstream tradermonty/claude-trading-skills at 314ee8b3d4a604d0440cb7c068f694ed18471706.
+# path:line references are relative to skills/<id>/ unless stated. Code was read, never executed.
+skills:
+  - id: breakout-trade-planner
+    purpose: "Turns vcp-screener JSON into sized breakout plans with entry, stop, target, portfolio-heat and sector caps, and emits Alpaca-shaped bracket order templates."
+    entrypoints:
+      - "scripts/plan_breakout_trades.py --input <vcp json schema 1.0> --account-size N [--risk-pct 0.5 --max-position-pct 10 --max-sector-pct 30 --max-portfolio-heat-pct 6 --target-r-multiple 2 --stop-buffer-pct 1 --max-chase-pct 2 --pivot-buffer-pct 0.1 --current-exposure-json --as-of --output-dir]"
+    engine: deterministic
+    data_needs: [upstream_artifacts, user_input]
+    network: []
+    env_vars: []
+    side_effects: "Writes breakout_trade_plan_<ts>.json and .md to --output-dir. No orders sent."
+    outputs: "JSON and Markdown plan: per-candidate entry trigger (5-min close above pivot, close location >= 0.60, RVOL >= 1.5), stop, target, shares, risk, order templates, watchlist and rejections."
+    depends_on: [vcp-screener]
+    us_assumptions:
+      - "Alpaca tick rounding 0.01 at or above $1, 0.0001 below (scripts/risk_calculator.py:11-19)"
+      - "Alpaca bracket order_class with stop_limit/limit legs (scripts/order_builder.py:30-43, 72-85)"
+      - "Minimum stop distance $0.01 (scripts/order_builder.py:65, 137)"
+      - "XNYS validity session and America/New_York clock (scripts/plan_breakout_trades.py:43, 356, 614)"
+      - "Dollar-formatted text (scripts/plan_breakout_trades.py:402, 525-557)"
+    india_method: "Keep VCP gate logic, R-multiple math, heat and sector caps. Replace tick table with instrument-master tick by segment, replace bracket templates with a broker-neutral order-preview schema (entry plus separate SL and target or broker OCO/GTT), switch session to XNSE 09:15-15:30 IST, add price-band check on entry, stop and target, add worst-case charges (brokerage, STT, GST, stamp, exchange, SEBI) to risk. Recalibrate chase and stop buffers on NSE volatility."
+    india_status: adaptable
+    india_data: "vcp-screener output built from NSE bars; instrument master (ISIN, tick, lot, price band, series EQ/BE); charges schedule; INR account size; current exposure in INR."
+    india_tests:
+      - "RELIANCE candidate, pivot 2950.05, tick 0.05 -> entry, stop and target all on 0.05 grid; no 0.01 values."
+      - "Target above today's upper price band -> plan flags target_outside_band and caps or rejects rather than emitting an unfillable order."
+      - "Account 10,00,000 INR, risk 0.5% -> total risk including charges <= 5,000 INR."
+      - "Missing --current-exposure-json path -> fails closed instead of assuming zero exposure."
+    policy_class: security_opinion
+    surface: workflow_step
+    integration: overlay_needed
+    difficulty: 3
+    blockers:
+      - reason: "NSE tick-size schedule by price band and current price-band list need verification from an entitled source."
+        unblock: "Load dated instrument master from a licensed NSE feed or broker master file and record provenance."
+    notes: "Missing exposure file is silently ignored and treated as zero exposure (scripts/plan_breakout_trades.py:82-87). Early-post-breakout scores 60-69 go to watchlist but >=70 are rejected with a generic reason (scripts/plan_breakout_trades.py:263-272). Textbook setups size at 1.75x base risk (scripts/risk_calculator.py:105-111), so effective risk exceeds --risk-pct. MAX_RISK_PCT 8.0 (scripts/plan_breakout_trades.py:42). Float int() sizing unlike position-sizer Decimal. No ADV/liquidity cap and no costs."
+  - id: canslim-screener
+    purpose: "Scores a stock universe on O'Neil CANSLIM components (C, A, N, S, L, I, M) from FMP fundamentals and prices plus FINVIZ-scraped ownership, and ranks candidates."
+    entrypoints:
+      - "scripts/screen_canslim.py [--api-key --universe SYMS --max-candidates 40 --top 20 --rs-benchmark ^GSPC --disable-rs --output-dir]"
+      - "scripts/check_institutional_endpoint.py (FMP endpoint probe)"
+    engine: deterministic
+    data_needs: [eod_prices, fundamentals, ownership, index_constituents, macro]
+    network: [financialmodelingprep.com, finviz.com]
+    env_vars: [FMP_API_KEY]
+    side_effects: "Writes JSON and Markdown reports to --output-dir; scrapes FINVIZ HTML with a spoofed browser User-Agent."
+    outputs: "JSON and Markdown ranked list with component scores, composite, rating and guidance text."
+    depends_on: []
+    us_assumptions:
+      - "DEFAULT_UNIVERSE of 40 US megacaps (scripts/screen_canslim.py:60-101)"
+      - "Market direction from ^GSPC and ^VIX (scripts/screen_canslim.py:512-523); VIX < 15 adds 10, > 30 zeroes (scripts/calculators/market_calculator.py:192-196)"
+      - "Superinvestor list of US funds (scripts/calculators/institutional_calculator.py:49-60); 50-100 holders and 30-60% ownership sweet spot (scripts/calculators/institutional_calculator.py:267)"
+      - "13F quarters (scripts/fmp_client.py:501-516); America/New_York query date (scripts/fmp_client.py:54-71)"
+      - "EPS growth thresholds +18%/+10% (scripts/calculators/earnings_calculator.py:189-202); annual CAGR 25-40% (scripts/calculators/growth_calculator.py:181-190)"
+      - "New-high breakout volume > 1.4x within 0.5% of 52w high (scripts/calculators/new_highs_calculator.py:124)"
+      - "FINVIZ HTML scraping with browser UA (scripts/finviz_stock_client.py:36, 49-52)"
+    india_method: "Keep component formulas and weights (C15 A20 N15 S15 L20 I10 M5, scripts/scorer.py:47-55). Replace universe with point-in-time NIFTY 500, benchmark with NIFTY 50/500 TRI, VIX with India VIX (recalibrate tiers). Replace I component with quarterly shareholding (FII/FPI, MF, DII %, promoter pledge) since holder counts are not comparable to 13F. Use Ind AS consolidated quarterly EPS adjusted for bonus/split, dated by period end not list position. Never scrape FINVIZ."
+    india_status: equivalent_needed
+    india_data: "Quarterly and annual consolidated results (Ind AS), share counts, corporate actions, NSE EOD bars, NIFTY 500 constituents history, India VIX, quarterly shareholding pattern by category."
+    india_tests:
+      - "Company with only standalone filing for one quarter -> C score flagged data_gap; never compares consolidated with standalone."
+      - "1:1 bonus in the comparison window -> EPS growth computed on adjusted shares, not halved."
+      - "India VIX 28 with NIFTY below 50-EMA -> M component low and composite warns; tier thresholds come from India calibration file."
+      - "Symbol M&M processed end to end without being rejected or rewritten."
+    policy_class: security_opinion
+    surface: workflow_step
+    integration: reimplement
+    difficulty: 4
+    blockers:
+      - reason: "No entitled India fundamentals and shareholding source selected; I component has no direct 13F equivalent."
+        unblock: "Select licensed fundamentals and shareholding provider; define I-component proxy and calibrate on history."
+    notes: "generated_at labelled UTC but taken from naive local datetime.now() (scripts/screen_canslim.py:654). YoY EPS uses positional index [4] without checking period dates (scripts/calculators/earnings_calculator.py:71-72). Market-score docstring tiers 60/80/20 differ from code 70/90 (scripts/calculators/market_calculator.py:10-16 vs 180-189). rs_rank_estimate is a threshold band, not a percentile (scripts/calculators/leadership_calculator.py:25-35); window [-days:] yields a days-1 return (91-99). --disable-rs gives neutral 50. Guidance says 'Immediate buy, aggressive position sizing (15-20%)' (scripts/scorer.py:125)."
+  - id: finviz-screener
+    purpose: "Maps a natural-language request to FINVIZ filter codes and opens the resulting FINVIZ screener URL in a browser; fetches no data itself."
+    entrypoints:
+      - "scripts/open_finviz_screener.py --filters CODES | --themes | --subthemes [--view --order --elite --url-only]"
+    engine: mixed
+    data_needs: [user_input]
+    network: [finviz.com, elite.finviz.com]
+    env_vars: [FINVIZ_API_KEY]
+    side_effects: "Launches a browser subprocess (open -a Google Chrome, xdg-open or webbrowser) unless --url-only (scripts/open_finviz_screener.py:244-278)."
+    outputs: "Printed FINVIZ URL and an opened browser tab."
+    depends_on: []
+    us_assumptions:
+      - "FINVIZ host and elite auto-switch when FINVIZ_API_KEY is set (scripts/open_finviz_screener.py:204, 231)"
+      - "US filter vocabulary, cap_small = $300M-$2B, geo_usa, exch_/idx_ codes and US sectors (SKILL.md concept mapping; references/finviz_screener_filters.md)"
+    india_method: "Reimplement as a typed filter DSL compiled to SQL over the native India universe. Keep the NL-to-filter mapping vocabulary and the confirm-filters-before-run step. Replace dollar cap buckets with INR crore buckets (SEBI large/mid/small cap lists), exchanges NSE/BSE, India sector taxonomy. Never send NSE tickers to FINVIZ and never scrape. The upstream FINVIZ path stays unchanged for US symbols under the US market profile; the two paths are separate and never share a filter table."
+    india_status: equivalent_needed
+    india_data: "Native screen table: price, traded value, market cap INR, sector/industry, index membership, fundamentals ratios, technical fields."
+    india_tests:
+      - "'midcap pharma above 200 DMA' -> DSL {cap_bucket: mid, sector: pharma, close_gt_sma200: true} and a SQL plan, no external URL."
+      - "Unknown filter code -> validation error listing allowed codes, not a warning."
+      - "No browser subprocess is ever spawned in the server tool."
+    policy_class: data
+    surface: tool
+    integration: reimplement
+    difficulty: 3
+    blockers:
+      - reason: "SEBI cap-category list and India screen dataset not yet sourced."
+        unblock: "Ingest AMFI/SEBI cap classification and licensed fundamentals into the screen table."
+    notes: "Error message omits the hyphen the regex allows (scripts/open_finviz_screener.py:56 vs 156). Unknown prefixes only warn (163-164); filter codes are not validated against the reference."
+  - id: relative-strength-ranker
+    purpose: "Ranks a point-in-time price snapshot by weighted 3/6/9/12-month excess return versus a benchmark and emits true cross-sectional percentiles."
+    entrypoints:
+      - "scripts/rank_rs.py --input snapshot.json --output-dir DIR [--method weighted|3m|6m|12m --top 20 --min-percentile --min-excess-pp --min-price --above-sma200 --within-high-pct --require-complete]"
+      - "scripts/fetch_fmp.py [--universe sp500|nasdaq100|us-stocks | --symbols | --symbols-file] --benchmark SPY --price-basis split_adjusted|total_return --output"
+      - "scripts/make_demo.py"
+    engine: deterministic
+    data_needs: [eod_prices, index_constituents, corporate_actions]
+    network: [financialmodelingprep.com]
+    env_vars: [FMP_API_KEY]
+    side_effects: "Atomic publish with rollback of rs_ranking.json/.csv, rs_report.md, watchlist.txt or rs_error.json in --output-dir."
+    outputs: "JSON, CSV, Markdown ranking and plain watchlist."
+    depends_on: []
+    us_assumptions:
+      - "Benchmark SPY default (scripts/fetch_fmp.py:547); NYSE/NASDAQ/AMEX filter (scripts/fetch_fmp.py:275)"
+      - "ET clock with 17:00 completion cut-off (scripts/fetch_fmp.py:51, 160, 501)"
+      - "S&P 500 roster sanity 450-550 names (scripts/fetch_fmp.py:241)"
+    india_method: "Keep rank_rs.py math unchanged (weights 40/20/20/20, 253 bars, midrank percentile, benchmark-defined calendar, rank_rs.py:23-29). Replace fetcher with an India snapshot builder: point-in-time NIFTY 500 universe, corporate-action-adjusted or total-return closes, NIFTY 500 TRI benchmark, IST completion after 15:30 plus vendor EOD lag. Patch symbol regex to admit '&'."
+    india_status: adaptable
+    india_data: "Adjusted daily closes for 253+ NSE sessions, constituent history, NIFTY TRI series, NSE trading calendar."
+    india_tests:
+      - "Snapshot containing M&M and BAJAJ-AUTO ranks successfully; neither raises InputError."
+      - "Stock suspended for 3 sessions -> excluded with reason missing_benchmark_sessions, not silently forward-filled."
+      - "Synthetic 3 stocks with known returns -> percentiles 0, 50, 100 exactly."
+    policy_class: calculation
+    surface: tool
+    integration: wrap_with_adapter
+    difficulty: 2
+    blockers: []
+    notes: "Symbol regex [A-Z0-9^][A-Z0-9.^=_-]{0,39} rejects '&' (scripts/rank_rs.py:76; scripts/fetch_fmp.py:48), so one Indian symbol like M&M aborts the entire run. Any stock missing a benchmark session is excluded (scripts/rank_rs.py:358-362). Enforces point_in_time flag. Best first-wave wrap candidate."
+  - id: stockbee-exhaustion-hammer-screener
+    purpose: "Screens for Stockbee exhaustion-hammer reversals after a pullback in a prior-momentum stock and labels close-buy candidates with stop and risk."
+    entrypoints:
+      - "scripts/screen_exhaustion_hammer.py --fmp-universe | --symbols | --universe-file | --prices-json [--profiles-json --use-quote-latest --asof-date --market-gate --output-dir]"
+    engine: deterministic
+    data_needs: [eod_prices, quotes, fundamentals, ownership, user_input]
+    network: [financialmodelingprep.com]
+    env_vars: [FMP_API_KEY]
+    side_effects: "Writes JSON and Markdown reports to --output-dir."
+    outputs: "JSON and Markdown candidates with state (ACTIONABLE_CLOSE_BUY at score >= 82, watch, reject), stop at low minus 0.10%, risk %. --market-gate allowed/neutral/restrictive is an operator-supplied string (scripts/screen_exhaustion_hammer.py:877-900, 1166)."
+    depends_on: []
+    us_assumptions:
+      - "Min price $20, volume 100k, ADV $20M, market cap $2B (scripts/screen_exhaustion_hammer.py:1129-1139)"
+      - "Exchanges NASDAQ, NYSE, AMEX (scripts/screen_exhaustion_hammer.py:221)"
+      - "Holder-count >= 1000 bonus (scripts/screen_exhaustion_hammer.py:766)"
+    india_method: "Keep hammer geometry, pullback window (6-35%), stop and risk logic. Replace liquidity floors with INR traded-value and price floors calibrated on NSE, exclude T2T/ASM/GSM series, use completed bars only, treat locked circuit bars (zero range) as non-signals, handle gap-down through lower band. Holder-count bonus replaced by shareholding-category proxy or dropped."
+    india_status: adaptable
+    india_data: "Completed NSE daily OHLCV, traded value, price-band and surveillance flags, market cap INR, optional shareholding."
+    india_tests:
+      - "Close 8% above the 20-day high -> fails pullback gate (upstream abs() bug must not pass it)."
+      - "Lower-circuit bar with high == low -> not a hammer, reason locked_circuit."
+      - "Intraday quote override at 11:00 IST -> volume compared with time-of-day pro-rated average or rejected, not with full-day 20d average."
+    policy_class: security_opinion
+    surface: workflow_step
+    integration: overlay_needed
+    difficulty: 3
+    blockers:
+      - reason: "Surveillance (ASM/GSM) and price-band data source not yet licensed."
+        unblock: "Add exchange surveillance and band files to instrument master with dates."
+    notes: "abs(pullback_pct) lets a close above the recent high by >= 6% pass the pullback gate (scripts/screen_exhaustion_hammer.py:665, 801, 982). Zero-range bar forced to range 1e-6 with close_location 50 (575-579, 601-602). Quote-override partial-day volume compared with full 20d average (716-717, 1368-1370). return_20d/60d silently 0 when history short. No bar-staleness check. normalize_symbol replaces '.' with '-' (309)."
+  - id: stockbee-momentum-burst-screener
+    purpose: "Screens for Stockbee day-1 momentum bursts (4% or $0.90 breakout on volume out of a tight 3-20 day base) and grades ACTIONABLE_DAY1 candidates with stop and risk."
+    entrypoints:
+      - "scripts/screen_momentum_burst.py --fmp-universe | --symbols | --universe-file | --prices-json [--profiles-json --use-quote-latest --as-of --max-bar-age-sessions 0 --market-gate --output-dir]"
+    engine: deterministic
+    data_needs: [eod_prices, quotes, fundamentals, user_input]
+    network: [financialmodelingprep.com]
+    env_vars: [FMP_API_KEY]
+    side_effects: "Writes JSON and Markdown reports to --output-dir."
+    outputs: "JSON and Markdown candidates with state (ACTIONABLE_DAY1 at score >= 80), base metrics, stop at day low, risk %."
+    depends_on: []
+    us_assumptions:
+      - "Min price $5, volume 100k, market cap $500M (scripts/screen_momentum_burst.py:1015-1017)"
+      - "Breakout 4% or open-to-close move >= $0.90 (scripts/screen_momentum_burst.py:1022-1023, used at 682)"
+      - "9M share-volume alternative trigger (scripts/screen_momentum_burst.py:1024)"
+      - "XNYS freshness check (scripts/screen_momentum_burst.py:332-349)"
+    india_method: "Keep base detection (3-20 days, width <= 15%) and risk cap logic. Replace absolute $0.90 and 9M-share triggers with ATR- or percent-scaled and INR traded-value triggers calibrated on NSE history; INR price and market-cap floors; XNSE freshness. Exclude locked-circuit bars (close at high with no tradable range), 5/10/20% band stocks hitting band, T2T/ASM/GSM series."
+    india_status: adaptable
+    india_data: "Completed NSE daily OHLCV, traded value, ATR, price-band and surveillance flags, market cap INR, NSE calendar."
+    india_tests:
+      - "INR 150 stock moving +0.9 INR (0.6%) -> no breakout; upstream $0.90 rule would fire."
+      - "Upper-circuit locked bar at +20% -> flagged not_executable, not ACTIONABLE_DAY1."
+      - "Last bar two sessions old with --max-bar-age-sessions 0 on XNSE calendar -> rejected stale."
+    policy_class: security_opinion
+    surface: workflow_step
+    integration: overlay_needed
+    difficulty: 3
+    blockers:
+      - reason: "India trigger thresholds need calibration on point-in-time NSE history."
+        unblock: "Run calibration study on licensed bars and store thresholds in India market profile."
+    notes: "Absolute $0.90 move rule is price-level dependent (scripts/screen_momentum_burst.py:682, 1023). base_width 0 scores 5 quirk (750-755). Stop = day low with no buffer (902). Market gate is an operator string (825-848)."
+  - id: theme-detector
+    purpose: "Detects hot and cold market themes by combining FINVIZ industry performance, ETF and stock momentum, uptrend breadth and lifecycle scoring, with optional LLM narrative confirmation."
+    entrypoints:
+      - "scripts/theme_detector.py [--fmp-api-key --finviz-api-key --finviz-mode --max-themes 10 --max-stocks-per-theme 10 --themes-config --discover-themes --dynamic-stocks --dynamic-min-cap --scan-hits --narrative-scores --history-file --no-history-update --as-of-date]"
+    engine: mixed
+    data_needs: [eod_prices, quotes, fundamentals, sector_taxonomy, breadth_csv, news_search, upstream_artifacts]
+    network: [finviz.com, elite.finviz.com, financialmodelingprep.com, finance.yahoo.com (via yfinance), raw.githubusercontent.com]
+    env_vars: [FMP_API_KEY, FINVIZ_API_KEY]
+    side_effects: "Writes JSON and Markdown reports and updates persistent theme_detector_history.json unless --no-history-update."
+    outputs: "JSON and Markdown theme ranking with heat, lifecycle stage, representative stocks and ETFs."
+    depends_on: []
+    us_assumptions:
+      - "US ETFs (SMH, SOXX, ...) and static US stock lists in scripts/themes.yaml:18-19 onward"
+      - "FINVIZ industry-to-sector map (~145 industries) and finvizfinance scraping (scripts/finviz_performance_client.py:188)"
+      - "Yahoo via yfinance for ETF scans (scripts/etf_scanner.py:36)"
+      - "Uptrend breadth CSV from GitHub raw tradermonty/uptrend-dashboard (scripts/uptrend_client.py:29-35) with XNYS staleness (169)"
+      - "P/E market average 22 (scripts/lifecycle_calculator.py:98-110); ETF-proliferation score assumes US ETF market (114)"
+      - "cap_smallover $300M, avgvol > 100k, price > $10 (scripts/representative_stock_selector.py:415, 500); 9M volume leadership (scripts/leadership.py:310)"
+    india_method: "Keep heat (35/20/25/20) and lifecycle scoring math. Reimplement the data layer: India sector/theme taxonomy (NSE indices and industry classification plus curated themes), native performance aggregates, NSE sectoral/thematic indices instead of US ETFs, breadth recomputed from entitled bars, INR liquidity floors, India P/E baseline. Narrative confirmation uses cited India sources."
+    india_status: equivalent_needed
+    india_data: "Industry classification per stock, NSE sectoral and thematic index series, stock bars and market caps, breadth recomputed per sector, India news search with citations."
+    india_tests:
+      - "Defence theme with 15 constituents up 12% over 1 month -> appears in hot themes with constituents in INR, no US ETF tickers."
+      - "No FINVIZ/Yahoo/GitHub host is called in India mode (network egress test)."
+      - "History file absent -> run succeeds and writes a new history in tenant storage."
+    policy_class: commentary
+    surface: workflow_step
+    integration: reimplement
+    difficulty: 5
+    blockers:
+      - reason: "No licensed India theme or industry taxonomy and no ETF-equivalent breadth source chosen."
+        unblock: "Select industry classification source and define curated theme map with review."
+    notes: "momentum_strength docstring examples wrong (|5|% gives ~12 not ~27; 0% gives 0.4 not ~3) (scripts/heat_calculator.py:33-38). Historical --as-of-date refused (scripts/theme_detector.py:554-560). fmp_available true for empty-string env (588). generated_at naive local time (597). Depends on scraping and an unofficial yfinance."
+  - id: vcp-intraday-entry
+    purpose: "Checks completed 5-minute bars against a frozen breakout plan and signals a VCP pivot entry when close crosses the pivot with strong close location and same-slot relative volume."
+    entrypoints:
+      - "scripts/check_vcp_intraday_entry.py --input snapshot.json|- [--mode signal|replay|live --reference-policy strict|same_slot --planner --screener --screener-timezone --state-dir --slippage-bps 5 --output]"
+    engine: deterministic
+    data_needs: [intraday, upstream_artifacts]
+    network: []
+    env_vars: []
+    side_effects: "live mode writes per-alert marker files in --state-dir to deduplicate alerts; never places orders."
+    outputs: "JSON signal or replay report with triggered bar, bound entry, stop cap and reasons."
+    depends_on: [breakout-trade-planner, vcp-screener]
+    us_assumptions:
+      - "Venue XNYS (scripts/check_vcp_intraday_entry.py:27)"
+      - "Full session length 6h30m (scripts/check_vcp_intraday_entry.py:31) used to select reference sessions (125)"
+      - "Price rounding 0.01/0.0001 in bind_plan (scripts/check_vcp_intraday_entry.py:327-328)"
+      - "Symbol regex <= 12 chars without '&' (scripts/check_vcp_intraday_entry.py:104)"
+    india_method: "Keep rule logic (completed-bar cross, close location >= 0.60, RVOL >= 1.5 vs median same-slot of 20 full sessions, stop cap <= 8%). Parametrize venue and session length (XNSE 09:15-15:30, 6h15m), handle pre-open call auction volume in the first bar, tick from instrument master, reject locked upper-circuit bars (high == low), allow '&' in symbols. Output alert only; no order permission."
+    india_status: adaptable
+    india_data: "Completed 5-minute NSE bars for 21+ sessions, special-session calendar, tick sizes, price bands, frozen plan from breakout-trade-planner."
+    india_tests:
+      - "20 normal NSE sessions of 75 five-minute bars -> reference set fills and RVOL computes (upstream 6h30m filter would find none)."
+      - "Muhurat or half-day session excluded from same-slot reference."
+      - "Pivot cross on 09:15 bar containing pre-open volume -> RVOL computed per policy flag, documented."
+      - "Locked upper-circuit bar -> no signal, reason not_executable."
+    policy_class: security_opinion
+    surface: tool
+    integration: overlay_needed
+    difficulty: 3
+    blockers:
+      - reason: "Intraday NSE bar redistribution and alert display rights need verification."
+        unblock: "Confirm licence terms for intraday data and alerts with provider and exchange."
+    notes: "Hard-coded NORMAL = 6h30m means no NSE session ever qualifies as a reference session, so the reference loop never fills (scripts/check_vcp_intraday_entry.py:31, 123-128). Live mode relies on screener generated_at timezone, which vcp-screener writes naive (see vcp-screener)."
+  - id: vcp-screener
+    purpose: "Screens a universe for Minervini trend-template stocks forming volatility contraction patterns and scores pivot, contractions, volume dry-up and relative strength."
+    entrypoints:
+      - "scripts/screen_vcp.py [--universe SYMS | --full-sp500 | --universe-us] [--mode --strict --max-candidates 100 --top 20 --t1-depth-min 10 --contraction-ratio 0.70 --breakout-volume-ratio 1.5 --history N --ticker --stride-days --outcome-days --output-dir]"
+      - "scripts/eval_minervini_recall.py"
+    engine: deterministic
+    data_needs: [eod_prices, quotes, index_constituents]
+    network: [financialmodelingprep.com]
+    env_vars: [FMP_API_KEY]
+    side_effects: "Writes JSON (schema 1.0) and Markdown reports to --output-dir."
+    outputs: "JSON and Markdown candidate list with trend-template score, VCP geometry, pivot, RS and status."
+    depends_on: []
+    us_assumptions:
+      - "Price > $10 and volume > 200k (scripts/screen_vcp.py:377-380; scripts/us_universe.py:15-25)"
+      - "NASDAQ/NYSE/AMEX universe (scripts/us_universe.py:14) and S&P 500 constituents (scripts/screen_vcp.py:877)"
+      - "SPY benchmark (scripts/screen_vcp.py:742, 959)"
+    india_method: "Keep pattern geometry, trend template (7 criteria, pass >= 85) and scoring. Replace universe with point-in-time NIFTY 500 or liquid NSE EQ series, benchmark NIFTY 500, liquidity floor as INR median traded value, corporate-action-adjusted bars. Flag circuit-hit days that distort ATR and volume. Rank RS against the whole universe, date-aligned."
+    india_status: adaptable
+    india_data: "Adjusted NSE daily OHLCV 260+ sessions, traded value, constituents history, NIFTY 500 series, band and circuit flags."
+    india_tests:
+      - "Stock with 1:5 split inside base -> contractions computed on adjusted bars; no false 80% drop."
+      - "Liquidity filter uses 50-day median traded value in INR, not single-session volume."
+      - "RS percentile for a stock is identical whether 20 or 500 candidates pass prefilter (universe-wide ranking)."
+    policy_class: security_opinion
+    surface: workflow_step
+    integration: wrap_with_adapter
+    difficulty: 3
+    blockers: []
+    notes: "generated_at naive local time (scripts/screen_vcp.py:797, 1212) though vcp-intraday-entry live mode needs a timezone. When avgVolume is missing on FMP stable, single-session volume is used as the liquidity floor (372-375, 611-612). RS positional not date-aligned (scripts/relative_strength_calculator.py:149-151) and ranked among prefiltered candidates only (154-200). SMA200 penalty docstring claims a >40% tier the code lacks (scripts/trend_template_calculator.py:236 vs 254). Docs T1 depth 8 vs CLI default 10. Young-stock path for 30-199 bars (scripts/screen_vcp.py:332-352)."
+  - id: contrarian-setup-gate
+    purpose: "Fail-closed gate that combines COT crowding, news-reaction failure and weekly price-action reports in strict sequence into a setup status, emitting READY_FOR_PLAN with entry trigger and invalidation level."
+    entrypoints:
+      - "scripts/run_contrarian_setup_gate.py --symbol SYM --detector-json PATH --as-of YYYY-MM-DD [--news-json PATH --price-action-json PATH --max-detector-age-days 10 --max-report-age-days 7 --output-dir --format json|md|both]"
+    engine: deterministic
+    data_needs: [upstream_artifacts]
+    network: []
+    env_vars: []
+    side_effects: "Writes JSON and/or Markdown gate report to --output-dir (scripts/run_contrarian_setup_gate.py:201, 280)."
+    outputs: "JSON/Markdown with setup_status (INSUFFICIENT_EVIDENCE, REJECTED, CROWDED, WATCHING_PRICE, READY_FOR_PLAN), direction, entry_trigger, invalidation_level, missing_confirmations, warnings."
+    depends_on: [cot-contrarian-detector, news-reaction-failure-analyzer, technical-analyst]
+    us_assumptions:
+      - "Inputs are CFTC COT-based market symbols such as B6, ES (scripts/run_contrarian_setup_gate.py:172; references/gate-decision-table.md worked example)"
+      - "Fade direction map CROWDED_LONG->SHORT, CROWDED_SHORT->LONG (scripts/gate_logic.py:99)"
+    india_method: "Keep the state machine unchanged; it is market neutral given inputs. For Indian instruments the crowding input must come from a calibrated proxy (NSE participant-wise OI) with its own detector and schema; if the proxy is unavailable the gate must stay INSUFFICIENT_EVIDENCE. Freshness limits re-checked against IST dates and NSE calendar. Global contracts continue to use COT."
+    india_status: proxy_only
+    india_data: "Crowding report for the instrument (COT for global, calibrated participant OI proxy for NSE index futures), news-failure report, weekly price-action report, as-of date in IST."
+    india_tests:
+      - "NIFTY with no crowding proxy report -> INSUFFICIENT_EVIDENCE, reason detector_unreadable."
+      - "C CONFIRMED, N NOT_CONFIRMED, P INVALID -> REJECTED (pinned precedence)."
+      - "Detector data_date 11 days old with default 10 -> INSUFFICIENT_EVIDENCE detector_json_stale."
+    policy_class: security_opinion
+    surface: workflow_step
+    integration: wrap_with_adapter
+    difficulty: 2
+    blockers:
+      - reason: "No validated India crowding indicator; participant OI is only a proxy."
+        unblock: "Build and back-test participant-OI crowding detector; record calibration evidence before enabling India symbols."
+    notes: "All 125 C/N/P combinations unit-tested per references/gate-decision-table.md. Whole-file non-finite scan before normalization; iterative to avoid RecursionError. READY_FOR_PLAN invariant guarantees finite positive invalidation_level (scripts/gate_logic.py:903-993). Dates parsed from first 10 characters only, not full timestamps."
+  - id: drawdown-circuit-breaker
+    purpose: "Reads realized P&L from trader-memory-core thesis files and decides TRADING_ALLOWED, COOLDOWN or HALTED from daily loss, losing streak, weekly and monthly drawdown limits."
+    entrypoints:
+      - "scripts/check_circuit_breaker.py --account-size N [--state-dir state/theses --as-of --config JSON --max-daily-loss-pct --losing-streak-n --cooldown-hours --weekly-drawdown-pct --monthly-drawdown-pct --output-dir reports --json-only]"
+    engine: deterministic
+    data_needs: [upstream_artifacts, user_input]
+    network: []
+    env_vars: []
+    side_effects: "Reads th_*.yaml from --state-dir; writes JSON and Markdown decision to --output-dir."
+    outputs: "JSON/Markdown decision with triggered rules, loss tallies, cooldown expiry and next session."
+    depends_on: [trader-memory-core]
+    us_assumptions:
+      - "Defaults daily 2%, streak 2, cooldown 24h, weekly 5%, monthly 8% (scripts/check_circuit_breaker.py:53-57)"
+      - "Accounting day in America/New_York and UTC-midnight producer stamps mapped to ET date (scripts/check_circuit_breaker.py:38, 44-46, 183-195)"
+      - "XNYS next-session computation (scripts/check_circuit_breaker.py:516-536)"
+      - "Dollar P&L field pnl_dollars"
+    india_method: "Keep rule set and precedence. Switch accounting day to Asia/Kolkata and XNSE sessions, INR P&L net of all charges, include F&O daily MTM and open-position unrealized losses, reconcile journal against broker contract notes, measure cooldown in trading sessions not wall-clock hours."
+    india_status: adaptable
+    india_data: "Journal of trades with INR realized P&L net of charges, broker contract notes or P&L statement, open-position MTM, NSE calendar."
+    india_tests:
+      - "Loss booked 2026-03-02 00:30 IST -> counted on 2026-03-02 IST, not 2026-03-01 ET."
+      - "Two losses Friday afternoon, cooldown 1 session -> TRADING_ALLOWED from Monday open, not after 24 wall-clock hours on Saturday."
+      - "Empty state dir -> REVIEW_REQUIRED or explicit warning, not silent TRADING_ALLOWED."
+    policy_class: calculation
+    surface: workflow_step
+    integration: overlay_needed
+    difficulty: 2
+    blockers: []
+    notes: "Only realized losses counted; open and unrealized losses ignored, so it is not a true peak-to-trough drawdown. EMPTY_STATE maps to TRADING_ALLOWED (scripts/check_circuit_breaker.py:308-316, rank 709). account_size static, not equity curve. Cooldown is elapsed hours across weekends."
+  - id: exit-manager
+    purpose: "Evaluates open positions against profile-based stop, target, trailing-stop, timeout, breadth-regime and cooldown rules and recommends HOLD or SELL actions."
+    entrypoints:
+      - "scripts/exit_manager.py [--positions FILE|stdin --profile conservative|moderate|growth|aggressive --breadth SCORE --cooldown-days --output-dir reports]"
+    engine: deterministic
+    data_needs: [user_input, quotes]
+    network: []
+    env_vars: []
+    side_effects: "Writes exit_manager_<ts>.json to --output-dir and prints a summary."
+    outputs: "JSON and stdout list of per-position actions with triggered rule."
+    depends_on: []
+    us_assumptions:
+      - "Profiles stop 2-5%, target 4-10%, trail 1.5-3%, timeout 10-20 days (scripts/exit_manager.py:21-58)"
+      - "Dollar print formatting (scripts/exit_manager.py:249)"
+    india_method: "Keep rule engine. Feed an India position snapshot with entry and highest price adjusted for bonus/split/dividend, current price from completed bar or quote, calendar in NSE sessions for timeouts. Mark exits not executable when the stock is locked at lower circuit; account for T+1 settlement and BTST limits. Recalibrate profile percentages on NSE volatility."
+    india_status: adaptable
+    india_data: "Broker holdings and positions, corporate actions, NSE quotes or EOD bars, price-band status, NSE calendar."
+    india_tests:
+      - "Position bought before a 1:1 bonus -> entry and highest halved before stop check; no false stop."
+      - "Stop hit while stock locked at lower circuit -> SELL flagged not_executable with reason."
+      - "Timeout 10 days counts NSE sessions, skipping exchange holidays."
+    policy_class: security_opinion
+    surface: tool
+    integration: overlay_needed
+    difficulty: 2
+    blockers: []
+    notes: "cooldown_violation SELLs a held position before stop or regime checks (scripts/exit_manager.py:123-126). Trailing stop uses the stale highest price before updating with current; caller must persist highest_price. drawdown_exit is wider than stop so is reachable only if supplied plpc disagrees (133-141). No session calendar."
+  - id: futures-position-sizer
+    purpose: "Sizes a futures position in whole contracts from risk budget and stop distance using a verified contract-spec table, either from explicit inputs or from a contrarian-setup-gate READY_FOR_PLAN report."
+    entrypoints:
+      - "scripts/futures_position_sizer.py --account-size N --entry PX (--gate-json PATH | --symbol S --direction LONG|SHORT --stop PX) [--risk-pct --max-contracts --fx-rate --multiplier --tick-size --contract-currency --as-of --output-dir --format text|json|both --list-specs]"
+    engine: deterministic
+    data_needs: [user_input, upstream_artifacts]
+    network: []
+    env_vars: []
+    side_effects: "Writes text and/or JSON sizing report to --output-dir."
+    outputs: "SIZED or NO_TRADE result with contracts, risk per contract, total risk, tick distance, margin note and warnings."
+    depends_on: [contrarian-setup-gate]
+    us_assumptions:
+      - "CONTRACT_SPECS of 23 CME/ICE/CBOE US-listed contracts, USD-quoted, verified 2026-07-17 (scripts/futures_sizing.py:141, 164-398)"
+      - "Non-USD contracts require explicit --fx-rate; risk reported in USD (scripts/futures_sizing.py:677-680, 968-988)"
+      - "Symbol pattern alphanumeric <= 12 chars (scripts/futures_sizing.py:122)"
+    india_method: "Keep exact Fraction floor sizing, fail-closed config/NO_TRADE split and gate normalization. Replace static table with a dated India contract master (NIFTY, BANKNIFTY, stock futures, MCX) giving lot size as multiplier, tick, expiry, settlement type; risk in INR; enforce whole lots; add SPAN plus exposure margin check against available funds; warn on physical settlement for stock futures near expiry."
+    india_status: adaptable
+    india_data: "Dated NSE/MCX contract master (lot size, tick, expiry, settlement), SPAN and exposure margin files, INR account funds."
+    india_tests:
+      - "NIFTY lot size from master on as-of date, entry/stop 100 points apart, 1% of 10 lakh -> contracts floor(10000/(100*lot)) and NO_TRADE when < 1."
+      - "Lot size changed on revision date -> sizing uses lot effective on as-of date."
+      - "Stock future 2 sessions before expiry -> warning physical_settlement_risk."
+      - "Required margin above available funds -> NO_TRADE insufficient_margin."
+    policy_class: calculation
+    surface: workflow_step
+    integration: overlay_needed
+    difficulty: 3
+    blockers:
+      - reason: "Lot sizes, ticks and margins must come from dated exchange files; not memorized values."
+        unblock: "Ingest NSE F&O contract and SPAN files daily with provenance."
+    notes: "Margin not computed, only a static note (scripts/futures_sizing.py:400-403). SYMBOL_PATTERN rejects M&M and BAJAJ-AUTO (122). Known symbol plus override flags is a ConfigError; unknown symbol needs all three overrides (686-756). Contracts sanity cap 1e12 (108); risk > 2% warns (93, 999)."
+  - id: position-sizer
+    purpose: "Computes long-only share quantity from fixed-fractional, ATR or Kelly risk methods with position and sector caps using Decimal arithmetic."
+    entrypoints:
+      - "scripts/position_sizer.py --account-size N [--entry --stop --risk-pct | --atr --atr-multiplier 2 | --win-rate --avg-win --avg-loss] [--max-position-pct --max-sector-pct --sector --current-sector-exposure --fractional-shares --share-precision --output-dir]"
+    engine: deterministic
+    data_needs: [user_input]
+    network: []
+    env_vars: []
+    side_effects: "Writes JSON and Markdown sizing report to --output-dir."
+    outputs: "JSON/Markdown with shares, position value, risk amount, binding constraint and method details."
+    depends_on: []
+    us_assumptions:
+      - "Cent rounding of ATR stop (scripts/position_sizer.py:19, 140)"
+      - "Dollar text in Markdown (scripts/position_sizer.py:372, 400-403)"
+    india_method: "Keep Decimal floor sizing and cap logic. Add INR currency, tick rounding from instrument master, lot multiple for F&O, liquidity cap (share of median traded value), charges in the risk budget, and cash/margin availability. Fail closed on risk_pct above policy maximum."
+    india_status: adaptable
+    india_data: "INR account size, instrument tick and lot, median traded value, charge schedule, available cash or margin."
+    india_tests:
+      - "Account 5,00,000 INR, entry 1000, stop 950, risk 1% -> 100 shares before costs; with charges included risk stays <= 5,000 INR."
+      - "ATR stop rounded to 0.05 tick, not 0.01."
+      - "Kelly inputs W=0.55, R=1 without caps -> position value never exceeds account size."
+    policy_class: calculation
+    surface: workflow_step
+    integration: wrap_with_adapter
+    difficulty: 2
+    blockers: []
+    notes: "Kelly mode with a stop treats half-Kelly % as the RISK budget (scripts/position_sizer.py:299-304), so uncapped size can exceed the account. validate_parameters does not bound risk_pct > 100 or negative max_*_pct. No cash, margin, ADV, lot, tick or cost checks. Good first-slice candidate."
+  - id: pre-trade-discipline-gate
+    purpose: "Advisory checklist gate before a manual order that combines candidate answers, market-regime and circuit-breaker artifacts, recent-loss revenge window and an approved-rules ledger into GO, REVIEW_REQUIRED, NO_GO or NO_ACTIONABLE_ORDERS."
+    entrypoints:
+      - "scripts/check_pre_trade_discipline.py --answers-file PATH [--state-dir --as-of --revenge-window-hours 24 --market-regime-decision --circuit-breaker-decision --approved-rules-ledger --output-dir --journal-dir --json-only --fail-on-non-go]"
+      - "scripts/manage_approved_rules.py (ledger maintenance)"
+      - "scripts/review_rule_adherence.py --month YYYY-MM [--ledger --output-dir --stdout]"
+      - "scripts/review_rule_experiment.py start|review --rule-id --applicable-when | --plan --observations [--as-of]"
+    engine: deterministic
+    data_needs: [user_input, upstream_artifacts]
+    network: []
+    env_vars: []
+    side_effects: "Writes decision JSON/Markdown and JSONL journal; links the report into trader-memory-core thesis files via thesis_store.link_report (scripts/check_pre_trade_discipline.py:436-493); ledger and experiment files written by the helper scripts."
+    outputs: "JSON/Markdown decision per candidate and overall, journal rows, adherence and experiment reviews."
+    depends_on: [trader-memory-core, drawdown-circuit-breaker, exposure-coach]
+    us_assumptions:
+      - "Evaluation clock America/New_York; date-only --as-of covers the full ET day (scripts/check_pre_trade_discipline.py:26, 116-122)"
+      - "Producer UTC-midnight stamps re-read as ET dates (scripts/check_pre_trade_discipline.py:28-30, 104-113)"
+      - "Dollar risk fields planned_risk_dollars/actual_risk_dollars (scripts/check_pre_trade_discipline.py:39-43)"
+      - "ET month and day boundaries in rule review (scripts/review_rule_adherence.py:41-43; scripts/review_rule_experiment.py:32-33)"
+    india_method: "Keep decision ranking and checklist semantics. Switch clock to Asia/Kolkata, risk fields to INR, map regime and breaker inputs to India artifacts, store journal per tenant. Output stays advisory: it grants no order permission and never calls a broker."
+    india_status: market_neutral
+    india_data: "Checklist answers, India regime decision artifact, India circuit-breaker decision, tenant journal and approved rules."
+    india_tests:
+      - "actual_risk 6,000 INR > planned 5,000 INR -> NO_GO."
+      - "Circuit breaker COOLDOWN artifact -> NO_GO for every actionable candidate."
+      - "Missing market-regime artifact -> REVIEW_REQUIRED."
+      - "Loss at 23:30 IST yesterday within 24h window -> revenge NO_GO."
+    policy_class: commentary
+    surface: workflow_step
+    integration: wrap_with_adapter
+    difficulty: 2
+    blockers: []
+    notes: "Imports trader-memory-core by relative path at runtime (scripts/check_pre_trade_discipline.py:436-445), a cross-skill dependency contrary to the self-contained convention. Market regime accepts only NEW_ENTRY_ALLOWED as OK (305-313). Non-actionable intents are excluded from the aggregate only when an actionable one exists (394-412)."
+  - id: technical-analyst
+    purpose: "Analyzes user-supplied weekly chart images into trend, levels and probabilistic scenarios, and in contrarian mode runs a deterministic weekly key-reversal, failed-extreme and failed-breakout check with a continuation veto on FMP data."
+    entrypoints:
+      - "Agent workflow on chart images (SKILL.md steps 1-6, references/technical_analysis_framework.md)"
+      - "scripts/check_weekly_price_action.py --symbol SYM [--price-symbol --direction CROWDED_LONG|CROWDED_SHORT --detector-json --max-detector-age-days 10 --as-of --swing-lookback-weeks 13 --signal-recency-weeks 4 --min-weeks 30 --output-dir --format json|md|both --api-key --sleep-seconds 0.25]"
+    engine: mixed
+    data_needs: [chart_image, eod_prices, upstream_artifacts]
+    network: [financialmodelingprep.com]
+    env_vars: [FMP_API_KEY]
+    side_effects: "Writes <SYMBOL>_technical_analysis_<date>.md (chart mode) and ta_confirmation_<symbol>_<as_of>.json/.md (scripts/check_weekly_price_action.py:652-654)."
+    outputs: "Markdown chart analysis with 2-4 probability-weighted scenarios; JSON confirmation verdict (CONFIRMED, NOT_CONFIRMED, INSUFFICIENT_DATA) with verdict_reason, stop_reference and confidence."
+    depends_on: [cot-contrarian-detector]
+    us_assumptions:
+      - "PRICE_SOURCE_CHAINS map COT symbols to FMP USD futures and US ETF proxies (scripts/check_weekly_price_action.py:90-124)"
+      - "FMP query dates in America/New_York (scripts/fmp_client.py:54-65)"
+    india_method: "Keep the pure weekly module (scripts/weekly_price_action.py) unchanged: ISO Monday-Sunday weeks, strict inequalities, as-of truncation all work for NSE. Replace price source with adjusted NSE/MCX daily bars by Indian symbol, INR labels, IST as-of. Chart mode: require visible symbol, exchange and timeframe and cross-check levels against data before publishing; vision output is commentary only."
+    india_status: adaptable
+    india_data: "Adjusted daily NSE/BSE/MCX OHLC for 60+ weeks, symbol mapping, crowding report for contrarian mode, chart images supplied by user."
+    india_tests:
+      - "Synthetic NIFTY weekly series with new 13-week high then close below prior week low -> key_reversal CONFIRMED for CROWDED_LONG."
+      - "As-of on a Wednesday -> current ISO week excluded; Diwali-shortened prior week still counted as complete."
+      - "Chart image level disagrees with data by > 1 tick -> conservative disagreement rule keeps NOT_CONFIRMED."
+    policy_class: commentary
+    surface: workflow_step
+    integration: wrap_with_adapter
+    difficulty: 3
+    blockers: []
+    notes: "Chart mode is vision/LLM with no deterministic check of what the image shows. Script mode only knows COT futures symbols; plain tickers need --price-symbol. Redacts API keys from exceptions (scripts/check_weekly_price_action.py:135-151). Weekly volume becomes None if any daily volume is missing (scripts/weekly_price_action.py:112-142)."
+  - id: us-stock-analysis
+    purpose: "Knowledge-only LLM workflow that web-searches US company data and writes fundamental, technical, comparison or full investment reports with Buy/Hold/Sell ratings and target prices."
+    entrypoints:
+      - "Agent workflow only (SKILL.md); no runnable scripts; references/fundamental-analysis.md, financial-metrics.md, technical-analysis.md, report-template.md"
+    engine: llm
+    data_needs: [news_search, fundamentals, filings, quotes, user_input]
+    network: []
+    env_vars: []
+    side_effects: "None from code; agent may write a report file."
+    outputs: "Markdown report with executive summary, bull/bear case, valuation, rating, target price and portfolio allocation suggestion."
+    depends_on: []
+    us_assumptions:
+      - "SEC 10-K/10-Q filings and US sources Yahoo Finance, MarketWatch, Seeking Alpha (SKILL.md Data Sources)"
+      - "GAAP/non-GAAP framing (references/fundamental-analysis.md:123)"
+      - "Dollar target price template (references/report-template.md:129, 176)"
+    india_method: "Keep the analysis framework and report structure. Replace sources with exchange filings (results, annual reports, shareholding, announcements), Ind AS consolidated versus standalone, India peers by industry, INR crore formatting, cited primary sources with dates. Ratings, target prices and allocation suggestions are research-analyst output under SEBI rules and must be removed or gated behind an approved compliance mode."
+    india_status: equivalent_needed
+    india_data: "Exchange filings and announcements, audited financials (Ind AS), shareholding pattern, quotes, peer set, news with citations."
+    india_tests:
+      - "Request 'full report on TCS' -> every figure carries source and date; no Buy/Hold/Sell or target price unless compliance mode enabled."
+      - "Company with standalone and consolidated results -> report states which basis and does not mix them."
+      - "Peer comparison uses India listed peers, not US ADRs."
+    policy_class: security_opinion
+    surface: agent_skill
+    integration: reimplement
+    difficulty: 4
+    blockers:
+      - reason: "Ratings and target prices are regulated research-analyst output in India."
+        unblock: "Legal review of SEBI RA regulations and disclosures; decide whether Finbuzz offers opinions at all."
+      - reason: "Licensed India fundamentals and filings access not selected."
+        unblock: "Select provider and citation pipeline for exchange filings."
+    notes: "Only test is scripts/tests/test_skill_contract.py (51 lines) checking SKILL.md shape; no data validation. Output quality depends entirely on web search; no provenance enforcement. Comparison workflow asks for a portfolio allocation suggestion (SKILL.md Stock Comparison step 6)."
+  - id: volatility-target-sizer
+    purpose: "Computes a volatility-targeted portfolio or single-asset weight from a price CSV with cap, no-trade band, optional trend multiplier and next-open trade quantity rounded toward zero."
+    entrypoints:
+      - "scripts/volatility_target_sizer.py single --prices-csv P --lookback N --periods-per-year N --target-vol X --cap X --band X --band-mode posted-target|holdings [--price-column --posted-target --trend-sma --trend-multiplier --trend-delay-sessions --post-band-multiplier --current-weight --reference-price --leverage-factor --as-of --asset-class equity|crypto --max-gap-days --price-adjustment --account-equity --fractional --share-precision --output-dir]"
+      - "scripts/volatility_target_sizer.py portfolio --prices-csv P --weights SYM=W,... [--holdings --posted-scale plus common flags]"
+    engine: deterministic
+    data_needs: [eod_prices, user_input]
+    network: []
+    env_vars: []
+    side_effects: "Writes JSON and Markdown report to --output-dir."
+    outputs: "JSON/Markdown with realized vol, raw/capped/posted target, final weight, rebalance decision, trade side, notional and quantity, gap warnings."
+    depends_on: []
+    us_assumptions:
+      - "No hard-coded market facts; examples use SPY/TLT and 252 or 365 periods (scripts/volatility_target_sizer.py:55, 128-130; references/parameter_guidance.md)"
+      - "Equity gap check warns only and does not check exchange holidays (scripts/vol_target_core.py:414-432)"
+    india_method: "Keep core math unchanged (sample stdev x sqrt(P), cap before band, band tolerance, toward-zero quantity). India adapter supplies adjusted NSE closes as CSV, a periods-per-year value from the NSE session count, gap check against the NSE calendar, INR equity, and lot-size rounding for F&O or ETF units. Leverage cap above 1 only with an approved margin product."
+    india_status: market_neutral
+    india_data: "Adjusted daily closes (NIFTY BeES, NIFTY index, stocks), NSE calendar, INR equity, lot sizes where relevant."
+    india_tests:
+      - "Golden fixture reproduced with NIFTY CSV -> identical arithmetic to upstream parity tests."
+      - "Gap across Diwali holiday -> no warning when the NSE calendar is supplied; warning for a 7-day data hole."
+      - "Target weight change 0.30 vs current 0.10 with 10,00,000 INR and price 250 -> BUY 800 units, rounded toward zero."
+    policy_class: calculation
+    surface: tool
+    integration: wrap_with_adapter
+    difficulty: 1
+    blockers: []
+    notes: "Parameters deliberately have no defaults (references/parameter_guidance.md). Zero realized vol fails closed (scripts/vol_target_core.py:65-73). Long-only v1 (356-357). Equity price adjustment is only a declared label (PRICE_ADJUSTMENTS, 30); unadjusted splits are not detected. No lot rounding."
+  - id: earnings-trade-analyzer
+    purpose: "Scores stocks that just reported earnings on gap size, 20-day pre-earnings trend, volume trend, and 200/50-day MA position, then grades them A-D with guidance."
+    entrypoints:
+      - "scripts/analyze_earnings_trades.py [--api-key --lookback-days 2 --as-of --min-market-cap 500000000 --min-gap 0 --max-api-calls 200 --apply-entry-filter --top 20 --output-dir]"
+    engine: deterministic
+    data_needs: [earnings_calendar, eod_prices, fundamentals]
+    network: [financialmodelingprep.com]
+    env_vars: [FMP_API_KEY]
+    side_effects: "Writes earnings_trade_analyzer_<ts>.json and .md to --output-dir; prints ZERO_RESULT_REASON lines and exits non-zero on provider failures."
+    outputs: "JSON/Markdown ranked list with composite score, grade, guidance and component breakdown."
+    depends_on: []
+    us_assumptions:
+      - "As-of date in America/New_York (scripts/analyze_earnings_trades.py:67-81)"
+      - "Empty-calendar classification uses XNYS sessions (scripts/analyze_earnings_trades.py:144-171)"
+      - "US_EXCHANGES filter NYSE, NASDAQ, AMEX, NYSEArca, BATS, NMS, NGM, NCM (scripts/fmp_client.py:167; scripts/analyze_earnings_trades.py:264)"
+      - "Min market cap $500M (scripts/analyze_earnings_trades.py:385-390); entry filter excludes price < $30 (319-341)"
+      - "BMO/AMC timing semantics (scripts/calculators/gap_size_calculator.py:7-8)"
+    india_method: "Keep 5-factor weights (25/30/20/15/10, scripts/scorer.py:22-28) and gap logic. Replace calendar with exchange results announcements including board-meeting outcome time; map announcement time to the first tradable session (during-market results gap is intraday, not open-to-close); INR cap floor and recalibrated price floor; XNSE calendar; adjusted bars. Results often land during market hours, so a third timing class is required."
+    india_status: adaptable
+    india_data: "Financial results announcements with timestamps, NSE adjusted daily OHLCV 250 sessions, market cap INR, NSE calendar."
+    india_tests:
+      - "Results filed 14:10 IST -> reaction session is same day measured from intraday price at filing, flagged timing=during_market; not treated as AMC."
+      - "Results filed 18:30 IST Friday -> gap = Monday open / Friday close."
+      - "Announcement on exchange holiday -> next NSE session used; no zero-gap warning silently scored."
+    policy_class: security_opinion
+    surface: workflow_step
+    integration: overlay_needed
+    difficulty: 3
+    blockers:
+      - reason: "Licensed India results calendar with precise filing timestamps not selected."
+        unblock: "Source exchange corporate-announcement feed with timestamps under licence."
+    notes: "Volume trend uses the most recent 20/60 bars regardless of earnings date, valid only for small lookback (scripts/calculators/volume_trend_calculator.py:79-115). Earnings date not found in price data yields score 0 components but the stock is still ranked (gap_size_calculator.py:84-93). generated_at naive local (scripts/analyze_earnings_trades.py:636, 653). Unknown timing assumes AMC (gap_size_calculator.py:154-158). Grade A description claims 'institutional accumulation' without ownership data (scripts/scorer.py:31)."
+  - id: institutional-flow-tracker
+    purpose: "Screens and analyzes quarter-over-quarter changes in 13F institutional ownership from FMP aggregate summaries and grades reliability by holder breadth."
+    entrypoints:
+      - "scripts/track_institutional_flow.py [--api-key --top 50 --min-change-percent 10 --min-market-cap 1000000000 --sector --min-institutions 10 --sort-by ownership_change|institution_count_change --limit 100 --output --output-dir]"
+      - "scripts/analyze_single_stock.py SYMBOL [--api-key --quarters --output --output-dir --compare-to]"
+      - "scripts/track_institution_portfolio.py --name INSTITUTION (stub that prints WhaleWisdom, SEC EDGAR and DataRoma links)"
+    engine: deterministic
+    data_needs: [ownership, fundamentals, sector_taxonomy]
+    network: [financialmodelingprep.com]
+    env_vars: [FMP_API_KEY]
+    side_effects: "Writes institutional_flow_screening_<date>.md and optional JSON to --output-dir; single-stock report Markdown."
+    outputs: "Markdown and JSON lists of accumulators and distributors with percent change, holder counts, top holders and grade A/B."
+    depends_on: []
+    us_assumptions:
+      - "SEC 13F aggregate summary and holder endpoints, ~45-day lag (scripts/track_institutional_flow.py:136-202, 513)"
+      - "Calendar quarters walked back from as-of (scripts/data_quality.py:73-99)"
+      - "US share-class groups BRK, GOOG, PBR, FOX, NWS (scripts/data_quality.py:26-37)"
+      - "Market cap floor $1B (scripts/track_institutional_flow.py:580-585)"
+      - "Holder breadth grades A >= 50, B >= 10 13F filers (scripts/data_quality.py:41-42)"
+    india_method: "Reimplement. 13F has no India equivalent. Use quarterly shareholding pattern (promoter, promoter pledge, FPI, MF, insurance, other DII, retail) as distinct indicators with their disclosure dates, daily bulk and block deals, and optionally MF monthly portfolio disclosures. Keep quarter-over-quarter delta logic and reliability grading concept, but grade on disclosure completeness, not 13F filer counts. Never label these as '13F'."
+    india_status: equivalent_needed
+    india_data: "Quarterly shareholding pattern by category with filing date, bulk/block deal files, MF scheme portfolios, market cap INR, industry classification."
+    india_tests:
+      - "FPI holding 18.2% -> 21.0% quarter over quarter -> reported as FPI +2.8 pp with both filing dates; not converted to a holder count."
+      - "Shareholding for latest quarter not yet filed -> previous quarter used and staleness shown; no fabricated zero change."
+      - "Bulk deal by a fund on 2026-03-05 shown as separate event with source, not merged into quarterly delta."
+    policy_class: security_opinion
+    surface: tool
+    integration: reimplement
+    difficulty: 4
+    blockers:
+      - reason: "Entitled source for shareholding patterns, bulk/block deals and MF portfolios not selected."
+        unblock: "Licence exchange or vendor ownership datasets and define category mapping."
+    notes: "as_of uses date.today() local time (scripts/track_institutional_flow.py:113). percent_change is 0.0 when prior shares are 0 (241). --output path is forced into --output-dir by basename (645-647). Report text recommends 'Consider initiating/adding to position' and 'Consider trimming/exiting' (487-505), making it opinion. track_institution_portfolio.py is a stub (scripts/track_institution_portfolio.py:32-34, 99-105)."
+  - id: options-strategy-advisor
+    purpose: "Prices European options and Greeks with Black-Scholes, estimates historical volatility, and guides an LLM through strategy P/L simulation and earnings plays using user-supplied IV and rates."
+    entrypoints:
+      - "Library scripts/black_scholes.py: OptionPricer(S, K, T, r, sigma, q), calculate_historical_volatility(prices, window=30), fetch_historical_prices_for_hv(symbol, api_key, days=90, as_of), get_current_stock_price, get_dividend_yield"
+      - "Agent workflow in SKILL.md (strategy simulation, references/strategy_analysis_examples.md); no CLI flags parsed"
+    engine: mixed
+    data_needs: [eod_prices, quotes, dividends, options, earnings_calendar, user_input]
+    network: [financialmodelingprep.com]
+    env_vars: []
+    side_effects: "None from library; agent may write a Markdown analysis report."
+    outputs: "Theoretical prices, Greeks, HV, and agent-written strategy P/L tables and risk notes."
+    depends_on: []
+    us_assumptions:
+      - "Contract multiplier 100 in P/L simulation (SKILL.md:196-198)"
+      - "Historical vol annualized with 252 days (scripts/black_scholes.py:320-321); theta per calendar day /365 (169, 183)"
+      - "Example risk-free 5.3% and dollar strikes (scripts/black_scholes.py:485-499); US broker IV sources ThinkorSwim, TastyTrade (SKILL.md:161)"
+      - "European exercise only (scripts/black_scholes.py:95-115); US single-stock options are American"
+    india_method: "Keep Black-Scholes engine and Greeks. Use a licensed NSE option chain for IV and executable bid/ask, India risk-free (T-bill curve) and discrete dividends, contract lot size from master instead of 100, expiry calendar from exchange, physical settlement for ITM stock options, STT on exercise and other charges. Distinguish theoretical value from executable price. Strategy suggestions are opinion and need policy gating."
+    india_status: adaptable
+    india_data: "NSE option chain with bid/ask, OI, IV; dated lot sizes and expiries; T-bill yields; dividend schedule; underlying adjusted closes; charge schedule."
+    india_tests:
+      - "NIFTY call, lot size from master on as-of date -> P/L per lot uses that lot, not 100."
+      - "ITM stock option held to expiry -> report flags physical delivery obligation and STT on exercise."
+      - "Missing dividend data -> fails closed or requires explicit q; no silent 0."
+      - "Expiry date taken from exchange calendar, shifted when expiry day is a holiday."
+    policy_class: security_opinion
+    surface: agent_skill
+    integration: wrap_with_adapter
+    difficulty: 3
+    blockers:
+      - reason: "Licensed India option-chain data and current expiry/lot rules need verification (weekly expiry rules changed recently)."
+        unblock: "Verify current SEBI/NSE derivatives framework and licence a chain feed."
+      - reason: "Strategy recommendations may be regulated advice."
+        unblock: "Compliance decision on educational versus advisory mode."
+    notes: "get_dividend_yield falls back to 0.0 with only a stderr warning (scripts/black_scholes.py:455-472). call_price/put_price floor at 0 masks numeric issues (104, 115). HV uses np.std with ddof=0 (321). _symbol rewrites '-' to '.' (343-344). Demo example prints buy/sell premium hints (572-577)."
+  - id: pair-trade-screener
+    purpose: "Screens same-sector stock pairs for correlation and Engle-Granger style cointegration, estimates half-life and z-score, and prints long/short spread signals with share sizing."
+    entrypoints:
+      - "scripts/find_pairs.py (--sector NAME | --symbols LIST) [--min-correlation 0.70 --min-market-cap 2000000000 --lookback-days 730 --output --api-key]"
+      - "scripts/analyze_spread.py --stock-a A --stock-b B [--lookback-days 365 --entry-zscore 2.0 --exit-zscore 0.0 --api-key]"
+    engine: deterministic
+    data_needs: [eod_prices, fundamentals, sector_taxonomy]
+    network: [financialmodelingprep.com]
+    env_vars: [FMP_API_KEY]
+    side_effects: "Writes pairs JSON to --output; analyze_spread prints report and ASCII chart to stdout."
+    outputs: "JSON ranked cointegrated pairs (beta, p-value, half-life, z-score, LONG/SHORT signal) and console spread analysis with share counts."
+    depends_on: []
+    us_assumptions:
+      - "FMP company-screener by US sector name with market cap > $2B (scripts/find_pairs.py:85, 115-155)"
+      - "Dollar-formatted share sizing (scripts/analyze_spread.py:391-395)"
+    india_method: "Keep correlation, hedge ratio, half-life and z-score logic but fix statistics (Engle-Granger critical values, multiple-testing control, rolling or out-of-sample beta). Universe from India industry classification with point-in-time membership and adjusted closes aligned on NSE sessions. Short leg must be feasible: F&O stocks via futures (lot sizes) or SLB borrow, since cash shorts must close intraday. Add two-leg charges and margin."
+    india_status: adaptable
+    india_data: "Adjusted NSE closes 2 years, industry classification, F&O eligibility and lot sizes, SLB availability, margin and charges."
+    india_tests:
+      - "Pair where short leg is not in F&O and has no SLB -> excluded with reason short_leg_infeasible."
+      - "Two independent random walks over 500 sessions -> not reported as cointegrated at 5% when proper critical values used."
+      - "Sizing for HDFCBANK/ICICIBANK futures returns whole lots per leg, not fractional shares."
+    policy_class: security_opinion
+    surface: tool
+    integration: overlay_needed
+    difficulty: 4
+    blockers:
+      - reason: "SLB availability and borrow cost data source not identified."
+        unblock: "Identify licensed SLB data or restrict to F&O futures legs."
+    notes: "ADF via adfuller on residuals from an estimated beta (scripts/find_pairs.py:309-328) uses Dickey-Fuller p-values, not Engle-Granger cointegration critical values, so p-values are too optimistic; no multiple-testing correction across all pairs. Beta and z-score use the full sample, including the current point (296-306, 359-373). analyze_spread --exit-zscore default 0.0 while docstring example uses 0.5 (scripts/analyze_spread.py:18). Fractional shares in sizing (analyze_spread.py:168-198). timestamp naive local (find_pairs.py:438)."
+  - id: parabolic-short-trade-planner
+    purpose: "Three-phase short planner: daily screen for parabolic extensions, pre-market plans with SSR and borrow checks and size recipes, and an intraday monitor that evaluates opening-range-low, first-red and VWAP-fail triggers on 5-minute bars."
+    entrypoints:
+      - "scripts/screen_parabolic.py [--mode safe_largecap|classic_qm --universe sp500 --universe-csv --lookback-days 60 --min-roc-5d --min-ma20-extension-pct 25 --min-atr-extension 4 --min-price 5 --min-adv-usd --min-market-cap --max-market-cap --exclude-earnings-within-days 2 --earnings-catalyst-window-days 10 --top 25 --watch-min-grade C --max-api-calls 800 --as-of --dry-run --fixture --output-dir]"
+      - "scripts/generate_pre_market_plan.py --candidates-json [--tradable-min-grade --account-size --risk-bps --max-position-pct --max-short-exposure-pct --current-short-exposure --stop-buffer-atr --reference-r-multiples --broker --alpaca-api-key --alpaca-secret --alpaca-paper --ssr-state-dir --output-dir]"
+      - "scripts/monitor_intraday_trigger.py --plans-json --bars-source alpaca|fixture [--bars-fixture --state-dir --as-of --now-et --stop-buffer-atr 0.25 --include-watch-only --alpaca-feed iex|sip --output-dir]"
+      - "scripts/check_live_apis.py (connectivity probe)"
+    engine: deterministic
+    data_needs: [eod_prices, intraday, quotes, fundamentals, earnings_calendar, index_constituents, user_input, upstream_artifacts]
+    network: [financialmodelingprep.com, raw.githubusercontent.com, data.alpaca.markets, paper-api.alpaca.markets, api.alpaca.markets]
+    env_vars: [FMP_API_KEY, ALPACA_API_KEY, ALPACA_SECRET_KEY, ALPACA_PAPER]
+    side_effects: "Writes screen, plan and intraday JSON/Markdown reports; persists SSR state files and intraday state in state/parabolic_short/; reads broker shortable/ETB flags. No order submission found."
+    outputs: "Candidate list with grades, pre-market plans with blocking reasons and size recipes, intraday trigger state transitions."
+    depends_on: []
+    us_assumptions:
+      - "SEC Rule 201 short-sale restriction at a 10% drop with next-day carryover (scripts/ssr_state_tracker.py:1-62)"
+      - "S&P 500 universe from GitHub datasets CSV (scripts/fmp_client.py:465-471)"
+      - "ET regular session and DST handling (scripts/market_clock.py:22-58)"
+      - "Alpaca shortable/easy_to_borrow inventory and manual locate (scripts/broker_short_inventory_adapter.py:5-19, 73); Alpaca data feeds iex/sip (scripts/monitor_intraday_trigger.py:97-100)"
+      - "Min price $5, ADV in USD (scripts/screen_parabolic.py:136-140); ROC-5d minimum 30% or 100% by mode (53)"
+    india_method: "Keep screen math (ROC, MA20 and ATR extension, range expansion) and intraday evaluators. Replace short mechanics entirely: cash-market shorts are intraday-only and must square off; overnight shorts only via stock futures (F&O list) or SLB. Replace SSR with price-band and circuit logic (no Rule 201), apply F&O ban-period list, ASM/GSM exclusions, XNSE session and IST clock, INR liquidity floors. Authorized modes only, paper default, alerts not orders."
+    india_status: equivalent_needed
+    india_data: "Adjusted NSE daily and completed 5-minute bars, F&O list and lot sizes, F&O ban list, SLB availability, price bands, surveillance lists, results calendar, broker margin."
+    india_tests:
+      - "Non-F&O stock with no SLB -> plan blocked short_not_permitted_overnight; intraday plan requires square-off before close."
+      - "Stock in F&O ban period -> no new futures short plan."
+      - "Stock locked at lower circuit -> trigger not executable, no short entry."
+      - "No SSR rule applied in India mode; 10% drop does not create Rule 201 state."
+    policy_class: security_opinion
+    surface: agent_skill
+    integration: reimplement
+    difficulty: 5
+    blockers:
+      - reason: "India short-selling rules (intraday square-off, SLB, F&O ban) and SLB data access need legal and data verification."
+        unblock: "Compliance review of SEBI short-selling framework and licensed SLB/ban-list feeds."
+      - reason: "Intraday data and broker inventory integration require approved broker adapter."
+        unblock: "Select India broker with paper mode and data entitlement."
+    notes: "Docstring says state file ssr_state_<date>.json but code writes ssr_state_<ticker>_<as_of>.json (scripts/ssr_state_tracker.py:15 vs 65-67). Universe depends on a third-party GitHub CSV because FMP constituents are restricted (scripts/fmp_client.py:465-471). Alpaca paper default 'true' (scripts/monitor_intraday_trigger.py:99). Largest skill in group with adapters, evaluators and plan builders."
+  - id: pead-screener
+    purpose: "Screens recent earnings gap-ups for post-earnings drift by tracking weekly red-candle pullbacks and breakouts, scoring liquidity and risk/reward, and staging BREAKOUT, SIGNAL_READY, MONITORING or EXPIRED."
+    entrypoints:
+      - "scripts/screen_pead.py [--candidates-json earnings-trade-analyzer output | --lookback-days 14 --min-gap 3.0 --min-market-cap 500000000] [--watch-weeks 5 --min-grade B --max-api-calls 200 --top 20 --api-key --output-dir]"
+    engine: deterministic
+    data_needs: [earnings_calendar, eod_prices, fundamentals, upstream_artifacts]
+    network: [financialmodelingprep.com]
+    env_vars: [FMP_API_KEY]
+    side_effects: "Writes JSON and Markdown reports to --output-dir."
+    outputs: "JSON/Markdown candidates with stage, weekly candle pattern, entry/stop, R:R, liquidity score, composite and price-bar gap exclusions."
+    depends_on: [earnings-trade-analyzer]
+    us_assumptions:
+      - "Liquidity ADV20 >= $25M, avg volume >= 1M shares, price >= $10 (scripts/calculators/liquidity_calculator.py:8-10, 78-80)"
+      - "Week complete only if latest bar is a Friday (scripts/calculators/weekly_candle_calculator.py:94-96)"
+      - "Earnings calendar window from local datetime.now() (scripts/screen_pead.py:751-752)"
+    india_method: "Keep weekly red-candle and breakout logic and R:R scoring. Use India results announcements with timestamps and first eligible session, adjusted NSE bars, INR traded-value floors calibrated on NSE, week completeness from NSE calendar, explicit as-of in IST. Breakout entry as alert for next session only."
+    india_status: adaptable
+    india_data: "Results announcements with timestamps, adjusted NSE daily OHLCV, market cap INR, NSE calendar, optional earnings-trade-analyzer India output."
+    india_tests:
+      - "Week ending Thursday because Friday is an NSE holiday -> treated as complete week."
+      - "Results gap +6% on a during-market announcement -> gap measured per India timing rule and candidate enters MONITORING."
+      - "Stock with 25 crore INR ADV20 -> liquidity score from India calibration, not the $25M rule."
+    policy_class: security_opinion
+    surface: workflow_step
+    integration: overlay_needed
+    difficulty: 3
+    blockers:
+      - reason: "Licensed results calendar with timestamps needed (shared with earnings-trade-analyzer)."
+        unblock: "Source exchange announcement feed under licence."
+    notes: "No --as-of; date window and generated_at use naive local datetime.now() (scripts/screen_pead.py:561, 568, 751-752), so runs are not reproducible. Holiday-Friday weeks are mislabelled partial (weekly_candle_calculator.py:94-96). No exchange filter on candidates. Missing price bars are excluded rather than zero-filled (SKILL.md Missing price bars)."
+  - id: stockbee-episodic-pivot-analyzer
+    purpose: "Classifies catalyst events into episodic-pivot types by keyword, scores gap, volume, prior neglect, liquidity and risk from day-1 bars, and assigns states with momentum and PEAD handoffs."
+    entrypoints:
+      - "scripts/analyze_ep.py [--events-json --earnings-json --momentum-json --prices-json --api-key --max-api-calls 200 --max-risk-pct --top --output-dir reports/]"
+    engine: deterministic
+    data_needs: [eod_prices, fundamentals, news_search, upstream_artifacts, user_input]
+    network: [financialmodelingprep.com]
+    env_vars: [FMP_API_KEY]
+    side_effects: "Writes JSON and Markdown reports to --output-dir."
+    outputs: "JSON/Markdown EP list with catalyst type, EP type, composite, grade, state, risk to day low and handoff flags."
+    depends_on: [earnings-trade-analyzer, stockbee-momentum-burst-screener]
+    us_assumptions:
+      - "Catalyst keywords include FDA, PDUFA and US analyst rating vocabulary (scripts/analyze_ep.py:84-103); FDA_EP type (124)"
+      - "Volume tiers 9M/1M/300k shares and dollar-volume tiers $50M/$10M/$2M (scripts/analyze_ep.py:726-732, 786-792)"
+      - "Market cap preference < $10B, penalty > $100B (scripts/analyze_ep.py:768-771); price < $5 penalty (812)"
+      - "FMP query dates in America/New_York (scripts/fmp_client.py:54-57)"
+    india_method: "Keep score structure, state machine and handoffs. Replace catalyst taxonomy with India events from exchange announcements (results, order wins, regulatory approvals such as USFDA/CDSCO for pharma, bulk/block deals, QIP, buyback, promoter action) each requiring a cited source. Recalibrate share and INR value tiers, market-cap bands (crore), price floor; gap and volume on adjusted NSE bars; circuit-locked day-1 bars marked not executable."
+    india_status: adaptable
+    india_data: "Corporate announcements feed with categories and timestamps, adjusted NSE daily bars 100 sessions, market cap INR, traded value, price bands."
+    india_tests:
+      - "Headline 'Board approved final dividend' -> not classified as FDA_EP (upstream regex maps 'approved' to fda_approval)."
+      - "USFDA approval announcement for a pharma company with source link -> FDA_EP with citation."
+      - "Day-1 bar locked at upper circuit -> state not ACTIONABLE, reason circuit_locked."
+    policy_class: security_opinion
+    surface: workflow_step
+    integration: overlay_needed
+    difficulty: 3
+    blockers:
+      - reason: "India catalyst taxonomy and announcement feed not yet defined or licensed."
+        unblock: "Define taxonomy with Codex research and licence announcement data."
+    notes: "Keyword classification is first-match regex (scripts/analyze_ep.py:296-300); the bare word 'approved' matches fda_approval (89) before regulatory_approval (90), so any approval headline scores 94. 'order' and 'deal' map to major_contract (91); 'ev' and 'ai' to story_theme (101). generated_at and filename use naive local time (1043, 1076, 1228). Catalyst evidence is not required to carry a source."

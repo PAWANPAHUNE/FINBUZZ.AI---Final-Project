@@ -1,0 +1,219 @@
+# Finbuzz agent roles (30), from master spec §4. Generated shape; edit by hand.
+# authority: read = only reads and computes; propose = may draft plans or changes that a person or code approves;
+# gated_execute = may request orders, only through the approval service and an activation record.
+# activation_gate numbers refer to docs/research/regulatory-gates.md §9. new_capability = no upstream skill exists.
+# default_runtime values follow ADR-003: deterministic, light_agent, langgraph, deep_agents, claude_sdk.
+agents:
+  - id: master-orchestrator
+    name: Master Orchestrator
+    responsibility: Intent, planning, delegation, result synthesis and provenance
+    default_runtime: langgraph
+    authority: propose
+    activation_gate: null
+    skills: [trading-skills-navigator]
+  - id: market-intelligence
+    name: Market Intelligence
+    responsibility: Breadth, regime, uptrend, market risk
+    default_runtime: langgraph
+    authority: read
+    activation_gate: null
+    skills: [market-breadth-analyzer, uptrend-analyzer, breakout-breadth-analyzer, breadth-chart-analyst, ftd-detector, ibd-distribution-day-monitor, market-top-detector, downtrend-duration-analyzer, market-environment-analysis, exposure-coach, us-market-bubble-detector]
+  - id: macroeconomic
+    name: Macroeconomic
+    responsibility: Macro data, calendar, cross-asset interpretation
+    default_runtime: langgraph
+    authority: read
+    activation_gate: null
+    skills: [macro-regime-detector, economic-calendar-fetcher, fxmacrodata-calendar, stanley-druckenmiller-investment]
+  - id: financial-news
+    name: Financial News
+    responsibility: Evidence-backed news and catalyst analysis
+    default_runtime: light_agent
+    authority: read
+    activation_gate: null
+    skills: [market-news-analyst, news-reaction-failure-analyzer]
+  - id: equity-research
+    name: Equity Research
+    responsibility: Fundamentals, filings, valuation, peers, thesis
+    default_runtime: deep_agents
+    authority: read
+    activation_gate: null
+    skills: [us-stock-analysis, us-undervalued-growth-screener]
+  - id: stock-screening
+    name: Stock Screening
+    responsibility: All screeners and custom filter composition
+    default_runtime: langgraph
+    authority: read
+    activation_gate: null
+    skills: [finviz-screener, canslim-screener, vcp-screener, relative-strength-ranker, stockbee-momentum-burst-screener, stockbee-exhaustion-hammer-screener, stockbee-20pct-study]
+  - id: technical-analysis
+    name: Technical Analysis
+    responsibility: Chart interpretation and technical tools
+    default_runtime: light_agent
+    authority: read
+    activation_gate: null
+    skills: [technical-analyst, vcp-intraday-entry]
+  - id: sector-intelligence
+    name: Sector Intelligence
+    responsibility: Sector rotation and themes
+    default_runtime: light_agent
+    authority: read
+    activation_gate: null
+    skills: [sector-analyst, theme-detector]
+  - id: institutional-intelligence
+    name: Institutional Intelligence
+    responsibility: Ownership, flows, positioning
+    default_runtime: light_agent
+    authority: read
+    activation_gate: null
+    skills: [institutional-flow-tracker, cot-contrarian-detector]
+  - id: portfolio-construction
+    name: Portfolio Construction
+    responsibility: Allocation and constrained optimization
+    default_runtime: langgraph
+    authority: propose
+    activation_gate: 5
+    skills: []
+    new_capability: true
+  - id: portfolio-management
+    name: Portfolio Management
+    responsibility: Holdings, drift, performance, review
+    default_runtime: langgraph
+    authority: propose
+    activation_gate: 5
+    skills: [portfolio-manager]
+  - id: dividend-investment
+    name: Dividend Investment
+    responsibility: Income screens, Kanchi review, dividends
+    default_runtime: langgraph
+    authority: read
+    activation_gate: null
+    skills: [value-dividend-screener, dividend-growth-pullback-screener, dividend-growth-ranker, kanchi-dividend-sop, kanchi-dividend-review-monitor, kanchi-dividend-us-tax-accounting]
+  - id: swing-trading
+    name: Swing Trading
+    responsibility: Conditional swing setup research and plans
+    default_runtime: langgraph
+    authority: propose
+    activation_gate: 7
+    skills: [breakout-trade-planner, parabolic-short-trade-planner, stockbee-episodic-pivot-analyzer]
+  - id: earnings-intelligence
+    name: Earnings Intelligence
+    responsibility: Event calendar and reactions
+    default_runtime: light_agent
+    authority: read
+    activation_gate: null
+    skills: [earnings-calendar, earnings-trade-analyzer, pead-screener]
+  - id: options
+    name: Options
+    responsibility: Pricing, Greeks, payoff simulation
+    default_runtime: light_agent
+    authority: read
+    activation_gate: null
+    skills: [options-strategy-advisor]
+  - id: futures
+    name: Futures
+    responsibility: Contract sizing and positioning
+    default_runtime: light_agent
+    authority: read
+    activation_gate: null
+    skills: [futures-position-sizer]
+  - id: statistical-arbitrage
+    name: Statistical Arbitrage
+    responsibility: Cointegration, hedge and spread analysis
+    default_runtime: deep_agents
+    authority: read
+    activation_gate: null
+    skills: [pair-trade-screener]
+  - id: crypto-intelligence
+    name: Crypto Intelligence
+    responsibility: Crypto regime and funding research
+    default_runtime: light_agent
+    authority: read
+    activation_gate: null
+    skills: [crypto-regime-analyzer]
+  - id: quantitative-research
+    name: Quantitative Research
+    responsibility: Hypotheses and edge research orchestration
+    default_runtime: deep_agents
+    authority: read
+    activation_gate: null
+    skills: [edge-candidate-agent, edge-concept-synthesizer, edge-hint-extractor, edge-pipeline-orchestrator, edge-signal-aggregator, quant-method-selector, residual-edge-analyzer, trade-hypothesis-ideator]
+  - id: strategy-designer
+    name: Strategy Designer
+    responsibility: Typed strategy specifications and variants
+    default_runtime: langgraph
+    authority: propose
+    activation_gate: null
+    skills: [edge-strategy-designer, strategy-pivot-designer]
+  - id: strategy-reviewer
+    name: Strategy Reviewer
+    responsibility: Independent challenge, robustness and rejection
+    default_runtime: langgraph
+    authority: read
+    activation_gate: null
+    skills: [edge-strategy-reviewer]
+  - id: backtesting
+    name: Backtesting
+    responsibility: Simulation and quantitative validation
+    default_runtime: deterministic
+    authority: read
+    activation_gate: null
+    skills: [backtest-expert, manifoldbt-backtester, mt5-robot-tester]
+  - id: scenario-analyst
+    name: Scenario Analyst
+    responsibility: Scenario analysis with second opinion
+    default_runtime: langgraph
+    authority: read
+    activation_gate: null
+    skills: [scenario-analyzer]
+  - id: risk-management
+    name: Risk Management
+    responsibility: Independent risk tool calls, explanation, policy review
+    default_runtime: deterministic
+    authority: read
+    activation_gate: null
+    skills: [position-sizer, volatility-target-sizer, drawdown-circuit-breaker, pre-trade-discipline-gate, contrarian-setup-gate, exit-manager]
+  - id: trade-execution
+    name: Trade Execution
+    responsibility: Coordinate order previews and separately authorised execution; no raw credentials
+    default_runtime: langgraph
+    authority: gated_execute
+    activation_gate: 12
+    skills: []
+    new_capability: true
+  - id: trade-journal
+    name: Trade Journal
+    responsibility: Persist thesis and trade lifecycle, reconciliation
+    default_runtime: light_agent
+    authority: read
+    activation_gate: null
+    skills: [trader-memory-core]
+  - id: performance-coach
+    name: Performance Coach
+    responsibility: Postmortems and rule improvement proposals
+    default_runtime: langgraph
+    authority: propose
+    activation_gate: null
+    skills: [signal-postmortem, trade-performance-coach, weekly-performance-digest, stockbee-setup-fluency-trainer]
+  - id: report-generation
+    name: Report Generation
+    responsibility: Cited, typed, validated artifacts
+    default_runtime: light_agent
+    authority: read
+    activation_gate: null
+    skills: [data-quality-checker]
+  - id: skill-development
+    name: Skill Development
+    responsibility: Design, review and test skill changes in the sandbox
+    default_runtime: claude_sdk
+    authority: propose
+    activation_gate: null
+    skills: [skill-designer, skill-idea-miner, skill-integration-tester, dual-axis-skill-reviewer]
+  - id: automation-manager
+    name: Automation Manager
+    responsibility: Create and control durable jobs within scope
+    default_runtime: deterministic
+    authority: propose
+    activation_gate: null
+    skills: []
+    new_capability: true

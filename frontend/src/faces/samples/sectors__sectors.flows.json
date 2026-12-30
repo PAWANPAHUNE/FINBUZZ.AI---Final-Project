@@ -1,0 +1,610 @@
+{
+ "capability": "sectors.flows",
+ "run_id": "5b8b1265-3fdd-4938-b875-148e83999d5e",
+ "made": "2026-12-26 16:07:56.670503+05:30",
+ "given": {
+  "slow": false,
+  "asked": "",
+  "given": {
+   "on": null
+  },
+  "explain": false,
+  "user_class": "founder"
+ },
+ "result": {
+  "as_of": "2026-12-24T00:00:00Z",
+  "market": "IN",
+  "run_id": "5b8b1265-3fdd-4938-b875-148e83999d5e",
+  "status": "ok",
+  "payload": {
+   "data": {
+    "day": "2026-12-24",
+    "days": {
+     "fii": "2026-12-24"
+    },
+    "final": true,
+    "flows": {
+     "fii": {
+      "last": 428.45,
+      "lean": 0.4013574683936783,
+      "week": -1379.0600000000002,
+      "month": 30393.889999999996,
+      "streak": 1
+     }
+    },
+    "score": 70
+   },
+   "facts": [
+    {
+     "how": "",
+     "unit": "crore INR",
+     "label": "Foreign funds, last day",
+     "value": 428.45
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Foreign funds, that day",
+     "value": "2026-12-24"
+    },
+    {
+     "how": "",
+     "unit": "crore INR",
+     "label": "Foreign funds, 21 days",
+     "value": 30393.89
+    },
+    {
+     "how": "buying counts up, selling counts below zero",
+     "unit": "days",
+     "label": "Foreign funds, days in a row",
+     "value": 1
+    },
+    {
+     "how": "from net against all amounts of 21 days",
+     "unit": "",
+     "label": "Buying by foreign funds, 0 to 100",
+     "value": 70
+    }
+   ],
+   "files": [],
+   "notes": [
+    "The figures of foreign funds are the final ones of the depository NSDL, for shares on the exchange. A day is the day of the report: it holds mostly the trades of the trading day before.",
+    "Indian institutions are left out: no free source gives their figure to a program. The score is of foreign funds alone.",
+    "India has no list of who holds each share by quarter as in the US. These are totals of the whole market."
+   ],
+   "charts": [
+    {
+     "x": [
+      "2026-10-01",
+      "2026-10-05",
+      "2026-10-06",
+      "2026-10-07",
+      "2026-10-08",
+      "2026-10-09",
+      "2026-10-12",
+      "2026-10-13",
+      "2026-10-14",
+      "2026-10-15",
+      "2026-10-16",
+      "2026-10-19",
+      "2026-10-21",
+      "2026-10-22",
+      "2026-10-23",
+      "2026-10-26",
+      "2026-10-27",
+      "2026-10-28",
+      "2026-10-29",
+      "2026-10-30",
+      "2026-11-02",
+      "2026-11-03",
+      "2026-11-04",
+      "2026-11-05",
+      "2026-11-06",
+      "2026-11-09",
+      "2026-11-11",
+      "2026-11-12",
+      "2026-11-13",
+      "2026-11-16",
+      "2026-11-17",
+      "2026-11-18",
+      "2026-11-19",
+      "2026-11-20",
+      "2026-11-23",
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-27",
+      "2026-11-30",
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-07",
+      "2026-12-08",
+      "2026-12-09",
+      "2026-12-10",
+      "2026-12-11",
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-21",
+      "2026-12-22",
+      "2026-12-23",
+      "2026-12-24"
+     ],
+     "kind": "bar",
+     "unit": "crore INR",
+     "marks": [],
+     "title": "Net amount of each day",
+     "series": {
+      "Foreign funds": [
+       -9569.57,
+       -9634.96,
+       -4281.44,
+       -2490.23,
+       -6206.3,
+       -12943.17,
+       -3252.23,
+       545.38,
+       -1551.52,
+       -1094.47,
+       -4158.34,
+       2628.93,
+       -474.67,
+       1407.09,
+       -2262.17,
+       2097.75,
+       -1340.52,
+       4197.9,
+       1113.0,
+       -812.73,
+       4318.9,
+       3271.21,
+       6898.62,
+       7861.18,
+       16168.66,
+       14729.37,
+       6967.23,
+       14678.72,
+       8884.07,
+       5564.89,
+       5107.61,
+       5914.86,
+       5993.34,
+       7361.32,
+       11191.72,
+       8022.5,
+       2866.91,
+       7483.12,
+       2778.24,
+       9873.91,
+       89.45,
+       1927.56,
+       448.17,
+       -96.66,
+       697.62,
+       -11531.0,
+       4457.42,
+       5890.7,
+       -380.08,
+       2362.0,
+       2246.2,
+       2659.39,
+       1812.46,
+       7039.21,
+       -8105.76,
+       -2553.42,
+       428.45
+      ]
+     }
+    }
+   ],
+   "market": "IN",
+   "tables": [
+    {
+     "rows": [
+      [
+       "Foreign funds",
+       "2026-12-24",
+       428.45,
+       -1379.06,
+       30393.89,
+       1
+      ]
+     ],
+     "told": false,
+     "title": "Net amounts in shares",
+     "units": [
+      "",
+      "",
+      "crore INR",
+      "crore INR",
+      "crore INR",
+      "days"
+     ],
+     "columns": [
+      "Who",
+      "Day",
+      "That day",
+      "5 days",
+      "21 days",
+      "Days in a row"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "New shares and other sales outside the exchange",
+       "2026-12-24",
+       751.77,
+       15726.31
+      ],
+      [
+       "Debt",
+       "2026-12-24",
+       4796.5,
+       -2298.31
+      ],
+      [
+       "Hybrid papers",
+       "2026-12-24",
+       5.01,
+       97.68
+      ],
+      [
+       "Mutual funds and AIFs",
+       "2026-12-24",
+       31.78,
+       1421.36
+      ],
+      [
+       "Everything together",
+       "2026-12-24",
+       6013.51,
+       45340.93
+      ]
+     ],
+     "told": false,
+     "title": "Foreign investors elsewhere",
+     "units": [
+      "",
+      "",
+      "crore INR",
+      "crore INR"
+     ],
+     "columns": [
+      "What",
+      "Day",
+      "That day",
+      "21 days"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "Foreign funds",
+       "2026-12-24",
+       49073,
+       160330,
+       23.4
+      ],
+      [
+       "Indian institutions",
+       "2026-12-24",
+       41099,
+       27557,
+       59.9
+      ],
+      [
+       "Brokers' own trades",
+       "2026-12-24",
+       34061,
+       58227,
+       36.9
+      ],
+      [
+       "Others",
+       "2026-12-24",
+       189079,
+       67198,
+       73.8
+      ]
+     ],
+     "told": false,
+     "title": "Open index futures",
+     "units": [
+      "",
+      "",
+      "contracts",
+      "contracts",
+      "%"
+     ],
+     "columns": [
+      "Who",
+      "Day",
+      "Bought",
+      "Sold",
+      "Bought"
+     ]
+    }
+   ],
+   "headline": "Foreign funds bought for 428 crore rupees more than they sold in NSDL's report of 24 Dec 2026.",
+   "reason_code": "",
+   "output_class": "calculation"
+  },
+  "sources": [
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:in.fpi_equity_net",
+    "provider": "nsdl",
+    "licence_id": "nsdl:2026-12-26",
+    "retrieved_at": "2026-12-26T04:57:54.282032+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:in.fii_future_index_long",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:57.062874+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:in.fii_future_index_short",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:57.062874+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:in.dii_future_index_long",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:57.062874+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:in.dii_future_index_short",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:57.062874+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:in.pro_future_index_long",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:57.062874+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:in.pro_future_index_short",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:57.062874+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:in.client_future_index_long",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:57.062874+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:in.client_future_index_short",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:57.062874+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:in.fpi_equity_primary_net",
+    "provider": "nsdl",
+    "licence_id": "nsdl:2026-12-26",
+    "retrieved_at": "2026-12-26T04:57:54.282032+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:in.fpi_debt_net",
+    "provider": "nsdl",
+    "licence_id": "nsdl:2026-12-26",
+    "retrieved_at": "2026-12-26T04:57:54.282032+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:in.fpi_hybrid_net",
+    "provider": "nsdl",
+    "licence_id": "nsdl:2026-12-26",
+    "retrieved_at": "2026-12-26T04:57:54.282032+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:in.fpi_funds_net",
+    "provider": "nsdl",
+    "licence_id": "nsdl:2026-12-26",
+    "retrieved_at": "2026-12-26T04:57:54.282032+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:in.fpi_total_net",
+    "provider": "nsdl",
+    "licence_id": "nsdl:2026-12-26",
+    "retrieved_at": "2026-12-26T04:57:54.282032+05:30"
+   }
+  ],
+  "capability": "sectors.flows@1",
+  "reason_code": "",
+  "output_class": "calculation",
+  "schema_version": 1,
+  "provenance_kind": "byok"
+ }
+}

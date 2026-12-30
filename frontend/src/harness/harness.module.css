@@ -1,0 +1,48 @@
+/* The harness as a place: metal and hairlines are drawn, the words stand beside them. */
+.fence { position: relative; }
+.fence > canvas, .fence > svg { position: absolute; pointer-events: none; }
+.fence canvas[data-plain] { display: none; }
+.fence > svg { inset: 0; overflow: visible; }
+.fence > svg path { fill: none; stroke: color-mix(in srgb, var(--c-line-2) 62%, transparent); stroke-width: 1.25; transition: stroke var(--m-open), opacity var(--m-open); }
+.fence > svg path[data-near] { stroke: var(--c-ink); }
+/* Behind the gate the way is the person's. */
+.fence > svg path.after { stroke: color-mix(in srgb, var(--c-yours) 70%, transparent); }
+.fence ul { list-style: none; }
+.fence li { position: absolute; }
+.fence li a { display: flex; align-items: center; gap: var(--s-3); margin: calc(-1 * var(--well)) 0 0 calc(-1 * var(--well)); color: var(--c-ink); text-decoration: none; white-space: nowrap; border-radius: var(--r-drop); }
+.fence li i { flex: none; display: grid; place-items: center; width: calc(2 * var(--well)); height: calc(2 * var(--well)); border-radius: 50%; background: linear-gradient(var(--c-land), var(--c-sheet-2)); box-shadow: inset 0 0 0 1.25px var(--c-line-2), inset 0 3px 8px #000a; color: var(--c-ink-2); transition: color var(--m-fast), box-shadow var(--m-fast), scale var(--m-fast) var(--m-curve); }
+.fence li a:hover i { color: var(--c-ink); box-shadow: inset 0 0 0 2px var(--c-press), inset 0 3px 8px #000a; }
+.fence li a:active i { scale: .95; }
+.fence li span, .core, .gate { display: grid; line-height: 1.28; }
+.fence b { font-weight: var(--w-strong); }
+.fence small { font-size: var(--t-table); color: var(--c-ink-2); }
+/* At the left the words stand outside the arc, so that no thread runs through them. */
+.fence:not([data-narrow]) li[data-side="uses"] a { position: absolute; right: calc(-1 * var(--well)); margin-left: 0; flex-direction: row-reverse; width: max-content; text-align: right; }
+/* Where the page ends before the words do, they go on in a second line. */
+.fence:not([data-narrow]) li[data-side="uses"] small { max-width: var(--room); white-space: normal; text-wrap: balance; }
+.fence li[data-side="asks"] i, .fence li[data-side="never"] i { box-shadow: inset 0 0 0 1.25px var(--c-yours), inset 0 3px 8px #000a; color: var(--c-yours); }
+.head { position: absolute; font-size: var(--t-table); font-weight: var(--w-normal); letter-spacing: 0; line-height: 1.35; color: var(--c-ink-2); white-space: nowrap; }
+.fence:not([data-narrow]) .head[data-side="uses"] { translate: -100% 0; }
+.core, .gate { position: absolute; justify-items: center; text-align: center; white-space: nowrap; translate: -50% 0; }
+.gate { padding-top: 4.25rem; min-width: 7rem; margin-top: -2.125rem; color: var(--c-ink); text-decoration: none; border-radius: var(--r-control); }
+.gate b { color: var(--c-yours); }
+.gate:hover b { color: var(--c-press-hover); }
+.fence[data-narrow] li a { flex-direction: column; gap: var(--s-1); width: 7.25rem; margin-left: -3.625rem; text-align: center; white-space: normal; }
+.fence[data-narrow] li small { display: none; }
+/* The thread goes straight down there, so the words stand beside it. */
+.fence[data-narrow] .core { translate: 0 0; margin: -6.25rem 0 0 4.25rem; justify-items: start; text-align: left; }
+.fence[data-narrow] .gate { translate: 0 0; min-width: 0; margin: .5rem 0 0 2.75rem; padding: 0; justify-items: start; text-align: left; }
+
+/* What lies one press away. */
+.who { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 0 var(--s-6); list-style: none; }
+.who a { display: grid; align-content: start; gap: 2px; height: 100%; padding: var(--s-3) var(--s-3); margin-inline: calc(-1 * var(--s-3)); border-radius: var(--r-control); color: var(--c-ink-2); text-decoration: none; transition: background-color var(--m-fast); }
+.who a:hover { background: color-mix(in srgb, var(--c-glow) 9%, transparent); }
+.who b { color: var(--c-ink); font-weight: var(--w-strong); }
+.who em { font-style: normal; color: var(--c-yours); }
+.steps { display: grid; gap: var(--s-4); list-style: none; }
+.steps li { display: grid; grid-template-columns: 8rem minmax(0, var(--measure)); gap: var(--s-4); }
+.steps b { font-weight: var(--w-strong); }
+.steps span { color: var(--c-ink-2); }
+
+@media (max-width: 47.99rem) { .steps li { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+@media (forced-colors: active) { .fence li i { border: 1px solid; } }

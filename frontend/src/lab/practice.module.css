@@ -1,0 +1,52 @@
+/* What only the page Practice needs. The parts themselves are in styles/parts.css. */
+
+/* ---------- What came of a press ---------- */
+/* One line under the sentence. Without any it takes no room, so the picture keeps it. */
+.came { display: grid; gap: var(--s-3); }
+.came:empty { display: none; }
+.ended { font-size: clamp(1.1875rem, 1rem + .55vw, 1.5rem); color: var(--c-ink-2); }
+
+/* ---------- The day ---------- */
+.turning { gap: var(--s-1); }
+.chart .turning { gap: var(--s-4); }
+/* The new evening comes in from the side on which the next day stands on the chart. */
+.turn { animation: turn var(--m-open, 200ms) var(--m-curve, ease-out); }
+.turnAgain { animation: turn-again var(--m-open, 200ms) var(--m-curve, ease-out); }
+@keyframes turn { from { opacity: .35; translate: 8px 0; } }
+@keyframes turn-again { from { opacity: .35; translate: 8px 0; } }
+@media (prefers-reduced-motion: reduce) { .turn, .turnAgain { animation: none; } }
+
+.follow { display: grid; gap: var(--s-3); scroll-margin: var(--s-7); }
+.outcome { display: grid; gap: var(--s-2); max-width: 70ch; }
+.outcome :global(.t-wrap) { max-width: 100%; }
+.sign { vertical-align: -.3em; }
+.said { font-weight: var(--w-strong); max-width: var(--measure); }
+
+/* ---------- Chart and order ---------- */
+.look { display: grid; grid-template-columns: minmax(0, 1fr) minmax(17rem, 24rem); gap: var(--s-5) var(--s-6); align-items: start; }
+.chart, .beside { min-width: 0; display: grid; gap: var(--s-4); align-content: start; }
+.beside h3 { margin: 0; }
+.shown { scroll-margin-block: 5rem 60vh; }
+.shown:focus { outline: none; }
+.symbol { width: 13rem; }
+.shares { max-height: 30rem; overflow: auto; }
+.shares thead th { position: sticky; top: 0; z-index: 2; }
+.pick { all: unset; box-sizing: border-box; display: grid; width: 100%; min-height: var(--h-row); align-content: center; cursor: pointer; }
+.pick strong { color: var(--c-press); text-decoration: underline; text-underline-offset: .2em; }
+.pick small { font-weight: var(--w-normal); color: var(--c-ink-2); font-size: var(--t-table); }
+.pick:hover strong { color: var(--c-press-hover); }
+.pick:focus-visible { outline: var(--l-focus) solid var(--c-focus); outline-offset: -2px; }
+
+/* ---------- What waits ---------- */
+.waits > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-2) var(--s-4); align-items: center; padding-block: var(--s-3); }
+.under { grid-column: 1 / -1; }
+
+@media (max-width: 63.99rem) {
+  .look { grid-template-columns: minmax(0, 1fr); }
+  .shares { max-height: 22rem; }
+}
+@media (max-width: 47.99rem) {
+  .shown { scroll-margin-block: 5rem 60vh; }
+.shown:focus { outline: none; }
+.symbol { width: 100%; }
+}

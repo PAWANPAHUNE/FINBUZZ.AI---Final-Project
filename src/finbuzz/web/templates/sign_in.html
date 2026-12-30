@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sign in · Finbuzz</title>
+<link rel="icon" href="/static/icon.svg">
+{# Looks and code only. Before the sign-in nothing of a person and no figure is loaded. #}
+{% if way %}
+{% for file in way.styles %}<link rel="stylesheet" href="{{ file }}">
+{% endfor %}<script type="module" src="{{ way.script }}"></script>
+{% else %}
+<link rel="stylesheet" href="/static/style.css">
+{% endif %}
+</head>
+<body>
+<main class="way">
+<p class="way-name">Finbuzz</p>
+<div class="way-hold">
+  <h1>Your agents do the work. <b>You decide.</b></h1>
+  <form class="way-in slab over card" method="post" action="/sign-in">
+    <p class="way-said error" role="alert">{{ error }}</p>
+    <label class="field"><span class="label">Email</span><input class="input" type="email" name="email" value="{{ email }}" autocomplete="username" required autofocus></label>
+    <label class="field"><span class="label">Password</span><input class="input" type="password" name="password" autocomplete="current-password" required></label>
+    <button class="button">Sign in</button>
+  </form>
+</div>
+<div class="way-metal" aria-hidden="true"></div>
+</main>
+</body>
+</html>

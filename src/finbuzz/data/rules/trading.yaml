@@ -1,0 +1,144 @@
+# How trading works: settlement, price steps, limits, lots and expiries.
+
+- name: settlement.equity_days
+  value: 1
+  unit: trading days after the trade
+  from: 2023-01-27
+  to: null
+  source: https://www.nseclearing.in/clearing-settlement/capital-market/settlement-cycle
+  verified: true
+  checked: 2026-12-26
+  note: "The clearing house names T+1, without bank holidays, trading holidays and weekends. The day since when is from the press."
+
+- name: tick.equity
+  value: [[250, 0.01], [1000, 0.05], [5000, 0.1], [10000, 0.5], [20000, 1], [null, 5]]
+  unit: "INR, by the price of the share, as [up to, step]"
+  from: 2025-04-15
+  to: null
+  source: https://www.nseindia.com/
+  verified: false
+  checked: 2026-12-24
+  note: "From summaries of NSE circular CMTR/67133. The exchange looks at each share once a month, so a step can lag behind its price."
+
+- name: circuit.share_bands
+  value: [2, 5, 10, 20]
+  unit: percent from the last close
+  from: null
+  to: null
+  source: https://www.nseindia.com/products-services/equity-market-price-bands
+  verified: true
+  checked: 2026-12-26
+  note: "Each share has one of these. Shares with futures and options have none; there orders more than 10% away are held back, and that border moves."
+
+- name: circuit.market_wide
+  value: [10, 15, 20]
+  unit: percent fall or rise of the index
+  from: null
+  to: null
+  source: https://www.nseindia.com/products-services/equity-market-circuit-breakers
+  verified: true
+  checked: 2026-12-26
+  note: "Of the Nifty 50 or the Sensex, whichever comes first. The whole market stops for a time."
+  not_used: "Told only. Orders are checked against the band of a share and not against a stop of the whole market."
+
+- name: fo.contract_value
+  value: [1500000, 2000000]
+  unit: INR, smallest and largest value of one index lot
+  from: 2024-11-20
+  to: null
+  source: https://www.sebi.gov.in/legal/circulars/oct-2024/measures-to-strengthen-equity-index-derivatives-framework-for-increased-investor-protection-and-market-stability_87208.html
+  verified: true
+  checked: 2026-12-24
+  note: ""
+  not_used: "Told only. The size of a lot is from the saved file or the lot rules, not from this range."
+
+- name: fo.weekly_expiry_indices
+  value: 1
+  unit: index for each exchange
+  from: 2024-11-20
+  to: null
+  source: https://www.sebi.gov.in/legal/circulars/oct-2024/measures-to-strengthen-equity-index-derivatives-framework-for-increased-investor-protection-and-market-stability_87208.html
+  verified: true
+  checked: 2026-12-24
+  note: ""
+  not_used: "Told only. Which index it is stands in the contract list of the exchange."
+
+- name: fo.expiry_weekday.nse
+  value: "Tuesday"
+  unit: weekday
+  from: 2025-09-01
+  to: null
+  source: https://www.sebi.gov.in/
+  verified: false
+  checked: 2026-12-24
+  note: "The trading day before when that Tuesday is a holiday."
+
+- name: fo.expiry_weekday.bse
+  value: "Thursday"
+  unit: weekday
+  from: 2025-09-01
+  to: null
+  source: https://www.sebi.gov.in/
+  verified: false
+  checked: 2026-12-24
+  note: "The trading day before when that Thursday is a holiday."
+
+- name: lot.nifty50
+  value: 75
+  unit: shares
+  from: 2024-11-20
+  to: 2025-12-30
+  source: https://www.nseindia.com/products-services/equity-derivatives-nifty50
+  verified: false
+  checked: 2026-12-24
+  note: "From broker notices. The lot in the daily futures and options file you saved is exact, so prefer that. Older contracts still ran with 25 for some weeks."
+
+- name: lot.nifty50
+  value: 65
+  unit: shares
+  from: 2025-12-31
+  to: null
+  source: https://www.nseindia.com/products-services/equity-derivatives-nifty50
+  verified: false
+  checked: 2026-12-24
+  note: "From broker notices. The lot in the daily futures and options file you saved is exact, so prefer that."
+
+- name: lot.niftybank
+  value: 30
+  unit: shares
+  from: 2025-12-31
+  to: null
+  source: https://www.nseindia.com/products-services/equity-derivatives-nifty50
+  verified: false
+  checked: 2026-12-24
+  note: "From broker notices. The lot in the daily futures and options file you saved is exact, so prefer that."
+
+- name: lot.niftyfinserv
+  value: 60
+  unit: shares
+  from: 2025-12-31
+  to: null
+  source: https://www.nseindia.com/products-services/equity-derivatives-nifty50
+  verified: false
+  checked: 2026-12-24
+  note: "From broker notices. The lot in the daily futures and options file you saved is exact, so prefer that."
+
+- name: lot.niftymidselect
+  value: 120
+  unit: shares
+  from: 2025-12-31
+  to: null
+  source: https://www.nseindia.com/products-services/equity-derivatives-nifty50
+  verified: false
+  checked: 2026-12-24
+  note: "From broker notices. The lot in the daily futures and options file you saved is exact, so prefer that."
+
+- name: lot.niftynext50
+  value: 25
+  unit: shares
+  from: 2025-12-31
+  to: null
+  source: https://www.nseindia.com/products-services/equity-derivatives-nifty50
+  verified: false
+  checked: 2026-12-24
+  note: "From broker notices. The lot in the daily futures and options file you saved is exact, so prefer that."

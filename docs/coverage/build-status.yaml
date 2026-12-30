@@ -1,0 +1,40 @@
+# How far each item is built. An item not listed is "planned". Raise a status only with evidence in COLLABORATION_LOG.md.
+# built = code exists | tested = works on test data | verified = worked on real data or a real account
+# "tested" and "verified" need a person's way through the running app: docs/reports/use-check/. An item is
+# only as good as the weakest service that carries it. A row there with "partly" or "no" keeps it at "built".
+items:
+  # use check 2026-12-25, real data
+  N-42: verified
+  X-AF-2: verified
+  X-AT-053: verified
+  X-AT-057: verified
+  maintainer:provider-contract-canaries: verified
+  skill:volatility-target-sizer: verified
+  # use check 2026-12-25, made-up data
+  N-15: tested
+  N-44: tested
+  X-AT-054: tested
+  X-AT-055: tested
+  X-AT-056: tested
+  X-AT-059: tested
+  X-AT-061: tested
+  X-CV-4: tested
+  X-DIV-17: tested
+  skill:drawdown-circuit-breaker: tested
+  # the code is there, the use check found a fault or did not see all of it
+  N-57: built
+  X-AT-058: built
+  X-AT-060: built
+  X-AT-062: built
+  X-EM-1: built
+  X-PF-06: built
+  X-PF-15: built
+  skill:data-quality-checker: built
+  skill:dual-axis-skill-reviewer: built
+  skill:position-sizer: built
+  skill:pre-trade-discipline-gate: built
+  skill:skill-designer: built
+  skill:skill-idea-miner: built
+  skill:trading-skills-navigator: built
+  # Not claimed yet although services exist: trader-memory-core (UD-19 to 22) and skill-integration-tester (UD-15)
+  # need a named test for each upstream fault first.

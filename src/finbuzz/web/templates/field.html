@@ -1,0 +1,26 @@
+{% macro word(o) %}{{ {true: "Yes", false: "No"}[o] if o is boolean else o | spoken }}{% endmacro %}
+{% macro help(f) %}{% set says = [f.help] if f.help else [] %}
+{% if f.usual not in (none, "", [], false) and f.start in (none, "") and f.widget not in ("choice", "portfolio", "several") %}{% set says = says + ["Left empty, " ~ f.usual ~ " counts"] %}{% endif %}
+{% if f.example %}{% set says = says + ["Example: " ~ f.example] %}{% endif %}
+{% if says %}<span class="quiet">{{ says | join(". ") }}</span>{% endif %}{% endmacro %}
+{% macro whether(f) %}{% if not f.required %} (optional){% elif not f.must %} (needed with this group){% endif %}{% endmacro %}
+{% macro box(f, files) %}{% set now = f.start if f.start is not none else "" %}
+{% if f.widget in ("boxes", "rules", "cards", "several") %}<fieldset><legend>{{ f.label }}{{ whether(f) }}</legend>
+{{ help(f) }}
+{% if f.widget == "cards" %}{% for card in f.cards %}{% if loop.first %}{{ boxes(card, files) }}{% else %}<details{% if card | selectattr("start") | list %} open{% endif %}><summary>{{ f.label }}, row {{ loop.index }}</summary><div class="inside">{{ boxes(card, files) }}</div></details>{% endif %}{% endfor %}
+{% elif f.fields %}{{ boxes(f.fields, files) }}
+{% else %}<p class="quiet">You have saved none yet.</p>{% endif %}</fieldset>
+{% elif f.widget == "tick" %}<label class="tick"><input type="checkbox" name="{{ f.path }}"{% if now in (true, "on") %} checked{% endif %}> {{ f.label }}{% if f.help %}: {{ f.help }}{% endif %}</label>
+{% else %}<label>{{ f.label }}{{ whether(f) }}
+{% if f.widget == "choice" %}<select name="{{ f.path }}"{% if f.must %} required{% endif %}>{% if f.empty or now is sameas "" %}<option value="">{% if not f.empty %}Choose{% elif f.usual in (none, "") %}Not given{% else %}Usual: {{ word(f.usual) }}{% endif %}</option>{% endif %}{% for o in f.options %}{% set v = (o | lower) if o is boolean else o %}<option value="{{ v }}"{% if v | string == (now | string | lower if o is boolean else now | string) %} selected{% endif %}>{{ word(o) }}</option>{% endfor %}</select>
+{% elif f.widget == "file" %}<select name="{{ f.path }}"{% if f.must %} required{% endif %}><option value="">Choose a file</option>{% for x in files %}<option value="{{ x.id }}"{% if x.id | string == now | string %} selected{% endif %}>{{ x.name | signs }}, {{ x.created_at | when }}</option>{% endfor %}</select>
+{% elif f.widget == "idea" %}<select name="{{ f.path }}"{% if f.must %} required{% endif %}><option value="">{{ "Choose an idea" if f.ideas else "There is no idea in your journal yet" }}</option>{% for x in f.ideas %}<option value="{{ x.id }}"{% if x.id == now | string %} selected{% endif %}>{{ x.text }}</option>{% endfor %}{% if now and now | string not in f.ideas | map(attribute="id") | list %}<option value="{{ now }}" selected>{{ now }}</option>{% endif %}</select>
+{% elif f.widget in ("portfolio", "account") %}<select name="{{ f.path }}"{% if f.must %} required{% endif %}><option value="">{{ f.none }}</option>{% for x in f.choices %}<option value="{{ x.value }}"{% if x.value == now | string %} selected{% endif %}>{{ x.text }}</option>{% endfor %}{% if now and now | string not in f.choices | map(attribute="value") | list %}<option value="{{ now }}" selected>{{ now }}</option>{% endif %}</select>
+{% if f.widget == "portfolio" and not f.choices %}<span class="quiet"><a href="/capabilities/portfolio.save">Save one first</a>.</span>{% endif %}
+{% elif f.widget == "rows" %}<textarea name="{{ f.path }}" rows="5" wrap="off"{% if f.must %} required{% endif %}>{{ now }}</textarea>
+<span class="quiet">One row a line, with | between the columns: {{ f.columns | map(attribute="label") | join(" | ") }}. A first line may name the columns you use.{% for c in f.columns if c.options %} {{ c.label }} is {{ c.options | map("spoken") | map("string") | map("replace", "_", " ") | join(", ") }}.{% endfor %}</span>
+{% elif f.widget in ("json", "list", "lines", "long") %}<textarea name="{{ f.path }}" rows="4"{% if f.must %} required{% endif %}>{{ now }}</textarea>
+{% else %}<input name="{{ f.path }}" type="{{ "date" if f.widget == "date" else "text" }}"{% if f.widget == "number" %} inputmode="{{ "numeric" if f.whole else "decimal" }}"{% endif %} value="{{ now }}"{% if f.must %} required{% endif %}>{% endif %}
+{{ help(f) }}</label>{% endif %}{% endmacro %}
+{% macro boxes(fields, files) %}{% for f in fields %}{{ box(f, files) }}
+{% endfor %}{% endmacro %}

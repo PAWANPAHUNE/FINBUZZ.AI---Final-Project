@@ -1,0 +1,82 @@
+/* The stage of a run. The metal lies between the streams and the names. What the agents do is silver;
+   amber only under your hand and on what is yours. */
+.pour {
+  --silver-bead: radial-gradient(circle at 34% 26%, var(--c-glow), var(--c-silver) 38%, var(--c-line-2) 82%, var(--c-ink-3));
+  position: relative; display: grid; height: var(--tall, 24rem); min-width: 0; }
+.metal { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.streams { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.streams path { fill: none; stroke: var(--c-line-2); stroke-width: 1.25; stroke-dasharray: 1; opacity: .42; animation: run 620ms var(--m-curve) backwards; transition: opacity 320ms, stroke 320ms; }
+/* Where something came back the stream stays bright: the way of every figure of the answer. */
+.streams [data-gave] { stroke: var(--c-silver); stroke-width: 1.75; opacity: .6; }
+/* The many ways between tools and sources stay quiet until one of them is meant. */
+.streams [data-far][data-gave]:not([data-state="lit"], [data-state="going"]) { stroke-width: 1.25; opacity: .32; }
+.streams [data-state="next"] { opacity: .2; }
+.streams [data-state="asleep"] { opacity: .13; animation: none; }
+.streams [data-state="going"], .streams [data-state="lit"] { stroke: var(--c-ink); stroke-width: 2; opacity: .95; }
+.pour[data-traced] .streams path:not([data-state="lit"]) { opacity: .1; }
+@keyframes run { from { stroke-dashoffset: 1; } }
+
+.place {
+  position: absolute; display: flex; align-items: center; gap: var(--s-3); translate: calc(-1 * var(--r)) -50%; max-width: var(--room); padding: 0; border: 0; border-radius: var(--r-drop); background: none;
+  color: var(--c-ink); font: inherit; text-align: left; cursor: pointer; animation: come 420ms var(--m-curve) backwards; transition: opacity 260ms;
+}
+.well { position: relative; flex: none; display: grid; place-items: center; width: calc(2 * var(--r)); height: calc(2 * var(--r)); border-radius: 50%; color: var(--c-ink-2); transition: color 260ms; }
+.place:hover .well { box-shadow: 0 0 0 2px var(--c-press); }
+.place[data-kind="source"] .well { color: var(--c-ink); }
+/* It may be used, and stands there without its light until it is. */
+.place[data-asleep] { color: var(--c-ink-3); }
+.place[data-asleep] .well { color: var(--c-ink-3); }
+.streams circle[data-asleep] { opacity: .5; }
+.name b { transition: color 320ms; }
+.place[data-full] .well { color: var(--c-land); transition-delay: 160ms; }
+.place[data-empty] .well { color: var(--c-loss); }
+/* A mould cut into the glass; the metal is poured into it. */
+.streams circle { fill: color-mix(in srgb, var(--c-land) 66%, transparent); stroke: var(--c-line-2); stroke-width: 1; animation: come 420ms var(--m-curve) backwards; transform-box: fill-box; transform-origin: center; transition: stroke 260ms, opacity 260ms; }
+.streams circle[data-lit] { stroke: var(--c-ink); stroke-width: 1.5; }
+.streams circle[data-kind="yours"] { stroke: var(--c-yours); stroke-width: 1.5; }
+.streams circle[data-empty] { stroke: var(--c-loss); stroke-width: 1.5; }
+.pour[data-traced] .streams circle:not([data-lit]) { opacity: .34; }
+.name { display: grid; min-width: 0; }
+.name b { max-width: var(--name, 11.375rem); }
+.name b { font-weight: 560; line-height: 1.25; }
+/* What it gave in all stays under its name. */
+.name em { font-style: normal; font-size: var(--t-table); line-height: 1.3; color: var(--c-ink-2); font-variant-numeric: tabular-nums; animation: come 320ms var(--m-curve) backwards; }
+.name:has(em) small { transition: none; }
+.place[data-empty] em { color: var(--c-loss); }
+/* A long line would lie under the streams to the sources. It waits for the hand. */
+.place[data-lit]:not(:hover, :focus-visible) small[data-long] { max-height: 0; opacity: 0; }
+.place[data-lit]:not(:has(small[data-long])) em, .place:is(:hover, :focus-visible):has(small) em, .pour[data-low] em { display: none; }
+/* What came is said in full while it comes, and for whoever points at the place. */
+.name small { display: flex; gap: .3em; align-items: center; max-height: 0; max-width: 22rem; overflow: hidden; opacity: 0; white-space: nowrap; font-size: var(--t-table); line-height: 1.3; color: var(--c-ink-2); transition: max-height 320ms var(--m-curve), opacity 220ms; }
+.name small > span { overflow: hidden; text-overflow: ellipsis; }
+.name small :global(.icon) { flex: none; width: 1rem; height: 1rem; }
+.place[data-lit] small, .place:hover small, .place:focus-visible small { max-height: 1.4em; opacity: 1; }
+.pour[data-traced] .place:not([data-lit]) { opacity: .34; }
+@keyframes come { from { opacity: 0; scale: .7; } }
+
+.words { position: absolute; display: grid; align-content: start; justify-items: center; gap: var(--s-1); padding: 0 var(--s-2); text-align: center; }
+
+.plate { position: absolute; display: grid; justify-items: center; translate: -50% -50%; color: var(--c-land); text-align: center; pointer-events: none; animation: settle 420ms 260ms var(--m-curve) backwards; }
+@keyframes settle { from { opacity: 0; filter: blur(6px); } }
+
+/* One figure of the answer. Silver was worked out, gold you said yourself, a ring has no proof. */
+.figure { position: absolute; width: 1.75rem; height: 1.75rem; margin: -.875rem 0 0 -.875rem; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; animation: out 520ms calc(var(--n) * 55ms) var(--m-curve) backwards; }
+.figure::before { content: ""; position: absolute; inset: .4375rem; border-radius: 50%; background: var(--silver-bead); box-shadow: 0 4px 10px -2px var(--c-land); transition: scale var(--m-fast) var(--m-curve); }
+.figure[data-proof="you"]::before { background: var(--gold-bead); }
+.figure[data-proof="none"]::before { background: none; box-shadow: inset 0 0 0 1.5px var(--c-doubt); }
+.figure:hover::before { scale: 1.3; }
+.figure[aria-pressed="true"]::before { scale: 1.65; box-shadow: 0 0 0 2.5px var(--c-land), 0 0 0 4px var(--c-press); }
+@keyframes out { from { translate: var(--from-x) var(--from-y); scale: .4; opacity: 0; } }
+
+/* What the person must answer lies nearer to the eye than the work. */
+.over { position: relative; z-index: 2; display: flex; justify-self: end; align-self: center; width: min(32rem, 54%); max-height: 100%; min-height: 0; }
+.pour[data-asks] .place, .pour[data-asks] .streams { opacity: .2; }
+
+.pour[data-narrow] { height: auto; }
+.pour[data-narrow] .place { right: 0; max-width: none; }
+.pour[data-narrow] .name b { max-width: none; }
+.pour[data-narrow] .over { width: 100%; max-height: min(34rem, calc(100dvh - 24.5rem)); align-self: start; margin-top: 3rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .streams path, .streams circle, .place, .plate, .figure { animation: none; }
+}

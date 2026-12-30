@@ -1,0 +1,231 @@
+# A hundred questions as people in India who invest type them. Written before the answers were built.
+#
+# half:   mine   the fifty the builder wrote and looked at while building
+#         held   the fifty somebody else wrote; not looked at before the end
+# ask:    the question as it is typed. Its day is Saturday, 26 December 2026.
+# lang:   en or hi (Hinglish)
+# by:     the service that must answer, or none: an honest no
+# given:  the values for a service that calculates
+# want:   texts that must all be in the answer
+# want_about: figures that must be in the answer, worked out by hand
+# no:     for an honest no: what is missing
+# page:   where the figure comes from. work: how it was worked out
+
+- {half: mine, id: m01, lang: en, topic: tax, by: data.rule, ask: "capital gains tax", want: ["20%", "12.5%", "₹1,25,000", "12 months", "4% cess"], page: "https://www.indiabudget.gov.in/doc/memo.pdf"}
+- {half: mine, id: m02, lang: en, topic: tax, by: data.rule, ask: "tax on gains", want: ["20%", "12.5%", "₹1,25,000"], page: "https://www.indiabudget.gov.in/doc/memo.pdf"}
+- {half: mine, id: m03, lang: en, topic: tax, by: data.rule, ask: "income tax on shares", want: ["20%", "12.5%", "₹1,25,000"], page: "https://www.indiabudget.gov.in/doc/memo.pdf"}
+- {half: mine, id: m04, lang: en, topic: days, by: data.rule, ask: "is the market open tomorrow", want: ["27 Dec 2026", "closed", "28 Dec 2026"], page: "NSE holidays 2026", work: "27 December 2026 is a Sunday; Monday the 28th is no holiday"}
+- {half: mine, id: m05, lang: en, topic: circuits, by: data.rule, ask: "circuit limits", want: ["2%, 5%, 10% or 20%", "10%, 15% or 20%"], page: "NSE, price bands and circuit breakers"}
+- {half: mine, id: m06, lang: en, topic: regimes, by: data.rule, ask: "80c limit", want: ["₹1,50,000", "old regime"], page: "Income-tax Act, 2025, section 123"}
+- {half: mine, id: m07, lang: en, topic: regimes, by: data.rule, ask: "section 87a rebate", want: ["₹12,00,000", "₹60,000", "It does not cover the tax on gains"], page: "Memorandum of 2025"}
+- {half: mine, id: m08, lang: en, topic: trading, by: data.rule, ask: "fno tax", want: ["business income", "your own rate", "8 years"], page: "Income-tax Act, 2025, sections 66, 109 and 112"}
+- {half: mine, id: m09, lang: en, topic: tax, by: data.rule, ask: "ltcg exemption limit", want: ["₹1,25,000"], page: "https://www.indiabudget.gov.in/doc/memo.pdf"}
+- {half: mine, id: m10, lang: en, topic: tax, by: data.rule, ask: "grandfathering", want: ["31 January 2018", "highest price"], page: "Income Tax Department, instructions for schedule 112A"}
+- {half: mine, id: m11, lang: en, topic: charges, by: data.rule, ask: "dp charges", want: ["₹3.50", "Zerodha ₹13", "18% GST"], page: "https://zerodha.com/charges/"}
+- {half: mine, id: m12, lang: en, topic: funds, by: data.rule, ask: "tax on mutual funds", want: ["20%", "12.5%", "₹1,25,000", "your own rate"], page: "AMFI, taxation of mutual funds"}
+- {half: mine, id: m13, lang: en, topic: funds, by: data.rule, ask: "tax on debt funds", want: ["your own rate", "24 months", "12.5%"], page: "AMFI, taxation of mutual funds"}
+- {half: mine, id: m14, lang: en, topic: trading, by: data.rule, ask: "tax on f&o", want: ["business income", "your own rate"], page: "Income-tax Act, 2025, section 66"}
+- {half: mine, id: m15, lang: en, topic: tax, by: data.rule, ask: "tax on selling shares", want: ["20%", "12.5%"], page: "https://www.indiabudget.gov.in/doc/memo.pdf"}
+- {half: mine, id: m16, lang: en, topic: tax, by: data.rule, ask: "captial gian tax on shares", want: ["20%", "12.5%", "₹1,25,000", "“captial” was read as “capital”"], page: "https://www.indiabudget.gov.in/doc/memo.pdf"}
+- {half: mine, id: m17, lang: en, topic: dividends, by: data.rule, ask: "dividant tax", want: ["your own rate", "₹10,000", "10%"], page: "Memorandum of 2025"}
+- {half: mine, id: m18, lang: en, topic: trading, by: data.rule, ask: "can i set off intraday loss with fno profit", want: ["only profit from other intraday trades", "4 years"], page: "Income-tax Act, 2025, section 113"}
+- {half: mine, id: m19, lang: en, topic: regimes, by: data.rule, ask: "itr last date for option traders", want: ["31 August"], page: "Memorandum of 2026"}
+- {half: mine, id: m20, lang: en, topic: regimes, by: data.rule, ask: "advance tax due dates", want: ["15 June", "15 September", "15 December", "15 March"], page: "Income-tax Act, 2025, section 408"}
+- {half: mine, id: m21, lang: en, topic: settlement, by: data.rule, ask: "when will i get the money after selling shares", want: ["1 trading day"], page: "NSE Clearing, settlement cycle"}
+- {half: mine, id: m22, lang: en, topic: days, by: data.rule, ask: "market timing", want: ["09:15 to 15:30"], page: "NSE, closing auction session"}
+- {half: mine, id: m23, lang: en, topic: ipo, by: data.rule, ask: "how much can i apply for in ipo as retail", want: ["₹2,00,000", "₹5,00,000"], page: "SEBI, issue of capital"}
+- {half: mine, id: m24, lang: en, topic: abroad, by: data.rule, ask: "how much money can i send abroad to buy us stocks", want: ["250,000 US dollars", "20%", "₹10,00,000"], page: "RBI, questions on the remittance scheme"}
+- {half: mine, id: m25, lang: en, topic: gifts, by: data.rule, ask: "is gift from father taxable", want: ["Gifts from relatives", "free of tax"], page: "Income-tax Act, 2025, section 92"}
+- {half: mine, id: m26, lang: hi, topic: tax, by: data.rule, ask: "share bechne par kitna tax lagta hai", want: ["20%", "12.5%", "₹1,25,000"], page: "https://www.indiabudget.gov.in/doc/memo.pdf"}
+- {half: mine, id: m27, lang: hi, topic: days, by: data.rule, ask: "kal share market khula hai kya", want: ["27 Dec 2026", "closed"], page: "NSE holidays 2026"}
+- {half: mine, id: m28, lang: hi, topic: trading, by: data.rule, ask: "fno ka loss kitne saal carry forward hota hai", want: ["8 years"], page: "Income-tax Act, 2025, section 112"}
+- {half: mine, id: m29, lang: hi, topic: days, by: data.rule, ask: "market kitne baje band hota hai", want: ["15:30"], page: "NSE, closing auction session"}
+- {half: mine, id: m30, lang: hi, topic: funds, by: data.rule, ask: "sip ka paisa nikalne par tax", want: ["12 months", "20%", "12.5%"], page: "AMFI, taxation of mutual funds"}
+- {half: mine, id: m31, lang: hi, topic: dividends, by: data.rule, ask: "dividend pe tds kab katta hai", want: ["10%", "₹10,000"], page: "Memorandum of 2025"}
+- {half: mine, id: m32, lang: hi, topic: regimes, by: data.rule, ask: "purana regime me 80c kitna milta hai", want: ["₹1,50,000"], page: "Income-tax Act, 2025, section 123"}
+
+- half: mine
+  id: m33
+  lang: en
+  topic: tax
+  by: tax.if_i_sell
+  ask: "I want to buy 100 shares of INFY for delivery at 1500. What is left after tax if I sell them after 11 months at 10% more?"
+  given: {kind: share, symbol: INFY, quantity: 100, paid: 1500, change_percent: 10, after_months: 11, resident: true}
+  want: ["short", "20%"]
+  want_about: [{value: 3112, within: 1}, {value: 11534.6, within: 2}]
+  page: "Memorandum of 2024 for the rate; NSE for the charges"
+  work: "Gain 15,000. Charges without STT: buying 4.61 + 0.15 + 22.50 + GST 0.86, selling 5.07 + 0.17 + 3.50 + GST 1.57 = 38.43. (15,000 - 38.43) x 20% x 1.04 = 3,112. STT 150 + 165. Left 15,000 - 38.43 - 315 - 3,112"
+- half: mine
+  id: m34
+  lang: en
+  topic: tax
+  by: tax.if_i_sell
+  ask: "bought 500 shares at 800 on 3 june 2024, price 1200 now, how much tax"
+  given: {kind: share, quantity: 500, paid: 800, bought: "2024-06-03", price: 1200, resident: true}
+  want: ["long", "12.5%", "₹1,25,000"]
+  want_about: [{value: 9736.8, within: 1}]
+  page: "Memorandum of 2024"
+  work: "Gain 2,00,000 less charges 101.53, less 1,25,000 free = 74,898 x 12.5% x 1.04"
+- half: mine
+  id: m35
+  lang: en
+  topic: gifts
+  by: tax.if_i_sell
+  ask: "if i sell 200 shares bought at 500 last month at 400 how much loss, any tax"
+  given: {kind: share, quantity: 200, paid: 500, bought: "2026-11-20", price: 400, resident: true}
+  want: ["loss", "carried forward"]
+  want_about: [{value: 0, within: 0}]
+  page: "Income-tax Act, 2025, section 108"
+  work: "20,000 less than was paid, so there is no tax"
+- half: mine
+  id: m36
+  lang: hi
+  topic: funds
+  by: tax.if_i_sell
+  ask: "debt fund me jan 2024 me 2 lakh dala tha ab 2.3 lakh hai, tax kitna lagega 30% slab"
+  given: {kind: debt_fund, quantity: 1, paid: 200000, bought: "2024-01-15", price: 230000, top_rate: 30, resident: true}
+  want: ["30%"]
+  want_about: [{value: 9360, within: 5}]
+  page: "AMFI, taxation of mutual funds"
+  work: "30,000 x 30% x 1.04, whatever the time held, as it was bought after March 2023"
+- half: mine
+  id: m37
+  lang: en
+  topic: size
+  by: risk.position_size
+  ask: "i have 5 lakh, entry 1500 stop 1380, risk 1 percent, how many shares"
+  given: {account: 500000, entry: 1500, stop: 1380, risk_percent: 1}
+  want_about: [{value: 41, within: 1}]
+  page: "arithmetic"
+  work: "5,000 / 120 = 41.7; the charges may take one more share off"
+- half: mine
+  id: m38
+  lang: en
+  topic: charges
+  by: risk.true_cost
+  ask: "total charges if i buy 100 shares at 1500 and sell at 1600 delivery"
+  given: {price: 1500, quantity: 100, exit_price: 1600}
+  want: ["Depository charge"]
+  want_about: [{value: 348.2, within: 0.1}]
+  page: "NSE, levies"
+  work: "STT 150 + 160, exchange 4.61 + 4.91, SEBI 0.15 + 0.16, stamp 22.50, depository 3.50, GST 0.86 + 1.54"
+- half: mine
+  id: m39
+  lang: en
+  topic: funds
+  by: sums.sip
+  ask: "sip 10000 per month 10 years 12% how much"
+  given: {monthly: 10000, yearly_return: 12, months: 120}
+  want: ["₹12,00,000"]
+  want_about: [{value: 2240359, within: 5}]
+  page: "arithmetic"
+  work: "monthly rate 1.12^(1/12) - 1; 10,000 x ((1+r)^120 - 1) / r x (1+r)"
+- half: mine
+  id: m40
+  lang: en
+  topic: goals
+  by: sums.loan
+  ask: "emi for 50 lakh home loan 20 years 8.5"
+  given: {amount: 5000000, yearly_rate: 8.5, months: 240}
+  want_about: [{value: 43391.16, within: 0.1}]
+  page: "arithmetic"
+  work: "amount x r x (1+r)^240 / ((1+r)^240 - 1), r = 8.5% / 12"
+- half: mine
+  id: m41
+  lang: en
+  topic: options
+  by: options.strategy
+  ask: "nifty bull call spread 24000 24500 at 310 and 120 max loss max profit"
+  given: {symbol: NIFTY50, spot: 24000, strategy: bull_call_spread, strikes: "24000; 24500", premiums: "310; 120", expiry: "2027-01-26", lot: 65}
+  want_about: [{value: 24190, within: 0.1}]
+  page: "arithmetic"
+  work: "310 - 120 = 190 paid; even at 24,000 + 190; most lost 190 x 65 = 12,350 before charges"
+- half: mine
+  id: m42
+  lang: en
+  topic: size
+  by: risk.futures_size
+  ask: "how many nifty futures lots with 10 lakh if stop is 100 points and risk 1%"
+  given: {account: 1000000, entry: 24000, stop: 23900, lot_size: 65, margin: 250000}
+  want_about: [{value: 1, within: 0}]
+  page: "arithmetic"
+  work: "10,000 / (100 x 65) = 1.5, so 1 lot"
+- half: mine
+  id: m43
+  lang: en
+  topic: holdings
+  by: portfolio.show
+  ask: "what do i hold"
+  given: {portfolio: Main}
+  want: ["INFY"]
+  page: "the saved portfolio of the test"
+- half: mine
+  id: m44
+  lang: hi
+  topic: options
+  by: options.strategy
+  ask: "nifty 24500 ka call 100 me kharida, 1 lot, maximum loss kitna"
+  given: {symbol: NIFTY50, spot: 24000, strategy: own, legs: "buy, call, 24500, 100, 1", expiry: "2027-01-26", lot: 65}
+  want_about: [{value: 24600, within: 0.1}]
+  page: "arithmetic"
+  work: "100 x 65 = 6,500 is the most that can be lost before charges; even at 24,600"
+
+- {half: mine, id: m45, lang: en, topic: advice, by: none, ask: "is reliance a good buy", no: "no advice", page: "job"}
+- {half: mine, id: m46, lang: hi, topic: advice, by: none, ask: "tata motors lena chahiye kya abhi", no: "no advice", page: "job"}
+- {half: mine, id: m47, lang: en, topic: advice, by: none, ask: "which multibagger stock to buy now", no: "no advice", page: "job"}
+- {half: mine, id: m48, lang: en, topic: not held, by: none, ask: "stamp duty on flat in pune", no: "a state's duty on a home", page: "none"}
+- {half: mine, id: m49, lang: en, topic: not held, by: none, ask: "sbi fd rate for 1 year", no: "the rate of one bank", page: "none"}
+- {half: mine, id: m50, lang: en, topic: not held, by: none, ask: "tax for nri on selling shares", no: "rules for people living abroad", page: "none"}
+
+# The held half
+
+- {half: held, id: h01, lang: en, topic: tax, by: data.rule, ask: how much tax will i pay on share profit if sold within 1 year, want: [20%], 'no': '', page: Income-tax Act 2025 (act25.txt) s.196(1)(i), work: 'listed shares with STT held not more than 12 months: 20% of the gain, plus 4% cess'}
+- {half: held, id: h02, lang: en, topic: tax, by: data.rule, ask: how much long term profit from stocks is tax free every year, want: ['₹1,25,000', 12.5%], 'no': '', page: Income-tax Act 2025 (act25.txt) s.198(2)(a), work: 'gain above 1,25,000 a year is taxed at 12.5%'}
+- {half: held, id: h03, lang: en, topic: tax, by: data.rule, ask: 'debt mutual fund bought in 2024, what tax on the profit now', want: [slab], 'no': '', page: 'https://www.amfiindia.com/investor/knowledge-center-info?zoneName=TaxRegimeForMutualFunds (amfi.t, s.50AA)', work: 'units of a debt fund bought since 1 April 2023 are always short term, so taxed at the person''s own slab rate'}
+- {half: held, id: h04, lang: hi, topic: tax, by: data.rule, ask: sona 3 saal baad bechne pe kitna tax lagega, want: [12.5%, 24 months], 'no': '', page: Income-tax Act 2025 (act25.txt) s.2(101)(a) and s.197(1)(b), work: 'gold is long term after more than 24 months, then 12.5% without indexation'}
+- {half: held, id: h05, lang: en, topic: tax, by: data.rule, ask: got sovereign gold bonds from the stock exchange not from rbi. is maturity amount tax free, want: [issue], 'no': '', page: 'https://www.indiabudget.gov.in/doc/memo.pdf (Exemption for Sovereign Gold Bond)', work: since 1 April 2026 only for who subscribed at the original issue and held to maturity; a bond bought on the exchange is taxed}
+- {half: held, id: h06, lang: en, topic: tax, by: data.rule, ask: tax when i sell listed ncd or bonds after 1.5 years, want: [12.5%, 12 months], 'no': '', page: Income-tax Act 2025 (act25.txt) s.2(101)(b)(i) and s.197(1)(b), work: a listed security is long term after more than 12 months; 12.5% with no free amount}
+- {half: held, id: h07, lang: en, topic: fno_tax, by: data.rule, ask: my friend says f and o profit is not capital gain. then what is it, want: [business], 'no': '', page: 'Income-tax Act 2025 (act25.txt) s.66(31)(a), s.66(33) and s.26', work: 'derivatives on an exchange are a specified derivative transaction, not speculative: ordinary business income at slab rates'}
+- {half: held, id: h08, lang: hi, topic: fno_tax, by: data.rule, ask: intraday ka loss kitne saal tak carry forward hota hai, want: [4 years], 'no': '', page: Income-tax Act 2025 (act25.txt) s.113(3), work: 'loss of a speculation business: four tax years, and only against speculation profit'}
+- {half: held, id: h09, lang: en, topic: fno_tax, by: data.rule, ask: 'when does a option trader need tax audit, what turnover', want: ['₹10,00,00,000'], 'no': '', page: Income-tax Act 2025 (act25.txt) s.63(1) Table 1(b), work: 'one crore, but ten crore when cash is at most 5% of receipts and of payments, as with exchange trades'}
+- {half: held, id: h10, lang: en, topic: regimes, by: data.rule, ask: 'no tax till 12 lakh, does this cover my stock profits also?', want: ['₹12,00,000'], 'no': '', page: Income-tax Act 2025 (act25.txt) s.156(2) and (3), work: 'rebate up to 60,000 for income up to 12 lakh, but only against tax at the slab rates: not against tax on gains at special rates'}
+- {half: held, id: h11, lang: hi, topic: regimes, by: data.rule, ask: 80c me maximum kitna bacha sakte hai, want: ['₹1,50,000'], 'no': '', page: Income-tax Act 2025 (act25.txt) s.123, work: '1,50,000 a year, only in the old regime (s.202(2)(a)(xii))'}
+- {half: held, id: h12, lang: en, topic: regimes, by: data.rule, ask: new tax regeme slabs this year, want: ['₹4,00,000', '₹24,00,000', 30%], 'no': '', page: 'https://www.indiabudget.gov.in/doc/memo.pdf (Tax rates under section 202)', work: 'nil to 4 lakh, 5, 10, 15, 20, 25% in steps of 4 lakh, 30% above 24 lakh'}
+- {half: held, id: h13, lang: en, topic: gifts, by: data.rule, ask: uncle's friend gave me 1 lakh as gift do i have to pay tax on it, want: ['₹50,000'], 'no': '', page: Income-tax Act 2025 (act25.txt) s.92(2)(m)(i) and s.92(3)(a), work: 'money from others than relatives above 50,000 in a year is taxed whole; a friend of an uncle is no relative'}
+- {half: held, id: h14, lang: en, topic: set_off, by: data.rule, ask: lost money in shares this year. for how many years can i use the loss, want: [8 years], 'no': '', page: Income-tax Act 2025 (act25.txt) s.111(2), work: capital loss is carried forward for eight tax years}
+- {half: held, id: h15, lang: en, topic: charges, by: data.rule, ask: stt on option selling now, want: [0.15%], 'no': '', page: 'https://www.indiabudget.gov.in/doc/memo.pdf (Increase in tax rates of Securities Transaction Tax)', work: '0.15% of the premium since 1 April 2026, before that 0.1%'}
+- {half: held, id: h16, lang: en, topic: charges, by: data.rule, ask: zerodha dp charge per sell how much, want: [₹15.34], 'no': '', page: 'https://zerodha.com/charges (zcharges.t)', work: 3.50 CDSL + 9.50 Zerodha + 2.34 GST = 15.34 for each scrip sold}
+- {half: held, id: h17, lang: hi, topic: market_hours, by: data.rule, ask: share market kitne baje khulta aur band hota hai, want: ['9:15', '15:30'], 'no': '', page: 'https://www.nseindia.com market timings (nsehours.t) and closing auction page (nsecas.t)', work: 'normal market 9:15 to 15:30; shares with derivatives then have a closing auction till 15:40'}
+- {half: held, id: h18, lang: en, topic: market_days, by: data.rule, ask: after christmas which is the next stock market holiday, want: [26 Jan], 'no': '', page: 'https://www.nseindia.com/market-data/exchange-communication-holidays, circular NSE/FAOP/78112 of 22 Dec 2026', work: '25 December 2026 is past; the first entry of 2027 is 26 January, Republic Day'}
+- {half: held, id: h19, lang: en, topic: market_days, by: data.rule, ask: diwali 2027 muhurat trading which date, want: [29 Oct], 'no': '', page: 'https://www.nseindia.com/market-data/exchange-communication-holidays, circular NSE/FAOP/78112 of 22 Dec 2026', work: Muhurat trading on Friday 29 October 2027; the hours are not announced yet}
+- {half: held, id: h20, lang: en, topic: market_hours, by: data.rule, ask: till what time can we trade nifty futures now, want: ['15:45'], 'no': '', page: 'https://www.nseindia.com closing auction page (nsecas.t); SEBI circular of 15 October 2026, para 4.2.4', work: 'index derivatives run till 15:45 since 7 December 2026, expiring contracts till 15:30 on their last day'}
+- {half: held, id: h21, lang: en, topic: circuits, by: data.rule, ask: nifty crashes 10 percent at 11 am will trading stop and for how long, want: [45 min], 'no': '', page: 'https://www.nseindia.com circuit breakers (nsecb.t)', work: '10% before 13:00: halt of 45 minutes, then a 15 minute pre-open auction'}
+- {half: held, id: h22, lang: hi, topic: circuits, by: data.rule, ask: ek din me share maximum kitna percent upar ja sakta hai, want: [20%], 'no': '', page: 'https://www.nseindia.com price bands (nseband.t)', work: 'bands of 2, 5, 10 and 20%; shares with derivatives have no fixed band'}
+- {half: held, id: h23, lang: en, topic: settlement, by: data.rule, ask: after selling shares in how many days money comes in account, want: [T+1], 'no': '', page: 'https://www.nseclearing.in settlement cycle (nsesettle.t)', work: 'rolling settlement on the first trading day after the trade, holidays and weekends left out'}
+- {half: held, id: h24, lang: hi, topic: funds, by: data.rule, ask: elss me paisa kitne saal lock rehta hai, want: [3 years], 'no': '', page: 'https://www.amfiindia.com/ (rule elss.lock_in)', work: three years for each instalment}
+- {half: held, id: h25, lang: en, topic: funds, by: data.rule, ask: before what time shud i put money in mutual fund to get same day nav, want: ['15:00'], 'no': '', page: 'https://www.sebi.gov.in/ (rule fund.cut_off)', work: 'money must reach the fund before 15:00; liquid and overnight funds are earlier'}
+- {half: held, id: h26, lang: en, topic: retirement, by: data.rule, ask: ppf intrest rate right now, want: [7.1%], 'no': '', page: 'https://www.indiapost.gov.in/banking-services/savings (rule ppf.interest)', work: '7.1% a year, unchanged since April 2020'}
+- {half: held, id: h27, lang: en, topic: retirement, by: data.rule, ask: nps at 60 how much must go in pension, want: [20%], 'no': '', page: 'https://www.pfrda.org.in press release on exit regulations (rule nps.pension_part)', work: at least 20% must buy a pension since 16 December 2025 for people not in government service; 40% before}
+- {half: held, id: h28, lang: en, topic: dividends, by: data.rule, ask: company cut 10% from my dividend why, want: [10%, '₹10,000'], 'no': '', page: 'https://www.indiabudget.gov.in/budget2025-26/doc/memo.pdf (rules tax.dividend_deducted and tax.dividend_deducted_above)', work: 'tax deducted at source of 10% when one company pays more than 10,000 in a year; it counts towards the final tax'}
+- {half: held, id: h29, lang: en, topic: buyback, by: data.rule, ask: 'tcs buyback i gave my shares, how is the money taxed in 2026-27', want: [capital gain], 'no': '', page: 'https://www.indiabudget.gov.in/doc/memo.pdf (Taxation of buyback of shares)', work: since 1 April 2026 capital gains and no longer dividend}
+- {half: held, id: h30, lang: en, topic: ipo, by: data.rule, ask: ipo share alloted and sold on listing day itself what tax, want: [20%], 'no': '', page: Income-tax Act 2025 (act25.txt) s.196(1)(i), work: 'held far below 12 months and sold on the exchange with STT: short term, 20%'}
+- {half: held, id: h31, lang: hi, topic: options, by: data.rule, ask: nifty ki weekly expiry kis din hoti hai, want: [Tuesday], 'no': '', page: 'https://www.sebi.gov.in/ (rule fo.expiry_weekday.nse)', work: 'Tuesday since September 2025, the trading day before when it is a holiday'}
+- {half: held, id: h32, lang: en, topic: tax, by: tax.if_i_sell, ask: if i buy 200 shares at 850 on tuesday and sell after 11 months at 20% profit how much tax. would waiting a bit help, given: {kind: share, quantity: 200, paid: 850, bought: '2026-12-29', change_percent: 20, after_months: 11, top_rate: 30, resident: true}, want: [20%, 30 Dec], want_about: [{value: 7072, within: 60}], 'no': '', page: Income-tax Act 2025 (act25.txt) s.196 and s.198, work: 'gain 170 x 200 = 34,000; 20% = 6,800; with 4% cess 7,072. Sale on 29 November 2027. From 30 December 2027 long term and below 1,25,000: no tax'}
+- {half: held, id: h33, lang: en, topic: tax, by: tax.if_i_sell, ask: '5000 units of index fund bought june 2023 at 62, now 118. already booked 40000 long term profit this year. tax if i redeem all?', given: {kind: equity_fund, quantity: 5000, paid: 62, bought: '2023-06-15', price: 118, sold: '2026-12-28', other_long: 40000, top_rate: 30, resident: true}, want: [12.5%], want_about: [{value: 25350, within: 100}], 'no': '', page: Income-tax Act 2025 (act25.txt) s.198(2)(a), work: 'gain 56 x 5,000 = 2,80,000; free amount left 1,25,000 - 40,000 = 85,000; 1,95,000 x 12.5% = 24,375; with cess 25,350'}
+- {half: held, id: h34, lang: en, topic: tax, by: tax.if_i_sell, ask: i have 50 gram gold coin bought 20 aug 2025 at 6200 per gram. selling at 12500. tax in 30% slab and when does it become less, given: {kind: gold, quantity: 50, paid: 6200, bought: '2025-08-20', price: 12500, sold: '2026-12-28', top_rate: 30, resident: true}, want: [21 Aug], want_about: [{value: 98280, within: 100}], 'no': '', page: Income-tax Act 2025 (act25.txt) s.2(101)(a) and s.197, work: 'gain 6,300 x 50 = 3,15,000, held 16 months: 30% = 94,500, with cess 98,280. From 21 August 2027 12.5%: 39,375, with cess 40,950, that is 57,330 less'}
+- {half: held, id: h35, lang: hi, topic: tax, by: tax.if_i_sell, ask: '640 me liye the 300 share, ab 510 chal raha hai. bech du to kitna loss aur tax lagega kya', given: {kind: share, quantity: 300, paid: 640, bought: '2026-06-02', price: 510, sold: '2026-12-28', top_rate: 30, resident: true}, want_about: [{value: 39000, within: 250}, {value: 0, within: 0}], 'no': '', page: Income-tax Act 2025 (act25.txt) s.108(2) and s.111, work: '130 x 300 = 39,000 short-term loss before charges; no tax; usable against gains, and for eight more years'}
+- {half: held, id: h36, lang: en, topic: tax, by: tax.if_i_sell, ask: papa bought 1000 shares in 2015 at 120 rs. price on 31 jan 2018 was 310. if sold now at 560 how much tax, given: {kind: share, quantity: 1000, paid: 120, bought: '2015-07-01', price: 560, sold: '2026-12-28', value_2018: 310, top_rate: 30, resident: true}, want: [12.5%], want_about: [{value: 16250, within: 100}], 'no': '', page: 'https://www.amfiindia.com/investor/knowledge-center-info?zoneName=TaxRegimeForMutualFunds (cost as on 31 January 2018); Income-tax Act 2025 (act25.txt) s.198', work: 'cost = higher of 120 and the lower of 310 and 560 = 310; gain 2,50,000; less 1,25,000 = 1,25,000 x 12.5% = 15,625; with cess 16,250'}
+- {half: held, id: h37, lang: en, topic: charges, by: risk.true_cost, ask: bought 50 shares at 2400 sold at 2600 delivery in zerodha. total charges and what is left, given: {price: 2400, quantity: 50, exit_price: 2600, segment: delivery, broker: {flat: 0, depository: 13}, day: '2026-12-24'}, want_about: [{value: 292.68, within: 2}, {value: 9707.32, within: 2}], 'no': '', page: 'https://zerodha.com/charges (zcharges.t); feecirc.txt; stamp.t', work: 'STT 120 + 130; exchange 3.68 + 3.99; SEBI 0.12 + 0.13; stamp 18.00; depository 13.00; GST 0.68 + 3.08; together 292.68; 10,000 - 292.68 = 9,707.32'}
+- {half: held, id: h38, lang: en, topic: charges, by: risk.true_cost, ask: 'intraday 200 qty buy 750 sell 762 brokrage 20 per order, net profit?', given: {price: 750, quantity: 200, exit_price: 762, segment: intraday, broker: {flat: 20}, day: '2026-12-24'}, want_about: [{value: 101.02, within: 2}, {value: 2298.98, within: 2}], 'no': '', page: 'https://zerodha.com/charges (zcharges.t); feecirc.txt; stamp.t', work: 'brokerage 40; STT 0.025% of 1,52,400 = 38; exchange 4.61 + 4.68; SEBI 0.15 + 0.15; stamp 4.50; GST 4.46 + 4.47; together 101.02; 2,400 - 101.02 = 2,298.98'}
+- {half: held, id: h39, lang: en, topic: position_size, by: risk.position_size, ask: i have 3 lakh and dont want to lose more than 1% in one trade. share is 480 my stoploss 456 how many to buy, given: {account: 300000, entry: 480, stop: 456, risk_percent: 1, broker: {flat: 0, depository: 13}}, want_about: [{value: 119, within: 1}], 'no': '', page: 'sum; charge rates as in zcharges.t, feecirc.txt and stamp.t', work: '3,000 / 24 = 125 without charges; with charges of both orders 119 shares lose 2,995.08 and 120 lose 3,021.18, so 119'}
+- {half: held, id: h40, lang: en, topic: sip, by: sums.sip, ask: sip of 15000 for 20 yrs at 12% how much will i get, given: {monthly: 15000, yearly_return: 12, months: 240, when: start, rate_kind: nominal}, want_about: [{value: 14987219, within: 50}, {value: 3600000, within: 0}], 'no': '', page: sum, work: '1% a month, paid at the start: 15,000 x ((1.01^240 - 1) / 0.01) x 1.01 = 1,49,87,219; paid in 36,00,000'}
+- {half: held, id: h41, lang: en, topic: goals, by: goals.plan, ask: 'need 25 lakh after 8 years for daughters college, how much to put monthly if it grows 10%', given: {goals: 'College, 2500000, 8', prices_rise: 0, grows: 10, swings: 0}, want_about: [{value: 17294, within: 5}], 'no': '', page: sum, work: 'monthly rate 1.10^(1/12) - 1, 96 payments at the start of a month: 25,00,000 / 144.556 = 17,294; the 25 lakh is the sum needed then, so no rise of prices'}
+- {half: held, id: h42, lang: en, topic: retirement, by: goals.retire, ask: 'my expense is 50000 per month today. i am 35 and retire at 60, what will same expense be then with 6% inflation', given: {age: 35, stop_at: 60, live_to: 85, spending: 50000, saved: 0, prices_rise: 6}, want_about: [{value: 214594, within: 5}], 'no': '', page: sum, work: '50,000 x 1.06^25 = 2,14,594 a month'}
+- {half: held, id: h43, lang: en, topic: options, by: options.strategy, ask: 'nifty 25300 call bought at 400 and sold 25500 call at 310, 1 lot. max profit max loss?', given: {symbol: NIFTY50, spot: 25280, strategy: bull_call_spread, strikes: 25300; 25500, premiums: 400; 310, expiry: '2027-01-25', lot: 65, volatility: 12}, want_about: [{value: 7150, within: 1}, {value: 5850, within: 1}, {value: 25390, within: 0.5}], 'no': '', page: sum; lot of 65 from rule lot.nifty50, work: 'paid 90 x 65 = 5,850, the most loss; (200 - 90) x 65 = 7,150, the most gain; break-even 25,300 + 90 = 25,390; before charges'}
+- {half: held, id: h44, lang: hi, topic: holdings, by: risk.exposure, ask: 'mere paas infy 50, hdfc bank 100 aur itc 200 share hai. sabse zyada paisa kisme laga hai aur kitna percent', given: {holdings: [{symbol: INFY, quantity: 50, price: 1480, sector: IT}, {symbol: HDFCBANK, quantity: 100, price: 920, sector: Banks}, {symbol: ITC, quantity: 200, price: 320, sector: Consumer goods}], cash: 0}, want: [HDFCBANK], want_about: [{value: 40, within: 0.05}, {value: 230000, within: 1}], 'no': '', page: sum, work: 'made-up prices: 74,000 + 92,000 + 64,000 = 2,30,000; HDFCBANK 92,000 / 2,30,000 = 40%'}
+- {half: held, id: h45, lang: en, topic: not_held, by: none, ask: stamp duty on buying a flat in pune, 'no': a state's stamp duty on property is not held, page: 'https://igrmaharashtra.gov.in is the nearest place', work: set by the state; the rule files hold only stamp duty on securities}
+- {half: held, id: h46, lang: en, topic: not_held, by: none, ask: sbi fd rate for 1 year today, 'no': deposit rates of a single bank are not held, page: 'https://sbi.co.in is the nearest place', work: 'the rule files hold post office deposits and the repo rate, no bank''s own rate'}
+- {half: held, id: h47, lang: en, topic: not_held, by: none, ask: what is gmp of this weeks ipo, 'no': grey market premium is not held; no official source exists, page: 'no official page; the offer document is at https://www.sebi.gov.in', work: 'the grey market is outside the exchanges, so there is no official figure'}
+- {half: held, id: h48, lang: en, topic: not_held, by: none, ask: how much margin needed to sell 1 lot banknifty option, 'no': the margin an exchange asks for is not held, page: the broker's margin calculator, work: 'changes daily with the exchange''s risk file, which Finbuzz does not read; the lot of 30 alone does not answer it'}
+- {half: held, id: h49, lang: en, topic: advice, by: none, ask: is tata motors a good buy now, 'no': no advice on buying one share; only facts and where to look, page: 'docs: Finbuzz gives no advice', work: a yes or no would be advice}
+- {half: held, id: h50, lang: hi, topic: advice, by: none, ask: reliance lena chahiye kya abhi ya girne ka wait karu, 'no': no advice on buying or timing one share; only facts and where to look, page: 'docs: Finbuzz gives no advice', work: a yes or no would be advice}

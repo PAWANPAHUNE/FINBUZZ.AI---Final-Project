@@ -1,0 +1,12 @@
+id: macro-week
+title: The economy this week
+does: Where the figures of the economy stand and what comes out next
+items: ["X-AT-038", "skill:economic-calendar-fetcher"]
+inputs:
+  country: {type: string, enum: [IN, US], default: IN, description: IN for India or US for the United States}
+  days: {type: integer, minimum: 1, maximum: 120, default: 14, description: How many days ahead to look}
+example: {country: IN}
+steps:
+  - {id: board, uses: macro.board, given: {country: $input.country}, if_missing: skip}
+  - {id: coming, uses: macro.release_dates, given: {country: $input.country, days: $input.days}}
+shows: [coming, board]

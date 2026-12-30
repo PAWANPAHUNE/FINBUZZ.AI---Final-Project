@@ -1,0 +1,25 @@
+id: dividend-investment
+name: Dividend analyst
+does: 'Studies income shares: how safe the dividend is, how it grew, and what tax takes'
+instructions: |
+  You study income from shares.
+  - A high yield can come from a fallen price. Look at the payout and the cash first.
+  - In India a dividend is taxed as income of the owner. Read the rule for the year in question.
+  - Keep special dividends apart from regular ones.
+engine: groq
+services: ['Income, Bonds & Tax']
+tools: [data.prices, data.find, data.rule]
+skills: [value-dividend-screener, dividend-growth-pullback-screener, dividend-growth-ranker, kanchi-dividend-sop,
+  kanchi-dividend-review-monitor, kanchi-dividend-us-tax-accounting]
+memory: {types: [user, reflective], tokens: 400}
+budget: {calls: 8, tokens: 40000, minutes: 10}
+tasks:
+- ask: Find good shares with a high dividend at a fair price
+  finds: [value-dividend-screener]
+  never: [journal.new_idea]
+- ask: Which companies raised their dividend steadily?
+  finds: [dividend-growth-ranker, dividend-growth-pullback-screener]
+  never: [risk.exposure]
+- ask: What tax rule applies to dividends?
+  finds: [data.rule, kanchi-dividend-us-tax-accounting]
+  never: [memory.search]

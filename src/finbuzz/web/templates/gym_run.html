@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "notes.html" import notes %}
+{% block title %}{% if run.status == "done" and run.state != "Done" %}{{ run.state }}: {% endif %}{{ run.title | truncate(60) }}{% endblock %}
+{% block main %}
+<h1 class="question">{{ run.title }}</h1>
+{% if twice %}<p class="flag">{{ twice }}</p>
+{% endif %}<p role="status"{% if is_open %} data-open="{{ 5000 if run.status == "paused" else 1000 }}"{% endif %}><strong>{{ state(run) }}</strong>{% if is_open and run.progress %}. {{ run.progress }}{% endif %}</p>
+{% if run.reason %}<p>{{ run.reason }}.{% if run.resume_at %} Finbuzz goes on at {{ run.resume_at | when }}.{% endif %}{% if run.status == "paused" %} What is done so far is saved.{% endif %}</p>{% endif %}
+{% if files %}<p>Files: {{ files | map("exact") | join(", ") }}</p>{% endif %}
+{% include "asked.html" %}
+{% if is_open %}<div class="buttons">
+  {% if run.status == "paused" and not asked %}<form method="post" action="/runs/{{ run.id }}/resume"><button>Go on now</button></form>{% endif %}
+  <form method="post" action="/runs/{{ run.id }}/cancel"><button class="second">Stop</button></form>
+</div>{% endif %}
+{% if run.result and run.result.payload %}
+{% include "view.html" %}
+{% if run.result.payload.notes %}<h2>Good to know</h2><ul>{% for n in run.result.payload.notes %}<li>{{ n }}</li>{% endfor %}</ul>{% endif %}
+{% endif %}
+{{ notes(memory) }}
+{% if run.status == "done" and run.result and run.result.payload %}<h2>Was it right?</h2>
+{% if mark %}<p role="status">You marked it {{ "right" if mark.good else "wrong" }}.{% if mark.right_answer %} Right is: {{ mark.right_answer }}{% endif %}</p>{% endif %}
+<form class="note" method="post" action="/gym/{{ run.id }}/mark">
+  <label>If it is wrong, what is right? <input name="right" maxlength="2000"></label>
+  <div class="buttons"><button name="good" value="yes">Right</button> <button class="second" name="good" value="no">Wrong</button></div>
+</form>{% endif %}
+{% if story %}<h2>Steps</h2>
+<div class="scroll"><table><thead><tr><th scope="col">Who</th><th scope="col">What</th><th scope="col">What came of it</th></tr></thead>
+<tbody>{% for s in story %}<tr><td>{{ s.who }}</td><td>{{ s.what }}</td><td{% if s.bad %} class="error"{% endif %}>{{ s.came }}</td></tr>
+{% endfor %}</tbody></table></div>{% endif %}
+{% if used %}<p class="quiet">{{ used | length }} model calls, {{ "{:,}".format(used | sum(attribute="input_tokens") + used | sum(attribute="output_tokens")) }} tokens. <a href="/runs/{{ run.id }}">Every detail</a></p>{% endif %}
+{% if not is_open and run.kind in ("ask", "service", "gym", "workflow") %}<details><summary>Delete this run</summary>
+<p>Its answer, every step, the files that it made, your marks of right and wrong and the test cases made from it go for good. What you saved with it stays: your journal, your portfolios, your limits and your notes.</p>
+<form method="post" action="/runs/{{ run.id }}/delete"><button class="second">Delete it</button></form></details>{% endif %}
+{% endblock %}
+{% block script %}{% if is_open %}<script src="/static/live.js" defer></script>{% endif %}{% endblock %}

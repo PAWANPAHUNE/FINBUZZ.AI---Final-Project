@@ -1,0 +1,510 @@
+{
+ "capability": "options.strategy",
+ "run_id": "c306aa36-da8b-4a3c-8d9f-c62bbaa7ec54",
+ "made": "2026-12-26 16:01:26.866162+05:30",
+ "given": {
+  "slow": false,
+  "asked": "Example: Option strategy",
+  "given": {
+   "lot": 65,
+   "legs": [],
+   "lots": 1,
+   "rate": "6",
+   "spot": "24000",
+   "broker": null,
+   "expiry": "2027-01-26",
+   "market": "IN",
+   "symbol": "NIFTY50",
+   "strikes": "24000; 24500",
+   "dividend": "0",
+   "old_file": false,
+   "premiums": "310; 120",
+   "strategy": "bull_call_spread",
+   "risk_money": "25000",
+   "volatility": null,
+   "later_expiry": null
+  },
+  "explain": false,
+  "user_class": "founder"
+ },
+ "result": {
+  "as_of": "2026-12-26T00:00:00Z",
+  "market": "IN",
+  "run_id": "c306aa36-da8b-4a3c-8d9f-c62bbaa7ec54",
+  "status": "ok",
+  "payload": {
+   "data": {
+    "paid": 12350.0,
+    "chance": 0.4514927870416152,
+    "greeks": {
+     "rho": 376.43620148508427,
+     "vega": 212.27788264799574,
+     "delta": 18.982219562287618,
+     "gamma": 0.0076795490074091435,
+     "theta": -84.94659873646873
+    },
+    "most_loss": -12350.0,
+    "break_evens": [
+     24190.0
+    ],
+    "most_profit": 20150.0
+   },
+   "facts": [
+    {
+     "how": "prices x units, without charges",
+     "unit": "INR",
+     "label": "You pay",
+     "value": 12350.0
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Most gain",
+     "value": 20150.0
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Most loss",
+     "value": -12350.0
+    },
+    {
+     "how": "at the first end, if the volatility is right; before charges",
+     "unit": "%",
+     "label": "Chance of a gain",
+     "value": 45.1
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Charges to open",
+     "value": 24.35
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Brokerage",
+     "value": "not entered, so counted as zero; your broker may take some"
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Units in one lot",
+     "value": 65
+    },
+    {
+     "how": "",
+     "unit": "%",
+     "label": "Volatility used",
+     "value": 8.8
+    },
+    {
+     "how": "most you may lose / (most loss + charges twice), rounded down",
+     "unit": "",
+     "label": "How many of these fit your risk",
+     "value": 2
+    }
+   ],
+   "files": [],
+   "notes": [
+    "The saved options of 24 Dec 2026 belong to another price and were not used. Enter the prices of today.",
+    "The volatility is that of the option nearest to today's price.",
+    "Worth before the end is a model value (Black-Scholes, European options, one steady volatility). Real prices differ, most of all far from today's price.",
+    "Whoever sells an option or trades a future must leave margin with the broker. Its sum is not in here: the exchange's risk file is not read by Finbuzz. Your broker's margin calculator shows it.",
+    "Index options end in money: no shares change hands.",
+    "Whether results come before the end is not known here. Look it up: after them the volatility often falls at once.",
+    "Brokerage is counted as zero. Enter your broker's plan.",
+    "Rates come from the dated rule book."
+   ],
+   "charts": [
+    {
+     "x": [
+      19200.0,
+      19680.0,
+      20160.0,
+      20640.0,
+      21120.0,
+      21600.0,
+      22080.0,
+      22560.0,
+      23040.0,
+      23520.0,
+      24000.0,
+      24190.0,
+      24480.0,
+      24500.0,
+      24960.0,
+      25440.0,
+      25920.0,
+      26400.0,
+      26880.0,
+      27360.0,
+      27840.0,
+      28320.0,
+      28800.0
+     ],
+     "kind": "line",
+     "unit": "INR",
+     "marks": [],
+     "title": "Gain and loss by price",
+     "series": {
+      "Today": [
+       -12350.0,
+       -12350.0,
+       -12350.0,
+       -12350.0,
+       -12350.0,
+       -12349.67,
+       -12340.09,
+       -12204.45,
+       -11238.5,
+       -7598.96,
+       0.0,
+       3694.93,
+       9179.28,
+       9529.25,
+       15857.27,
+       18893.37,
+       19785.13,
+       19959.32,
+       19982.51,
+       19984.66,
+       19984.8,
+       19984.8,
+       19984.8
+      ],
+      "At the first end": [
+       -12350.0,
+       -12350.0,
+       -12350.0,
+       -12350.0,
+       -12350.0,
+       -12350.0,
+       -12350.0,
+       -12350.0,
+       -12350.0,
+       -12350.0,
+       -12350.0,
+       0.0,
+       18850.0,
+       20150.0,
+       20150.0,
+       20150.0,
+       20150.0,
+       20150.0,
+       20150.0,
+       20150.0,
+       20150.0,
+       20150.0,
+       20150.0
+      ]
+     }
+    }
+   ],
+   "market": "IN",
+   "tables": [
+    {
+     "rows": [
+      [
+       "Call 24,000",
+       65,
+       310.0,
+       310.0,
+       8.8,
+       "2027-01-26"
+      ],
+      [
+       "Call 24,500",
+       -65,
+       120.0,
+       103.1,
+       9.5,
+       "2027-01-26"
+      ]
+     ],
+     "told": false,
+     "title": "The parts",
+     "units": [
+      "",
+      "",
+      "INR",
+      "INR",
+      "%",
+      ""
+     ],
+     "columns": [
+      "What",
+      "Units",
+      "Price",
+      "Model price",
+      "Volatility in the price",
+      "Ends"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "the share rises by one",
+       18.98
+      ],
+      [
+       "one day passes",
+       -84.95
+      ],
+      [
+       "volatility rises by one point",
+       212.28
+      ],
+      [
+       "interest rises by one point",
+       376.44
+      ],
+      [
+       "the first of these, once the share rose by one",
+       0.0077
+      ]
+     ],
+     "told": false,
+     "title": "How it reacts now",
+     "units": [
+      "",
+      "INR"
+     ],
+     "columns": [
+      "If",
+      "It changes by"
+     ]
+    },
+    {
+     "rows": [
+      [
+       -10,
+       -12350.0,
+       -12349.76,
+       -12339.87
+      ],
+      [
+       -5,
+       -12316.44,
+       -11955.63,
+       -11209.53
+      ],
+      [
+       0,
+       -604.49,
+       -86.68,
+       25.44
+      ],
+      [
+       5,
+       19489.15,
+       17852.37,
+       15734.91
+      ],
+      [
+       10,
+       19990.02,
+       19968.37,
+       19760.92
+      ]
+     ],
+     "told": false,
+     "title": "Tomorrow, if price and volatility jump",
+     "units": [
+      "%",
+      "INR",
+      "INR",
+      "INR"
+     ],
+     "columns": [
+      "Price changes by",
+      "Volatility -30%",
+      "Volatility same",
+      "Volatility +30%"
+     ]
+    }
+   ],
+   "headline": "Bull call spread: most gain ₹20,150, most loss ₹12,350, break-even at 24,190.",
+   "reason_code": "",
+   "output_class": "calculation"
+  },
+  "sources": [
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "chain:NIFTY50",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:41.903582+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": false,
+     "display_others": false
+    },
+    "dataset": "the price you entered",
+    "provider": "you",
+    "licence_id": "own",
+    "retrieved_at": "2026-12-26T10:31:27.580289Z"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": false,
+     "display_others": false
+    },
+    "dataset": "the combination you entered",
+    "provider": "you",
+    "licence_id": "own",
+    "retrieved_at": "2026-12-26T10:31:27.580541Z"
+   },
+   {
+    "hash": "5808857c8f4abd62f78ea2d27a3a6a864c4a7461da88a9cd839ce64f11e86bc3",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "sebi.turnover_fee",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-26T00:00:00Z"
+   },
+   {
+    "hash": "108e2b173ad2a1fe7884c9fbe3a0b5cc02989ea197b566d0f91edbbc109b28af",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "gst.broker_services",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-26T00:00:00Z"
+   },
+   {
+    "hash": "b11bde5b268434c4ae6e56b9b54a6af0c824cfe5a0763b024e87c6149c29e5c5",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "stt.option.buy",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "9dbfc5c2268ff3fa6ed591ac6a7edb9ffca67dc3bf2751abaaff19856a8766b0",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "stt.option.sell",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "3f827cffadbfca72bb0c7005131bc8600ae4a541658be216ae7e7308f0881df0",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "stamp_duty.option.buy",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-26T00:00:00Z"
+   },
+   {
+    "hash": "a248f1b3036a50ff66765aeefec0ba9d2ebe0e555b6e09a637e5396d08066834",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "exchange_charge.nse.option",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-26T00:00:00Z"
+   }
+  ],
+  "capability": "options.strategy@1",
+  "reason_code": "",
+  "output_class": "calculation",
+  "schema_version": 1,
+  "provenance_kind": "byok"
+ }
+}

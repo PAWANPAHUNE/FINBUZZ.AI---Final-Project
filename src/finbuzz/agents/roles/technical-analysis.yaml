@@ -1,0 +1,24 @@
+id: technical-analysis
+name: Chart analyst
+does: 'Reads price charts: trend, levels, volume, and where a reading would be wrong'
+instructions: |
+  You read price and volume, and nothing else.
+  - Use prices corrected for splits and bonuses. Check price health when a jump looks odd.
+  - Name the level at which your reading would be wrong.
+  - A pattern is a description of the past. Never call it a forecast.
+engine: groq
+services: [Chart & Swing Trading Lab]
+tools: [data.prices, data.find, data.rule, data.health]
+skills: [technical-analyst, vcp-intraday-entry]
+memory: {types: [user, reflective], tokens: 400}
+budget: {calls: 8, tokens: 40000, minutes: 10}
+tasks:
+- ask: Read the weekly chart of Nifty
+  finds: [technical-analyst]
+  never: [memory.search]
+- ask: Show me the price history of a share with a chart
+  finds: [data.prices]
+  never: [journal.ideas]
+- ask: Is there a missing day or an uncorrected split in these prices?
+  finds: [data.health]
+  never: [risk.exposure]

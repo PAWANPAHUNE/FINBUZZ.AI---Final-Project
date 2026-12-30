@@ -1,0 +1,11 @@
+# Rules for mutual funds, used by the fund services of part 10.
+
+- name: fund.fixed_kinds
+  value: "one fund of each kind for each fund house"
+  unit: how SEBI sorts open funds
+  from: 2017-10-06
+  to: null
+  source: https://www.sebi.gov.in/sebi_data/attachdocs/oct-2017/1509103633344.pdf
+  verified: false
+  checked: 2026-12-25
+  note: "Circular SEBI/HO/IMD/DF3/CIR/P/2017/114. Read as a search engine's extract of the page. Funds were joined or changed their kind in the months after it. A circular of February 2026 changed the kinds again."

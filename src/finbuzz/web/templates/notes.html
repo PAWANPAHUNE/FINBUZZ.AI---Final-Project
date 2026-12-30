@@ -1,0 +1,6 @@
+{# Your notes that went along with a question or a task: m is what harness/ask.py choose() saved. #}
+{% macro notes(m) %}{% if m and (m.notes or m.left_out) %}<h2>From your notes</h2>
+{% if m.close == false %}<p class="flag">Nothing close to this question was found in your notes. These are only the nearest.</p>{% endif %}
+{% if m.notes %}<p>These went along with the question:</p><ul>{% for n in m.notes %}<li>{{ n.note | truncate(300) }} <span class="quiet">{{ "your lesson or correction" if n.kind == "reflective" else "your goal, limit or preference" }}, {{ n.ref[7:15] }}</span></li>{% endfor %}</ul>{% endif %}
+{% if m.disputed %}<p class="flag">Some of your notes do not agree:</p><ul>{% for d in m.disputed %}<li>{% for ref in d.refs %}{% set held = m.notes | selectattr("ref", "equalto", ref) | list | first %}{{ "“" ~ (held.note | truncate(120)) ~ "”" if held else "note " ~ ref[7:15] }}{% if loop.first %} and {% endif %}{% endfor %}: {{ d.why }}</li>{% endfor %}</ul><p>Keep the one that is right under <a href="/services">Memory</a>.</p>{% endif %}
+{% if m.left_out %}<p>These fit too, but were left out:</p><ul>{% for n in m.left_out %}<li>{{ n.title or "A note" }} <span class="quiet">{{ n.ref[7:15] }}</span>: {{ n.why }}</li>{% endfor %}</ul>{% endif %}{% endif %}{% endmacro %}

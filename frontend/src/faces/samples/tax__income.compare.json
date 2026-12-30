@@ -1,0 +1,213 @@
+{
+ "capability": "income.compare",
+ "run_id": "c9ff811c-cc57-4f59-89cd-3a45f5ef47dc",
+ "made": "2026-12-26 01:54:42.498581+05:30",
+ "given": {
+  "slow": false,
+  "asked": "",
+  "given": {
+   "until": "2031-12-24",
+   "amount": "100000",
+   "resident": true,
+   "top_rate": "30",
+   "inflation": null,
+   "bond_price": "101.5",
+   "bond_times": 2,
+   "bond_coupon": "7.18",
+   "bond_listed": null,
+   "compounding": 4,
+   "fund_return": "7",
+   "deposit_rate": "7"
+  },
+  "explain": false,
+  "user_class": "founder"
+ },
+ "result": {
+  "as_of": "2026-12-26T00:00:00Z",
+  "market": "IN",
+  "run_id": "c9ff811c-cc57-4f59-89cd-3a45f5ef47dc",
+  "status": "ok",
+  "payload": {
+   "data": {
+    "Bond": {
+     "after": 0.04647549829080704,
+     "before": 0.06932653868020729
+    },
+    "Deposit": {
+     "after": 0.04943901352687519,
+     "before": 0.07185903128906279
+    },
+    "Debt fund": {
+     "after": 0.05010959730930531,
+     "before": 0.07
+    }
+   },
+   "facts": [
+    {
+     "how": "tax on the interest of every year",
+     "unit": "%",
+     "label": "Deposit, after tax",
+     "value": 4.94
+    },
+    {
+     "how": "tax on each interest payment, and on a gain at the end",
+     "unit": "%",
+     "label": "Bond, after tax",
+     "value": 4.65
+    },
+    {
+     "how": "tax once, on the whole gain, at the end",
+     "unit": "%",
+     "label": "Debt fund, after tax",
+     "value": 5.01
+    }
+   ],
+   "files": [],
+   "notes": [
+    "The money at the end supposes that all interest is put in again at the same rate.",
+    "They are not equally safe. A bank deposit is insured only up to a limit, a government bond is paid by the state but its price moves before the end, and a debt fund can lose.",
+    "The return of the debt fund is your guess. Nobody promises it.",
+    "Tax rules of today are used until that day. Surcharge, rebate and what you pay to trade are not in it. A bond that is bought above 100 gets no tax back for the loss at its end. A bond whose interest hangs on a market, such as an index, is taxed at your slab in full.",
+    "For review by a tax professional. This is a calculation and not tax advice."
+   ],
+   "charts": [
+    {
+     "x": [
+      "Deposit",
+      "Bond",
+      "Debt fund"
+     ],
+     "kind": "bar",
+     "unit": "%",
+     "marks": [],
+     "title": "A year, after tax",
+     "series": {
+      "After tax": [
+       4.94,
+       4.65,
+       5.01
+      ]
+     }
+    }
+   ],
+   "market": "IN",
+   "tables": [
+    {
+     "rows": [
+      [
+       "Deposit",
+       7.19,
+       4.94,
+       127270.75
+      ],
+      [
+       "Bond",
+       6.93,
+       4.65,
+       125484.84
+      ],
+      [
+       "Debt fund",
+       7.0,
+       5.01,
+       127677.67
+      ]
+     ],
+     "told": false,
+     "title": "Side by side",
+     "units": [
+      "",
+      "%",
+      "%",
+      "INR"
+     ],
+     "columns": [
+      "",
+      "Before tax",
+      "After tax",
+      "Money after tax on that day"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "Health and education cess",
+       "4.0",
+       "percent of tax and surcharge",
+       "2025-04-01",
+       true,
+       "https://www.indiabudget.gov.in/doc/memo.pdf"
+      ],
+      [
+       "Funds that are always taxed like income",
+       "more than 65 percent in debt and money market instruments",
+       "which funds are always taxed like other income",
+       "2025-04-01",
+       true,
+       "https://www.amfiindia.com/investor/knowledge-center-info?zoneName=TaxRegimeForMutualFunds"
+      ]
+     ],
+     "told": false,
+     "title": "Rules that were used",
+     "units": [],
+     "columns": [
+      "Rule",
+      "Value",
+      "Unit",
+      "From",
+      "Verified",
+      "Page"
+     ]
+    }
+   ],
+   "headline": "Debt fund leaves the most after tax: 5.01% a year, against 4.94% for the deposit, if every rate you entered comes true.",
+   "reason_code": "",
+   "output_class": "calculation"
+  },
+  "sources": [
+   {
+    "hash": "cedae161aa877940912dff01d9d0075b52cc59ca723eb69b9098cd2f4fcb99ff",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "tax.cess",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "f13767754ccb02841949fab93279805fc6c7a2cb5c32850d945610022882a96b",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "tax.specified_fund",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-25T00:00:00Z"
+   }
+  ],
+  "capability": "income.compare@1",
+  "reason_code": "",
+  "output_class": "calculation",
+  "schema_version": 1,
+  "provenance_kind": "byok"
+ }
+}

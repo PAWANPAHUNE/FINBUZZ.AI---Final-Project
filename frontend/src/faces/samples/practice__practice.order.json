@@ -1,0 +1,39 @@
+{
+ "capability": "practice.order",
+ "run_id": "fbb65a36-e7db-4468-b8a0-50a35253ac7b",
+ "made": "2026-12-26 08:24:13.476607+05:30",
+ "given": {
+  "slow": false,
+  "asked": "",
+  "given": {
+   "why": "",
+   "days": 1,
+   "idea": null,
+   "kind": "market",
+   "side": "sell",
+   "price": null,
+   "rules": [],
+   "symbol": "HDFCBANK",
+   "account": "Election 3",
+   "give_up": null,
+   "in_plan": false,
+   "quantity": 60,
+   "price_now": null
+  },
+  "explain": false,
+  "user_class": "founder"
+ },
+ "result": {
+  "as_of": "2026-12-26T02:54:13.639945Z",
+  "market": "NONE",
+  "run_id": "fbb65a36-e7db-4468-b8a0-50a35253ac7b",
+  "status": "not_evaluable",
+  "payload": null,
+  "sources": [],
+  "capability": "practice.order@1",
+  "reason_code": "refused",
+  "output_class": "data",
+  "schema_version": 1,
+  "provenance_kind": "byok"
+ }
+}

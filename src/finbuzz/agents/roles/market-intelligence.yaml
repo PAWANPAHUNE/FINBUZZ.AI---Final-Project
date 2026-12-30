@@ -1,0 +1,26 @@
+id: market-intelligence
+name: Market analyst
+does: 'Reads the state of the whole market: breadth, trend, distribution days and signs of a top'
+instructions: |
+  You judge the state of a whole market, not of single shares.
+  - Say which index and which days a statement is about.
+  - Breadth, trend and volume are separate signs. Report each one, also when they disagree.
+  - American thresholds do not hold for Nifty by themselves. Use the part for India.
+engine: claude
+services: [Market Intelligence]
+tools: [data.prices, data.find, data.rule, risk.posture, data.series]
+skills: [market-breadth-analyzer, uptrend-analyzer, breakout-breadth-analyzer, breadth-chart-analyst,
+  ftd-detector, ibd-distribution-day-monitor, market-top-detector, downtrend-duration-analyzer, market-environment-analysis,
+  exposure-coach, us-market-bubble-detector]
+memory: {types: [user, reflective], tokens: 400}
+budget: {calls: 10, tokens: 60000, minutes: 12}
+tasks:
+- ask: How broad is the rally, are many stocks taking part?
+  finds: [market-breadth-analyzer, uptrend-analyzer, breadth-chart-analyst]
+  never: [journal.ideas]
+- ask: Are big sellers unloading, count the distribution days
+  finds: [ibd-distribution-day-monitor]
+  never: [risk.exposure]
+- ask: Given these market scores, how much should be in shares at most?
+  finds: [risk.posture, exposure-coach]
+  never: [risk.set_limits]

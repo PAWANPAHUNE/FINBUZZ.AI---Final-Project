@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Gym{% endblock %}
+{% block main %}
+<h1>Give a task</h1>
+{% for p in problems %}<p class="error" role="alert">{{ p }}</p>{% endfor %}
+<form class="note" method="post" action="/gym" enctype="multipart/form-data">{{ form_key() }}
+  <label>What should be done? <textarea name="task" rows="4" required maxlength="4000">{{ typed.task or "" }}</textarea></label>
+  <fieldset><legend>Effort</legend>
+  {% for name, c in costs.items() %}<label class="tick"><input type="radio" name="effort" value="{{ name }}"{% if name == (typed.effort or "normal") %} checked{% endif %}> {{ name | capitalize }}: at most {{ c.calls }} model calls, {{ "{:,}".format(c.tokens) }} tokens, {{ c.minutes }} minutes{% if c.helpers %}, up to {{ c.helpers }} helpers{% endif %}</label>{% endfor %}</fieldset>
+  <label>Who leads <select name="agent">{% for r in roles %}<option value="{{ r.id }}"{% if r.id == (typed.agent or general) %} selected{% endif %}>{{ r.name }}: {{ r.does }}</option>{% endfor %}</select></label>
+  <label>Engine <select name="engine"><option value="auto">Let Finbuzz choose</option><option value="groq">Groq with Deep Agents</option><option value="claude">Claude</option></select></label>
+  <label>Rules that must hold, one a line <textarea name="limits" rows="2">{{ typed.limits or "" }}</textarea></label>
+  {% include "attach.html" %}
+  <label class="tick"><input type="checkbox" name="programs"{% if typed.programs %} checked{% endif %}> Tool calls through code (on trial). The agent may write a small program that uses many services in one go. It runs in a closed box without internet, sees only figures that a model may see, and cannot change your records.</label>
+  <button>Start</button>
+</form>
+<p class="quiet">The limits above are for the role that leads by default. Your task goes to Groq or Claude. Anything that changes your records waits for your yes.</p>
+<p>{% if to_mark %}<a href="/gym/marks">{{ to_mark }} answer(s) wait for your mark</a> · {% endif %}<a href="/skills">Skills</a></p>
+<h2>Recent tasks</h2>
+{% if runs %}
+<div class="scroll"><table>
+<thead><tr><th scope="col">When</th><th scope="col">Task</th><th scope="col">Models</th><th scope="col">Status</th></tr></thead>
+<tbody>{% for r in runs %}<tr><td class="nowrap">{{ r.created_at | when }}</td><td><a href="/gym/{{ r.id }}">{{ r.title | truncate(110) }}</a></td><td>{{ r.models or "" }}</td><td>{{ state(r) }}</td></tr>
+{% endfor %}</tbody></table></div>
+{% else %}<p>Nothing yet.</p>{% endif %}
+{% endblock %}

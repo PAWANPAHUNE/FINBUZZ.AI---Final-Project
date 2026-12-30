@@ -1,0 +1,3 @@
+.waits { display: grid; justify-items: center; align-content: center; gap: var(--s-5); min-height: 46vh; text-align: center; }
+/* Only its own words: the silver line under them keeps its own size. */
+.waits > p { max-width: 30ch; font-size: var(--t-says); font-weight: var(--w-light); line-height: 1.3; text-wrap: balance; }

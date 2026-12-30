@@ -1,0 +1,66 @@
+/* The body of quicksilver lies in the light of the page, without a box. The window says how high it is. */
+.spans { flex: none; display: flex; margin: 0; padding: 4px; border: 0; border-radius: 99px; background: color-mix(in srgb, var(--c-land) 50%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-line-2) 30%, transparent); }
+.spans legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.spans label { position: relative; }
+.spans input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.spans span { display: grid; place-items: center; min-height: 44px; padding: 0 14px; border-radius: 99px; font-size: 16px; color: var(--c-ink-2); white-space: nowrap; transition: background-color 160ms, color 160ms; }
+.spans label:hover span { color: var(--c-ink); }
+.spans input:checked + span { background: var(--c-press-tint); color: var(--c-press); }
+.spans input:focus-visible + span { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+
+.stage { position: relative; margin-top: 8px; }
+.metal { position: absolute; z-index: 1; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+[data-way="upright"] .metal { height: var(--end); }
+.market { position: absolute; left: calc(var(--end) + 4px); top: var(--level); translate: 0 -50%; display: grid; font-size: 18px; line-height: 1.25; color: var(--c-ink-2); white-space: nowrap; }
+.market b { color: var(--c-ink); }
+.lanes { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0 auto 0 0; width: var(--end); }
+.lane { position: absolute; top: 0; left: calc(var(--at) - var(--lane) / 2); width: var(--lane); height: 100%; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.lane::before { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity 180ms; background: radial-gradient(50% 130px at 50% var(--y), color-mix(in oklab, var(--c-light) 42%, transparent), transparent); }
+.lane[data-on]::before { opacity: 1; }
+.lane:focus { outline: none; }
+.lane:focus-visible .label { outline: 2px solid var(--c-focus); outline-offset: 5px; border-radius: 6px; }
+.drop { display: none; }
+[data-plain] .drop { display: block; position: absolute; left: 50%; top: var(--y); width: calc(var(--r) * 2); height: calc(var(--r) * 2); border-radius: 50%; translate: -50% -50%; background: radial-gradient(circle at 35% 30%, var(--c-ink), var(--c-ink-2) 40%, var(--c-hatch)); }
+.label { position: absolute; left: 50%; translate: -50% 0; display: grid; justify-items: center; font-size: 16px; line-height: 1.3; color: var(--c-ink-2); white-space: nowrap; }
+.label b { font-size: 21px; line-height: 1.2; font-weight: var(--w-strong); color: var(--c-ink); }
+[data-role] .label, .lane[data-on] .label { color: var(--c-ink); }
+[data-way="lying"] .lane:not([data-way="-1"]) .label { top: calc(var(--level) + 18px); }
+[data-way="lying"] .lane:not([data-way="-1"]) .label b { order: 2; }
+[data-way="lying"] .lane[data-way="-1"] .label { bottom: calc(100% - var(--level) + 18px); }
+[data-way="lying"] .lane[data-way="-1"] .label[data-high] { bottom: calc(100% - var(--level) + 50px); }
+.role { position: absolute; left: 50%; translate: -50% 0; white-space: nowrap; font-size: 18px; line-height: 1.2; }
+[data-way="lying"] .lane[data-way="1"] .role { bottom: calc(100% - var(--y) + var(--r) + 8px); }
+[data-way="lying"] .lane:not([data-way="1"]) .role { top: calc(var(--y) + var(--r) + 8px); }
+.sums { overflow-x: auto; }
+.sums p { margin: 0 0 14px; max-width: var(--measure); color: var(--c-ink-2); }
+.sums table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.sums th, .sums td { padding: 10px 12px; text-align: right; border-top: 1px solid var(--c-line); white-space: nowrap; }
+.sums thead th { border-top: 0; }
+.sums th { font-weight: inherit; color: var(--c-ink-2); }
+.sums th:first-child { padding-left: 0; text-align: left; }
+.sums tbody tr:first-child > * { color: var(--c-ink); }
+
+/* Narrow: the body stands and every sector has a line of its own. */
+[data-way="upright"] .market { left: var(--level); top: -24px; translate: -50% -50%; display: flex; gap: 8px; }
+[data-way="upright"].stage { margin-top: 48px; }
+[data-way="upright"] .lanes { width: 100%; height: var(--end); }
+[data-way="upright"] .lane { left: 0; top: calc(var(--at) - var(--lane) / 2); width: 100%; height: var(--lane); }
+[data-way="upright"] .lane::before { inset: -4px -16px; background: radial-gradient(105px 50% at calc(var(--x) + 16px) 50%, color-mix(in oklab, var(--c-light) 46%, transparent), transparent); }
+[data-way="upright"][data-plain] .drop { left: var(--x); top: 50%; }
+[data-way="upright"] .lane .label { inset: auto; top: 50%; translate: 0 -50%; font-size: 16px; line-height: 1.2; }
+[data-way="upright"] .lane .label b { order: 2; font-size: 18px; }
+[data-way="upright"] .lane[data-role] .label { top: calc(50% - 10px); }
+[data-way="upright"] .lane .role { inset: auto; top: calc(50% + 1px); translate: none; font-size: 15px; color: var(--c-ink-2); }
+[data-way="upright"] .lane[data-on] .role { display: none; }
+[data-way="upright"] .lane[data-on] .label { top: 50%; }
+[data-way="upright"] .lane[data-way="-1"] .label, [data-way="upright"] .lane[data-way="-1"] .role { left: calc(var(--level) + 16px); justify-items: start; }
+[data-way="upright"] .lane[data-way="-1"] .label[data-high], [data-way="upright"] .lane[data-way="-1"] .label[data-high] + .role { left: calc(var(--level) + 38px); }
+[data-way="upright"] .lane:not([data-way="-1"]) .label, [data-way="upright"] .lane:not([data-way="-1"]) .role { right: calc(100% - var(--level) + 16px); justify-items: end; }
+
+@container (width < 800px) {
+  .spans { width: 100%; box-sizing: border-box; flex-wrap: wrap; border-radius: 26px; }
+  .spans label { flex: 1 1 auto; }
+  .spans span { padding: 0 3px; font-size: 15px; }
+}
+@media (max-width: 47.99rem) { .sums th, .sums td { padding: 8px 6px; } }
+@media (prefers-reduced-motion: reduce) { .lane::before, .spans span { transition: none; } }

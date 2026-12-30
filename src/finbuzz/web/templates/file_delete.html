@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Delete {{ file.name }}{% endblock %}
+{% block main %}
+<h1>Delete {{ file.name | exact }}?</h1>
+{% if problem %}<p class="error" role="alert">{{ problem }}.</p>{% endif %}
+<p>The file and its password go for good. A backup that you made before still holds them.</p>
+<form class="note" method="post" action="/files/{{ file.id }}/delete">
+{% if left.runs %}<label class="tick"><input type="checkbox" name="runs"> Delete the {{ left.runs | length }} run{{ "" if left.runs | length == 1 else "s" }} that rest on it too, with your marks of right and wrong on them. They hold what stood in it, such as holdings and figures</label>
+<details><summary>Which runs</summary><ul>{% for r in left.runs %}<li><a href="/runs/{{ r.id }}">{{ r.title | truncate(110) }}</a>, {{ r.created_at | when }}</li>{% endfor %}</ul></details>
+{% else %}<p>No run rests on it.</p>{% endif %}
+{% if left.holdings %}<label class="tick"><input type="checkbox" name="holdings"> Delete the {{ left.holdings }} holding{{ "" if left.holdings == 1 else "s" }} that came from it into your journal too. The loss limits and the check before a trade then no longer know of them</label>{% endif %}
+{% if left.changed %}<p>{{ left.changed }} of its holdings in your journal {{ "has" if left.changed == 1 else "have" }} sales, notes or changes of yours and {{ "stays" if left.changed == 1 else "stay" }}.</p>{% endif %}
+{% if left.portfolios %}<p>The saved holdings of {{ left.portfolios | join(", ") | exact }} came from it and stay: a portfolio keeps all its versions. They are saved in a form that only this Finbuzz can open.</p>{% endif %}
+<div class="buttons"><button>Delete</button> <a href="/files">Keep it</a></div>
+</form>
+{% endblock %}

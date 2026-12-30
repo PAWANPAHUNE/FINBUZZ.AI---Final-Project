@@ -1,0 +1,363 @@
+{
+ "capability": "journal.look_back",
+ "run_id": "b734e2b8-af3a-4371-ad76-e7545b6ff687",
+ "made": "2026-12-26 01:44:53.738492+05:30",
+ "given": {
+  "slow": false,
+  "asked": "",
+  "given": {
+   "idea": "bbb800d4-c579-4c8b-a8c1-73ad36da5132"
+  },
+  "explain": false,
+  "user_class": "founder"
+ },
+ "result": {
+  "as_of": "2026-12-24T00:00:00Z",
+  "market": "IN",
+  "run_id": "b734e2b8-af3a-4371-ad76-e7545b6ff687",
+  "status": "ok",
+  "payload": {
+   "data": {
+    "idea": {
+     "id": "bbb800d4-c579-4c8b-a8c1-73ad36da5132",
+     "kind": "breakout",
+     "stop": 1310,
+     "about": {
+      "sector": "",
+      "source": "",
+      "reasons": [],
+      "wrong_if": [],
+      "source_day": null
+     },
+     "short": false,
+     "bought": 40,
+     "market": "IN",
+     "status": "closed",
+     "symbol": "RELIANCE",
+     "target": 1480,
+     "lessons": "",
+     "made_at": "2026-12-26T01:38:29.981743+05:30",
+     "made_on": "2026-12-26",
+     "measured": {
+      "to": "2026-12-24",
+      "from": "2026-12-01",
+      "prices": "high and low of each day, as traded",
+      "source": "yahoo"
+     },
+     "quantity": 0,
+     "realised": -5861,
+     "closed_on": "2026-12-24",
+     "opened_on": "2026-12-01",
+     "statement": "New high of the quarter (example)",
+     "changed_at": "2026-12-26T01:45:04.450335+05:30",
+     "fingerprint": "532b74a74476010afc27a80cc8742eb7249df4430940fde9ff3c397099c4e0c6",
+     "mae_percent": -10.9488,
+     "mfe_percent": 1.3805,
+     "next_review": null,
+     "point_value": 1,
+     "close_reason": "stop",
+     "review_every": 30,
+     "review_state": "ok",
+     "risk_at_open": 2364,
+     "average_entry": 1369.1,
+     "planned_entry": 1369.1,
+     "entry_charges_left": 0
+    },
+    "history": [
+     {
+      "at": null,
+      "id": 13,
+      "day": "2026-12-26",
+      "key": "e6a5a244-7db1-4aa6-a599-8e6f35173a12:0:new",
+      "kind": "made",
+      "note": "",
+      "place": null,
+      "price": null,
+      "status": "idea",
+      "charges": null,
+      "details": {},
+      "quantity": null,
+      "realised": null,
+      "replaces": null,
+      "saved_at": "2026-12-26T01:38:29.981743+05:30",
+      "thesis_id": "bbb800d4-c579-4c8b-a8c1-73ad36da5132",
+      "replaced_by": null
+     },
+     {
+      "at": null,
+      "id": 14,
+      "day": "2026-12-01",
+      "key": "557ed70d-0a66-4a2f-9f45-545f5fddb3fd:1:entry",
+      "kind": "opened",
+      "note": "",
+      "place": null,
+      "price": 1369.1,
+      "status": "active",
+      "charges": 118,
+      "details": {
+       "stop": "1310",
+       "never_marked_ready": true
+      },
+      "quantity": 40,
+      "realised": null,
+      "replaces": null,
+      "saved_at": "2026-12-26T01:38:31.008563+05:30",
+      "thesis_id": "bbb800d4-c579-4c8b-a8c1-73ad36da5132",
+      "replaced_by": null
+     },
+     {
+      "at": null,
+      "id": 15,
+      "day": "2026-12-24",
+      "key": "ed88dfb8-d07c-4a25-995b-7de7eba0abb4:1:exit",
+      "kind": "closed",
+      "note": "",
+      "place": null,
+      "price": 1228.8,
+      "status": "closed",
+      "charges": 131,
+      "details": {
+       "reason": "stop"
+      },
+      "quantity": 40,
+      "realised": -5861,
+      "replaces": null,
+      "saved_at": "2026-12-26T01:38:32.053318+05:30",
+      "thesis_id": "bbb800d4-c579-4c8b-a8c1-73ad36da5132",
+      "replaced_by": null
+     },
+     {
+      "at": null,
+      "id": 17,
+      "day": "2026-12-26",
+      "key": "8d6ee82c-fddc-4438-9054-d799ae0a8595:0:measure",
+      "kind": "measured",
+      "note": "",
+      "place": null,
+      "price": null,
+      "status": "closed",
+      "charges": null,
+      "details": {
+       "to": "2026-12-24",
+       "from": "2026-12-01",
+       "prices": "high and low of each day, as traded",
+       "source": "yahoo"
+      },
+      "quantity": null,
+      "realised": null,
+      "replaces": null,
+      "saved_at": "2026-12-26T01:44:32.859773+05:30",
+      "thesis_id": "bbb800d4-c579-4c8b-a8c1-73ad36da5132",
+      "replaced_by": null
+     }
+    ],
+    "days_held": 23,
+    "times_risk": -2.48
+   },
+   "facts": [
+    {
+     "how": "",
+     "unit": "shares",
+     "label": "Held now",
+     "value": 0
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Average entry",
+     "value": 1369.1
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Planned entry",
+     "value": 1369.1
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Stop",
+     "value": 1310
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Target",
+     "value": 1480
+    },
+    {
+     "how": "after all charges",
+     "unit": "INR",
+     "label": "Result",
+     "value": -5861
+    },
+    {
+     "how": "result / loss planned at the first stop",
+     "unit": "x",
+     "label": "Result in units of the first risk",
+     "value": -2.48
+    },
+    {
+     "how": "from the entry, by the low of the day (high for a short sale)",
+     "unit": "%",
+     "label": "Worst price while held",
+     "value": -10.9488
+    },
+    {
+     "how": "from the entry, by the high of the day (low for a short sale)",
+     "unit": "%",
+     "label": "Best price while held",
+     "value": 1.3805
+    },
+    {
+     "how": "",
+     "unit": "days",
+     "label": "Time held",
+     "value": 23
+    }
+   ],
+   "files": [],
+   "notes": [
+    "Prices of the first and last day also count from before you bought or sold."
+   ],
+   "charts": [],
+   "market": "IN",
+   "tables": [
+    {
+     "rows": [
+      [
+       "2026-12-26",
+       "made",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "13",
+       "",
+       ""
+      ],
+      [
+       "2026-12-01",
+       "opened",
+       40,
+       1369.1,
+       118,
+       "",
+       "",
+       "14",
+       "",
+       ""
+      ],
+      [
+       "2026-12-24",
+       "closed",
+       40,
+       1228.8,
+       131,
+       -5861,
+       "",
+       "15",
+       "",
+       ""
+      ],
+      [
+       "2026-12-26",
+       "measured",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "17",
+       "",
+       ""
+      ]
+     ],
+     "told": false,
+     "title": "History",
+     "units": [],
+     "columns": [
+      "Day",
+      "What",
+      "Quantity",
+      "Price",
+      "Charges",
+      "Result",
+      "Note",
+      "Entry",
+      "Replaced by",
+      "Changed"
+     ]
+    }
+   ],
+   "headline": "RELIANCE ended after 23 days.",
+   "reason_code": "",
+   "output_class": "calculation"
+  },
+  "sources": [
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": false,
+     "display_others": false
+    },
+    "dataset": "your trade journal",
+    "provider": "you",
+    "licence_id": "own",
+    "retrieved_at": "2026-12-25T20:15:03.771159Z"
+   },
+   {
+    "hash": "c527d33934ae6479",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:RELIANCE",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:38:34.340415+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:RELIANCE",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:38:34.340415+05:30"
+   }
+  ],
+  "capability": "journal.look_back@1",
+  "reason_code": "",
+  "output_class": "calculation",
+  "schema_version": 1,
+  "provenance_kind": "byok"
+ }
+}

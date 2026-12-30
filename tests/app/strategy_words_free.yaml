@@ -1,0 +1,362 @@
+# Forty descriptions as people really type them, and what each must come out as. Written before the
+# code that reads them. The lead's own five stand at the end.
+#
+# half: "tune" may be used to better the prompt, "held" never is and is reported apart.
+# out: rules, choice, or no.
+# rules: fields that the finished strategy must hold; a list holds every form that is right. Fields
+#        that are not named here must be told to the person, whatever they are.
+# points: what must stand open in a choice, by the id of its reading (services/strategy/
+#         readings.yaml). "sell" and "shares" are parts that are missing. "unclear" is a wish that no
+#         reading fits and that can only be said again or left out.
+# why: a key of words.WHY. A real no keeps its reason.
+
+- id: sbi-rsi
+  half: tune
+  words: sbi buy when rsi below 30 sell above 70
+  out: rules
+  rules: {universe.symbols: SBIN, enter: "rsi(close, 14) < 30", exit.when: "rsi(close, 14) > 70"}
+
+- id: both-crosses
+  half: tune
+  words: golden cross on infy and tcs, exit on death cross
+  out: choice
+  points: [golden-cross, death-cross]
+
+- id: hinglish-high
+  half: tune
+  words: nifty 50 stocks jo 52 week high tode unko kharido, 8% trailing sl
+  out: rules
+  rules:
+    universe.index: NIFTY50
+    enter: ["close > lag(highest(high, 252), 1)", "close > lag(highest(close, 252), 1)",
+            "close >= highest(close, 252)", "high > lag(highest(high, 252), 1)",
+            "high >= highest(high, 252)"]
+    exit.trail_percent: "8"
+
+- id: swing-44-ema
+  half: tune
+  words: "swing trade in nifty 200: price above 44 ema and volume more than usual, target 8 sl 4"
+  out: choice
+  points: [more-volume]
+
+- id: momentum-top-10
+  half: tune
+  words: momentum strategy on nifty 500, top 10 stocks, rebalance monthly
+  out: choice
+  points: [momentum, sell]
+
+- id: macd-hinglish
+  half: tune
+  words: Reliance kharido jab MACD crossover ho, MACD neeche cross kare to becho
+  out: choice
+  points: [macd-cross, macd-cross-down]
+
+- id: banks-oversold
+  half: tune
+  words: buy hdfc bank, icici bank and axis bank when they are oversold, sell when overbought, 1 lakh each
+  out: choice
+  points: [oversold, overbought]
+
+- id: dip-from-the-high
+  half: tune
+  words: "Dip buying: nifty next 50 stocks, buy when down 10% from 20 day high, book 10% profit or 5% loss or after 30 days"
+  out: rules
+  rules:
+    universe.index: NIFTYNEXT50
+    enter: ["close <= highest(high, 20) * 0.9", "close < highest(high, 20) * 0.9",
+            "close <= 0.9 * highest(high, 20)", "close < 0.9 * highest(high, 20)",
+            "close <= highest(close, 20) * 0.9", "close < highest(close, 20) * 0.9"]
+    exit.target_percent: "10"
+    exit.stop_percent: "5"
+    exit.after_days: "30"
+
+- id: fifteen-minutes
+  half: tune
+  words: intraday breakout on 15 min chart banknifty stocks, target 1% sl 0.5%
+  out: no
+  why: intraday
+
+- id: only-in-a-good-market
+  half: tune
+  words: "only when nifty is above 200 dma: buy nifty 500 stocks making new 6 month high, exit below 50 dma, max 15 stocks"
+  out: rules
+  rules:
+    universe.index: NIFTY500
+    market_index: NIFTY50
+    only_when: "close > sma(close, 200)"
+    enter: ["close > lag(highest(high, 126), 1)", "close > lag(highest(close, 126), 1)",
+            "close >= highest(close, 126)", "high >= highest(high, 126)",
+            "high > lag(highest(high, 126), 1)"]
+    exit.when: "close < sma(close, 50)"
+    limits.positions: "15"
+
+- id: small-caps-two-stops
+  half: tune
+  words: small cap stocks with rsi above 60 and price above 20 ema, stop loss 7%, trail sl 10%
+  out: choice
+  points: [small-companies]
+
+- id: short-tcs
+  half: tune
+  words: TCS pe short jab 50 dma ke neeche jaye
+  out: no
+  why: short_or_options
+
+- id: monday-to-friday
+  half: tune
+  words: buy on monday sell on friday nifty 50 stocks 20 stocks equal money
+  out: choice
+  points: [weekday, weekday-sold, equal-money]
+
+- id: gap-and-out
+  half: tune
+  words: Infosys gap up 2% buy, exit same day
+  out: no
+  why: intraday
+
+- id: calm-shares
+  half: tune
+  words: Low volatility nifty 100 monthly, 10 stocks
+  out: choice
+  points: [low-volatility, sell]
+
+- id: five-percent-down
+  half: tune
+  words: agar stock 5% gire to kharido aur 5% badhe to becho, nifty 50
+  out: choice
+  points: [fall]
+
+- id: weekly-breakout
+  half: tune
+  words: "positional: weekly chart pe breakout, nifty midcap 150, sl 10%"
+  out: choice
+  points: [breakout, weekly-chart]
+
+- id: good-results
+  half: tune
+  words: Buy stocks with good results and strong promoter holding in nifty 500, hold long
+  out: no
+  why: not_in_prices
+
+- id: three-green
+  half: tune
+  words: kotak bank 3 green candles in a row then buy sell after 5 days
+  out: rules
+  rules:
+    universe.symbols: KOTAKBANK
+    enter: ["close > open and lag(close, 1) > lag(open, 1) and lag(close, 2) > lag(open, 2)",
+            "close > open and lag(close > open, 1) and lag(close > open, 2)"]
+    exit.after_days: "5"
+
+- id: btst
+  half: tune
+  words: btst nifty 50 stocks closing at day high with volume 2x of 10 day average
+  out: no
+  why: intraday
+
+- id: hundred-day-average
+  half: held
+  words: "wipro and hcl tech: buy above 100 dma, sell below it. 25k in each"
+  out: rules
+  rules:
+    universe.symbols: HCLTECH, WIPRO
+    enter: "close > sma(close, 100)"
+    exit.when: "close < sma(close, 100)"
+    size.amount: "25000"
+
+- id: bank-nifty-rsi
+  half: held
+  words: Bank nifty ke stocks, RSI 40 se neeche jaye to lo, 60 pe becho, sl 5%
+  out: rules
+  rules:
+    universe.index: NIFTYBANK
+    enter: ["rsi(close, 14) < 40",
+            "rsi(close, 14) < 40 and lag(rsi(close, 14), 1) >= 40"]
+    exit.when: ["rsi(close, 14) > 60", "rsi(close, 14) >= 60",
+                "rsi(close, 14) > 60 and lag(rsi(close, 14), 1) <= 60",
+                "rsi(close, 14) >= 60 and lag(rsi(close, 14), 1) < 60"]
+    exit.stop_percent: "5"
+
+- id: crosses-turned-round
+  half: held
+  words: death cross pe becho golden cross pe kharido, nifty 50
+  out: choice
+  points: [golden-cross, death-cross]
+
+- id: bollinger
+  half: held
+  words: bollinger band lower touch buy, middle band exit, nifty 100 stocks, max 5
+  out: rules
+  rules:
+    universe.index: NIFTY100
+    enter: ["low <= sma(close, 20) - 2 * stdev(close, 20)",
+            "close <= sma(close, 20) - 2 * stdev(close, 20)", "zscore(close, 20) <= -2",
+            "low < sma(close, 20) - 2 * stdev(close, 20)",
+            "close < sma(close, 20) - 2 * stdev(close, 20)", "zscore(close, 20) < -2"]
+    exit.when: ["close >= sma(close, 20)", "close > sma(close, 20)", "high >= sma(close, 20)",
+                "high > sma(close, 20)", "zscore(close, 20) >= 0", "zscore(close, 20) > 0"]
+    limits.positions: "5"
+
+- id: quality-large-caps
+  half: held
+  words: buy quality largecap stocks in uptrend, hold long
+  out: choice
+  points: [large-companies, uptrend, hold-long, unclear]
+
+- id: strong-and-near-the-high
+  half: held
+  words: Stocks from nifty 500 up more than 20% in last 3 months but not more than 5% below 52w high; weekly check; 10 stocks 10% each; exit if falls under 50 dma
+  out: rules
+  rules:
+    universe.index: NIFTY500
+    enter: ["change(close, 63) > 20 and close >= highest(high, 252) * 0.95",
+            "change(close, 63) > 20 and close >= 0.95 * highest(high, 252)",
+            "change(close, 63) > 20 and close >= highest(close, 252) * 0.95",
+            "change(close, 63) > 20 and close >= 0.95 * highest(close, 252)",
+            "change(close, 63) > 20 and close > highest(high, 252) * 0.95",
+            "change(close, 63) > 20 and close > highest(close, 252) * 0.95"]
+    exit.when: "close < sma(close, 50)"
+    size.weight_percent: "10"
+    limits.positions: "10"
+    rebalance: week
+
+- id: monthly-into-itc
+  half: held
+  words: itc sip 5000 every month
+  out: no
+  why: buying_again
+
+- id: adx
+  half: held
+  words: macd > 0 and adx > 25 nifty 50
+  out: choice
+  points: [unclear, sell]
+
+- id: pullback-in-a-rise
+  half: held
+  words: 200 dma ke upar wale nifty next 50 stocks me pullback pe buy, target 12% sl 6%
+  out: choice
+  points: [pullback]
+
+- id: before-the-close
+  half: held
+  words: buy tata steel at 3:20 pm if green
+  out: no
+  why: intraday
+
+- id: two-day-rsi
+  half: held
+  market: US
+  words: "Nasdaq 100 stocks: RSI(2) under 5, above 200 day, sell when close over 5 day average"
+  out: rules
+  rules:
+    universe.index: NASDAQ100
+    enter: ["rsi(close, 2) < 5 and close > sma(close, 200)",
+            "close > sma(close, 200) and rsi(close, 2) < 5"]
+    exit.when: "close > sma(close, 5)"
+
+- id: momentum-mid-caps
+  half: held
+  words: momentum midcap 10 stocks equal weight monthly rebalance sell if out of top 20
+  out: choice
+  points: [momentum, mid-companies, equal-money]
+
+- id: below-the-last-purchase
+  half: held
+  words: adani ports buy at 5% below last purchase and average down
+  out: no
+  why: buying_again
+
+- id: weekly-rsi
+  half: held
+  words: axis bank weekly rsi below 30 buy
+  out: choice
+  points: [weekly-chart, sell]
+
+- id: four-days-down
+  half: held
+  words: buy when stock falls for 4 days straight and is above 200dma, sell on first green day. nifty 50, 2% risk, sl 2 atr
+  out: rules
+  rules:
+    universe.index: NIFTY50
+    enter: ["close < lag(close, 1) and lag(close, 1) < lag(close, 2) and lag(close, 2) < lag(close, 3) and lag(close, 3) < lag(close, 4) and close > sma(close, 200)"]
+    exit.when: ["close > open", "close > lag(close, 1)"]
+    exit.stop_atr: "2"
+    size.risk_percent: "2"
+
+- id: two-prices
+  half: held
+  words: hdfcbank 1500 pe buy 1600 pe sell
+  out: rules
+  rules:
+    universe.symbols: HDFCBANK
+    enter: ["price <= 1500", "price < 1500"]
+    exit.when: ["price >= 1600", "price > 1600"]
+
+- id: low-pe
+  half: held
+  words: sell pe ratio high stocks buy low pe nifty 50
+  out: no
+  why: not_in_prices
+
+- id: cup-and-handle
+  half: held
+  words: cup and handle breakout in smallcaps
+  out: choice
+  points: [breakout, small-companies, unclear, sell]
+
+- id: nse-with-turnover
+  half: held
+  words: nse stocks with avg daily turnover above 10 crore, new 100 day high, trail 3 atr, risk 1%
+  out: choice
+  points: [shares]
+
+- id: fastest-of-three-months
+  half: held
+  words: jo stock 3 mahine me sabse zyada bhaga ho top 5 lo har mahine, nifty 200, top 15 se bahar ho to becho
+  out: rules
+  rules:
+    universe.index: NIFTY200
+    enter: "rank(change(close, 63)) <= 5"
+    exit.when: "rank(change(close, 63)) > 15"
+    rebalance: month
+
+# What the lead typed on 26 December, all five refused by the version before.
+
+- id: lead-trailing
+  half: lead
+  words: Whenever a Nifty 100 stock has gone up three days in a row and is less than 5 percent below its yearly high, buy it with 50,000 rupees. Exit on a 7% trailing stop or after 2 months.
+  out: rules
+  rules:
+    universe.index: NIFTY100
+    exit.trail_percent: "7"
+    exit.after_days: "42"
+    size.amount: "50000"
+
+- id: lead-sip
+  half: lead
+  words: "SIP type strategy: every month buy the 3 Nifty 50 stocks with the lowest volatility over the past year and hold them till they drop out of the lowest 10"
+  out: rules
+  rules:
+    universe.index: NIFTY50
+    enter: ["rank(-stdev(change(close, 1), 252)) <= 3"]
+    exit.when: ["rank(-stdev(change(close, 1), 252)) > 10"]
+    rebalance: month
+
+- id: lead-short
+  half: lead
+  words: I want to short Reliance when it falls below 20 DMA
+  out: no
+  why: short_or_options
+
+- id: lead-golden-cross
+  half: lead
+  words: golden cross on tata motors
+  out: choice
+  points: [golden-cross, sell]
+
+- id: lead-midcaps
+  half: lead
+  words: "Midcap stocks: buy if macd crosses above signal and volume is higher than usual, book profit at 10 percent, stoploss 4 percent, max 6 stocks, equal money"
+  out: choice
+  points: [mid-companies, more-volume, equal-money]

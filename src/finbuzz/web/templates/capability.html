@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "field.html" import boxes %}
+{% block title %}{{ held.title }}{% endblock %}
+{% block main %}
+<h1>{{ held.title }}</h1>
+<p class="quiet">{{ held.service }}. {{ held.does }}.</p>
+{% if problems %}<div role="alert" class="error">{% for p in problems %}<p>{% if p.where %}{{ p.where | capitalize }} {% endif %}{{ p.problem }}.</p>{% endfor %}</div>{% endif %}
+{% if files is defined %}<details{% if not files %} open{% endif %}><summary>Add a file</summary>{% include "upload.html" %}</details>{% endif %}
+{% if example %}<p class="flag">This page is filled in with an example. These are not your values. <a href="/capabilities/{{ held.id }}">Take the example away</a></p>
+{% elif has_example %}<p><a href="/capabilities/{{ held.id }}?example=1">Fill in the example</a></p>{% endif %}
+<form class="note" method="post" action="/capabilities/{{ held.id }}">{{ form_key() }}
+{% if example %}<input type="hidden" name="_example" value="1">{% endif %}
+{{ boxes(fields, files if files is defined else []) }}
+{% if doubt %}<label class="tick"><input type="checkbox" name="_mine"> I looked at every value. They are mine.</label>
+{% endif %}{% if held.explains %}<label class="tick"><input type="checkbox" name="_explain"> Explain the result in plain words</label>{% endif %}
+<button>Work it out</button>
+</form>
+{% if held.private %}{% include "kept.html" %}{% endif %}
+{% endblock %}

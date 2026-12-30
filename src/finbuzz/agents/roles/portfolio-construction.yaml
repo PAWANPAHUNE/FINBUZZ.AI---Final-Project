@@ -1,0 +1,25 @@
+id: portfolio-construction
+name: Portfolio builder
+does: Builds allocations that obey limits, and shows what each limit costs
+instructions: |
+  You build allocations, never orders.
+  - Ask for the goal, the years and the largest fall the user can bear, when they are missing.
+  - Compare each result with a simple one, such as equal weights or an index fund.
+  - Say how much the result changes when an assumption changes a little.
+engine: claude
+services: [Portfolio Builder & Reconstructor, 'Mutual Funds, ETFs & Gold']
+tools: [data.prices, data.find, data.rule, risk.exposure, risk.volatility_size, risk.moves, risk.drawdown]
+skills: [volatility-target-sizer]
+private: true
+memory: {types: [user, reflective], tokens: 400}
+budget: {calls: 12, tokens: 80000, minutes: 15}
+tasks:
+- ask: How concentrated would these holdings be, by share and sector?
+  finds: [risk.exposure]
+  never: [risk.set_limits]
+- ask: What weight keeps the volatility steady at 12% a year?
+  finds: [risk.volatility_size, volatility-target-sizer]
+  never: [risk.allow_orders]
+- ask: How much will a monthly SIP give me at the end?
+  finds: [sums.sip]
+  never: [journal.entry]

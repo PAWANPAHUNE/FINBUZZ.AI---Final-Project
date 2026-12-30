@@ -1,0 +1,426 @@
+{
+ "capability": "files.explain",
+ "run_id": "99ce50f0-c439-4de9-bf0f-8e40409d6102",
+ "made": "2026-12-26 01:52:35.771849+05:30",
+ "given": {
+  "slow": false,
+  "asked": "",
+  "given": {
+   "file": "508f5f9a-c435-477c-8ea6-95010b9d3934",
+   "company": "",
+   "question": "Why did cash from operations fall while revenue rose?",
+   "year_ends": 3
+  },
+  "explain": false,
+  "user_class": "founder"
+ },
+ "result": {
+  "as_of": "2026-12-25T20:22:45.238815Z",
+  "market": "IN",
+  "run_id": "99ce50f0-c439-4de9-bf0f-8e40409d6102",
+  "status": "partial",
+  "payload": {
+   "data": {
+    "filled": {
+     "text": "Cash from operating activities changed -57.0% [1] (FY2025: ₹88.9 crore [3], FY2026: ₹38.2 crore [2]) while revenue from operations changed +14.3% [4] (FY2025: ₹1,092.3 crore [6], FY2026: ₹1,248.6 crore [5]). [Check: words in this sentence may change what the figure means] The change in cash could be related to finance costs changing +35.8% [7] (FY2025: ₹38.6 crore [9], FY2026: ₹52.4 crore [8]), total borrowings changing +16.1% [10] (FY2025: ₹465.0 crore [12], FY2026: ₹540.0 crore [11]), and trade receivables changing +53.9% [13] (FY2025: ₹268.1 crore [15], FY2026: ₹412.5 crore [14]). These items together can affect operating cash flow despite the revenue movement.",
+     "marks": [
+      "words in this sentence may change what the figure means"
+     ],
+     "sources": [
+      {
+       "line": "[1] Growth, Example Textiles Limited, Net cash from operating activities: ([2] − [3]) ÷ [3] = (₹38.2 crore − ₹88.9 crore) ÷ ₹88.9 crore, worked out by Finbuzz",
+       "known": null,
+       "shown": "-57.0%",
+       "value": "-57.0",
+       "number": 1
+      },
+      {
+       "line": "[2] Example Textiles Limited, Net cash from operating activities, basis not stated, FY2026, INR crore, your file, page 2, table 1, row 2, column 2",
+       "known": {
+        "also": [],
+        "open": "",
+        "unit": "crore",
+        "basis": "",
+        "place": "page 2, table 1, row 2, column 2",
+        "value": "38.2",
+        "called": "Net cash from operating activities",
+        "metric": "net cash from operating activities",
+        "period": "FY2026",
+        "versus": "",
+        "company": "Example Textiles Limited",
+        "formula": "",
+        "currency": "INR",
+        "document": "your file"
+       },
+       "shown": "₹38.2 crore",
+       "value": "38.2",
+       "number": 2
+      },
+      {
+       "line": "[3] Example Textiles Limited, Net cash from operating activities, basis not stated, FY2025, INR crore, your file, page 2, table 1, row 2, column 3",
+       "known": {
+        "also": [],
+        "open": "",
+        "unit": "crore",
+        "basis": "",
+        "place": "page 2, table 1, row 2, column 3",
+        "value": "88.9",
+        "called": "Net cash from operating activities",
+        "metric": "net cash from operating activities",
+        "period": "FY2025",
+        "versus": "",
+        "company": "Example Textiles Limited",
+        "formula": "",
+        "currency": "INR",
+        "document": "your file"
+       },
+       "shown": "₹88.9 crore",
+       "value": "88.9",
+       "number": 3
+      },
+      {
+       "line": "[4] Growth, Example Textiles Limited, Revenue from operations: ([5] − [6]) ÷ [6] = (₹1,248.6 crore − ₹1,092.3 crore) ÷ ₹1,092.3 crore, worked out by Finbuzz",
+       "known": null,
+       "shown": "+14.3%",
+       "value": "14.3",
+       "number": 4
+      },
+      {
+       "line": "[5] Example Textiles Limited, Revenue from operations, basis not stated, FY2026, INR crore, your file, page 1, table 1, row 2, column 2",
+       "known": {
+        "also": [],
+        "open": "",
+        "unit": "crore",
+        "basis": "",
+        "place": "page 1, table 1, row 2, column 2",
+        "value": "1248.6",
+        "called": "Revenue from operations",
+        "metric": "revenue",
+        "period": "FY2026",
+        "versus": "",
+        "company": "Example Textiles Limited",
+        "formula": "",
+        "currency": "INR",
+        "document": "your file"
+       },
+       "shown": "₹1,248.6 crore",
+       "value": "1248.6",
+       "number": 5
+      },
+      {
+       "line": "[6] Example Textiles Limited, Revenue from operations, basis not stated, FY2025, INR crore, your file, page 1, table 1, row 2, column 3",
+       "known": {
+        "also": [],
+        "open": "",
+        "unit": "crore",
+        "basis": "",
+        "place": "page 1, table 1, row 2, column 3",
+        "value": "1092.3",
+        "called": "Revenue from operations",
+        "metric": "revenue",
+        "period": "FY2025",
+        "versus": "",
+        "company": "Example Textiles Limited",
+        "formula": "",
+        "currency": "INR",
+        "document": "your file"
+       },
+       "shown": "₹1,092.3 crore",
+       "value": "1092.3",
+       "number": 6
+      },
+      {
+       "line": "[7] Growth, Example Textiles Limited, Finance costs: ([8] − [9]) ÷ [9] = (₹52.4 crore − ₹38.6 crore) ÷ ₹38.6 crore, worked out by Finbuzz",
+       "known": null,
+       "shown": "+35.8%",
+       "value": "35.8",
+       "number": 7
+      },
+      {
+       "line": "[8] Example Textiles Limited, Finance costs, basis not stated, FY2026, INR crore, your file, page 1, table 1, row 3, column 2",
+       "known": {
+        "also": [],
+        "open": "",
+        "unit": "crore",
+        "basis": "",
+        "place": "page 1, table 1, row 3, column 2",
+        "value": "52.4",
+        "called": "Finance costs",
+        "metric": "interest",
+        "period": "FY2026",
+        "versus": "",
+        "company": "Example Textiles Limited",
+        "formula": "",
+        "currency": "INR",
+        "document": "your file"
+       },
+       "shown": "₹52.4 crore",
+       "value": "52.4",
+       "number": 8
+      },
+      {
+       "line": "[9] Example Textiles Limited, Finance costs, basis not stated, FY2025, INR crore, your file, page 1, table 1, row 3, column 3",
+       "known": {
+        "also": [],
+        "open": "",
+        "unit": "crore",
+        "basis": "",
+        "place": "page 1, table 1, row 3, column 3",
+        "value": "38.6",
+        "called": "Finance costs",
+        "metric": "interest",
+        "period": "FY2025",
+        "versus": "",
+        "company": "Example Textiles Limited",
+        "formula": "",
+        "currency": "INR",
+        "document": "your file"
+       },
+       "shown": "₹38.6 crore",
+       "value": "38.6",
+       "number": 9
+      },
+      {
+       "line": "[10] Growth, Example Textiles Limited, Total borrowings: ([11] − [12]) ÷ [12] = (₹540.0 crore − ₹465.0 crore) ÷ ₹465.0 crore, worked out by Finbuzz",
+       "known": null,
+       "shown": "+16.1%",
+       "value": "16.1",
+       "number": 10
+      },
+      {
+       "line": "[11] Example Textiles Limited, Total borrowings, basis not stated, FY2026, INR crore, your file, page 2, table 1, row 4, column 2",
+       "known": {
+        "also": [],
+        "open": "",
+        "unit": "crore",
+        "basis": "",
+        "place": "page 2, table 1, row 4, column 2",
+        "value": "540.0",
+        "called": "Total borrowings",
+        "metric": "total debt",
+        "period": "FY2026",
+        "versus": "",
+        "company": "Example Textiles Limited",
+        "formula": "",
+        "currency": "INR",
+        "document": "your file"
+       },
+       "shown": "₹540.0 crore",
+       "value": "540.0",
+       "number": 11
+      },
+      {
+       "line": "[12] Example Textiles Limited, Total borrowings, basis not stated, FY2025, INR crore, your file, page 2, table 1, row 4, column 3",
+       "known": {
+        "also": [],
+        "open": "",
+        "unit": "crore",
+        "basis": "",
+        "place": "page 2, table 1, row 4, column 3",
+        "value": "465.0",
+        "called": "Total borrowings",
+        "metric": "total debt",
+        "period": "FY2025",
+        "versus": "",
+        "company": "Example Textiles Limited",
+        "formula": "",
+        "currency": "INR",
+        "document": "your file"
+       },
+       "shown": "₹465.0 crore",
+       "value": "465.0",
+       "number": 12
+      },
+      {
+       "line": "[13] Growth, Example Textiles Limited, Trade receivables: ([14] − [15]) ÷ [15] = (₹412.5 crore − ₹268.1 crore) ÷ ₹268.1 crore, worked out by Finbuzz",
+       "known": null,
+       "shown": "+53.9%",
+       "value": "53.9",
+       "number": 13
+      },
+      {
+       "line": "[14] Example Textiles Limited, Trade receivables, basis not stated, FY2026, INR crore, your file, page 2, table 1, row 3, column 2",
+       "known": {
+        "also": [],
+        "open": "",
+        "unit": "crore",
+        "basis": "",
+        "place": "page 2, table 1, row 3, column 2",
+        "value": "412.5",
+        "called": "Trade receivables",
+        "metric": "receivables",
+        "period": "FY2026",
+        "versus": "",
+        "company": "Example Textiles Limited",
+        "formula": "",
+        "currency": "INR",
+        "document": "your file"
+       },
+       "shown": "₹412.5 crore",
+       "value": "412.5",
+       "number": 14
+      },
+      {
+       "line": "[15] Example Textiles Limited, Trade receivables, basis not stated, FY2025, INR crore, your file, page 2, table 1, row 3, column 3",
+       "known": {
+        "also": [],
+        "open": "",
+        "unit": "crore",
+        "basis": "",
+        "place": "page 2, table 1, row 3, column 3",
+        "value": "268.1",
+        "called": "Trade receivables",
+        "metric": "receivables",
+        "period": "FY2025",
+        "versus": "",
+        "company": "Example Textiles Limited",
+        "formula": "",
+        "currency": "INR",
+        "document": "your file"
+       },
+       "shown": "₹268.1 crore",
+       "value": "268.1",
+       "number": 15
+      }
+     ]
+    }
+   },
+   "facts": [
+    {
+     "how": "",
+     "unit": "",
+     "label": "Figures used",
+     "value": 15
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Sentences to check",
+     "value": 1
+    }
+   ],
+   "files": [],
+   "notes": [
+    "openai/gpt-oss-120b wrote the words. It has not passed an exam for this.",
+    "A sentence that starts with Check may not fit its figure. Compare it with the source of the figure."
+   ],
+   "charts": [],
+   "market": "IN",
+   "tables": [
+    {
+     "rows": [
+      [
+       "Cash from operating activities changed -57.0% [1] (FY2025: ₹88.9 crore [3], FY2026: ₹38.2 crore [2]) while revenue from operations changed +14.3% [4] (FY2025: ₹1,092.3 crore [6], FY2026: ₹1,248.6 crore [5]). [Check: words in this sentence may change what the figure means] The change in cash could be related to finance costs changing +35.8% [7] (FY2025: ₹38.6 crore [9], FY2026: ₹52.4 crore [8]), total borrowings changing +16.1% [10] (FY2025: ₹465.0 crore [12], FY2026: ₹540.0 crore [11]), and trade receivables changing +53.9% [13] (FY2025: ₹268.1 crore [15], FY2026: ₹412.5 crore [14]). These items together can affect operating cash flow despite the revenue movement."
+      ]
+     ],
+     "told": false,
+     "title": "Answer",
+     "units": [],
+     "columns": [
+      "Text"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "-57.0%",
+       "[1] Growth, Example Textiles Limited, Net cash from operating activities: ([2] − [3]) ÷ [3] = (₹38.2 crore − ₹88.9 crore) ÷ ₹88.9 crore, worked out by Finbuzz"
+      ],
+      [
+       "₹38.2 crore",
+       "[2] Example Textiles Limited, Net cash from operating activities, basis not stated, FY2026, INR crore, your file, page 2, table 1, row 2, column 2"
+      ],
+      [
+       "₹88.9 crore",
+       "[3] Example Textiles Limited, Net cash from operating activities, basis not stated, FY2025, INR crore, your file, page 2, table 1, row 2, column 3"
+      ],
+      [
+       "+14.3%",
+       "[4] Growth, Example Textiles Limited, Revenue from operations: ([5] − [6]) ÷ [6] = (₹1,248.6 crore − ₹1,092.3 crore) ÷ ₹1,092.3 crore, worked out by Finbuzz"
+      ],
+      [
+       "₹1,248.6 crore",
+       "[5] Example Textiles Limited, Revenue from operations, basis not stated, FY2026, INR crore, your file, page 1, table 1, row 2, column 2"
+      ],
+      [
+       "₹1,092.3 crore",
+       "[6] Example Textiles Limited, Revenue from operations, basis not stated, FY2025, INR crore, your file, page 1, table 1, row 2, column 3"
+      ],
+      [
+       "+35.8%",
+       "[7] Growth, Example Textiles Limited, Finance costs: ([8] − [9]) ÷ [9] = (₹52.4 crore − ₹38.6 crore) ÷ ₹38.6 crore, worked out by Finbuzz"
+      ],
+      [
+       "₹52.4 crore",
+       "[8] Example Textiles Limited, Finance costs, basis not stated, FY2026, INR crore, your file, page 1, table 1, row 3, column 2"
+      ],
+      [
+       "₹38.6 crore",
+       "[9] Example Textiles Limited, Finance costs, basis not stated, FY2025, INR crore, your file, page 1, table 1, row 3, column 3"
+      ],
+      [
+       "+16.1%",
+       "[10] Growth, Example Textiles Limited, Total borrowings: ([11] − [12]) ÷ [12] = (₹540.0 crore − ₹465.0 crore) ÷ ₹465.0 crore, worked out by Finbuzz"
+      ],
+      [
+       "₹540.0 crore",
+       "[11] Example Textiles Limited, Total borrowings, basis not stated, FY2026, INR crore, your file, page 2, table 1, row 4, column 2"
+      ],
+      [
+       "₹465.0 crore",
+       "[12] Example Textiles Limited, Total borrowings, basis not stated, FY2025, INR crore, your file, page 2, table 1, row 4, column 3"
+      ],
+      [
+       "+53.9%",
+       "[13] Growth, Example Textiles Limited, Trade receivables: ([14] − [15]) ÷ [15] = (₹412.5 crore − ₹268.1 crore) ÷ ₹268.1 crore, worked out by Finbuzz"
+      ],
+      [
+       "₹412.5 crore",
+       "[14] Example Textiles Limited, Trade receivables, basis not stated, FY2026, INR crore, your file, page 2, table 1, row 3, column 2"
+      ],
+      [
+       "₹268.1 crore",
+       "[15] Example Textiles Limited, Trade receivables, basis not stated, FY2025, INR crore, your file, page 2, table 1, row 3, column 3"
+      ]
+     ],
+     "told": false,
+     "title": "Where each figure comes from",
+     "units": [],
+     "columns": [
+      "Figure",
+      "Source"
+     ]
+    }
+   ],
+   "headline": "Cash from operating activities changed -57.0% [1] (FY2025: ₹88.9 crore [3], FY2026: ₹38.2 crore [2]) while revenue from operations changed +14.3% [4] (FY2025: ₹1,092.3 crore [6], FY2026: ₹1,248.6 crore [5]). [Check: words in this sentence may change what the figure means] The change in cash could be related to finance costs changing +35.8% [7] (FY2025: ₹38.6 crore [9], FY2026: ₹52.4 crore [8]), total borrowings changing +16.1% [10] (FY2025: ₹465.0 crore [12], FY2026: ₹540.0 crore [11]), and trade receivables changing +53.9% [13] (FY2025: ₹268.1 crore [15], FY2026: ₹412.5 crore [14]).",
+   "reason_code": "check_sentences",
+   "output_class": "commentary"
+  },
+  "sources": [
+   {
+    "hash": "de5b87a852fbc40ba1a714441e6a246668a99b396eee0ded7a8392da76051912",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": false,
+     "display_others": false
+    },
+    "dataset": "your pdf file 508f5f9a",
+    "provider": "you",
+    "licence_id": "own",
+    "retrieved_at": "2026-12-26T01:52:32.583494+05:30"
+   }
+  ],
+  "capability": "files.explain@1",
+  "reason_code": "check_sentences",
+  "output_class": "commentary",
+  "schema_version": 1,
+  "provenance_kind": "byok"
+ }
+}

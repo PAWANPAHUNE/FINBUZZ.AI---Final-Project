@@ -1,0 +1,829 @@
+# Skill audit records: core-portfolio, dividend-income, trade-memory, meta (23 skills)
+# Upstream commit 314ee8b3. Paths are relative to upstream skills/. Read-only source review; no upstream code was run.
+skills:
+  - id: trader-memory-core
+    purpose: "File-based thesis lifecycle store: ingests screener outputs into YAML thesis records, tracks IDEA to CLOSED transitions, positions, reviews and postmortems."
+    entrypoints:
+      - "scripts/trader_memory_cli.py store {list|transition|open-position|trim|close|terminate|attach-position|attach-futures-position|record-lessons|mark-reviewed|rebuild-index|doctor} --state-dir"
+      - "scripts/trader_memory_cli.py ingest --source {kanchi-dividend-sop|earnings-trade-analyzer|vcp-screener|pead-screener|canslim-screener|edge-candidate-agent|manual} --input|--bulk-csv --state-dir"
+      - "scripts/trader_memory_cli.py review {review-due|postmortem|summary|monthly-report} --state-dir"
+    engine: deterministic
+    data_needs: [upstream_artifacts, user_input, eod_prices]
+    network: [financialmodelingprep.com]
+    env_vars: [FMP_API_KEY, CLAUDE_TRADING_SKILLS_REPO]
+    side_effects: "Writes state/theses/th_*.yaml (one per thesis), state/theses/_index.json, state/theses/.lock; postmortem writes state/journal/pm_<thesis_id>.md (overwritten) and monthly-review-YYYY-MM.md; launcher may subprocess uv run."
+    outputs: "Thesis YAML (schemas/thesis.schema.json draft-07), JSON index, markdown postmortem/monthly journal, JSON summary stats on stdout."
+    depends_on: [kanchi-dividend-sop, earnings-trade-analyzer, vcp-screener, pead-screener, canslim-screener, edge-candidate-agent]
+    us_assumptions:
+      - "Futures USD-only (trader-memory-core/scripts/thesis_store_parts/positions_futures.py:148-151, 647-651)."
+      - "Money fields named in dollars/USD: risk_dollars, total_risk_usd, pnl_dollars (trader-memory-core/schemas/thesis.schema.json:148, 179, 251)."
+      - "Dates widened at UTC midnight (trader-memory-core/scripts/thesis_store_parts/persistence.py:42-56)."
+      - "FMP symbol regex rejects ampersand, so M&M style tickers fail (trader-memory-core/scripts/fmp_price_adapter.py:63-66)."
+      - "Equity long-only (trader-memory-core/scripts/thesis_store_parts/positions_equity.py:82); holding_days are calendar days and P&L gross of fees (trader-memory-core/scripts/thesis_store_parts/positions_equity.py:300-314)."
+    india_method: "Keep the lifecycle state machine, status_history ledger, fingerprint dedup and ingest adapters. Replace file store with tenant-scoped PostgreSQL tables (tenant_id, user_id, account_id on every row) and row locks in place of flock. Add market, exchange, ISIN/instrument_id, currency INR, lot size and multiplier for F&O, fees/STT/charges fields, Asia/Kolkata session dates. Keep YAML import/export for upstream compatibility. Recalibrate nothing numeric; holding period should count exchange sessions as well as calendar days."
+    india_status: adaptable
+    india_data: "Instrument master (ISIN, NSE/BSE symbol, segment, lot size), INR EOD prices adjusted for splits/bonuses, broker fills with charges, exchange session calendar."
+    india_tests:
+      - "Ingest a kanchi-dividend-sop row for M&M (NSE) -> thesis created with instrument_id/ISIN, currency INR; no symbol-regex rejection."
+      - "Two tenants register same ticker/type/date -> two distinct theses, no ID collision or cross-tenant read."
+      - "Close a NIFTY futures thesis with lot size and multiplier from the instrument master, in INR -> P&L in INR net of recorded charges; USD guard not triggered."
+      - "Postmortem after a 1:1 bonus issue -> MAE/MFE computed on consistently adjusted entry and prices."
+    policy_class: calculation
+    surface: internal
+    integration: reimplement
+    difficulty: 4
+    blockers:
+      - reason: "Schema has no tenant, user, account, market, exchange, ISIN, currency or fee fields; additionalProperties false blocks extension in place."
+        unblock: "Approve a versioned Finbuzz thesis schema and DB migration with YAML import/export mapping."
+      - reason: "Lot sizes and contract specs for NSE F&O must come from an entitled instrument master."
+        unblock: "Select and contract an instrument-master provider (verify licensing)."
+    notes:
+      - "State schema: ID pattern ^th_[A-Za-z0-9]+_[a-z]+_[0-9]{8}_[a-f0-9]{4}$ (ticker slug, type abbr div/grw/rev/ern/pvt, YYYYMMDD, 4 hex of sha256 over a random uuid salt) (trader-memory-core/schemas/thesis.schema.json; trader-memory-core/scripts/thesis_store_parts/persistence.py:75-88). Statuses IDEA, ENTRY_READY, ACTIVE, PARTIALLY_CLOSED, CLOSED, INVALIDATED. Index _index.json {version 1, theses{id: ticker,status,thesis_type,created_at,updated_at,next_review_date,review_status,origin_fingerprint}} (trader-memory-core/scripts/thesis_store_parts/persistence.py:261-275)."
+      - "Fingerprint sha256[:16] of ticker|type|statement|source_date|origin.skill|raw_provenance gives idempotent register (trader-memory-core/scripts/thesis_store_parts/persistence.py:91-108)."
+      - "Locking: in-process RLock plus flock/msvcrt on state/theses/.lock, 30s timeout (trader-memory-core/scripts/thesis_store_parts/locking.py:24, 59-76, 88-160); per-file atomic tempfile+os.replace, but YAML and index are not one transaction; readers unlocked; network FS unsupported."
+      - "Defect: 4-hex ID suffix with no existence check before save; same ticker/type/day collision can overwrite (trader-memory-core/scripts/thesis_store_parts/persistence.py:75-88; trader-memory-core/scripts/thesis_store_parts/lifecycle.py:180)."
+      - "Defect: CLI postmortem passes no price adapter (trader-memory-core/scripts/thesis_review.py:552) and writes mae/mfe None back, erasing earlier price-backed values (trader-memory-core/scripts/thesis_review.py:113-122)."
+      - "Defect: MAE/MFE uses closes not high/low, prefers adjClose against an unadjusted entry, no sign flip for short futures, source label hard-coded fmp_eod (trader-memory-core/scripts/thesis_review.py:66-75; trader-memory-core/scripts/fmp_price_adapter.py:95)."
+      - "Defect: summary counts pnl>=0 as win and includes INVALIDATED (trader-memory-core/scripts/thesis_review.py:252-254, 279), unlike weekly-performance-digest (pnl>0, CLOSED only)."
+      - "Doc/code: trader-memory-core/SKILL.md:443 says state/ is git-committed but repo:.gitignore:50, 65 ignores it."
+      - "Security: thesis_id joined into a path without validation in _load_thesis (trader-memory-core/scripts/thesis_store_parts/persistence.py:182-184; path traversal if exposed via API); thesis_store execs source fragments into its namespace (_exec_parts)."
+      - "Ingest logs adapter errors and continues (partial ingest); edge-candidate default thesis type pivot_breakout (trader-memory-core/scripts/thesis_ingest.py:394)."
+      - "Cross-skill state: weekly-performance-digest reads state/theses raw YAML without lock; drawdown-circuit-breaker reads it (drawdown-circuit-breaker/scripts/check_circuit_breaker.py:811); pre-trade-discipline-gate reads and writes link_report by importing thesis_store (pre-trade-discipline-gate/scripts/check_pre_trade_discipline.py:436-479). Other state dirs: state/stockbee/model_book.jsonl, state/decision_replay/, state/stockbee/20pct_study_events.jsonl, state/journal/pre-trade-discipline/, state/rules/approved_rules.json, state/parabolic_short/, reports/postmortems/."
+
+  - id: weekly-performance-digest
+    purpose: "Reads closed theses from the trader-memory-core state directory and produces a weekly win-rate, expectancy, R-multiple and pattern digest."
+    entrypoints:
+      - "scripts/generate_weekly_digest.py --state-dir state/theses --from-date --to-date --output-dir"
+    engine: deterministic
+    data_needs: [upstream_artifacts]
+    network: []
+    env_vars: []
+    side_effects: "Writes weekly_digest_<to-date>.json and .md to --output-dir; reads thesis YAML directly."
+    outputs: "JSON metrics (win rate, expectancy, R, exit reasons, partial trims) and markdown digest."
+    depends_on: [trader-memory-core]
+    us_assumptions:
+      - "UTC day bounds and UTC today (weekly-performance-digest/scripts/generate_weekly_digest.py:63, 95-96)."
+      - "Dollar formatting (weekly-performance-digest/scripts/generate_weekly_digest.py:395)."
+      - "Default window is 7 calendar days, not exchange sessions (weekly-performance-digest/scripts/generate_weekly_digest.py:584)."
+    india_method: "Keep metric definitions but compute from the tenant thesis tables, net of charges, with INR formatting (lakh/crore display optional), Asia/Kolkata week bounds and NSE session calendar. Use the R basis from the initial stop, not the current stop. Add benchmark (e.g. Nifty 50) comparison."
+    india_status: adaptable
+    india_data: "Closed trades with fills, charges and partial exits from Finbuzz memory store; benchmark index EOD."
+    india_tests:
+      - "Trade exited Friday 2026-12-11 at 15:20 IST counts in the week ending 2026-12-11, not shifted by UTC."
+      - "Two winners and one CLOSED trade lacking P&L -> win rate 2/2 plus data-gap warning, not 2/3."
+      - "Win of Rs 1,000 gross with Rs 1,200 charges -> counted as a loss net of costs."
+    policy_class: calculation
+    surface: tool
+    integration: reimplement
+    difficulty: 2
+    blockers: []
+    notes:
+      - "Defect: win_rate denominator includes CLOSED trades with no P&L (weekly-performance-digest/scripts/generate_weekly_digest.py:244-245 vs 275-276)."
+      - "Defect: falls back to pnl_pct and mixes it into dollar winner/loser lists while expectancy adds 0.0 (weekly-performance-digest/scripts/generate_weekly_digest.py:243-253, 279)."
+      - "R uses the current, possibly trailed stop (weekly-performance-digest/scripts/generate_weekly_digest.py:175-192); futures yield no R; INVALIDATED trades with P&L are excluded."
+      - "Reads state YAML via glob without lock or schema validation (weekly-performance-digest/scripts/generate_weekly_digest.py:93-149)."
+      - "Improvement rules: losses>=2 with win rate<0.5, or stop_hit>=2 (weekly-performance-digest/scripts/generate_weekly_digest.py:373, 379)."
+
+  - id: signal-postmortem
+    purpose: "Records outcomes of past signals at fixed holding periods and aggregates accuracy into skill weight feedback and an improvement backlog."
+    entrypoints:
+      - "scripts/postmortem_recorder.py --signals-file --signal-id --exit-price --exit-date --holding-periods 5,20 --list-ready --signals-dir --min-days --api-key --output-dir"
+      - "scripts/postmortem_analyzer.py --postmortems-dir --days-back 90 --generate-weight-feedback --generate-improvement-backlog --summary --group-by --min-sample-size 20"
+    engine: deterministic
+    data_needs: [upstream_artifacts, eod_prices, user_input]
+    network: [financialmodelingprep.com]
+    env_vars: [FMP_API_KEY]
+    side_effects: "Writes reports/postmortems/pm_<signal_id>.json, postmortem_batch_*.json, weight_feedback_*.json, skill_improvement_backlog_*.yaml, postmortem_summary_*.md."
+    outputs: "Per-signal postmortem JSON (outcome category, returns per horizon), weight feedback JSON, YAML backlog, markdown summary."
+    depends_on: [edge-signal-aggregator]
+    us_assumptions:
+      - "Holding periods and exit lookup in calendar days; exit uses first price on calendar day 5-9 (signal-postmortem/scripts/postmortem_recorder.py:299-313)."
+      - "Uses FMP close for exit with no split adjustment of stored entry price (signal-postmortem/scripts/postmortem_recorder.py:46)."
+    india_method: "Keep outcome taxonomy (neutral <0.5%, severe >2%) and aggregation. Replace FMP with entitled NSE/BSE adjusted EOD, count sessions on the NSE calendar, compute realized and hypothetical returns net of charges, record regime at exit. Recalibrate thresholds for Indian volatility and circuit-limit days."
+    india_status: adaptable
+    india_data: "Signal records with instrument_id and signal date, adjusted INR EOD bars, exchange holiday calendar, cost model."
+    india_tests:
+      - "Signal on Thursday before Diwali holiday -> 5-session horizon skips exchange holidays."
+      - "Split between signal and exit -> return computed on adjusted basis, not a false -50%."
+      - "Batch signal_id ../x -> rejected, no file outside reports/postmortems."
+    policy_class: calculation
+    surface: workflow_step
+    integration: wrap_with_adapter
+    difficulty: 3
+    blockers: []
+    notes:
+      - "Defect: CLI never supplies regime_at_exit so it is always UNKNOWN and REGIME_MISMATCH is unreachable (signal-postmortem/scripts/postmortem_recorder.py:105, 134, 234-241, 325)."
+      - "Doc/code: MISSED_OPPORTUNITY category documented (signal-postmortem/SKILL.md:122) but never produced by the recorder."
+      - "Defect: batch signal_id not sanitized (path/overwrite risk); missing id becomes pm_unknown (signal-postmortem/scripts/postmortem_recorder.py:142, 501) while manual mode validates (signal-postmortem/scripts/postmortem_recorder.py:203)."
+      - "Index lists input closed_thesis_record (repo:skills-index.yaml:1813) but code reads signals JSON (signal-postmortem/SKILL.md:54, 64 state/signals/aggregated_signals_*.json from edge-signal-aggregator), not thesis YAML."
+      - "Weight = 1+(acc-0.55)*0.5 clamped 0.3-2.0, so clamp is unreachable (range 0.725-1.225); all-neutral sample gives accuracy 0 and cuts weight (signal-postmortem/scripts/postmortem_analyzer.py:125, 151-167); assumes current_weight 1.0."
+
+  - id: trade-performance-coach
+    purpose: "Scores closed trades against plan (size, stop, heat, loss streak, journal sentiment) and produces coaching flags and next-session rules."
+    entrypoints:
+      - "scripts/review_trade_performance.py --input (repeatable) --output-dir reports/trade-performance-coach --json-name --markdown --stdout"
+    engine: deterministic
+    data_needs: [upstream_artifacts, user_input]
+    network: []
+    env_vars: []
+    side_effects: "Writes JSON (schema assets/performance_coach_report.schema.json) and optional markdown to --output-dir."
+    outputs: "Performance coach report JSON/markdown: score, verdict, tags, risk notes, next-session rules."
+    depends_on: [trader-memory-core, signal-postmortem]
+    us_assumptions:
+      - "Journal heuristics are English regex (trade-performance-coach/scripts/review_trade_performance.py:431)."
+    india_method: "Keep R-based scoring and rule set. Add adapter from Finbuzz trade/thesis tables (planned vs actual, partial exits, charges) and consent gate for journal and psychology text. Hindi/Hinglish journal text needs reviewed classifiers or LLM tagging with human review."
+    india_status: market_neutral
+    india_data: "Planned risk, actual fills, partial exits, charges, consented journal entries."
+    india_tests:
+      - "Actual size 1.3x planned -> size-discipline warning (tolerance 1.25x)."
+      - "Four consecutive losses -> COOL_DOWN rule emitted."
+      - "Journal text 'exited after stop loss' -> no revenge_trade tag."
+      - "User without journal consent -> journal fields ignored and report says so."
+    policy_class: commentary
+    surface: workflow_step
+    integration: wrap_with_adapter
+    difficulty: 2
+    blockers:
+      - reason: "Journal and psychology notes are sensitive personal data."
+        unblock: "Consent and retention policy approved; data minimization reviewed."
+    notes:
+      - "Expects planned/actual/journal shape that trader-memory thesis YAML lacks; no adapter, so theses yield 'unclear' warnings (trade-performance-coach/scripts/review_trade_performance.py:201-230)."
+      - "Market neutral apart from English journal regex (trade-performance-coach/scripts/review_trade_performance.py:431): R-based, no currency or calendar hard-coded."
+      - "Multi-input mode does not evaluate child trades (trade-performance-coach/scripts/review_trade_performance.py:812-830)."
+      - "Doc/code: WARN verdict documented but never returned (trade-performance-coach/scripts/review_trade_performance.py:541-555); max_weekly_loss_r and rule_violations documented but not evaluated."
+      - "Defect: regex after.*loss matches 'after stop loss' -> revenge_trade false positive (trade-performance-coach/scripts/review_trade_performance.py:431)."
+      - "review_id used unsanitized in output filename (trade-performance-coach/scripts/review_trade_performance.py:835)."
+      - "Score 100 minus 30 per critical, 15 per warning; size tolerance 1.25x (trade-performance-coach/scripts/review_trade_performance.py:282); losses>=3 warn, >=4 COOL_DOWN (trade-performance-coach/scripts/review_trade_performance.py:342-350, 549)."
+
+  - id: stockbee-setup-fluency-trainer
+    purpose: "Builds a model book of Stockbee-style setups, matures their forward outcomes from prices, tags results and runs a blind decision-replay drill."
+    entrypoints:
+      - "scripts/build_model_book.py ingest --screener-json --include-rejects"
+      - "scripts/build_model_book.py update --prices-json --horizons 3,5 --max-api-calls 200 --history-days 80"
+      - "scripts/build_model_book.py summarize --group-by --min-sample"
+      - "scripts/decision_replay.py {capture|replay|reveal|reconcile-ledger}"
+    engine: deterministic
+    data_needs: [upstream_artifacts, eod_prices, user_input]
+    network: [financialmodelingprep.com]
+    env_vars: [FMP_API_KEY]
+    side_effects: "Rewrites state/stockbee/model_book.jsonl (stockbee-setup-fluency-trainer/scripts/build_model_book.py:55); writes write-once hashed records and ledger under state/decision_replay/ (stockbee-setup-fluency-trainer/scripts/decision_replay.py:49)."
+    outputs: "JSONL model book, matured outcome tags, summary JSON/markdown, rule candidates, replay records."
+    depends_on: [stockbee-momentum-burst-screener]
+    us_assumptions:
+      - "America/New_York tz and 16:00 ET close (stockbee-setup-fluency-trainer/scripts/decision_replay.py:15, 55)."
+      - "Next-session lag skips weekends only, ignores US holidays (stockbee-setup-fluency-trainer/scripts/decision_replay.py:115-145)."
+      - "Symbol '.' replaced by '-' (stockbee-setup-fluency-trainer/scripts/decision_replay.py:153), turning RELIANCE.NS into RELIANCE-NS."
+    india_method: "Keep the tag rules, promotion gates and write-once replay ledger. Replace prices with adjusted NSE EOD, Asia/Kolkata 15:30 close, NSE holiday calendar, instrument_id keys. Model gap-through-stop fills and circuit limits. Recalibrate tag thresholds (STRONG_WINNER MFE>=12/ret>=8 etc.) on Indian cohorts."
+    india_status: adaptable
+    india_data: "Adjusted INR OHLC, exchange calendar, circuit band data, screener candidates from Indian setup scanners."
+    india_tests:
+      - "Capture at 15:45 IST Friday before an NSE holiday Monday -> reveal date is Tuesday."
+      - "Gap-down open below stop -> stop-hit fill at open, not at stop."
+      - "Missing bar on horizon day -> record marked incomplete, not silently extended."
+    policy_class: calculation
+    surface: workflow_step
+    integration: wrap_with_adapter
+    difficulty: 3
+    blockers: []
+    notes:
+      - "record_id stockbee_mb:{symbol}:{date}:{trigger} (stockbee-setup-fluency-trainer/scripts/build_model_book.py:432)."
+      - "Tags: STRONG_WINNER MFE>=12 or ret>=8, WORKED 6/4, FAILED_FADE ret<=-2, CHOPPY MAE<=-5 and ret<2 (stockbee-setup-fluency-trainer/scripts/build_model_book.py:558-569); stop hit when low<=stop. Promotion n>=5, win>=60%, avg5>=2, MAE>-5 (stockbee-setup-fluency-trainer/scripts/build_model_book.py:743-755)."
+      - "Defect: model book rewritten non-atomically and unlocked (stockbee-setup-fluency-trainer/scripts/build_model_book.py:289-298)."
+      - "Defect: summary hard-codes 5-day horizon even when other horizons set (stockbee-setup-fluency-trainer/scripts/build_model_book.py:664-669 vs 603)."
+      - "entry_reference fixed at ingest (stockbee-setup-fluency-trainer/scripts/build_model_book.py:434, 453) vs later split-adjusted prices can produce false stop hits; created_at naive local time (stockbee-setup-fluency-trainer/scripts/build_model_book.py:442); missing bars silently lengthen horizon."
+      - "Good pattern: decision replay is write-once, hashed, with reconcilable ledger; rule vcp-checklist-v1 (stockbee-setup-fluency-trainer/scripts/decision_replay.py:69-88)."
+
+  - id: trade-hypothesis-ideator
+    purpose: "Turns a market-data and journal bundle into ranked, falsifiable hypothesis cards and optional strategy YAML exports for the edge pipeline."
+    entrypoints:
+      - "scripts/run_hypothesis_ideator.py --input --hypotheses --blueprint-dir --output-dir --export-strategies"
+      - "scripts/ideas.py {list|show|check}"
+      - "scripts/toolkit.py {search|show|check-catalog|check-mappings|validate} --profile --require-ready"
+    engine: mixed
+    data_needs: [upstream_artifacts, user_input]
+    network: []
+    env_vars: []
+    side_effects: "Writes evidence_summary.json, output_bundle.json, hypothesis_report.md, strategies/<id>/strategy.yaml and strategy_exports.json under --output-dir; imports edge-candidate-agent candidate_contract.py at runtime."
+    outputs: "Hypothesis cards (schemas/hypothesis_card.schema.json), output bundle JSON, markdown report, strategy YAML."
+    depends_on: [edge-candidate-agent, trader-memory-core]
+    us_assumptions:
+      - "Default universe us_equities/sp500 with avg_volume>500_000 and price>10 (trade-hypothesis-ideator/scripts/pipeline/strategy_exporter.py:29-31)."
+      - "Zero commission, 5 bps slippage, 1% risk per trade (trade-hypothesis-ideator/scripts/pipeline/strategy_exporter.py:45, 52-53)."
+      - "Blueprint template USD account and America/New_York timezone (trade-hypothesis-ideator/assets/blueprint-template.json:17, 65, 87)."
+    india_method: "Keep card schema, guardrails and ranking weights (code only weights LLM-supplied scores). Replace default universe with an NSE universe from the instrument master (e.g. index constituents plus INR liquidity floor), INR account, Asia/Kolkata, Indian cost model (brokerage, STT, exchange and stamp charges as a versioned table needing review). Enforce point-in-time evidence so no post-date data leaks into cards."
+    india_status: adaptable
+    india_data: "PIT market observations, Indian index constituents, liquidity stats in INR, consented journal snippets, cost table."
+    india_tests:
+      - "Market=IN bundle -> exported strategy universe is NSE, currency INR, timezone Asia/Kolkata."
+      - "Evidence dated after the bundle as_of -> rejected as leakage."
+      - "Exported strategy without cost table -> validation error, not zero commission."
+    policy_class: commentary
+    surface: workflow_step
+    integration: wrap_with_adapter
+    difficulty: 3
+    blockers: []
+    notes:
+      - "Ranking weights 0.25/0.20/0.20/0.15/0.10/0.10 over LLM-provided scores (trade-hypothesis-ideator/scripts/pipeline/ranking.py:9-14)."
+      - "performance_summary normalized as an input field (trade-hypothesis-ideator/scripts/pipeline/normalize.py:11) but never read by extract_evidence (trade-hypothesis-ideator/scripts/pipeline/evidence_extractor.py:22-68)."
+      - "Cross-skill file load of candidate_contract.py (trade-hypothesis-ideator/scripts/pipeline/strategy_exporter.py:25, 295); breaks if skills are packaged separately."
+      - "Journal outcomes other than promising become rejected_directions (trade-hypothesis-ideator/scripts/pipeline/evidence_extractor.py:50); banned-phrase check is a fixed EN/JA list (trade-hypothesis-ideator/scripts/pipeline/format_output.py:11); recipe notebook text in Japanese."
+
+  - id: portfolio-manager
+    purpose: "Normalizes holdings from Alpaca or CSV, reconciles broker vs memory positions and supports an LLM-written allocation, risk and rebalance review."
+    entrypoints:
+      - "scripts/review_csv.py --input --as-of --input-format {csv|alpaca-json} --output-dir"
+      - "scripts/normalize_alpaca_positions.py --positions-json --account-scope --as-of --confirm-complete --output"
+      - "scripts/reconcile_positions.py --broker --memory --output-dir"
+      - "scripts/check_alpaca_connection.py"
+    engine: mixed
+    data_needs: [user_input, quotes, sector_taxonomy, upstream_artifacts]
+    network: [paper-api.alpaca.markets, api.alpaca.markets, data.alpaca.markets]
+    env_vars: [ALPACA_API_KEY, ALPACA_SECRET_KEY, ALPACA_PAPER]
+    side_effects: "Writes holdings review and reconciliation JSON to --output-dir; full LLM analysis writes portfolio_analysis_YYYY-MM-DD.md (portfolio-manager/SKILL.md:332); live Alpaca endpoint used when ALPACA_PAPER is not true."
+    outputs: "Holdings review JSON (assets/holdings-review.schema.json), reconciliation report, markdown portfolio analysis with HOLD/ADD/TRIM/SELL calls."
+    depends_on: [trader-memory-core]
+    us_assumptions:
+      - "CSV symbol regex [A-Z][A-Z0-9.-]{0,23} rejects M&M, 360ONE, 3MINDIA and BSE numeric codes (portfolio-manager/scripts/review_csv.py:89)."
+      - "USD-only equity rows (portfolio-manager/scripts/review_csv.py:94, 177); us_equity asset class only (portfolio-manager/scripts/normalize_alpaca_positions.py:43)."
+      - "Alpaca hosts and paper flag (portfolio-manager/scripts/check_alpaca_connection.py:37-39, 66-67, 263)."
+      - "S&P 500 volatility baseline and 10-year Treasury risk-free (portfolio-manager/references/portfolio-risk-metrics.md:41, 271)."
+      - "US 20% long-term tax and wash-sale rule in rebalancing guidance (portfolio-manager/references/rebalancing-strategies.md:450, 459)."
+    india_method: "Keep normalization, reconciliation contract and concentration thresholds as configurable policy. Replace Alpaca with approved broker adapters (Kite Connect, Upstox candidates) plus CSV import keyed by ISIN and exchange; INR; Nifty 50 / Nifty 500 benchmark; Indian G-sec risk-free series; Indian sector taxonomy. Model T+1 settlement, pledged and unsettled holdings, demat vs broker positions. Remove US tax guidance; route tax to the separate India rules engine. Recalibrate target allocations for Indian asset classes."
+    india_status: equivalent_needed
+    india_data: "Broker holdings and positions (qty, avg cost, pledged, T1), ISIN map, INR quotes, Indian sector classification, benchmark index EOD, G-sec yield series."
+    india_tests:
+      - "CSV row M&M, ISIN INE101A01026, NSE, 10 shares, INR -> accepted and keyed by ISIN (verify ISIN against master)."
+      - "Broker shows 100 shares incl. 20 T1 unsettled, memory shows 80 -> reconciliation flags settlement difference, not mismatch error."
+      - "Single stock 18% of INR portfolio -> concentration warning at configured 15% limit."
+    policy_class: security_opinion
+    surface: workflow_step
+    integration: overlay_needed
+    difficulty: 4
+    blockers:
+      - reason: "Broker API terms for multi-user platforms and data display are unclear."
+        unblock: "Written confirmation of broker terms (Kite Connect, Upstox) for multi-tenant read-only holdings access."
+      - reason: "HOLD/ADD/TRIM/SELL output is a security-specific opinion."
+        unblock: "SEBI research-analyst or advisory gating decision recorded and approved before showing per-security actions."
+    notes:
+      - "Two scripts disagree on symbols: reconcile allows leading digit but not ampersand (portfolio-manager/scripts/reconcile_positions.py:64) vs review_csv (portfolio-manager/scripts/review_csv.py:89)."
+      - "Reconcile requires the same as_of instant across snapshots (portfolio-manager/scripts/reconcile_positions.py:102) and exact quantity; keyed on ticker only, no account or lot level."
+      - "Thresholds in references: single name 10-15% trim band (portfolio-manager/references/diversification-principles.md:162-163), sector 30-40%, 15-30 holdings, drift 5/10% bands."
+      - "Live trading endpoint selected whenever ALPACA_PAPER != true (portfolio-manager/scripts/check_alpaca_connection.py:39, 66-67); read-only use only but default-deny is preferable."
+
+  - id: dividend-growth-pullback-screener
+    purpose: "Screens for dividend growers (yield, 4-year dividend CAGR, payout and balance-sheet health) that are in an RSI pullback, ranked by a composite score."
+    entrypoints:
+      - "scripts/screen_dividend_growth_rsi.py --fmp-api-key --finviz-api-key --use-finviz --min-yield 1.5 --min-div-growth 12 --rsi-max 40 --max-candidates"
+    engine: deterministic
+    data_needs: [eod_prices, fundamentals, dividends, quotes]
+    network: [financialmodelingprep.com, elite.finviz.com]
+    env_vars: [FMP_API_KEY, FINVIZ_API_KEY]
+    side_effects: "Writes <repo>/logs/dividend_growth_pullback_results_<date>.json and _screening_<date>.md; directory not configurable (dividend-growth-pullback-screener/scripts/screen_dividend_growth_rsi.py:1601-1608)."
+    outputs: "JSON candidate list with yield, CAGR, RSI, payout, health metrics and score; markdown report."
+    depends_on: []
+    us_assumptions:
+      - "FINVIZ filter geo_usa with fixed yield 0.5-3 and RSI<40, ignoring CLI args (dividend-growth-pullback-screener/scripts/screen_dividend_growth_rsi.py:69)."
+      - "Market cap >= $2B in USD (dividend-growth-pullback-screener/scripts/screen_dividend_growth_rsi.py:240, 962)."
+      - "Report claims NYSE/NASDAQ but no exchange filter is passed (dividend-growth-pullback-screener/scripts/screen_dividend_growth_rsi.py:914, 962)."
+      - "Calendar-year dividend buckets, four completed years, cuts up to 5% still consistent (dividend-growth-pullback-screener/scripts/screen_dividend_growth_rsi.py:432-455)."
+    india_method: "Keep the pipeline (universe -> dividend history -> payout/health -> RSI -> score) and fail-closed health rules. Replace FINVIZ/FMP screener with a native NSE universe; INR market-cap bands; Indian fiscal-year (Apr-Mar) dividend aggregation with interim/final/special labels; adjust per-share dividends for splits and bonus issues. Banks/NBFCs need sector metrics instead of D/E and current ratio. Recalibrate yield, CAGR and score cut-offs on Indian distributions; use a longer RSI warm-up."
+    india_status: adaptable
+    india_data: "Adjusted INR EOD, dividend history with ex-date, record date, type (interim/final/special) and FY, split/bonus actions, standalone and consolidated fundamentals, sector taxonomy."
+    india_tests:
+      - "Company with interim Rs 5 and final Rs 10 in FY2025-26 -> annual Rs 15 on FY basis, not split across calendar years."
+      - "1:1 bonus issue -> prior per-share dividends halved before CAGR; no false cut."
+      - "Bank stock -> D/E and current-ratio rules skipped, sector module required."
+    policy_class: security_opinion
+    surface: workflow_step
+    integration: reimplement
+    difficulty: 3
+    blockers:
+      - reason: "No verified Indian corporate-action and dividend feed with redistribution rights."
+        unblock: "Select entitled provider for NSE/BSE corporate actions (verify licensing) and record entitlement ID."
+    notes:
+      - "RSI from only 30 days of prices with 14-period (dividend-growth-pullback-screener/scripts/screen_dividend_growth_rsi.py:1054, 1064); short warm-up vs Wilder smoothing."
+      - "D/E < 2.0 and current ratio > 1.0 fail closed (dividend-growth-pullback-screener/scripts/screen_dividend_growth_rsi.py:740, 751); wrong for banks/NBFCs."
+      - "Payout < 80% earnings or FFO for REITs; FFO = NI + D&A (dividend-growth-pullback-screener/scripts/screen_dividend_growth_rsi.py:521-545, 621, 643)."
+      - "Composite score 40/30/20/10 tiers plus 5 consistency bonus (dividend-growth-pullback-screener/scripts/screen_dividend_growth_rsi.py:780-803)."
+      - "Special dividends detected only by label words (dividend-growth-pullback-screener/scripts/dividend_history.py:11); no split adjustment; same helper duplicated in value-dividend-screener."
+      - "Output path fixed to repo logs/ (dividend-growth-pullback-screener/scripts/screen_dividend_growth_rsi.py:1605); unsafe for multi-tenant use."
+
+  - id: dividend-growth-ranker
+    purpose: "Offline ranker over a dated snapshot (g1-snapshot/v1) that selects up to ten dividend growers with an audited exclusion trail and residual cash weight."
+    entrypoints:
+      - "scripts/screen_dividend_growth.py --input-json --output-dir reports"
+      - "scripts/run_example.py"
+    engine: deterministic
+    data_needs: [upstream_artifacts, dividends, eod_prices, corporate_actions, index_constituents]
+    network: []
+    env_vars: []
+    side_effects: "Writes g1_dividend_growth_<as_of>.json/.md/.csv as a staged atomic set to --output-dir."
+    outputs: "Ranked candidates, exclusion audit with data:/rule: reasons, proposed target weights, input hash."
+    depends_on: []
+    us_assumptions:
+      - "Fixed exclusion lists AXP/GS/JPM/TRV/UNH and DD/DWDP (dividend-growth-ranker/scripts/screen_dividend_growth.py:28-29)."
+      - "Symbol regex rejects ampersand and digit-first tickers (dividend-growth-ranker/scripts/screen_dividend_growth.py:31)."
+      - "BIL reserved as cash proxy (dividend-growth-ranker/scripts/screen_dividend_growth.py:81, 406)."
+      - "g1_dow profile requires exactly 30 members (dividend-growth-ranker/scripts/screen_dividend_growth.py:116)."
+      - "USD-only prices (dividend-growth-ranker/scripts/screen_dividend_growth.py:180)."
+    india_method: "Keep snapshot contract, input hashing, staged atomic writes, explicit reason codes and vintage honesty. Replace Dow profile with an Indian index profile (constituent count from source), replace symbol regex with instrument_id/ISIN, BIL cash proxy with an explicit INR cash/liquid-fund policy, and exclusion list with sector-taxonomy rules. Normalize regular vs special and FY vs calendar basis. Accept bonus and rights events as well as splits. Recalibrate 5% CAGR, 0.5% yield and 180-day staleness for annual payers."
+    india_status: adaptable
+    india_data: "Dated snapshot of Indian index constituents, INR prices, dividend history with FY and type, split/bonus/rights events with verification flag, sector taxonomy."
+    india_tests:
+      - "Annual payer whose last ex-date was 300 days ago -> not excluded as stale under India profile."
+      - "Bonus 1:1 event verified -> dividend history adjusted and stock eligible."
+      - "Snapshot with ticker M&M -> accepted via instrument_id, not rejected by regex."
+      - "Fewer than 10 picks -> residual weight assigned to configured INR cash policy, not BIL."
+    policy_class: security_opinion
+    surface: tool
+    integration: wrap_with_adapter
+    difficulty: 3
+    blockers: []
+    notes:
+      - "Rules: 4 completed calendar years, CAGR>=5%, no annual decrease, prior-year yield>=0.5%, latest ex-date <=180 days (dividend-growth-ranker/scripts/screen_dividend_growth.py:321), max 10 names at 10% each, residual to BIL (dividend-growth-ranker/scripts/screen_dividend_growth.py:400-409)."
+      - "Only verified share_split events accepted; no bonus/rights (dividend-growth-ranker/scripts/screen_dividend_growth.py:206)."
+      - "Fixed exclusion list is not a sector classifier (dividend-growth-ranker/scripts/screen_dividend_growth.py:28-29); good pattern for audit: input hash and data:/rule: reason codes."
+
+  - id: kanchi-dividend-review-monitor
+    purpose: "Applies T1-T6 anomaly rules (dividend cut, coverage, leverage, filing red flags, multi-factor) to held dividend stocks and builds a manual review queue."
+    entrypoints:
+      - "scripts/build_review_queue.py --input --output --markdown --output-dir reports"
+    engine: deterministic
+    data_needs: [upstream_artifacts, dividends, fundamentals, filings]
+    network: []
+    env_vars: []
+    side_effects: "Writes review_queue_<yyyymmdd>.json and .md to --output-dir; no network or broker action."
+    outputs: "Per-holding findings with T1-T6 codes and severity; review queue JSON and markdown."
+    depends_on: [kanchi-dividend-sop, portfolio-manager]
+    us_assumptions:
+      - "T4 keywords are SEC/8-K terms: Item 4.02, non-reliance, restatement, material weakness, SEC investigation (kanchi-dividend-review-monitor/scripts/build_review_queue.py:26-32)."
+      - "T1 cut compares latest vs prior payment with 1% tolerance, a quarterly-payer assumption (kanchi-dividend-review-monitor/scripts/build_review_queue.py:89)."
+      - "Coverage denominators FCF/FFO/NII for stock/REIT/BDC (kanchi-dividend-review-monitor/scripts/build_review_queue.py:20-25)."
+    india_method: "Keep T1-T6 structure, manual queue and no auto-selling. Replace T4 keywords with Indian disclosure triggers from NSE/BSE announcements (auditor resignation, qualified opinion, SEBI order, default on debt, pledge increase) reviewed by a specialist. Compare dividends on FY annual totals so interim vs final does not trigger T1. Map REIT/InvIT distribution coverage. Recalibrate ICR 2.5 and capital-return 1.10 FCF thresholds."
+    india_status: adaptable
+    india_data: "Holdings snapshot, FY dividend history by type, standalone/consolidated FCF, net debt, interest cover, exchange announcement text and categories, promoter pledge data."
+    india_tests:
+      - "Interim Rs 4 followed by final Rs 8 then next interim Rs 4 -> no T1 cut."
+      - "Announcement 'resignation of statutory auditor' -> T4 finding."
+      - "Missing filings text -> explicit data_missing finding, not silent OK."
+    policy_class: commentary
+    surface: workflow_step
+    integration: wrap_with_adapter
+    difficulty: 3
+    blockers:
+      - reason: "No licensed machine-readable feed of NSE/BSE corporate announcements confirmed."
+        unblock: "Verify exchange announcement data rights or licensed vendor; no scraping."
+    notes:
+      - "bool('false') is truthy, so string flags misfire (kanchi-dividend-review-monitor/scripts/build_review_queue.py:71, 267, 325)."
+      - "Index says fmp recommended (repo:skills-index.yaml:1132-1134), but script has no FMP code; it only reads the input JSON."
+      - "Empty or missing filings text and missing sections default to OK, a silent pass (kanchi-dividend-review-monitor/scripts/build_review_queue.py:236-240)."
+      - "T2 coverage >1.0 for two periods; T3 net debt rising 3 periods, ICR<2.5, capital return >1.10 FCF (kanchi-dividend-review-monitor/scripts/build_review_queue.py:129-166, 194-232); T6 consumes SOP WS-1 flags though SKILL header says T1-T5."
+
+  - id: kanchi-dividend-sop
+    purpose: "Deterministic Kanchi 5-step dividend procedure: regular-dividend basis and yield floor, sector-aware payout safety, structural-event cap, verdict tier and yield-alpha pullback entry targets."
+    entrypoints:
+      - "scripts/build_sop_plan.py --input|--tickers --output-dir --as-of --filename"
+      - "scripts/build_entry_signals.py --input|--tickers --alpha-pp 0.5 --yield-floor --events-json --financials-json --yield-history-json --profile --safety-bias --universe-source --output-dir --as-of --filename-prefix"
+    engine: mixed
+    data_needs: [quotes, eod_prices, dividends, fundamentals, corporate_actions, sector_taxonomy, news_search, upstream_artifacts]
+    network: [financialmodelingprep.com]
+    env_vars: [FMP_API_KEY]
+    side_effects: "Writes kanchi_sop_plan_<as_of>.md and kanchi_entry_signals_<as_of>.json/.csv/.md to --output-dir (kanchi-dividend-sop/scripts/build_entry_signals.py:998-1001); event file is curated by Claude via WebSearch (SKILL Step 4b)."
+    outputs: "Entry-signal rows with dividend basis, payout safety, event scan, final verdict (CLEAN-PASS..FAIL), buy target, drop needed, pre-order blockers; plan markdown."
+    depends_on: [value-dividend-screener, dividend-growth-pullback-screener]
+    us_assumptions:
+      - "SKILL scope is US dividend investing (kanchi-dividend-sop/SKILL.md:3, 10)."
+      - "USD is the valuation basis; any non-USD issuer currency is a review hint that forces CURRENCY-REVIEW on an observed cut without original-currency evidence (kanchi-dividend-sop/scripts/dividend_basis.py:411-420, 589)."
+      - "Event source hierarchy IR > SEC > exchange > wire > portal (kanchi-dividend-sop/scripts/event_scanner.py:11)."
+      - "US sector modules: bank CET1 7% floor, CRE concentration, deposit beta, REIT AFFO, utility FFO/debt (kanchi-dividend-sop/scripts/thresholds.py:80-88; kanchi-dividend-sop/scripts/payout_safety.py:343-382)."
+      - "Yield floors income-now 4.0 / balanced 3.0 / growth-first 1.5 and alpha +0.5pp (kanchi-dividend-sop/scripts/thresholds.py:18-25)."
+      - "Cadence inference quarterly/semiannual/annual with US-style raise detection (kanchi-dividend-sop/scripts/dividend_basis.py:61-63)."
+    india_method: "Keep the verdict tier, fail-safe defaults, regular-vs-special classification, 60-month regular-only yield reconstruction, original-currency evidence gate and evidence_ref provenance. Make INR a native valuation basis (no currency review for INR issuers). Replace SEC with NSE/BSE announcements and company IR in the event hierarchy. Replace US bank module with Indian bank/NBFC metrics (CRAR/CET1 per RBI rules, GNPA/NNPA, PCR) and REIT module with Indian REIT/InvIT distribution rules, both needing specialist review. Treat interim/final as semiannual or annual FY cadence. Recalibrate yield floors and alpha for Indian yield levels. Event scan must be a reviewed data step, not unattended WebSearch."
+    india_status: adaptable
+    india_data: "INR quotes and adjusted EOD (5y+), dividend history with type and FY, bonus/split actions, GAAP/adjusted EPS (Ind AS, standalone vs consolidated), FCF, bank asset-quality and capital metrics, exchange announcements for M&A/demerger."
+    india_tests:
+      - "INR issuer with interim/final pattern and no cut -> no CURRENCY-REVIEW, cadence semiannual, Step 1 evaluated on INR."
+      - "Private bank missing GNPA trend -> payout safety HOLD-REVIEW with blocker, never CLEAN-PASS."
+      - "Demerger announced on NSE within window with Step 5 TRIGGERED -> verdict capped HOLD-REVIEW and T1 blocked."
+      - "Fewer than 54 valid of 60 month-end observations -> yield target withheld, signal ASSUMPTION-REQUIRED."
+    policy_class: security_opinion
+    surface: workflow_step
+    integration: wrap_with_adapter
+    difficulty: 4
+    blockers:
+      - reason: "Indian bank/NBFC and REIT/InvIT safety thresholds are regulatory-domain facts not yet sourced."
+        unblock: "Specialist review of RBI capital and asset-quality metrics and SEBI REIT/InvIT distribution rules; verify each threshold."
+      - reason: "Event scan relies on Claude WebSearch curation; unattended runs are non-deterministic."
+        unblock: "Licensed announcements feed or reviewed manual events file per run."
+    notes:
+      - "Verdict ladder CLEAN-PASS, PASS-CAUTION, CONDITIONAL-PASS, HOLD-REVIEW, STEP1-RECHECK, FAIL; unknown Step 1 fails safe to STEP1-RECHECK (kanchi-dividend-sop/scripts/verdict.py:41-113)."
+      - "Adjusted EPS not available from FMP; UNAVAILABLE caps consumer names at HOLD-REVIEW (kanchi-dividend-sop/scripts/payout_safety.py:10-11, 278-283)."
+      - "Invalid event results coerced to FAILED-DEGRADED (default deny) (kanchi-dividend-sop/scripts/event_scanner.py:62-64)."
+      - "Buy target = annual dividend / (5y avg yield + alpha) (kanchi-dividend-sop/scripts/build_entry_signals.py:387-392); withheld when regular-only 5y average cannot be validated (kanchi-dividend-sop/references/default-thresholds.md)."
+      - "Insurer kind routed by substring 'insurance' in FMP industry; Indian taxonomy labels would differ (kanchi-dividend-sop/scripts/payout_safety.py:83-101)."
+      - "build_sop_plan.py is a todo-table generator only; 40/30/30 split order (kanchi-dividend-sop/scripts/build_sop_plan.py:102)."
+      - "trader-memory-core ingests only CLEAN-PASS, PASS-CAUTION, CONDITIONAL-PASS rows (trader-memory-core/scripts/thesis_ingest.py:42)."
+
+  - id: kanchi-dividend-us-tax-accounting
+    purpose: "Builds a US dividend tax planning sheet: qualified vs ordinary likely classification by holding-period window and instrument type, plus an account-location hint."
+    entrypoints:
+      - "scripts/build_tax_planning_sheet.py --input --output-dir --as-of"
+    engine: deterministic
+    data_needs: [user_input, dividends, upstream_artifacts]
+    network: []
+    env_vars: []
+    side_effects: "Writes tax_planning_sheet_<as_of>.md and .csv to --output-dir; as_of used unsanitized in filename."
+    outputs: "Markdown and CSV planning sheet with classification and location_hint per holding."
+    depends_on: [kanchi-dividend-sop]
+    us_assumptions:
+      - "Qualified-dividend holding thresholds 61 days common / 91 days preferred (kanchi-dividend-us-tax-accounting/scripts/build_tax_planning_sheet.py:27-30)."
+      - "REIT/BDC ordinary-likely and MLP out of scope (kanchi-dividend-us-tax-accounting/scripts/build_tax_planning_sheet.py:48-68)."
+      - "US forms and accounts: 1099-DIV, REIT/BDC treatment, taxable vs IRA placement (kanchi-dividend-us-tax-accounting/SKILL.md:3)."
+    india_method: "Retain this US path unchanged for US-resident or US-holding users. Do not adapt it to India. Build a separate, versioned India tax rules engine (residency, account type, dividend taxation and TDS, capital gains holding periods, treaty relief for foreign holdings) whose rules and rates are authored and signed off by a tax specialist; no rates hard-coded from this skill."
+    india_status: not_applicable
+    india_data: "For the separate India engine: residency status, PAN/TDS records, dividend receipts, acquisition dates and costs, account type; all specialist-defined."
+    india_tests:
+      - "Market=IN user invokes skill -> routed to India tax engine or a 'not available' notice, never US 61/91-day output."
+      - "US holding of a resident Indian -> US sheet produced plus notice that Indian tax treatment needs the India engine."
+    policy_class: commentary
+    surface: workflow_step
+    integration: wrap_as_is
+    difficulty: 1
+    blockers:
+      - reason: "India tax rules engine does not exist and requires a qualified tax specialist."
+        unblock: "Engage specialist, define versioned rules with effective dates, review sign-off before exposure."
+    notes:
+      - "account_type is recorded but never affects location_hint; always taxable_preferred (kanchi-dividend-us-tax-accounting/scripts/build_tax_planning_sheet.py:36, 89-97)."
+      - "Unknown hold days still get taxable_preferred hint (kanchi-dividend-us-tax-accounting/scripts/build_tax_planning_sheet.py:77)."
+      - "Script does not derive the ex-dividend window; user supplies hold_days_in_window (kanchi-dividend-us-tax-accounting/scripts/build_tax_planning_sheet.py:39). Preferred-stock shortcut acknowledged in references."
+
+  - id: value-dividend-screener
+    purpose: "Screens for high-yield value dividend stocks (yield, P/E, P/B, 3-year dividend/revenue/EPS growth, payout and balance-sheet health) and ranks them by a composite score."
+    entrypoints:
+      - "scripts/screen_dividend_stocks.py --fmp-api-key --finviz-api-key --use-finviz --output reports/dividend_screener_results.json --top 20 --max-candidates"
+    engine: deterministic
+    data_needs: [quotes, eod_prices, fundamentals, dividends]
+    network: [financialmodelingprep.com, elite.finviz.com]
+    env_vars: [FMP_API_KEY, FINVIZ_API_KEY]
+    side_effects: "Writes one JSON file at --output (default reports/dividend_screener_results.json) (value-dividend-screener/scripts/screen_dividend_stocks.py:1598, 1722-1724)."
+    outputs: "JSON ranked top-N list with yield, P/E, P/B, dividend CAGR, payout, health, stability, quality and composite score, plus zero-result reason codes."
+    depends_on: []
+    us_assumptions:
+      - "FINVIZ filters include geo_usa, yield >3%, P/E <20, P/B <2 (value-dividend-screener/scripts/screen_dividend_stocks.py:77)."
+      - "FMP universe market cap >= $2B and exchange NASDAQ,NYSE (value-dividend-screener/scripts/screen_dividend_stocks.py:237, 268-269)."
+      - "Pre-filter yield >= 3.0, P/E <= 20, P/B <= 2 although docstring says yield >= 3.5 (value-dividend-screener/scripts/screen_dividend_stocks.py:10, 1239)."
+      - "Health requires D/E < 2.0 and current ratio > 1.0 (value-dividend-screener/scripts/screen_dividend_stocks.py:855-857)."
+    india_method: "Keep the staged pipeline, zero-result reason codes and fail-closed data checks. Replace FINVIZ/FMP universe with a native NSE screener on the instrument master; INR market-cap bands. Aggregate dividends on Indian FY with interim/final/special labels and bonus/split adjustment. Use sector modules for banks/NBFCs/insurers (no D/E or current ratio). Choose standalone vs consolidated basis explicitly. Recalibrate yield, P/E, P/B and growth cut-offs to Indian distributions; flag PSU and holding-company yield traps for review."
+    india_status: adaptable
+    india_data: "INR quotes, P/E and P/B from Ind AS statements with basis flag, 3-4 years revenue/EPS, FY dividend history, corporate actions, sector taxonomy, liquidity."
+    india_tests:
+      - "NBFC with D/E 5 -> not failed on D/E; routed to NBFC metrics."
+      - "Company reporting consolidated and standalone EPS -> output records which basis was used for P/E."
+      - "Universe of zero after filters -> reason code returned, exit not treated as success with empty data."
+    policy_class: security_opinion
+    surface: workflow_step
+    integration: reimplement
+    difficulty: 3
+    blockers:
+      - reason: "Indian fundamentals vendor (Ind AS, standalone/consolidated) not selected or licensed."
+        unblock: "Select entitled fundamentals provider; FMP India coverage to be evaluated, not assumed."
+    notes:
+      - "Dividend CAGR floor 4% over 3 years (value-dividend-screener/scripts/screen_dividend_stocks.py:1361); score mix 15 div growth, 20 stability, 10 revenue, 10 EPS, 10 health, 25 quality plus sustainability bonus (value-dividend-screener/scripts/screen_dividend_stocks.py:1429-1436)."
+      - "Doc/code: header says yield >= 3.5% (value-dividend-screener/scripts/screen_dividend_stocks.py:10) but FMP pass uses 3.0 (value-dividend-screener/scripts/screen_dividend_stocks.py:1239)."
+      - "Payout sustainable < 80% of earnings, or FFO for REITs (value-dividend-screener/scripts/screen_dividend_stocks.py:765, 787)."
+      - "value-dividend-screener/scripts/dividend_history.py is byte-identical to dividend-growth-pullback-screener/scripts/dividend_history.py (special labels at value-dividend-screener/scripts/dividend_history.py:11); duplicate maintenance."
+      - "Retired FMP v3 stock-screener replaced by /stable/company-screener without server-side yield/PE filters, so more API calls per run (value-dividend-screener/scripts/screen_dividend_stocks.py:242-247)."
+
+  - id: us-undervalued-growth-screener
+    purpose: "Checkpointed GARP pipeline over NYSE/Nasdaq/NYSE American: universe audit by market-cap bands, FY1-normalized forward valuation, deterministic broad screen, lane-sampled deep dives with primary-source underwriting and a prepublish audit bundle."
+    entrypoints:
+      - "scripts/run_pipeline.py --stage {discover|collect-estimates|screen-full-snapshot} --config --output-dir reports/us-undervalued-growth-screener --analysis-as-of --cache-path --raw-store-dir --max-api-calls --offline --shard-index --shard-count"
+      - "scripts/screen_universe.py, scripts/build_discovery_pool.py, scripts/build_provider_prefilter_pool.py, scripts/normalize_estimates.py"
+      - "scripts/manage_run_state.py, scripts/evaluate_candidates.py, scripts/prepublish_audit.py, scripts/bundle_run_artifacts.py (each with --version runtime check)"
+    engine: mixed
+    data_needs: [quotes, eod_prices, fundamentals, estimates, corporate_actions, filings, macro, sector_taxonomy, news_search]
+    network: [financialmodelingprep.com]
+    env_vars: [FMP_API_KEY]
+    side_effects: "Writes run directory reports/us-undervalued-growth-screener/<run_id>/ with candidates/ and audit/ (us-undervalued-growth-screener/scripts/manage_run_state.py:272-274); SQLite cache .cache/us-garp/fmp-cache.sqlite3 and raw payload mirror .cache/us-garp/raw (us-undervalued-growth-screener/scripts/pipeline_common.py:91); SEC/IR/official-macro sourcing is done by Claude web tools, not by code."
+    outputs: "Schema-v3 snapshot JSON, verified candidate records (review_required/screened_out/excluded), ranked report JSON/markdown, checkpointed run state, audit bundle."
+    depends_on: []
+    us_assumptions:
+      - "Exchange universe NYSE/NASDAQ/NYSE American/AMEX (us-undervalued-growth-screener/scripts/build_discovery_pool.py:60; us-undervalued-growth-screener/scripts/pipeline_common.py:96; us-undervalued-growth-screener/scripts/evaluation_common.py:108-112)."
+      - "USD market-cap bands 0.5B-20B and buckets (us-undervalued-growth-screener/assets/screening-config.example.json:2-3; us-undervalued-growth-screener/scripts/pipeline_universe.py:276-288)."
+      - "Price >= 5 and ADV >= $5M (hard floor $1M) in USD (us-undervalued-growth-screener/assets/screening-config.example.json:4-6)."
+      - "Latest completed US regular-session close and SEC primary filings (Form 10-Q in data contract) (us-undervalued-growth-screener/SKILL.md:49; us-undervalued-growth-screener/references/data-contract.md:120)."
+    india_method: "Keep the checkpoint/run-state design, runtime fingerprinting, FY1-only forward basis (no FY2 substitution), attempted-vs-resolved enrichment, deterministic broad screen, prepublish audit and lane sampling. Replace exchange universe with NSE (then BSE) equities from the instrument master; INR cap bands and ADV floors recalibrated for Indian small/midcaps; SEC filings with NSE/BSE filings and annual reports; FMP estimates with an entitled Indian consensus source on the same fiscal basis (Apr-Mar FY). Add standalone vs consolidated choice, promoter pledge and dilution evidence, and crore/lakh unit normalization. Recalibrate upside and stress hurdles."
+    india_status: equivalent_needed
+    india_data: "Instrument master, INR quotes/EOD, Ind AS financials (standalone and consolidated), FY1 consensus estimates with dates, corporate actions, exchange filings, sector taxonomy, shareholding/pledge data."
+    india_tests:
+      - "Universe build for market=IN -> only NSE/BSE equity segment instruments, no US exchange codes accepted."
+      - "Estimate for FY ending March 2027 vs actuals for FY ending March 2026 -> FY1 resolved on Indian fiscal basis; no FY2 substitution."
+      - "Revenue reported in crore and estimate in lakh -> normalized to one unit before P/E; mismatch flagged if units missing."
+      - "Run rerun with different runtime fingerprint -> prior checkpoints rejected."
+    policy_class: security_opinion
+    surface: agent_skill
+    integration: reimplement
+    difficulty: 5
+    blockers:
+      - reason: "No entitled Indian consensus estimates source; FMP India coverage unverified."
+        unblock: "Evaluate and contract an India estimates provider; record entitlement ID and coverage test."
+      - reason: "Primary-source underwriting depends on exchange filing access."
+        unblock: "Confirm licensed or permitted access to NSE/BSE filings; no undocumented endpoints or scraping."
+    notes:
+      - "Largest skill in group (about 27k lines incl. assets); SKILL.md enforces identical version/fingerprint across nine scripts (us-undervalued-growth-screener/SKILL.md:20-39)."
+      - "FY1 forward P/E only from a dated FY1 estimate; never substitutes FY2/FY3 (us-undervalued-growth-screener/scripts/normalize_estimates.py:4-5)."
+      - "FMP responses cached in SQLite keyed by URL and non-secret params (us-undervalued-growth-screener/scripts/fmp_client.py:212-217); cache must be tenant-neutral and entitlement-scoped in Finbuzz."
+      - "Config hurdles: constant-multiple upside >= 30%, multiple contraction 20%, quote age <= 7 days, estimate age <= 45 days, corporate-action check <= 14 days (us-undervalued-growth-screener/assets/screening-config.example.json:9-18)."
+      - "Index says sec_edgar/company_ir/official_macro required (repo:skills-index.yaml:2638, 2642, 2646), but code calls only FMP; those sources are gathered by the LLM step, so unattended runs need a data adapter."
+
+  - id: data-quality-checker
+    purpose: "Two offline checkers: an advisory markdown linter for price scale, notation, date/weekday, allocation and unit errors, and a blocking structural gate for point-in-time equity research panels."
+    entrypoints:
+      - "scripts/check_data_quality.py --file --checks --output-dir --as-of"
+      - "scripts/check_research_panel.py --manifest --output-dir --min-coverage --min-security-coverage --max-missing-sessions-per-security --min-delisting-period-days --stop-tolerance-sessions --generated-at"
+    engine: deterministic
+    data_needs: [upstream_artifacts, user_input]
+    network: []
+    env_vars: []
+    side_effects: "Writes data_quality_<timestamp>.json/.md (data-quality-checker/scripts/check_data_quality.py:885-898) and panel report <stem>.json/.md (data-quality-checker/scripts/check_research_panel.py:524-526); exit codes 1 INSUFFICIENT_DATA, 2 input error."
+    outputs: "Advisory findings list (JSON/markdown); research-panel check report with blocking gate flags and examples."
+    depends_on: []
+    us_assumptions:
+      - "Price-scale hints and ratios only for US tickers GLD, GC, SPY, SPX, VIX, TLT, SLV, USO, CL (data-quality-checker/scripts/check_data_quality.py:40-60)."
+      - "Price extraction keyed on dollar sign (data-quality-checker/scripts/check_data_quality.py:78)."
+      - "Unit check recognizes only $, %, bp (data-quality-checker/scripts/check_data_quality.py:728)."
+      - "Notation aliases English/Japanese only, e.g. S&P 500 and gold (data-quality-checker/scripts/check_data_quality.py:149-150)."
+    india_method: "Keep both modes; panel gate is market neutral (declared calendar, adjustment basis, delisting and survivorship checks) and should be reused as-is with an NSE/BSE calendar file. Extend markdown checks with INR (Rs, rupee symbol), crore/lakh scale consistency, Indian index notation (Nifty 50, Sensex, Bank Nifty), ISIN/exchange format checks, IST timestamps and NSE trading-holiday weekday checks. Add entitlement and as_of/PIT checks against the canonical data record."
+    india_status: adaptable
+    india_data: "NSE/BSE trading calendar, Indian index levels for scale hints, ISIN master, entitlement metadata on records."
+    india_tests:
+      - "Text 'Reliance revenue Rs 9.6 lakh crore' next to 'Rs 96,000 crore' -> scale-mismatch finding."
+      - "Nifty 50 written as 2,450 when recent level is above 20,000 -> price-scale finding."
+      - "Panel with calendar.csv for NSE omitting Diwali Muhurat session rules -> observation_outside_calendar warning, not crash."
+      - "Text stating 2026-12-11 is Thursday -> weekday mismatch (actual Friday)."
+    policy_class: data
+    surface: tool
+    integration: wrap_with_adapter
+    difficulty: 2
+    blockers: []
+    notes:
+      - "Markdown mode is advisory only (data-quality-checker/SKILL.md:10-13); panel mode can block."
+      - "Panel checker does not verify that the calendar is an independent exchange calendar; listed as not_checked (data-quality-checker/references/research-panel-contract.md:103)."
+      - "Panel defaults: min_delisting_period_days 730, max_missing_sessions_per_security 2, stop_tolerance_sessions 2 (data-quality-checker/scripts/research_panel_checks.py:41-46)."
+      - "Year inference uses first 20xx in content when --as-of missing (data-quality-checker/scripts/check_data_quality.py:283)."
+
+  - id: dual-axis-skill-reviewer
+    purpose: "Scores a skill on a deterministic structure/scripts/tests/safety axis and merges an optional LLM review JSON into a weighted final score with improvement items below 90."
+    entrypoints:
+      - "scripts/run_dual_axis_review.py --project-root --skill|--all --seed --output-dir reports --skip-tests --emit-llm-prompt --llm-review-json --auto-weight 0.5 --llm-weight 0.5"
+    engine: mixed
+    data_needs: [upstream_artifacts]
+    network: []
+    env_vars: []
+    side_effects: "Runs the target skill's pytest suite via subprocess (python -m pytest, fallback uv run, 180s timeout) (dual-axis-skill-reviewer/scripts/run_dual_axis_review.py:299-342); writes skill_review_<skill>_<ts>.json/.md and optional LLM prompt to --output-dir (dual-axis-skill-reviewer/scripts/run_dual_axis_review.py:1054-1060)."
+    outputs: "Dual-axis score report JSON/markdown (auto score, LLM score, weights, final score, improvements_required), LLM review prompt."
+    depends_on: []
+    us_assumptions:
+      - "None market-specific in code; rubric checks structure and execution safety only (dual-axis-skill-reviewer/scripts/run_dual_axis_review.py:551-800)."
+    india_method: "Keep both axes and the weighting unchanged. Add Finbuzz checks: declared market support (US/IN), India fixtures present, entitlement and permission declarations, no network or credential use in tests. Run target tests only in an isolated sandbox with no secrets, since it executes untrusted skill code."
+    india_status: market_neutral
+    india_data: "Skill metadata with market and capability status, India fixture inventory."
+    india_tests:
+      - "Skill declaring market IN with no India fixtures -> deduction and improvement item."
+      - "Test suite that opens a network socket inside sandbox -> blocked and flagged, score not inflated."
+      - "Same skill and seed run twice -> identical auto score."
+    policy_class: data
+    surface: internal
+    integration: wrap_with_adapter
+    difficulty: 2
+    blockers: []
+    notes:
+      - "Executes arbitrary test code of the reviewed skill via subprocess (dual-axis-skill-reviewer/scripts/run_dual_axis_review.py:316, 329); must run in an isolated worker without credentials."
+      - "Random skill selection unless --skill or --seed given (dual-axis-skill-reviewer/scripts/run_dual_axis_review.py:123-138)."
+      - "Final score < 90 sets improvements_required (dual-axis-skill-reviewer/scripts/run_dual_axis_review.py:519, 532); skills-index production declarations shown but not scored (dual-axis-skill-reviewer/scripts/run_dual_axis_review.py:189-246)."
+      - "Index marks it workflow_step in monthly-performance-review (repo:skills-index.yaml:569-570, 585), but it reviews code, not trading performance."
+
+  - id: earnings-calendar
+    purpose: "Fetches the FMP earnings calendar for a date range, filters to US-listed mid-cap+ companies via profiles and renders a day-by-day markdown report with BMO/AMC timing."
+    entrypoints:
+      - "scripts/fetch_earnings_fmp.py START_DATE END_DATE [API_KEY] (positional; JSON to stdout)"
+      - "scripts/generate_report.py INPUT_JSON [OUTPUT_MD]"
+    engine: deterministic
+    data_needs: [earnings_calendar, fundamentals, estimates]
+    network: [financialmodelingprep.com]
+    env_vars: [FMP_API_KEY]
+    side_effects: "Fetch prints JSON to stdout; report written to optional output path (earnings-calendar/scripts/generate_report.py:391-392). API key accepted as a positional CLI argument (earnings-calendar/scripts/fetch_earnings_fmp.py:374-375)."
+    outputs: "JSON list of earnings rows (symbol, date, time, marketCap, sector, epsEstimated, revenueEstimated); markdown earnings calendar report."
+    depends_on: []
+    us_assumptions:
+      - "US exchange allow-list NYSE, NASDAQ, AMEX, NYSEArca, BATS, NMS, NGM, NCM (earnings-calendar/scripts/fetch_earnings_fmp.py:115, 238)."
+      - "Minimum market cap $2B (earnings-calendar/scripts/fetch_earnings_fmp.py:114)."
+      - "BMO/AMC timing text in ET around 9:30 open and 4:00 close (earnings-calendar/scripts/generate_report.py:296-305)."
+      - "Large-cap bucket $10B (earnings-calendar/scripts/generate_report.py:112)."
+    india_method: "Keep the date-range fetch, zero-result reason codes and report layout. Replace source with exchange board-meeting/financial-results intimations (NSE/BSE) or an entitled vendor; filter by instrument master and INR market-cap bands; show IST times and pre-open/during-market/post-market buckets for NSE session hours; track revisions of meeting dates and quarter-end basis (standalone vs consolidated results). Consensus estimates only from an entitled source."
+    india_status: equivalent_needed
+    india_data: "Board-meeting dates for results, intimation timestamp, revision history, quarter, instrument_id, INR market cap, optional consensus EPS/revenue."
+    india_tests:
+      - "Board meeting moved from 2026-01-20 to 2026-01-23 -> event shows latest date and revision history."
+      - "Results announced 16:10 IST -> bucketed post-market, not AMC in ET."
+      - "Company below INR cap floor -> excluded with reason code, not silent."
+    policy_class: data
+    surface: tool
+    integration: reimplement
+    difficulty: 3
+    blockers:
+      - reason: "No confirmed licensed feed for NSE/BSE board-meeting and results calendars."
+        unblock: "Verify exchange data terms or contract a vendor; no undocumented endpoints or scraping."
+    notes:
+      - "API key on argv leaks into process lists and shell history (earnings-calendar/scripts/fetch_earnings_fmp.py:374-375); Finbuzz must inject via secret store."
+      - "Provider caps earnings-calendar response at 4000 rows (earnings-calendar/scripts/fmp_client.py:464)."
+      - "Report footer hard-codes 'US stocks mid-cap+ filter (>$2B)' (earnings-calendar/scripts/generate_report.py:334)."
+
+  - id: economic-calendar-fetcher
+    purpose: "Fetches FMP economic calendar events for a date range (max 90 days), validates rows and prints JSON or text; filtering and impact narrative are left to the assistant."
+    entrypoints:
+      - "scripts/get_economic_calendar.py --from --to --api-key --format {json|text} --output"
+    engine: mixed
+    data_needs: [macro]
+    network: [financialmodelingprep.com]
+    env_vars: [FMP_API_KEY]
+    side_effects: "Prints to stdout or writes --output file (economic-calendar-fetcher/scripts/get_economic_calendar.py:307-308)."
+    outputs: "JSON/text list of events (date, country, event, currency, impact, previous, estimate, actual); assistant-written markdown report."
+    depends_on: []
+    us_assumptions:
+      - "SKILL examples and coverage centred on US and G7 economies (economic-calendar-fetcher/SKILL.md:23, 47, 158)."
+      - "Event timestamps parsed as naive 'YYYY-MM-DD HH:MM:SS' with no timezone (economic-calendar-fetcher/scripts/get_economic_calendar.py:48-52)."
+    india_method: "Keep validation and range guard. Add India events from official sources (RBI MPC schedule and policy releases, MoSPI CPI/IIP/GDP release calendars) via an adapter with explicit timezone (IST), publication time and revision tracking. Distinguish 'no event scheduled' from 'source missing'. FMP coverage of India events to be evaluated, not assumed."
+    india_status: equivalent_needed
+    india_data: "RBI and MoSPI release calendars, actual/previous/consensus values with units, release timestamps in IST, revision flags."
+    india_tests:
+      - "Fetch for market=IN in a week containing an RBI MPC decision -> event present with IST timestamp and source RBI."
+      - "CPI revised after release -> revision stored, original preserved."
+      - "Source unreachable -> error with source name, not empty list."
+    policy_class: data
+    surface: tool
+    integration: wrap_with_adapter
+    difficulty: 3
+    blockers:
+      - reason: "Machine-readable RBI/MoSPI release calendar access not verified."
+        unblock: "Verify official publication formats and terms; build adapter with fixtures."
+    notes:
+      - "90-day max range enforced (economic-calendar-fetcher/scripts/get_economic_calendar.py:145-147); default window next 7 days (economic-calendar-fetcher/scripts/get_economic_calendar.py:234)."
+      - "Engine mixed: impact filtering and report are assistant-generated, not code (economic-calendar-fetcher/SKILL.md:12)."
+      - "Timezone of FMP timestamps not normalized (economic-calendar-fetcher/scripts/get_economic_calendar.py:52); consumers may misplace events across dates."
+
+  - id: fxmacrodata-calendar
+    purpose: "Fetches the FXMacroData release calendar for one currency, validates schema and point-in-time data quality, and filters by market tier."
+    entrypoints:
+      - "scripts/fetch_calendar.py --currency usd --limit 50 --min-tier {1|2|3}"
+    engine: deterministic
+    data_needs: [macro]
+    network: [api.fxmacrodata.com]
+    env_vars: [FXMACRODATA_API_KEY]
+    side_effects: "Prints strict JSON to stdout and redacted warnings to stderr; no files."
+    outputs: "JSON with currency, timezone, events (market_tier, release time, indicator) and warnings including point-in-time safety."
+    depends_on: []
+    us_assumptions:
+      - "Default currency usd; keyless access documented for public USD rows only (fxmacrodata-calendar/scripts/fetch_calendar.py:298; fxmacrodata-calendar/SKILL.md:14)."
+    india_method: "Keep strict validation, redaction and PIT warnings. Evaluate whether FXMacroData covers INR releases with adequate tiering and rights; if not, fall back to RBI/MoSPI adapters shared with economic-calendar-fetcher. Must distinguish unsupported currency from no scheduled events."
+    india_status: equivalent_needed
+    india_data: "INR release calendar with IST times, tiering, PIT flags; fallback RBI/MoSPI calendars."
+    india_tests:
+      - "--currency inr with no INR coverage -> explicit unsupported-currency result, not empty events."
+      - "Keyless request returning non-PIT data -> warning present in warnings[]."
+    policy_class: data
+    surface: tool
+    integration: wrap_with_adapter
+    difficulty: 2
+    blockers:
+      - reason: "FXMacroData INR coverage, licensing and redistribution rights unknown."
+        unblock: "Verify coverage and terms with vendor (verify); otherwise use RBI/MoSPI fallback."
+    notes:
+      - "--min-tier keeps events with tier <= value, so it acts as a maximum tier rank; naming is confusing (fxmacrodata-calendar/scripts/fetch_calendar.py:282-283)."
+      - "Limit clamped 1-100 (fxmacrodata-calendar/scripts/fetch_calendar.py:225); currency validated as 3 ASCII letters (fxmacrodata-calendar/scripts/fetch_calendar.py:66-71)."
+      - "API key sent as X-API-Key header and redacted from errors (fxmacrodata-calendar/scripts/fetch_calendar.py:208, 228-233)."
+
+  - id: skill-designer
+    purpose: "Builds a Claude CLI prompt from a JSON skill idea plus repository references, instructing Claude to scaffold a complete new skill directory."
+    entrypoints:
+      - "scripts/build_design_prompt.py --idea-json --skill-name --project-root (prompt to stdout)"
+    engine: llm
+    data_needs: [user_input, upstream_artifacts]
+    network: []
+    env_vars: []
+    side_effects: "Script prints a prompt only; the downstream claude -p run it feeds creates skills/<name>/ files (skill-designer/scripts/build_design_prompt.py:74-92)."
+    outputs: "Markdown prompt text for skill scaffolding (SKILL.md, references, scripts, tests)."
+    depends_on: [skill-idea-miner, dual-axis-skill-reviewer]
+    us_assumptions:
+      - "None in code; prompt embeds repository conventions and rubric only (skill-designer/scripts/build_design_prompt.py:15-41)."
+    india_method: "Keep prompt builder. Add required design fields for market support (US/IN), data entitlements, India fixtures, policy class and capability status. Generated skills must pass review and human approval before registration; never auto-publish."
+    india_status: market_neutral
+    india_data: "Idea spec with target market, data sources and entitlement IDs."
+    india_tests:
+      - "Idea JSON with market IN and no fixture plan -> prompt requires India fixtures and capability status fields."
+      - "Generated skill without human approval record -> not registered in Finbuzz registry."
+    policy_class: data
+    surface: internal
+    integration: wrap_with_adapter
+    difficulty: 1
+    blockers: []
+    notes:
+      - "Engine is LLM-driven code generation (skill-designer/scripts/build_design_prompt.py:92); output is untrusted code and must go through sandboxed tests and code review."
+      - "Prompt instructs file creation under skills/{skill_name}/ in the target project (skill-designer/scripts/build_design_prompt.py:74-75)."
+
+  - id: skill-idea-miner
+    purpose: "Mines recent Claude Code session logs for repeated workflows and pain points via claude -p, then scores, deduplicates and merges skill ideas into a YAML backlog."
+    entrypoints:
+      - "scripts/mine_session_logs.py --project-root --project --lookback-days 7 --output-dir --dry-run"
+      - "scripts/score_ideas.py --candidates --backlog --project-root --output-dir --dry-run"
+    engine: llm
+    data_needs: [user_input, upstream_artifacts]
+    network: []
+    env_vars: [SKILL_LOOP_CLAUDE_BIN]
+    side_effects: "Reads ~/.claude/projects/* session logs for allow-listed projects (skill-idea-miner/scripts/mine_session_logs.py:20-26, 87-115); runs claude -p subprocesses with --max-budget-usd 1.00 and 0.50 (skill-idea-miner/scripts/mine_session_logs.py:29, 486-494; skill-idea-miner/scripts/score_ideas.py:22, 198-206); writes raw_candidates.yaml and atomically saves the backlog YAML (skill-idea-miner/scripts/score_ideas.py:362-369)."
+    outputs: "raw_candidates.yaml, scored skill idea backlog YAML with duplicate_of and jaccard scores."
+    depends_on: []
+    us_assumptions:
+      - "None market-specific; trading-domain focus filter and project allow-list are repo-specific (skill-idea-miner/scripts/mine_session_logs.py:20-26, 35-57)."
+    india_method: "Do not mine raw user logs. Run only on consented, redacted, tenant-scoped conversation excerpts with PII and account identifiers removed; keep Jaccard dedup (0.5) and backlog merge. Replace claude CLI subprocess with the platform's authorized inference path and budget controls."
+    india_status: market_neutral
+    india_data: "Consented, redacted usage logs; existing skill registry for dedup."
+    india_tests:
+      - "Tenant without mining consent -> zero sessions read, empty candidates with reason."
+      - "Log line containing a PAN or phone number -> redacted before any LLM call."
+      - "Candidate with Jaccard >= 0.5 to an existing skill -> marked duplicate_of."
+    policy_class: data
+    surface: internal
+    integration: reimplement
+    difficulty: 3
+    blockers:
+      - reason: "Session logs contain user personal and financial data; mining needs consent and redaction."
+        unblock: "Approved consent, redaction and retention policy; privacy review."
+      - reason: "Unattended claude CLI use with subscription credentials is not a permitted product inference path."
+        unblock: "Route through API-key authorized inference service."
+    notes:
+      - "Raw user message samples (up to 5 per session) and tool outputs are sent to the LLM without redaction (skill-idea-miner/scripts/mine_session_logs.py:31, 249, 584-586)."
+      - "Strips CLAUDECODE env var to allow nested claude -p (skill-idea-miner/scripts/mine_session_logs.py:482-483)."
+      - "Lookback default 7 days, timeout 600s (skill-idea-miner/scripts/mine_session_logs.py:28-30)."
+
+  - id: skill-integration-tester
+    purpose: "Parses multi-skill workflows from CLAUDE.md and checks skill existence, naming conventions and producer-consumer field contracts, with optional dry-run fixtures."
+    entrypoints:
+      - "scripts/validate_workflows.py --claude-md --skills-dir --workflow --dry-run --output-dir"
+    engine: deterministic
+    data_needs: [upstream_artifacts]
+    network: []
+    env_vars: []
+    side_effects: "Writes integration_test_<ts>.json and .md (skill-integration-tester/scripts/validate_workflows.py:465-534); dry run writes <skill>_fixture.json files (skill-integration-tester/scripts/validate_workflows.py:428-429)."
+    outputs: "Workflow validation report JSON/markdown with per-handoff status valid/broken/no_contract."
+    depends_on: []
+    us_assumptions:
+      - "Display-name map lists US-centric skills such as us-market-bubble-detector and us-stock-analysis (skill-integration-tester/scripts/validate_workflows.py:20-40)."
+    india_method: "Keep the handoff concept, but validate against Finbuzz registry contracts (versioned schemas per market) and workflows/*.yaml manifests, using market-tagged artifacts and India fixtures. Contracts must come from producer schemas, not a hard-coded table."
+    india_status: market_neutral
+    india_data: "Versioned producer/consumer schemas with market tags, India fixture artifacts."
+    india_tests:
+      - "IN-tagged screener artifact feeding a US-only consumer -> handoff reported broken with market mismatch."
+      - "Producer schema drops a required field -> handoff broken, detected from actual schema."
+    policy_class: data
+    surface: internal
+    integration: reimplement
+    difficulty: 2
+    blockers: []
+    notes:
+      - "Contracts are hard-coded dicts (SKILL_CONTRACTS, HANDOFF_CONTRACTS) compared with each other, not with real skill outputs (skill-integration-tester/scripts/validate_workflows.py:68, 174, 324-341); drift goes undetected."
+      - "Parses CLAUDE.md prose workflows, not the repository workflows/*.yaml manifests (skill-integration-tester/scripts/validate_workflows.py:222, 581)."
+      - "Pairs without a contract return no_contract, not a failure (skill-integration-tester/scripts/validate_workflows.py:340, 518)."
+
+  - id: trading-skills-navigator
+    purpose: "Keyword-routes a natural-language trading goal to a recommended workflow, skillset, API profile and setup path using a metadata snapshot of skills-index and workflows."
+    entrypoints:
+      - "scripts/recommend.py --query --experience --time-budget --no-api --format --json --snapshot-path --project-root"
+      - "scripts/build_snapshot.py --project-root --check"
+      - "scripts/intent_benchmark.py --benchmark"
+    engine: deterministic
+    data_needs: [user_input, upstream_artifacts]
+    network: []
+    env_vars: []
+    side_effects: "build_snapshot regenerates assets/metadata_snapshot.json from skills-index.yaml and workflows/ (trading-skills-navigator/scripts/build_snapshot.py:2-5, 66); recommend is read-only."
+    outputs: "Recommendation (primary workflow, skillset, rationale, setup path, API needs) as text or JSON; benchmark accuracy report."
+    depends_on: []
+    us_assumptions:
+      - "Kanchi route described as weekly US dividend workflow (trading-skills-navigator/scripts/recommend.py:679)."
+      - "Routes and examples assume US data subscriptions (FMP, FINVIZ, Alpaca) via api_profile (trading-skills-navigator/scripts/recommend.py:33, 107)."
+    india_method: "Keep keyword routing core and benchmark harness. Extend snapshot with market support, entitlement requirements and capability status (mapped, runnable, verified, India-adapted, India-verified) and route by user market and entitlements; show blockers instead of routing to US-only skills for Indian users. Add Indian-English/Hindi intent phrases to the benchmark."
+    india_status: adaptable
+    india_data: "Registry with per-skill market support, capability status, entitlements; user market and entitlement profile."
+    india_tests:
+      - "Query 'dividend stocks for Indian portfolio' with market IN -> routes to India-adapted dividend workflow or shows blocker, never US-only Kanchi route silently."
+      - "User without paid data entitlement and --no-api -> only no-API IN-verified workflows recommended."
+      - "Benchmark with India intents -> selected_accuracy reported per market."
+    policy_class: data
+    surface: agent_skill
+    integration: wrap_with_adapter
+    difficulty: 2
+    blockers: []
+    notes:
+      - "Matching is keyword based; misread negation falls through to full route (trading-skills-navigator/scripts/recommend.py:1167)."
+      - "Benchmark expects selected and workflow accuracy 1.0 on its fixed intent set (trading-skills-navigator/scripts/intent_benchmark.py:38-39)."
+      - "Snapshot can drift from skills-index unless --check runs in CI (trading-skills-navigator/scripts/build_snapshot.py:13, 54)."

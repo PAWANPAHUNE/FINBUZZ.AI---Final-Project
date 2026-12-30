@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Was it right?{% endblock %}
+{% block main %}
+<h1>Was it right?</h1>
+<p class="quiet">A wrong answer, with the right one, becomes a question in the exam for the agents.</p>
+{% for r in waiting %}<article><p><strong><a href="/{{ "gym" if r.kind == "gym" else "runs" }}/{{ r.id }}">{{ r.title }}</a></strong></p>
+<div class="answer">{{ r.text | truncate(1200) | model_text }}</div>
+<form class="note" method="post" action="/gym/{{ r.id }}/mark"><input type="hidden" name="back" value="marks">
+  <label>If it is wrong, what is right? <input name="right" maxlength="2000"></label>
+  <div class="buttons"><button name="good" value="yes">Right</button> <button class="second" name="good" value="no">Wrong</button></div>
+</form></article>
+{% else %}<p>Every answer has a mark.</p>{% endfor %}
+{% endblock %}

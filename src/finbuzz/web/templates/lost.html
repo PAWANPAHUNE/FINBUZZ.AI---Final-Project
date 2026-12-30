@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Not found{% endblock %}
+{% block main %}
+<h1>There is no such page</h1>
+<p>The address is wrong, or what it showed was deleted.{% if user %} All that Finbuzz can do is under <a href="/services">Services</a>, and what you asked is under <a href="/ask">Ask</a>.{% else %} <a href="/sign-in">Sign in</a>{% endif %}</p>
+{% endblock %}

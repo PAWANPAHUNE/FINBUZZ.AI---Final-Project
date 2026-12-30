@@ -1,0 +1,21 @@
+# The original's daily check in its four steps. The optional ones may be missing.
+id: market-regime-daily
+title: Daily market check
+does: Breadth, shares in an uptrend and top risk, then the limit for new trades with its reasons
+items: ["workflow:market-regime-daily"]
+inputs:
+  "on": {type: string, format: date, description: "A past day, as 2026-06-30. Left out, the last day with final prices"}
+  index: {type: string, default: NIFTY50, description: Index whose members are counted}
+  history_days: {type: integer, minimum: 60, maximum: 1500, default: 250, description: Trading days of history for the scores}
+example: {index: NIFTY50}
+steps:
+  - {id: breadth, uses: market.breadth, given: {"on": $input.on, index: $input.index, history_days: $input.history_days}}
+  - {id: uptrends, uses: market.uptrends, given: {"on": $input.on, index: $input.index, history_days: $input.history_days}}
+  - {id: top, uses: market.top_risk, given: {"on": $input.on, index: $input.index}, if_missing: skip}
+  - {id: economy, uses: macro.regime, given: {"on": $input.on}, if_missing: skip}
+  - id: limit
+    uses: market.regime_daily
+    given: {"on": $input.on, index: $input.index, history_days: $input.history_days}
+    after: [breadth, uptrends, top, economy]
+shows: [limit, breadth, uptrends, top, economy]
+headline: limit

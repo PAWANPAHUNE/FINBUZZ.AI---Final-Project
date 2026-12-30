@@ -1,0 +1,64 @@
+/* Movement that explains: what has just arrived, which figure the page is about, what can be pressed,
+   and that the agents are at work. Only translate, transform, opacity, clip and light: nothing here
+   moves a neighbour. `:where` gives way to every movement that a page has of its own. */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---------- What arrives: the parts under a page's head, once (motion.ts marks them) ---------- */
+  :where([data-rise]) { animation: m-rise var(--m-arrive) var(--m-curve) backwards; }
+  :where([data-rise]:nth-child(n + 4)) { animation-delay: 90ms; }
+  @keyframes m-rise { from { opacity: 0; translate: 0 14px; } }
+
+  /* A slab of glass also tips up from behind as it comes. */
+  #sheet :where(.slab).arrive { animation-name: arrive, m-tip; animation-fill-mode: both, backwards; }
+  @keyframes m-tip { from { transform: perspective(1200px) rotateX(9deg); } }
+
+  /* A step of a run, as it is saved. */
+  #sheet :where(ol.steps > li) { animation: m-step var(--m-arrive) var(--m-curve) backwards; }
+  @keyframes m-step { from { opacity: 0; translate: -14px 0; } }
+
+  /* ---------- A picture draws itself ---------- */
+  [data-draws] { animation: m-draw 900ms var(--m-curve) backwards; }
+  @keyframes m-draw { from { clip-path: inset(-60px 100% -60px -60px); } to { clip-path: inset(-60px); } }
+
+  /* ---------- The large figure counts: a copy over it, the true one unseen under it ---------- */
+  #sheet [data-count] { -webkit-text-fill-color: transparent; text-shadow: none; }
+  #sheet [data-count]::after {
+    content: attr(data-count) / ""; position: absolute; left: var(--count-x, 0); top: var(--count-y, 0); width: var(--count-w, auto);
+    line-height: var(--count-h, inherit); white-space: nowrap; text-align: center; -webkit-text-fill-color: currentColor; pointer-events: none;
+  }
+
+  /* ---------- A card leans to the pointer, and the light moves over it ---------- */
+  #sheet [data-lift] { transition: transform var(--m-open) var(--m-curve), box-shadow var(--m-open), scale var(--m-fast), background-color var(--m-fast), border-color var(--m-fast), color var(--m-fast); }
+  #sheet [data-lift="on"] { transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)); box-shadow: inset var(--sx) var(--sy) 44px -30px #ffffff59, var(--shadow-low); }
+  #sheet [data-lift]:active { scale: .985; }
+
+  /* ---------- The agents at work ---------- */
+  /* The silver line under a feature: a light runs along it, its sources take turns. Only while a saved
+     story says that the run goes on and the drop is working: a line that still loads is not at work,
+     and a run that waits for a yes lies still. */
+  [data-silver][data-live]:has(button[aria-expanded]):has([data-state="reaches"], [data-state="thinks"], [data-state="checks"]) {
+    & > div:first-child { position: relative; }
+    & > div:first-child::before {
+      content: ""; position: absolute; inset: auto 0 0; height: 2px; border-radius: 2px; pointer-events: none;
+      background: linear-gradient(90deg, transparent, var(--c-silver), transparent) 0 0 / 30% 100% no-repeat; animation: m-flow 1.6s linear infinite;
+    }
+    & [aria-hidden] > i { background: linear-gradient(90deg, transparent, var(--c-silver), transparent) 0 0 / 60% 100% no-repeat var(--c-line-2); animation: m-flow .8s linear infinite; }
+    & [aria-hidden] > span[title] { animation: m-turn 1.6s var(--m-curve) infinite; }
+    & [aria-hidden] > span[title]:nth-child(2) { animation-delay: .2s; }
+    & [aria-hidden] > span[title]:nth-child(3) { animation-delay: .4s; }
+    & [aria-hidden] > span[title]:nth-child(n + 4) { animation-delay: .6s; }
+    & [data-state]::after { content: ""; position: absolute; inset: 16%; border: 1px solid var(--c-silver); border-radius: 50%; pointer-events: none; animation: m-ring 1.8s ease-out infinite; }
+  }
+  @keyframes m-flow { from { background-position-x: -45%; } to { background-position-x: 145%; } }
+  @keyframes m-turn { 20% { translate: 0 -5px; color: var(--c-ink); box-shadow: inset 0 0 0 1px var(--c-silver), 0 0 14px -2px var(--c-silver); } 45% { translate: 0 0; } }
+
+  /* The same rings where the place of a picture says that it is being worked out. */
+  #sheet [role="status"] :is([data-state="thinks"], [data-state="reaches"])::after {
+    content: ""; position: absolute; inset: 16%; border: 1px solid var(--c-silver); border-radius: 50%; pointer-events: none; animation: m-ring 1.8s ease-out infinite;
+  }
+  @keyframes m-ring { from { scale: .8; opacity: .75; } to { scale: 1.75; opacity: 0; } }
+
+  /* The step it is on now, as long as it is not waiting for the person. */
+  ol.steps > li.is-now:has(.is-running) > .icon { animation: m-now 1.4s ease-in-out infinite; }
+  @keyframes m-now { 50% { scale: 1.2; filter: drop-shadow(0 0 7px var(--c-silver)); } }
+}

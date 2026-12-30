@@ -1,0 +1,41 @@
+/* Stories fall on their day and run into the share they name. The window says how high the river is. */
+.river { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto; margin-top: 4px; }
+.columns { display: grid; align-items: stretch; min-height: 0; }
+.column { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; min-width: 0; }
+.day { font-size: 15px; line-height: 1.3; color: var(--c-ink-2); text-align: center; white-space: nowrap; }
+.drops { display: flex; flex-wrap: wrap-reverse; justify-content: center; align-items: center; align-content: flex-start; gap: var(--gap); max-width: var(--each); }
+.drop { width: var(--drop); height: var(--drop); padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; font: inherit; font-size: calc(var(--drop) * .7); font-weight: var(--w-strong); line-height: 1; color: var(--c-on-press); cursor: pointer;
+  background: radial-gradient(circle at 34% 26%, var(--c-ink), var(--c-ink-2) 34%, var(--c-hatch) 74%, var(--c-sheet-3)); box-shadow: 0 8px 14px -6px #000c; transition: scale var(--m-fast) var(--m-curve), box-shadow var(--m-fast); }
+.drop[data-heavy] { width: var(--large); height: var(--large); font-size: calc(var(--large) * .56); }
+.drop[data-tone="good"] { background: radial-gradient(circle at 34% 26%, var(--c-ink), var(--c-gain) 46%, color-mix(in oklab, var(--c-gain) 46%, var(--c-land))); }
+.drop[data-tone="bad"] { background: radial-gradient(circle at 34% 26%, var(--c-ink), var(--c-loss) 46%, color-mix(in oklab, var(--c-loss) 46%, var(--c-land))); }
+.drop:hover { scale: 1.12; }
+.drop[aria-pressed="true"] { scale: 1.12; box-shadow: 0 0 0 3px var(--c-land), 0 0 0 5.5px var(--c-press); }
+.arrive .drops { animation: fall var(--m-arrive) var(--m-curve) both; }
+.arrive .column:nth-child(2n) .drops { animation-delay: 90ms; }
+.arrive .column:nth-child(3n) .drops { animation-delay: 180ms; }
+@keyframes fall { from { opacity: 0; translate: 0 -34px; } }
+
+.streams { display: block; width: 100%; margin-top: 6px; overflow: visible; }
+.streams path { fill: none; stroke: color-mix(in srgb, var(--c-ink-2) 24%, transparent); stroke-linecap: butt; }
+.streams path[data-lit] { stroke: var(--c-press); stroke-dasharray: 1; animation: runs 520ms var(--m-curve) both; }
+@keyframes runs { from { stroke-dashoffset: 1; } }
+.pools { display: flex; gap: 10px; }
+.pool { flex: 1; min-width: 0; height: 46px; padding: 0 10px; border: 0; border-top: 2.5px solid var(--c-yours); border-radius: 10px 10px 23px 23px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: inherit; font-size: 18px; font-weight: var(--w-strong); color: var(--c-ink); cursor: pointer; background: linear-gradient(color-mix(in srgb, var(--c-yours) 24%, transparent), color-mix(in srgb, var(--c-yours) 8%, transparent)); transition: background-color var(--m-fast); }
+.pool:hover, .pool[data-lit] { background-color: color-mix(in srgb, var(--c-yours) 14%, transparent); }
+
+.story { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 24px; min-height: 78px; margin-top: 14px; }
+.title { font-size: 21px; line-height: 1.3; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.meta { display: flex; flex-wrap: wrap; gap: 2px 22px; color: var(--c-ink-2); font-size: 15px; }
+
+/* In a small window the Core of the question rests in this corner. */
+@media (min-width: 48rem) and (max-width: 1400px) { .river, .story { margin-right: 56px; } }
+@container (max-width: 40rem) {
+  .day { max-width: 2.6em; white-space: normal; line-height: 1.15; }
+  .pools { gap: 5px; }
+  .pool { padding: 0 4px; font-size: 15px; }
+  .story { grid-template-columns: minmax(0, 1fr); }
+  .title { white-space: normal; }
+  .story a { justify-self: start; }
+}
+@media (prefers-reduced-motion: reduce) { .arrive .drops, .streams path[data-lit] { animation: none; } }

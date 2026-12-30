@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Schedules{% endblock %}
+{% block main %}
+<h1>Schedules</h1>
+<p>These jobs run by themselves on days on which the Indian market trades, once for each day. All are off until you switch them on. They calculate only: they never ask an AI model, change your records or send an order. After the computer slept, the newest missed job runs once and says that it is late.</p>
+{% for job in jobs %}
+<section>
+<h2>{{ job.title }}: {{ "on" if job.is_on else "off" }}</h2>
+<form method="post" action="/schedules/{{ job.name }}">
+<label>Time in India <input type="time" name="at" value="{{ job.at.strftime('%H:%M') }}" required></label>
+{% if job.is_on %}<button name="on" value="true">Save the time</button> <button name="on" value="false">Switch off</button>
+{% else %}<button name="on" value="true">Switch on</button>{% endif %}
+</form>
+{% if job.earliest %}<p class="quiet">It reads the closing prices of its day, so it runs no earlier than {{ job.earliest }}, when they are final.</p>{% endif %}
+{% if job.days %}<table><thead><tr><th>Market day</th><th>What happened</th></tr></thead><tbody>
+{% for d in job.days %}<tr><td>{{ d.day }}</td><td>{% if d.run_id %}<a href="/runs/{{ d.run_id }}">{{ d.run_status }}</a>{% if d.is_late %}, late{% endif %}{% elif d.status == "ran" %}it ran, and its result was deleted{% else %}missed: the computer or Finbuzz was not running{% endif %}</td></tr>
+{% endfor %}</tbody></table>{% else %}<p class="quiet">It has not run yet.</p>{% endif %}
+</section>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,440 @@
+{
+ "id": "d587856d-6507-4b50-8b09-ebac8a7b34d1",
+ "tenant_id": "00000000-0000-0000-0000-000000000000",
+ "user_id": "00000000-0000-0000-0000-000000000000",
+ "kind": "service",
+ "title": "Cheap dividend shares",
+ "input": {
+  "slow": true,
+  "asked": "",
+  "given": {
+   "on": null,
+   "index": "",
+   "market": "IN",
+   "most_pb": 2.0,
+   "most_pe": 20.0,
+   "symbols": [
+    "INFY",
+    "TCS",
+    "HCLTECH"
+   ],
+   "specials": [],
+   "least_yield": 3.0,
+   "least_growth": 4.0
+  },
+  "explain": false,
+  "user_class": "founder"
+ },
+ "privacy": "personal",
+ "status": "done",
+ "reason_code": "",
+ "reason": "",
+ "resume_at": null,
+ "wanted": null,
+ "progress": "",
+ "partial": "",
+ "result": {
+  "as_of": "2026-12-24T00:00:00Z",
+  "market": "IN",
+  "run_id": "d587856d-6507-4b50-8b09-ebac8a7b34d1",
+  "status": "partial",
+  "payload": {
+   "data": {
+    "failed": {
+     "TCS": [
+      "the dividend grew less than 4% a year",
+      "price to book is above 2",
+      "the dividend moves too much from year to year"
+     ],
+     "INFY": [
+      "the dividend moves too much from year to year"
+     ],
+     "HCLTECH": [
+      "price to earnings is above 20",
+      "price to book is above 2",
+      "the dividend moves too much from year to year"
+     ]
+    },
+    "passed": [],
+    "unknown": {},
+    "not_fallen": []
+   },
+   "facts": [
+    {
+     "how": "",
+     "unit": "",
+     "label": "Passed every rule",
+     "value": 0
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Failed a rule",
+     "value": 3
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Could not be judged",
+     "value": 0
+    }
+   ],
+   "files": [],
+   "notes": [
+    "A year runs from April to March. A dividend counts on its ex-day, in today's shares.",
+    "The score counts growth, steadiness, cover by profit and free cash, debt and quality. It is a rule of thumb and says nothing about the future.",
+    "The data does not mark special dividends. All count as ordinary unless you name them.",
+    "Some payments look special, see the table. If one is, name it under specials and run this again: yield and growth change.",
+    "Splits and dividends of INFY are known up to 24 Dec 2026.",
+    "INFY: price to earnings and price to book are left out, because the company reports in USD and its price is in INR.",
+    "Splits and dividends of TCS are known up to 24 Dec 2026.",
+    "Splits and dividends of HCLTECH are known up to 24 Dec 2026."
+   ],
+   "charts": [],
+   "market": "IN",
+   "tables": [
+    {
+     "rows": [],
+     "told": false,
+     "title": "In the list",
+     "units": [
+      "",
+      "",
+      "",
+      "%",
+      "%",
+      "x",
+      "x",
+      "%",
+      "%",
+      ""
+     ],
+     "columns": [
+      "Symbol",
+      "Name",
+      "Score",
+      "Yield",
+      "Dividend growth a year",
+      "Price to earnings",
+      "Price to book",
+      "Paid out of profit",
+      "Paid out of free cash",
+      "RSI"
+     ]
+    },
+    {
+     "rows": [],
+     "told": false,
+     "title": "Pass every rule, but did not fall lately",
+     "units": [],
+     "columns": [
+      "Symbol",
+      "Name",
+      "Score",
+      "RSI"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "INFY",
+       "the dividend moves too much from year to year"
+      ],
+      [
+       "TCS",
+       "the dividend grew less than 4% a year; price to book is above 2; the dividend moves too much from year to year"
+      ],
+      [
+       "HCLTECH",
+       "price to earnings is above 20; price to book is above 2; the dividend moves too much from year to year"
+      ]
+     ],
+     "told": false,
+     "title": "Failed",
+     "units": [],
+     "columns": [
+      "Symbol",
+      "Why"
+     ]
+    },
+    {
+     "rows": [],
+     "told": false,
+     "title": "Could not be judged",
+     "units": [],
+     "columns": [
+      "Symbol",
+      "Why"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "TCS",
+       "2023-01-16",
+       75.0
+      ]
+     ],
+     "told": false,
+     "title": "Dividends that may be special",
+     "units": [
+      "",
+      "",
+      "INR"
+     ],
+     "columns": [
+      "Symbol",
+      "Ex-day",
+      "For one share"
+     ]
+    }
+   ],
+   "headline": "0 of 3 shares pass every rule. A dividend of TCS looks special and counts as a usual one here.",
+   "reason_code": "special_unclear",
+   "output_class": "security_opinion"
+  },
+  "sources": [
+   {
+    "hash": "611b850a3f07ae55",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:INFY",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:38:20.006353+05:30"
+   },
+   {
+    "hash": "9b9c4c2e7c32032b",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:TCS",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:54:54.349130+05:30"
+   },
+   {
+    "hash": "c01e693dda18ed25",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:HCLTECH",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:55:06.457701+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:INFY",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:37:55.852525+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:INFY",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:38:20.006353+05:30"
+   },
+   {
+    "hash": "69435fa38fb3fae9",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:INFY",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:55:03.521248+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "instrument:TCS",
+    "provider": "index_history",
+    "licence_id": "index_history:2026-12-24",
+    "retrieved_at": "2026-12-26T01:40:07.369417+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:TCS",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:54:54.349130+05:30"
+   },
+   {
+    "hash": "17c7ad78708c6082",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:TCS",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:55:04.247899+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "instrument:HCLTECH",
+    "provider": "index_history",
+    "licence_id": "index_history:2026-12-24",
+    "retrieved_at": "2026-12-26T01:40:07.369417+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:HCLTECH",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:55:06.457701+05:30"
+   },
+   {
+    "hash": "790c628a0bf25026",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:HCLTECH",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:55:07.755510+05:30"
+   }
+  ],
+  "capability": "income.value_screen@1",
+  "reason_code": "special_unclear",
+  "output_class": "security_opinion",
+  "schema_version": 1,
+  "provenance_kind": "byok"
+ },
+ "created_at": "2026-12-26T01:54:42.511313+05:30",
+ "finished_at": "2026-12-26T01:55:07.772593+05:30",
+ "turn": 1,
+ "ref": "income.value_screen",
+ "parent_id": null,
+ "steps": [],
+ "has_answer": true,
+ "state": "Done"
+}

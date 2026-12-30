@@ -1,0 +1,526 @@
+{
+ "id": "0bc5a912-d8f6-47e1-963d-065946870ee5",
+ "tenant_id": "00000000-0000-0000-0000-000000000000",
+ "user_id": "00000000-0000-0000-0000-000000000000",
+ "kind": "service",
+ "title": "Your skills",
+ "input": {
+  "slow": false,
+  "asked": "",
+  "given": {
+   "only_mine": false
+  },
+  "explain": false,
+  "user_class": "founder"
+ },
+ "privacy": "personal",
+ "status": "done",
+ "reason_code": "",
+ "reason": "",
+ "resume_at": null,
+ "wanted": null,
+ "progress": "",
+ "partial": "",
+ "result": {
+  "as_of": "2026-12-25T20:15:13.182859Z",
+  "market": "IN",
+  "run_id": "0bc5a912-d8f6-47e1-963d-065946870ee5",
+  "status": "ok",
+  "payload": {
+   "data": {},
+   "facts": [
+    {
+     "how": "",
+     "unit": "",
+     "label": "Usable",
+     "value": 81
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "In quarantine",
+     "value": 0
+    }
+   ],
+   "files": [],
+   "notes": [],
+   "charts": [],
+   "market": "IN",
+   "tables": [
+    {
+     "rows": [
+      [
+       "backtest-expert",
+       "original@314ee8b3 + india-44a83487",
+       "Expert guidance for systematic backtesting of trading strategies."
+      ],
+      [
+       "breadth-chart-analyst",
+       "original@314ee8b3 + india-3b4998d1",
+       "This skill should be used when analyzing market breadth charts, specifically the S&P 500 Breadth Index (200-Day MA based) and the US Stock Market Uptrend Stock Ratio charts."
+      ],
+      [
+       "breakout-breadth-analyzer",
+       "original@314ee8b3 + india-b45ebe1a",
+       "Measure how often recent US-stock 63-session high breakouts kept a gain after costs five sessions later, pooled over 20 sessions, with point-in-time data checks."
+      ],
+      [
+       "breakout-trade-planner",
+       "original@314ee8b3 + india-7a0e7423",
+       "Generate Minervini-style breakout trade plans from VCP screener output with worst-case risk calculation, portfolio heat management, and Alpaca-compatible order templates (stop-limit bracket for…"
+      ],
+      [
+       "canslim-screener",
+       "original@314ee8b3 + india-b2fadbe3",
+       "Screen US stocks using William O'Neil's CANSLIM growth stock methodology."
+      ],
+      [
+       "contrarian-setup-gate",
+       "original@314ee8b3 + india-145ca3b0",
+       "Offline synthesis gate that combines COT crowding, news-reaction failure, and weekly price-action confirmation into one actionable setup_status via a fail-closed precedence state machine,…"
+      ],
+      [
+       "cot-contrarian-detector",
+       "original@314ee8b3 + india-c3577443",
+       "Detects crowded speculative (large-speculator) positioning in CFTC futures markets using Commitment of Traders data, implementing step 1 of Jason Shapiro's contrarian methodology."
+      ],
+      [
+       "crypto-regime-analyzer",
+       "original@314ee8b3 + india-38d52b7b",
+       "Quantifies crypto market regime health (0-100 composite, 100 = risk-on) from six components using free keyless public data."
+      ],
+      [
+       "data-quality-checker",
+       "original@314ee8b3 + india-d2a7dcc0",
+       "Validate data quality in market analysis documents and blog articles before publication, and check point-in-time equity research panels offline before edge mining."
+      ],
+      [
+       "dividend-growth-pullback-screener",
+       "original@314ee8b3 + india-2fe57b4c",
+       "Use this skill to find high-quality dividend growth stocks (12%+ annual dividend growth, 1.5%+ yield) that are experiencing temporary pullbacks, identified by RSI oversold conditions (RSI ≤40)."
+      ],
+      [
+       "dividend-growth-ranker",
+       "original@314ee8b3 + india-13d637fe",
+       "Ranks regular dividend growth over four completed calendar years with the fixed G1 rules, auditable exclusions, and up to ten 10% target weights plus a BIL remainder. Offline research screen."
+      ],
+      [
+       "downtrend-duration-analyzer",
+       "original@314ee8b3 + india-107bc8ce",
+       "Analyze historical downtrend durations and generate interactive HTML histograms showing typical correction lengths by sector and market cap."
+      ],
+      [
+       "drawdown-circuit-breaker",
+       "original@314ee8b3 + india-431889fc",
+       "Account-level circuit breaker that reads trader-memory-core state and decides whether new trade risk is allowed today using daily loss limits, losing-streak cooldowns, and weekly/monthly drawdown…"
+      ],
+      [
+       "dual-axis-skill-reviewer",
+       "original@314ee8b3 + india-5e99571a",
+       "Review skills in any project using a dual-axis method: (1) deterministic code-based checks (structure, scripts, tests, execution safety) and (2) LLM deep review findings."
+      ],
+      [
+       "earnings-calendar",
+       "original@314ee8b3 + india-f04ed410",
+       "This skill retrieves upcoming earnings announcements for US stocks using the Financial Modeling Prep (FMP) API."
+      ],
+      [
+       "earnings-trade-analyzer",
+       "original@314ee8b3 + india-3cc61236",
+       "Analyze recent post-earnings stocks using a 5-factor scoring system (Gap Size, Pre-Earnings Trend, Volume Trend, MA200 Position, MA50 Position)."
+      ],
+      [
+       "economic-calendar-fetcher",
+       "original@314ee8b3 + india-58baeaec",
+       "Fetch upcoming economic events and data releases using FMP API."
+      ],
+      [
+       "edge-candidate-agent",
+       "original@314ee8b3 + india-fca993e9",
+       "Generate and prioritize US equity long-side edge research tickets from EOD observations, then export pipeline-ready candidate specs for trade-strategy-pipeline Phase I."
+      ],
+      [
+       "edge-concept-synthesizer",
+       "original@314ee8b3 + india-73a08727",
+       "Abstract detector tickets and hints into reusable edge concepts with thesis, invalidation signals, and strategy playbooks before strategy design/export."
+      ],
+      [
+       "edge-hint-extractor",
+       "original@314ee8b3 + india-9ff965db",
+       "Extract edge hints from daily market observations and news reactions, with optional LLM ideation, and output canonical hints.yaml for downstream concept synthesis and auto detection."
+      ],
+      [
+       "edge-pipeline-orchestrator",
+       "original@314ee8b3 + india-ba3b4924",
+       "Orchestrate the full edge research pipeline from candidate detection through strategy design, review, revision, and export."
+      ],
+      [
+       "edge-signal-aggregator",
+       "original@314ee8b3 + india-07e5677b",
+       "Aggregate and rank signals from multiple edge-finding skills (edge-candidate-agent, theme-detector, sector-analyst, institutional-flow-tracker) into a prioritized conviction dashboard with weighted…"
+      ],
+      [
+       "edge-strategy-designer",
+       "original@314ee8b3 + india-caa28f85",
+       "Convert abstract edge concepts into strategy draft variants and optional exportable ticket YAMLs for edge-candidate-agent export/validation."
+      ],
+      [
+       "edge-strategy-reviewer",
+       "original@314ee8b3 + india-a2a81872",
+       "Critically review strategy drafts from edge-strategy-designer for edge plausibility, overfitting risk, sample size adequacy, and execution realism."
+      ],
+      [
+       "exit-manager",
+       "original@314ee8b3 + india-95731e45",
+       "Evaluate exit rules for saved long positions without placing broker orders. Reject invalid snapshots and return decisions with reasons."
+      ],
+      [
+       "exposure-coach",
+       "original@314ee8b3 + india-a26e8f58",
+       "Generate a one-page Market Posture summary with net exposure ceiling, growth-vs-value bias, participation breadth, and new-entry-allowed vs cash-priority recommendation by integrating signals from…"
+      ],
+      [
+       "finviz-screener",
+       "original@314ee8b3 + india-23778768",
+       "Build and open FinViz screener URLs from natural language requests."
+      ],
+      [
+       "ftd-detector",
+       "original@314ee8b3 + india-037979ff",
+       "Detects Follow-Through Day (FTD) signals for market bottom confirmation using William O'Neil's methodology."
+      ],
+      [
+       "futures-position-sizer",
+       "original@314ee8b3 + india-363f55f1",
+       "Calculate contract-based futures position sizes from a direction, entry, and stop-loss, using a verified 23-market contract-spec table (multiplier, tick size, tick value), implementing step 4 of…"
+      ],
+      [
+       "fxmacrodata-calendar",
+       "original@314ee8b3 + india-4c63ea90",
+       "Fetch official-source macro release-calendar events using FXMacroData for trade planning and event-risk filters."
+      ],
+      [
+       "ibd-distribution-day-monitor",
+       "original@314ee8b3 + india-3c943d0f",
+       "Detect IBD-style Distribution Days for QQQ/SPY (close down at least 0.2% on higher volume), track 25-session expiration and 5% invalidation, count d5/d15/d25 clusters, classify market risk…"
+      ],
+      [
+       "institutional-flow-tracker",
+       "original@314ee8b3 + india-cb96a614",
+       "Use this skill to track institutional investor ownership changes and portfolio flows using 13F filings data."
+      ],
+      [
+       "kanchi-dividend-review-monitor",
+       "original@314ee8b3 + india-88f60936",
+       "Monitor dividend portfolios with Kanchi-style forced-review triggers (T1-T5) and convert anomalies into OK/WARN/REVIEW states without auto-selling."
+      ],
+      [
+       "kanchi-dividend-sop",
+       "original@314ee8b3 + india-66acf887",
+       "Convert Kanchi-style dividend investing into a repeatable US-stock operating procedure."
+      ],
+      [
+       "kanchi-dividend-us-tax-accounting",
+       "original@314ee8b3 + india-d2885830",
+       "Provide US dividend tax and account-location workflow for Kanchi-style income portfolios."
+      ],
+      [
+       "macro-regime-detector",
+       "original@314ee8b3 + india-46851f41",
+       "Detect structural macro regime transitions (1-2 year horizon) using cross-asset ratio analysis."
+      ],
+      [
+       "manifoldbt-backtester",
+       "original@314ee8b3 + india-492a0861",
+       "Runs a declarative strategy spec over OHLCV bars with the manifoldbt Rust engine and emits the eight inputs backtest-expert scores."
+      ],
+      [
+       "market-breadth-analyzer",
+       "original@314ee8b3 + india-4736b440",
+       "Quantifies market breadth health using TraderMonty's public CSV data."
+      ],
+      [
+       "market-environment-analysis",
+       "original@314ee8b3 + india-705add42",
+       "Comprehensive market environment analysis and reporting tool."
+      ],
+      [
+       "market-news-analyst",
+       "original@314ee8b3 + india-417e26c9",
+       "This skill should be used when analyzing recent market-moving news events and their impact on equity markets and commodities."
+      ],
+      [
+       "market-top-detector",
+       "original@314ee8b3 + india-8d19ab6e",
+       "Assesses heuristic market top risk using O'Neil Distribution Days, Minervini Leading Stock Deterioration, and Monty Defensive Sector Rotation."
+      ],
+      [
+       "mt5-robot-tester",
+       "original@314ee8b3 + india-1042d479",
+       "Batch-test MetaTrader 5 Expert Advisors through a resumable three-round local pipeline, rank results, and retain deterministic parameter and symbol learnings."
+      ],
+      [
+       "news-reaction-failure-analyzer",
+       "original@314ee8b3 + india-8c424bab",
+       "Judges whether a market failed to react to news favorable to a crowded speculative position, implementing step 2 of Jason Shapiro's contrarian methodology with a Monte-Carlo-verified…"
+      ],
+      [
+       "options-strategy-advisor",
+       "original@314ee8b3 + india-9a463cac",
+       "Options trading strategy analysis and simulation tool."
+      ],
+      [
+       "pair-trade-screener",
+       "original@314ee8b3 + india-61900ee9",
+       "Statistical arbitrage tool for identifying and analyzing pair trading opportunities."
+      ],
+      [
+       "parabolic-short-trade-planner",
+       "original@314ee8b3 + india-9b88ae54",
+       "Screen US equities for parabolic exhaustion patterns and generate conditional pre-market short plans, then evaluate intraday trigger fires from live 5-min bars."
+      ],
+      [
+       "pead-screener",
+       "original@314ee8b3 + india-9cba5190",
+       "Screen post-earnings gap-up stocks for PEAD (Post-Earnings Announcement Drift) patterns."
+      ],
+      [
+       "portfolio-manager",
+       "original@314ee8b3 + india-f6757036",
+       "Comprehensive portfolio analysis using Alpaca MCP Server integration to fetch holdings and positions, then analyze asset allocation, risk metrics, individual stock positions, diversification, and…"
+      ],
+      [
+       "position-sizer",
+       "original@314ee8b3 + india-63f896eb",
+       "Calculate risk-based position sizes for long stock trades."
+      ],
+      [
+       "pre-trade-discipline-gate",
+       "original@314ee8b3 + india-b3f7e0b7",
+       "Offline manual-execution checklist gate that blocks planless, oversized, revenge-risk, market-regime-blocked, or circuit-breaker-blocked entries and journals the result."
+      ],
+      [
+       "quant-method-selector",
+       "original@314ee8b3 + india-bd984093",
+       "Select statistical, feature-analysis, machine-learning, and validation methods for trading research, with explicit baselines and implementation handoffs."
+      ],
+      [
+       "relative-strength-ranker",
+       "original@314ee8b3 + india-4905c8e4",
+       "Rank a declared US-stock universe using dated adjusted prices, actual cross-sectional percentiles, and auditable coverage."
+      ],
+      [
+       "residual-edge-analyzer",
+       "original@314ee8b3 + india-2a7e7ddd",
+       "Separate strategy return performance into declared baseline exposure and residual edge using HAC regression, rolling stability, baseline sensitivity, and regime diagnostics."
+      ],
+      [
+       "scenario-analyzer",
+       "original@314ee8b3 + india-5c5af78d",
+       "Analyze 18-month scenarios from news headlines via scenario-analyst agent with strategy-reviewer second opinion; outputs primary/secondary/tertiary impact analysis and stock picks."
+      ],
+      [
+       "sector-analyst",
+       "original@314ee8b3 + india-2cc13a3b",
+       "This skill should be used when analyzing sector rotation patterns and market cycle positioning."
+      ],
+      [
+       "signal-postmortem",
+       "original@314ee8b3 + india-60df2ede",
+       "Record and analyze post-trade outcomes for signals generated by edge pipeline and other skills."
+      ],
+      [
+       "skill-designer",
+       "original@314ee8b3 + india-bb48201b",
+       "Design new Claude skills from structured idea specifications."
+      ],
+      [
+       "skill-idea-miner",
+       "original@314ee8b3 + india-8950244e",
+       "Mine Claude Code session logs for skill idea candidates."
+      ],
+      [
+       "skill-integration-tester",
+       "original@314ee8b3 + india-31c74aef",
+       "Validate multi-skill workflows defined in CLAUDE.md by checking skill existence, inter-skill data contracts (JSON schema compatibility), file naming conventions, and handoff integrity."
+      ],
+      [
+       "stanley-druckenmiller-investment",
+       "original@314ee8b3 + india-31d271e4",
+       "Druckenmiller Strategy Synthesizer - Integrates 8 upstream skill outputs (Market Breadth, Uptrend Analysis, Market Top, Macro Regime, FTD Detector, VCP Screener, Theme Detector, CANSLIM Screener)…"
+      ],
+      [
+       "stockbee-20pct-study",
+       "original@314ee8b3 + india-c7014812",
+       "Build a daily Stockbee-style +20%/-20% mover event study, classify catalysts and setup context, update forward outcomes, and export evidence-backed edge hints without treating movers as buy/sell…"
+      ],
+      [
+       "stockbee-episodic-pivot-analyzer",
+       "original@314ee8b3 + india-f221feb6",
+       "Analyze Stockbee-style Day 1 Episodic Pivot candidates from earnings, guidance, M&A, FDA, analyst, contract, product, short-squeeze, and story/theme catalysts using catalyst quality, gap/range…"
+      ],
+      [
+       "stockbee-exhaustion-hammer-screener",
+       "original@314ee8b3 + india-9898c1ec",
+       "Screen US stocks for Stockbee-style selling-exhaustion hammer candidates using quality/liquidity gates, prior momentum, pullback depth, undercut/reclaim, hammer geometry, volume confirmation, market…"
+      ],
+      [
+       "stockbee-momentum-burst-screener",
+       "original@314ee8b3 + india-6c7a31be",
+       "Screen US stocks for Stockbee-style 3-5 day momentum burst candidates using 4% breakout, dollar breakout, range expansion, volume expansion, setup quality, and risk-distance filters."
+      ],
+      [
+       "stockbee-setup-fluency-trainer",
+       "original@314ee8b3 + india-4c0daa78",
+       "Build a Stockbee-style setup model book from momentum-burst screener candidates, then update 3-day and 5-day forward outcomes with MFE/MAE, stop-hit status, outcome tags, and cohort statistics."
+      ],
+      [
+       "strategy-pivot-designer",
+       "original@314ee8b3 + india-cacc6037",
+       "Detect backtest iteration stagnation and generate structurally different strategy pivot proposals when parameter tuning reaches a local optimum."
+      ],
+      [
+       "technical-analyst",
+       "original@314ee8b3 + india-39380b08",
+       "This skill should be used when analyzing weekly price charts for stocks, stock indices, cryptocurrencies, or forex pairs."
+      ],
+      [
+       "theme-detector",
+       "original@314ee8b3 + india-f7d1fc6e",
+       "Detect and analyze trending market themes across sectors."
+      ],
+      [
+       "trade-hypothesis-ideator",
+       "original@314ee8b3 + india-93d8f249",
+       "Rank hypotheses from market data or trade logs, design a strategy from a goal, or validate a research blueprint offline. Only unlinked cards qualify for YAML export."
+      ],
+      [
+       "trade-performance-coach",
+       "original@314ee8b3 + india-4d188c73",
+       "Review closed trades, partial exits, and monthly aggregates for process adherence, risk discipline, execution quality, and evidence-based trading behavior patterns, then produce next-session…"
+      ],
+      [
+       "trader-memory-core",
+       "original@314ee8b3 + india-2aa3e725",
+       "Track investment theses across their lifecycle — from screening idea to closed position with postmortem."
+      ],
+      [
+       "trading-skills-navigator",
+       "original@314ee8b3 + india-b0b14d5a",
+       "Recommend the right workflow, skillset, API profile, and setup path from a natural-language trading goal."
+      ],
+      [
+       "uptrend-analyzer",
+       "original@314ee8b3 + india-8d12b9c6",
+       "Analyzes market breadth using Monty's Uptrend Ratio Dashboard data to diagnose the current market environment."
+      ],
+      [
+       "us-market-bubble-detector",
+       "original@314ee8b3 + india-8714301a",
+       "Evaluates market bubble risk through quantitative data-driven analysis using the revised Minsky/Kindleberger framework v2.1."
+      ],
+      [
+       "us-stock-analysis",
+       "original@314ee8b3 + india-3ef81b67",
+       "Comprehensive US stock analysis including fundamental analysis (financial metrics, business quality, valuation), technical analysis (indicators, chart patterns, support/resistance), stock…"
+      ],
+      [
+       "us-undervalued-growth-screener",
+       "original@314ee8b3 + india-a74b279f",
+       "Screen and rank US-listed small- and mid-cap undervalued-growth stocks with a generated stable-first FMP client, persistent SQLite cache, adaptive listing enumeration, FY1 estimate normalization,…"
+      ],
+      [
+       "value-dividend-screener",
+       "original@314ee8b3 + india-1719a163",
+       "Screen US stocks for high-quality dividend opportunities combining value characteristics (P/E ratio under 20, P/B ratio under 2), attractive yields (3% or higher), and consistent growth…"
+      ],
+      [
+       "vcp-intraday-entry",
+       "original@314ee8b3 + india-fd6625a2",
+       "Check a frozen daily VCP plan against completed US regular-session 5-minute bars and same-slot relative volume, as offline signal, replay or alert-only live checks. Never submits orders."
+      ],
+      [
+       "vcp-screener",
+       "original@314ee8b3 + india-6dc8efc9",
+       "Screen S&P 500 or all US-listed stocks for Mark Minervini's VCP and related bases, with a Focus List and breakouts-today flags."
+      ],
+      [
+       "volatility-target-sizer",
+       "original@314ee8b3 + india-0c8a8209",
+       "Computes a volatility-targeted holding weight and the trade quantity to reach it from a price CSV, with user-chosen target volatility, cap, no-trade band and optional trend multiplier. Sizing…"
+      ],
+      [
+       "weekly-performance-digest",
+       "original@314ee8b3 + india-ac248e93",
+       "Generate a weekly performance summary from closed trades with win rate, expectancy, and pattern analysis."
+      ]
+     ],
+     "told": false,
+     "title": "Originals",
+     "units": [],
+     "columns": [
+      "Name",
+      "Version",
+      "Line"
+     ]
+    }
+   ],
+   "headline": "81 skills can be used, 0 wait in quarantine.",
+   "reason_code": "",
+   "output_class": "data"
+  },
+  "sources": [
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": false,
+     "display_others": false
+    },
+    "dataset": "your skills",
+    "provider": "you",
+    "licence_id": "own",
+    "retrieved_at": "2026-12-25T20:15:13.085552Z"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "original skills, 314ee8b3",
+    "provider": "claude-trading-skills",
+    "licence_id": "MIT",
+    "retrieved_at": "2026-12-25T20:15:13.086991Z"
+   }
+  ],
+  "capability": "studio.skills@1",
+  "reason_code": "",
+  "output_class": "data",
+  "schema_version": 1,
+  "provenance_kind": "byok"
+ },
+ "created_at": "2026-12-26T01:44:53.766834+05:30",
+ "finished_at": "2026-12-26T01:45:13.191874+05:30",
+ "turn": 1,
+ "ref": "studio.skills",
+ "parent_id": null,
+ "steps": [],
+ "has_answer": true,
+ "state": "Done"
+}

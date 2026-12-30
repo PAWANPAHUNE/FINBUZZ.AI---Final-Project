@@ -1,0 +1,34 @@
+/* The room gives way to the window, so that the lamps and the year behind stand on the first screen. */
+.lamps { display: block; width: 100%; height: clamp(130px, 45vh - 190px, 420px); }
+.say { padding: var(--s-6) 0; color: var(--c-ink-2); max-width: 34em; }
+.under { min-height: 26px; text-align: center; color: var(--c-ink-2); }
+.under b { color: var(--c-ink); font-weight: 640; }
+
+.track { position: relative; height: 52px; margin-top: 8px; }
+.track svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.area { fill: color-mix(in srgb, var(--c-ink) 7%, transparent); }
+.line { fill: none; stroke: var(--c-ink-2); stroke-width: 1.8; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.bead { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--metal-bead); box-shadow: 0 5px 14px -2px #000c; pointer-events: none; transition: scale 0.14s; }
+.track:hover .bead { scale: 1.2; }
+.track input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.track:has(input:focus-visible) { outline: 2px solid var(--c-focus); outline-offset: 4px; border-radius: 6px; }
+.ends { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 34px; font-size: 15px; color: var(--c-ink-2); }
+.ends button { min-height: 34px; padding: 0 14px; border: 0; border-radius: 99px; background: var(--c-press-tint); color: var(--c-press); cursor: pointer; }
+
+.readings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--s-6) var(--s-7); }
+.readings p { margin: 0; }
+.readings b { display: block; font-size: 42px; line-height: 1.2; font-weight: var(--w-light); letter-spacing: -0.02em; font-variant-numeric: normal; }
+.readings small { font-size: 17px; letter-spacing: 0; color: var(--c-ink-2); }
+.readings .sub { margin-top: 8px; color: var(--c-ink-2); }
+.readings > .sub { grid-column: 1 / -1; margin: 0; }
+.dots { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 3px; margin-top: 8px; }
+.dots i { aspect-ratio: 1; border-radius: 50%; background: var(--c-sheet-3); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--c-line-2) 60%, transparent); }
+.dots i.dotOn { background: var(--c-ink); box-shadow: 0 0 7px var(--c-ink-2); }
+.meter, .fill { position: relative; height: 6px; margin-top: 12px; border-radius: 99px; background: var(--c-sheet-3); }
+.meter { background: linear-gradient(90deg, var(--c-sheet-3), color-mix(in oklab, var(--c-ink-2) 45%, var(--c-sheet-3))); }
+.meter i { position: absolute; top: -5px; width: 3px; height: 16px; margin-left: -1.5px; border-radius: 3px; background: var(--c-ink); }
+.fill i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--c-ink-2); }
+
+/* In a small window the Core of the question rests in this corner. */
+@media (min-width: 48rem) and (max-width: 1400px) { .ends { padding-right: 56px; } }
+@container (max-width: 40rem) { .lamps { height: 300px; } .under { text-align: left; } .ends span:nth-child(2) { display: none; } }

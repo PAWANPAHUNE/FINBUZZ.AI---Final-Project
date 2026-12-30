@@ -1,0 +1,353 @@
+{
+ "capability": "goals.plan",
+ "run_id": "31c735b8-fe36-4dff-81f0-d6ffd3691c88",
+ "made": "2026-12-26T22:39:27.881259+05:30",
+ "given": {
+  "slow": false,
+  "asked": "",
+  "given": {
+   "like": "",
+   "sure": "80",
+   "goals": [
+    {
+     "cost": "2500000",
+     "name": "House deposit",
+     "saved": "400000",
+     "years": "6",
+     "prices": null
+    },
+    {
+     "cost": "2000000",
+     "name": "Education",
+     "saved": "0",
+     "years": "14",
+     "prices": "9"
+    }
+   ],
+   "grows": "9",
+   "swings": null,
+   "can_pay": "25000",
+   "step_up": "5",
+   "prices_rise": "6"
+  },
+  "explain": false,
+  "user_class": "founder"
+ },
+ "result": {
+  "as_of": "2026-12-26T17:09:29.431894Z",
+  "market": "IN",
+  "run_id": "31c735b8-fe36-4dff-81f0-d6ffd3691c88",
+  "status": "partial",
+  "payload": {
+   "data": {
+    "goals": {
+     "Education": {
+      "needed": 19491.52410820532,
+      "target": 6683454.054472521,
+      "enough_of_hundred": 17
+     },
+     "House deposit": {
+      "needed": 32849.52110620996,
+      "target": 3546297.780640001,
+      "enough_of_hundred": 37
+     }
+    },
+    "needed": 34674.97404619532
+   },
+   "facts": [
+    {
+     "how": "enough in the part of the futures you asked for, first payment today",
+     "unit": "INR",
+     "label": "Needed each month for all goals",
+     "value": 34675.0
+    },
+    {
+     "how": "with that sum",
+     "unit": "of 100 futures",
+     "label": "All goals met in one and the same future",
+     "value": 65
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "You can put in",
+     "value": 25000.0
+    },
+    {
+     "how": "all goals in one and the same future, with your sum",
+     "unit": "of 100 futures",
+     "label": "Reached with what you put in",
+     "value": 7
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Futures tried",
+     "value": 4000
+    },
+    {
+     "how": "",
+     "unit": "%",
+     "label": "Growth a year assumed",
+     "value": 9.0
+    },
+    {
+     "how": "",
+     "unit": "%",
+     "label": "Swing a year assumed",
+     "value": 12.0
+    },
+    {
+     "how": "",
+     "unit": "%",
+     "label": "Rise of prices assumed",
+     "value": 6.0
+    }
+   ],
+   "files": [],
+   "notes": [
+    "These are tried-out futures and no forecast. Real falls can be deeper and last longer than in them.",
+    "The swing of 12% a year is an assumption.",
+    "Finbuzz starts with 9% growth, 12% swing and 6% rise of prices a year. These are cautious round figures and not a measurement or a forecast. Put in your own.",
+    "When a goal is reached, its payment goes into the next ones. That is counted, so all goals together need less than the sum of each alone.",
+    "Each goal by itself is reached in the part of the futures you asked for. All of them in one and the same future is rarer. Ask for more futures to be surer."
+   ],
+   "charts": [
+    {
+     "x": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ],
+     "kind": "area",
+     "unit": "INR",
+     "marks": [],
+     "title": "Needed each month, by year",
+     "series": {
+      "Needed": [
+       34675.0,
+       36409.0,
+       38229.0,
+       40141.0,
+       42148.0,
+       44255.0,
+       46468.0,
+       48791.0,
+       51231.0,
+       53792.0,
+       56482.0,
+       59306.0,
+       62271.0,
+       65385.0
+      ]
+     }
+    }
+   ],
+   "market": "IN",
+   "tables": [
+    {
+     "rows": [
+      [
+       "House deposit",
+       6.0,
+       3546298.0,
+       32850.0,
+       27136.0,
+       0
+      ],
+      [
+       "Education",
+       14.0,
+       6683454.0,
+       19492.0,
+       15609.0,
+       0
+      ]
+     ],
+     "told": false,
+     "title": "Your goals",
+     "units": [
+      "",
+      "",
+      "INR",
+      "INR",
+      "INR",
+      "of 100"
+     ],
+     "columns": [
+      "Goal",
+      "Years",
+      "Cost then",
+      "Needed each month for it alone",
+      "Without any swing",
+      "Saved is enough alone"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "House deposit",
+       25000.0,
+       31907.0,
+       37,
+       "not enough"
+      ],
+      [
+       "Education",
+       0.0,
+       47141.0,
+       17,
+       "not enough"
+      ]
+     ],
+     "told": false,
+     "title": "Your money, in the order of your goals",
+     "units": [
+      "",
+      "INR",
+      "INR",
+      "of 100",
+      ""
+     ],
+     "columns": [
+      "Goal",
+      "Gets each month now",
+      "Gets each month at its end",
+      "Reached in",
+      "Is that enough?"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "House deposit",
+       32850.0,
+       8,
+       1992840.0
+      ],
+      [
+       "Education",
+       34675.0,
+       20,
+       1373505.0
+      ]
+     ],
+     "told": false,
+     "title": "What would do instead",
+     "units": [
+      "",
+      "INR",
+      "",
+      "INR"
+     ],
+     "columns": [
+      "Goal",
+      "Pay this each month for it and all above it",
+      "Or wait so many years",
+      "Or aim for this much in today's money"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "One of ten ended below",
+       3258988.0
+      ],
+      [
+       "Half ended below",
+       4166583.0
+      ],
+      [
+       "One of ten ended above",
+       5402225.0
+      ],
+      [
+       "It costs then",
+       3546298.0
+      ]
+     ],
+     "told": false,
+     "title": "The first goal, if you pay what it needs alone",
+     "units": [
+      "",
+      "INR"
+     ],
+     "columns": [
+      "Futures",
+      "Sum"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "One of ten ended below",
+       2592472.0
+      ],
+      [
+       "Half ended below",
+       3333130.0
+      ],
+      [
+       "One of ten ended above",
+       4343945.0
+      ],
+      [
+       "It costs then",
+       3546298.0
+      ]
+     ],
+     "told": false,
+     "title": "The first goal, with what it gets of your money",
+     "units": [
+      "",
+      "INR"
+     ],
+     "columns": [
+      "Futures",
+      "Sum"
+     ]
+    }
+   ],
+   "headline": "₹25,000 a month reaches 0 of your 2 goals. ₹34,675 a month would be enough for each goal in 80 of 100 futures, and for all of them at once in 65.",
+   "reason_code": "goal_not_reached",
+   "output_class": "calculation"
+  },
+  "sources": [
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": false,
+     "display_others": false
+    },
+    "dataset": "the goals you entered",
+    "provider": "you",
+    "licence_id": "own",
+    "retrieved_at": "2026-12-26T17:09:29.357693Z"
+   }
+  ],
+  "capability": "goals.plan@1",
+  "reason_code": "goal_not_reached",
+  "output_class": "calculation",
+  "schema_version": 1,
+  "provenance_kind": "byok"
+ }
+}

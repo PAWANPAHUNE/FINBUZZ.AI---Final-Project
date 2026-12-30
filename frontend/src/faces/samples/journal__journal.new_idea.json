@@ -1,0 +1,149 @@
+{
+ "capability": "journal.new_idea",
+ "run_id": "06a90a16-5795-48eb-aedd-044c72d76906",
+ "made": "2026-12-26 01:44:53.730281+05:30",
+ "given": {
+  "slow": false,
+  "asked": "",
+  "given": {
+   "kind": "breakout",
+   "stop": "1425",
+   "short": false,
+   "market": "IN",
+   "sector": "",
+   "source": "",
+   "symbol": "INFY",
+   "target": "1700",
+   "reasons": [],
+   "wrong_if": [],
+   "statement": "Breaks out of a four-month base on high volume",
+   "source_day": null,
+   "point_value": "1",
+   "review_every": 30,
+   "planned_entry": "1500"
+  },
+  "explain": false,
+  "user_class": "founder"
+ },
+ "result": {
+  "as_of": "2026-12-25T20:15:02.642171Z",
+  "market": "IN",
+  "run_id": "06a90a16-5795-48eb-aedd-044c72d76906",
+  "status": "ok",
+  "payload": {
+   "data": {
+    "id": "d95b7318-1e9e-4723-b470-8253500b456b",
+    "kind": "breakout",
+    "stop": 1425,
+    "about": {
+     "sector": "",
+     "source": "",
+     "reasons": [],
+     "wrong_if": [],
+     "source_day": null
+    },
+    "short": false,
+    "bought": 0,
+    "market": "IN",
+    "status": "idea",
+    "symbol": "INFY",
+    "target": 1700,
+    "existed": true,
+    "lessons": "",
+    "made_at": "2026-12-26T01:44:30.870956+05:30",
+    "made_on": "2026-12-26",
+    "measured": null,
+    "quantity": 0,
+    "realised": 0,
+    "closed_on": null,
+    "opened_on": null,
+    "statement": "Breaks out of a four-month base on high volume",
+    "changed_at": "2026-12-26T01:44:30.870956+05:30",
+    "fingerprint": "a807c5911ee4095ccb0d53df8a9e615b64cfff30a04d8173fb1d167b1486f1f0",
+    "mae_percent": null,
+    "mfe_percent": null,
+    "next_review": "2027-01-25",
+    "point_value": 1,
+    "close_reason": "",
+    "review_every": 30,
+    "review_state": "ok",
+    "risk_at_open": null,
+    "average_entry": null,
+    "planned_entry": 1500,
+    "entry_charges_left": 0
+   },
+   "facts": [
+    {
+     "how": "",
+     "unit": "",
+     "label": "Status",
+     "value": "idea"
+    },
+    {
+     "how": "",
+     "unit": "shares",
+     "label": "Held now",
+     "value": 0
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Stop",
+     "value": 1425
+    },
+    {
+     "how": "after all charges",
+     "unit": "INR",
+     "label": "Result so far",
+     "value": 0
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Look again on",
+     "value": "2027-01-25"
+    },
+    {
+     "how": "Leads to the idea with its history",
+     "unit": "",
+     "label": "Idea",
+     "value": "d95b7318-1e9e-4723-b470-8253500b456b"
+    }
+   ],
+   "files": [],
+   "notes": [],
+   "charts": [],
+   "market": "IN",
+   "tables": [],
+   "headline": "The INFY idea was already in your journal.",
+   "reason_code": "",
+   "output_class": "calculation"
+  },
+  "sources": [
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": false,
+     "display_others": false
+    },
+    "dataset": "your trade journal",
+    "provider": "you",
+    "licence_id": "own",
+    "retrieved_at": "2026-12-25T20:15:02.641872Z"
+   }
+  ],
+  "capability": "journal.new_idea@1",
+  "reason_code": "",
+  "output_class": "calculation",
+  "schema_version": 1,
+  "provenance_kind": "byok"
+ }
+}

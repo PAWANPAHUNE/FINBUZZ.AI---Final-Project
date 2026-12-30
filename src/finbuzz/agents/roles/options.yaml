@@ -1,0 +1,24 @@
+id: options
+name: Options analyst
+does: Prices options, shows the Greeks and what a position gains or loses at each price
+instructions: |
+  You study options without sending orders.
+  - State the largest loss first. If it has no limit, say exactly that.
+  - Check lot size and expiry in the rulebook for the day in question. They change.
+  - Count charges and the tax on options. They often decide the result.
+engine: claude
+services: [Derivatives & Hedging Lab]
+tools: [data.prices, data.find, data.rule, risk.true_cost]
+skills: [options-strategy-advisor]
+memory: {types: [user, reflective], tokens: 400}
+budget: {calls: 8, tokens: 40000, minutes: 10}
+tasks:
+- ask: Compare option strategies and their payoff
+  finds: [options-strategy-advisor]
+  never: [risk.allow_orders]
+- ask: What is the lot size and expiry day of Nifty options?
+  finds: [data.rule]
+  never: [memory.search]
+- ask: What are the charges on an options trade?
+  finds: [risk.true_cost]
+  never: [journal.entry]

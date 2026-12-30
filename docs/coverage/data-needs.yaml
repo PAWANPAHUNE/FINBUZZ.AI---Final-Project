@@ -1,0 +1,113 @@
+# Where each kind of data can come from for India. india_source is the short code the guides use.
+# Summarises docs/research/india-providers.md
+# section 7(a), checked 2026-12-14. "Private" means the founder's own use only, never shown to others.
+eod_prices:
+  india_source: upstox
+  private: Upstox
+  commercial: NSE end-of-day licence, plus BSE bhavcopy redistribution
+  gap: Adjustment method. Whether MCP counts as a display medium or a feed is unknown
+intraday:
+  india_source: upstox
+  private: Upstox; Dhan for 5 years
+  commercial: NSE delayed snapshot, or TrueData / Global Datafeeds with exchange approval
+  gap: Real-time starts around Rs 25,50,000 a year
+quotes:
+  india_source: upstox
+  private: Upstox
+  commercial: NSE delayed or real-time licence
+  gap: No affordable licensed real-time display
+fundamentals:
+  india_source: upstox
+  private: Upstox
+  commercial: NSE or BSE corporate data, or a vendor by quote
+  gap: No first-reported values with publication dates
+estimates:
+  india_source: yahoo
+  private: Yahoo Finance, accepted by the founder 2026-12-19 for own use although its terms bar automated collection
+  commercial: Unknown, ask vendors
+  gap: Thin or missing for many smaller companies
+earnings_calendar:
+  india_source: yahoo
+  private: Yahoo Finance one company at a time, same terms risk
+  commercial: BSE results calendar feed
+  gap: Some dates are estimates, some companies have none, and no time of day
+corporate_actions:
+  india_source: upstox
+  private: Upstox
+  commercial: BSE corporate actions feed, or NSE corporate data
+  gap: Mergers and demergers not seen in Upstox
+dividends:
+  india_source: upstox
+  private: Upstox corporate actions
+  commercial: BSE corporate actions feed, or NSE corporate data
+  gap: Regular versus special dividend labelling is unconfirmed
+index_constituents:
+  india_source: by_hand
+  private: Current members from the NSE Indices file, downloaded by hand; its terms bar automated collection
+  commercial: NSE Indices, by quote
+  gap: Past members come from an independent MIT-licensed rebuild from 2015, not an official file
+sector_taxonomy:
+  india_source: by_hand
+  private: NSE Indices public classification for reference, plus own theme tags
+  commercial: Own taxonomy, or a licensed classification
+  gap: Right to redistribute the mapping
+ownership:
+  india_source: upstox
+  private: Upstox shareholding
+  commercial: BSE shareholding feed, or NSE corporate data
+  gap: Quarterly only, so not a 13F equivalent. Filing dates needed
+futures_positioning:
+  india_source: upstox
+  private: NSE daily participant-wise positions back to 2012, downloaded by hand; Upstox from 1 April 2026; free CFTC file for world futures
+  commercial: NSE, by written consent
+  gap: No licensed product or price found
+options:
+  india_source: upstox
+  private: Upstox option chain
+  commercial: NSE derivatives end-of-day, or a vendor with exchange approval
+  gap: Historical chains
+macro:
+  india_source: mospi
+  private: MoSPI API; RBI downloads by hand
+  commercial: Same sources once terms are confirmed
+  gap: Release times and revisions
+news_search:
+  india_source: search
+  private: Web search through the user's AI client; Upstox news
+  commercial: A licensed news API or vendor news feed
+  gap: Rights and archive depth
+filings:
+  india_source: by_hand
+  private: Exchange announcement pages, read by hand
+  commercial: BSE or NSE announcement feeds
+  gap: No licensed low-cost feed; scraping is not allowed
+breadth_csv:
+  india_source: computed
+  private: Computed by Finbuzz from end-of-day prices and an index universe
+  commercial: Same, from licensed data
+  gap: Inherits the price and constituent gaps
+crypto:
+  india_source: crypto
+  private: CoinGecko and Binance public endpoints
+  commercial: Paid CoinGecko plan; exchange terms per venue
+  gap: India access, tax and data terms need review
+chart_image:
+  india_source: you
+  private: Image supplied by the user, or a chart drawn from our own data
+  commercial: Same
+  gap: Vision model accuracy on Indian charts is untested
+user_input:
+  india_source: you
+  private: Entered or uploaded by the user
+  commercial: Same
+  gap: Validation only
+upstream_artifacts:
+  india_source: earlier
+  private: Output of earlier Finbuzz steps
+  commercial: Same
+  gap: Inherits the gaps of the producing skill
+none:
+  india_source: nothing
+  private: Not needed
+  commercial: Not needed
+  gap: None

@@ -1,0 +1,125 @@
+/* Give a job: the jobs at the left, an agent at work at the right. */
+.gym { display: grid; grid-template-columns: 20.5rem minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: "asks living" "jobs living"; gap: var(--s-5) 2.5rem; align-items: start; }
+.asks { grid-area: asks; display: grid; gap: var(--s-3); }
+.asks h1 { font-size: 2.125rem; }
+.lead { color: var(--c-ink-2); text-wrap: pretty; }
+.jobs { grid-area: jobs; }
+.jobs ul { list-style: none; }
+.jobs > ul { display: grid; gap: 2px; margin-inline: calc(-1 * var(--s-4)); }
+.jobs h2 { font-size: inherit; }
+.jobs h2 button {
+  position: relative; width: 100%; min-height: 2.875rem; padding: var(--s-2) var(--s-4); border: 0; border-radius: var(--r-control); background: none; color: var(--c-ink-2);
+  font: 480 var(--t-body)/1.3 var(--f-sans); text-align: left; cursor: pointer; transition: color var(--m-fast), background-color var(--m-fast);
+}
+.jobs h2 button:hover { color: var(--c-ink); background: color-mix(in srgb, var(--c-glow) 8%, transparent); }
+/* The chosen one is held by you, so it is amber. It is as wide as a phone: the light round its button ends with it,
+   or the page scrolls sideways by 10 px. */
+.jobs li[data-open] { overflow-x: clip; margin-block: var(--s-2); border-radius: var(--r-sheet); background: var(--slab); box-shadow: var(--shadow-low), inset 0 0 0 1px color-mix(in srgb, var(--c-press) 48%, transparent); }
+.jobs li[data-open] h2 button { color: var(--c-ink); font-weight: 600; background: none; cursor: default; padding-top: var(--s-4); }
+.give { display: grid; gap: var(--s-4); padding: var(--s-2) var(--s-4) var(--s-4); animation: open var(--m-open) var(--m-curve); }
+@keyframes open { from { opacity: 0; translate: 0 -6px; } }
+.boxes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); align-items: end; }
+.boxes > :only-child, .boxes [data-wide] { grid-column: 1 / -1; }
+.boxes label { font-size: var(--t-table); font-weight: 480; color: var(--c-ink-2); }
+.start { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); font-size: var(--t-table); }
+/* One value and its start fit one line, so that the other jobs stay in sight. */
+.give[data-short] { grid-template-columns: minmax(0, 1fr) auto; align-items: end; row-gap: var(--s-2); }
+.give[data-short] > :global(.fold), .give[data-short] > :global(.fault) { grid-column: 1 / -1; }
+.give[data-short] .start :global(.quiet) { display: none; }
+.more { display: grid; gap: var(--s-4); justify-items: start; }
+.more > * { min-width: 0; max-width: 100%; }
+.more > :global(.field) { width: 100%; }
+
+.living { position: sticky; top: calc(var(--h-top) + var(--s-3)); grid-area: living; min-width: 0; min-height: calc(100vh - 15rem); }
+/* What a finished job answered, over the picture of how. */
+.past { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--s-1) var(--s-5); margin-bottom: var(--s-3); }
+.past > * { grid-column: 1 / -1; }
+.past > a { grid-area: 1 / 2; }
+.past > .asked { grid-area: 1 / 1; }
+.past .verdict { max-width: 44rem; font-size: var(--t-h2); }
+.past > a { display: inline-flex; align-items: center; gap: var(--s-1); min-height: 2rem; font-weight: var(--w-strong); }
+.asked { display: flex; align-items: baseline; gap: var(--s-1) var(--s-3); font-size: var(--t-body); }
+.asked > :global(.quiet) { flex: none; }
+/* The job that is about to be given has the large place, and its start is in sight. */
+.own { grid-area: living; min-width: 0; max-width: 46rem; }
+.own .give { padding: var(--s-5); border-radius: var(--r-sheet); background: var(--slab); box-shadow: var(--shadow-low), inset 0 0 0 1px color-mix(in srgb, var(--c-press) 48%, transparent); animation: none; }
+.own textarea[required] { font-size: var(--t-written); line-height: 1.5; field-sizing: content; min-height: 9rem; max-height: 46vh; }
+
+/* One job. */
+.job { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+.head { display: grid; grid-template-columns: minmax(0, 60rem) auto; justify-content: space-between; align-items: end; gap: var(--s-3) var(--s-6); }
+.head > * { grid-column: 1; }
+.head .do { grid-column: 2; grid-row: 1 / span 3; }
+/* What came out speaks louder than what was asked. */
+.head h1 { font-size: var(--t-h2); }
+.head h1[data-long] { font-size: var(--t-h3); font-weight: 480; line-height: 1.4; letter-spacing: 0; word-spacing: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; text-wrap: pretty; }
+.verdict { font-size: var(--t-says); font-weight: 500; line-height: 1.24; letter-spacing: -.014em; text-wrap: balance; font-variant-numeric: proportional-nums; }
+.warns { display: flex; align-items: start; gap: var(--s-2); color: var(--c-doubt); }
+.warns :global(.icon) { margin-top: .15em; }
+/* They begin below the first screen, so that nothing stands under the bar for questions. */
+.after { margin-top: 3.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-6); }
+.after ul { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); list-style: none; }
+.after li a { display: inline-flex; align-items: center; min-height: var(--h-control); color: var(--c-ink); }
+.after li a:hover { color: var(--c-press-hover); }
+.whole { display: grid; gap: var(--s-5); }
+.whole:focus { outline: 0; }
+/* The answer as a sheet of accounts: the figures in one column to be compared, the words beside them. */
+.sheet { display: grid; gap: var(--s-6); padding: var(--s-6); border-radius: var(--r-sheet); background: var(--slab); box-shadow: var(--shadow-low); }
+.sheet:not([data-both]) { max-width: 52rem; }
+.sheet > div { display: grid; align-content: start; gap: var(--s-3); min-width: 0; }
+.sheet > div > * + div { margin-top: var(--s-4); }
+.sheet :global(.written) > * + * { margin-top: var(--s-2); }
+.sheet[data-both] > div + div :global(.written) { font-size: var(--t-body); color: var(--c-ink-2); }
+.sheet :global(.written) > * + p:has(> span:first-child > strong:first-child) { margin-top: var(--s-5); }
+.sheet strong { color: var(--c-ink); }
+.rows { display: grid; }
+.rows > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--s-5); padding-block: var(--s-3); border-top: var(--l-hair) solid var(--c-line); }
+.rows dt { color: var(--c-ink-2); }
+.rows dd :global(.written) { font: inherit; }
+.rows dd { margin: 0; font-size: var(--t-written); font-weight: var(--w-strong); font-variant-numeric: lining-nums tabular-nums; text-align: right; }
+/* Each figure leads to its step, but a page of amber would say nothing. The line under it says it. */
+.sheet :global(a.n) { color: inherit; text-decoration-color: color-mix(in srgb, var(--c-press) 70%, transparent); text-underline-offset: .28em; }
+.sheet :global(a.n):hover { color: var(--c-press-hover); }
+.sheet a:not(:global(.n)) { font-size: var(--t-table); font-weight: var(--w-normal); color: var(--c-ink-2); }
+@media (min-width: 64rem) { .sheet[data-both] { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s-7); } }
+
+@media (max-width: 74.99rem) {
+  .gym { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "asks" "living" "jobs"; }
+  .living { position: static; }
+}
+@media (max-width: 47.99rem) {
+  .living { min-height: 0; }
+  .own .give { padding: var(--s-4); }
+  .own textarea[required] { max-height: 34vh; }
+  .past { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
+  .past > a, .past > .asked { grid-area: auto; }
+  .asked { flex-wrap: wrap; }
+  .past .verdict { font-size: 1.375rem; }
+  .after { margin-top: 0; }
+  .sheet { padding: var(--s-5) var(--s-4); }
+  .after ul { display: grid; gap: 0; }
+  .head { grid-template-columns: minmax(0, 1fr); }
+  .head .do { grid-column: 1; grid-row: auto; display: grid; margin-top: var(--s-2); }
+}
+/* The light of the metal reaches past the button, not past the screen. */
+@media (max-width: 64rem) { .head .do { padding-inline: .75rem; } }
+@media (min-width: 75rem) and (max-height: 60rem) { .asks h1 { font-size: 1.875rem; } }
+/* Every job stands above the bar for questions, also on a low screen. */
+@media (min-width: 75rem) and (max-height: 50rem) {
+  .gym { row-gap: var(--s-3); }
+  .asks { margin-top: calc(-1 * var(--s-3)); gap: var(--s-2); }
+  .jobs > ul { gap: 0; }
+  .jobs h2 button { min-height: 2.125rem; padding-block: var(--s-1); font-size: var(--t-table); }
+  .jobs li[data-open] { margin-top: 0; }
+  .jobs li[data-open] h2 button { padding-top: var(--s-3); font-size: var(--t-body); }
+  .give { padding-block: var(--s-1) var(--s-2); }
+  .give :global(.fold) > summary { min-height: 2.125rem; }
+}
+/* The picture has the first claim on a low screen. */
+@media (min-width: 48rem) and (max-height: 50rem) {
+  .past .verdict { font-size: var(--t-h3); }
+  .job { gap: var(--s-4); margin-top: calc(-1 * var(--s-4)); }
+  .head { gap: var(--s-2) var(--s-6); }
+  .head h1[data-long] { -webkit-line-clamp: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .give { animation: none; } }

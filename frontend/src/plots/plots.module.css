@@ -1,0 +1,65 @@
+/* What a person owns, as land. The parts themselves are in styles/parts.css. */
+.plots { display: grid; gap: var(--s-3); min-width: 0; }
+.says { font-weight: var(--w-strong); font-variant-numeric: tabular-nums; max-width: 90ch; min-height: calc(2 * var(--t-body) * var(--lh-body)); }
+.stage { position: relative; min-width: 0; outline-offset: 4px; }
+.box { position: relative; height: clamp(26rem, calc(100vh - 27rem), 40rem); }
+.canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
+.box[data-turning] .canvas { cursor: grabbing; }
+.over { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.waits { position: absolute; inset: 0; display: grid; place-items: center; }
+.tools { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: center; }
+
+.over text, .flat text { font: var(--w-normal) .875rem/1 var(--f-sans); fill: var(--c-ink-2); font-variant-numeric: tabular-nums; }
+.over text { paint-order: stroke; stroke: var(--c-sheet); stroke-width: 3px; stroke-linejoin: round; }
+.over :global(.name) { fill: var(--c-ink); font-weight: var(--w-strong); stroke-width: 0; }
+.over :global(.more) { fill: var(--c-ink); stroke-width: 0; }
+.over :global(.level.zero) { fill: var(--c-ink); font-weight: var(--w-strong); }
+.over :global(.notch) { stroke: var(--c-line-2); fill: none; }
+.over :global(.stem) { stroke: var(--c-ink); stroke-width: 1.25; fill: none; }
+.over :global(.dot) { fill: var(--c-ink); stroke: var(--c-sheet); stroke-width: 2; }
+.over :global(.pin) { fill: var(--c-ink); font-size: var(--t-body); font-weight: var(--w-strong); stroke-width: 4px; }
+.over :global(.pin.under) { font-size: .875rem; font-weight: var(--w-normal); fill: var(--c-ink-2); }
+
+/* ---------- The plan ---------- */
+.flat { display: block; width: 100%; height: auto; cursor: pointer; touch-action: pan-y; }
+.plot { stroke: var(--c-sheet); stroke-width: 3; fill: var(--c-sheet-3); }
+.plot[data-tone="gain1"] { fill: var(--chart-heat-gain-1); }
+.plot[data-tone="gain2"] { fill: var(--chart-heat-gain-2); }
+.plot[data-tone="loss1"] { fill: var(--chart-heat-loss-1); }
+.plot[data-tone="loss2"] { fill: var(--chart-heat-loss-2); }
+.plot[data-marked] { stroke: var(--c-ink); }
+.fence { stroke: var(--c-doubt); stroke-width: 4; stroke-dasharray: 10 4; fill: none; }
+.own { stroke: var(--c-yours); }
+.flat text { fill: var(--c-ink); }
+.flat .strong { font-weight: var(--w-strong); }
+
+/* ---------- A change to try ---------- */
+.try { display: grid; gap: var(--s-3); }
+.turns { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); }
+.choose { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); margin-left: auto; }
+.trying { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-3) var(--s-6); align-items: start; padding: var(--s-3) 0; border-block: 1px solid var(--c-line); }
+.controls { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: var(--s-2) var(--s-4); align-items: end; }
+.slide { display: block; width: 100%; min-height: var(--h-control); accent-color: var(--c-press); margin: 0; cursor: grab; }
+.slide:active { cursor: grabbing; }
+.slide:focus-visible { outline: var(--l-focus) solid var(--c-focus); outline-offset: 2px; }
+.ends { display: flex; justify-content: space-between; margin-bottom: calc(-1 * var(--s-3)); }
+.after { display: grid; grid-template-columns: repeat(4, auto); gap: var(--s-2) var(--s-4); font-variant-numeric: tabular-nums; }
+.after dt { color: var(--c-ink-2); font-size: var(--t-table); line-height: 1.5rem; }
+.after dd { font-size: var(--t-h3); font-weight: var(--w-strong); min-width: 6ch; }
+.more { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); align-items: center; color: var(--c-ink-2); }
+
+@media (max-width: 63.99rem) {
+  .box { height: 24rem; }
+  .trying { grid-template-columns: minmax(0, 1fr); }
+  .choose { margin-left: 0; }
+}
+@media (max-width: 47.99rem) {
+  .box { height: 18rem; }
+  /* While a hand drags under it, the land stays in sight. */
+  .stays { position: sticky; top: 3.5rem; z-index: 2; background: var(--c-sheet); }
+  .stays .box { height: 15rem; }
+  .turns { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .choose, .choose :global(.select) { width: 100%; }
+  .controls { grid-template-columns: minmax(0, 1fr); }
+  .after { grid-template-columns: 1fr 1fr; }
+}

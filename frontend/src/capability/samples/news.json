@@ -1,0 +1,472 @@
+{
+ "id": "030533cc-beb5-4bad-9591-4ec7f8838c5f",
+ "tenant_id": "00000000-0000-0000-0000-000000000000",
+ "user_id": "00000000-0000-0000-0000-000000000000",
+ "kind": "service",
+ "title": "News on your shares",
+ "input": {
+  "slow": true,
+  "asked": "",
+  "given": {
+   "on": null,
+   "days": 10,
+   "forward": "single event",
+   "symbols": [
+    "INFY",
+    "RELIANCE",
+    "HDFCBANK"
+   ]
+  },
+  "explain": false,
+  "user_class": "founder"
+ },
+ "privacy": "personal",
+ "status": "done",
+ "reason_code": "",
+ "reason": "",
+ "resume_at": null,
+ "wanted": null,
+ "progress": "",
+ "partial": "",
+ "result": {
+  "as_of": "2026-12-26T00:00:00Z",
+  "market": "IN",
+  "run_id": "030533cc-beb5-4bad-9591-4ec7f8838c5f",
+  "status": "ok",
+  "payload": {
+   "data": {
+    "events": 0,
+    "silent": [
+     "INFY",
+     "RELIANCE",
+     "HDFCBANK"
+    ],
+    "reports": 0,
+    "stories": [],
+    "weighty": 0
+   },
+   "facts": [
+    {
+     "how": "",
+     "unit": "",
+     "label": "Events",
+     "value": 0
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Reports",
+     "value": 0
+    },
+    {
+     "how": "weight above 5",
+     "unit": "",
+     "label": "Weighty events",
+     "value": 0
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Shares without news",
+     "value": 3
+    }
+   ],
+   "files": [],
+   "notes": [
+    "Kind and tone come from fixed lists of words, not from a model. Read the story before you rely on them.",
+    "You see the headlines as they were told, each with its link, and weights worked out by fixed rules. No model writes about them: a sentence of a model can turn a headline round, and code cannot tell.",
+    "Weight = points for the larger move of the day (share, sector or index) times how wide it went, changed by what you say about the time ahead. The steps are those of the original for the US, not calibrated for India. A move on the same day is no proof that the news caused it.",
+    "A report after 15:30 is compared with the next trading day."
+   ],
+   "charts": [],
+   "market": "IN",
+   "tables": [
+    {
+     "rows": [],
+     "told": true,
+     "title": "Events, the weightiest first",
+     "units": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "%",
+      "",
+      "",
+      ""
+     ],
+     "columns": [
+      "Share",
+      "First told",
+      "Kind",
+      "Tone",
+      "Headline",
+      "Share moved",
+      "Weight",
+      "Places that told it",
+      "Story"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "INFY",
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       "RELIANCE",
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       "HDFCBANK",
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "told": false,
+     "title": "Tone for each share",
+     "units": [],
+     "columns": [
+      "Share",
+      "Good",
+      "Bad",
+      "Mixed",
+      "Not clear"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "INFY",
+       "23 Dec 2026 01:39",
+       "policy and economy",
+       "good",
+       "3 Indian IT Stocks Holding Up Better Against New US Tariffs",
+       null,
+       0.0,
+       1,
+       "https://finance.yahoo.com/markets/stocks/articles/3-indian-stocks-holding-better-200941746.html?.tsrc=rss"
+      ]
+     ],
+     "told": true,
+     "title": "From the same feed, does not name the company",
+     "units": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "%",
+      "",
+      "",
+      ""
+     ],
+     "columns": [
+      "Share",
+      "First told",
+      "Kind",
+      "Tone",
+      "Headline",
+      "Share moved",
+      "Weight",
+      "Places that told it",
+      "Story"
+     ]
+    }
+   ],
+   "headline": "No news that names these shares in the last 10 days. 1 more from the same feed does not name the company.",
+   "reason_code": "",
+   "output_class": "calculation"
+  },
+  "sources": [
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "news",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:40:22.833835+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:INFY",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:37:55.852525+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:RELIANCE",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:37:58.342919+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:HDFCBANK",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:37:56.683092+05:30"
+   },
+   {
+    "hash": "8d67ee1af11c922d",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:NIFTY50",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:44:22.140836+05:30"
+   },
+   {
+    "hash": "611b850a3f07ae55",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:INFY",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:38:20.006353+05:30"
+   },
+   {
+    "hash": "c527d33934ae6479",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:RELIANCE",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:38:34.340415+05:30"
+   },
+   {
+    "hash": "37c9372c90ee1a04",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:HDFCBANK",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:38:29.029270+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "members:NIFTYBANK",
+    "provider": "index_history",
+    "licence_id": "index_history:2026-12-24",
+    "retrieved_at": "2026-12-26T01:40:10.889225+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "members:NIFTYBANK (with yahoo)",
+    "provider": "index_history",
+    "licence_id": "index_history:2026-12-24",
+    "retrieved_at": "2026-12-26T01:40:10.889225+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "members:NIFTYIT",
+    "provider": "index_history",
+    "licence_id": "index_history:2026-12-24",
+    "retrieved_at": "2026-12-26T01:40:07.369417+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "members:NIFTYIT (with yahoo)",
+    "provider": "index_history",
+    "licence_id": "index_history:2026-12-24",
+    "retrieved_at": "2026-12-26T01:40:07.369417+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "members:NIFTYPHARMA",
+    "provider": "index_history",
+    "licence_id": "index_history:2026-12-24",
+    "retrieved_at": "2026-12-26T01:40:18.202713+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "members:NIFTYPHARMA (with yahoo)",
+    "provider": "index_history",
+    "licence_id": "index_history:2026-12-24",
+    "retrieved_at": "2026-12-26T01:40:18.202713+05:30"
+   }
+  ],
+  "capability": "news.monitor@1",
+  "reason_code": "",
+  "output_class": "calculation",
+  "schema_version": 1,
+  "provenance_kind": "byok"
+ },
+ "created_at": "2026-12-26T01:44:53.615640+05:30",
+ "finished_at": "2026-12-26T01:45:00.017256+05:30",
+ "turn": 1,
+ "ref": "news.monitor",
+ "parent_id": null,
+ "steps": [],
+ "has_answer": true,
+ "state": "Done"
+}

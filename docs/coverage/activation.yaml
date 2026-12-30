@@ -1,0 +1,255 @@
+# Activation assessment (ADR-006): which gates restrict each capability.
+# Every ledger key must appear here or the ledger build fails ("unassessed").
+# Gate ids: G<n> = row n of the gate table in docs/research/regulatory-gates.md section 9;
+#           OP-A4 = output policy rule A4 (ratings, targets, picks) in regulatory-gates.md section 10.
+# A capability with gates is built and tested on synthetic data but stays disabled until an activation
+# record covers every listed gate. Commercial approval is separate and is set only by the founder.
+# Gates for skills come from the owning agent's gate and the skill's policy class; workflows inherit the
+# union from their skills. Skillsets, bundles, commands, agents and maintainer tools hold no gate of their own.
+assessments:
+  skill:breakout-breadth-analyzer:
+    gates: []
+  skill:quant-method-selector:
+    gates: []
+  skill:relative-strength-ranker:
+    gates: []
+  skill:exit-manager:
+    gates: [OP-A4]
+  skill:volatility-target-sizer:
+    gates: []
+  skill:backtest-expert:
+    gates: []
+  skill:breadth-chart-analyst:
+    gates: []
+  skill:breakout-trade-planner:
+    gates: [G7, OP-A4]
+  skill:canslim-screener:
+    gates: [OP-A4]
+  skill:contrarian-setup-gate:
+    gates: [OP-A4]
+  skill:cot-contrarian-detector:
+    gates: []
+  skill:crypto-regime-analyzer:
+    gates: []
+  skill:data-quality-checker:
+    gates: []
+  skill:dividend-growth-pullback-screener:
+    gates: [OP-A4]
+  skill:dividend-growth-ranker:
+    gates: [OP-A4]
+  skill:downtrend-duration-analyzer:
+    gates: []
+  skill:drawdown-circuit-breaker:
+    gates: []
+  skill:dual-axis-skill-reviewer:
+    gates: []
+  skill:earnings-calendar:
+    gates: []
+  skill:earnings-trade-analyzer:
+    gates: [OP-A4]
+  skill:economic-calendar-fetcher:
+    gates: []
+  skill:fxmacrodata-calendar:
+    gates: []
+  skill:edge-candidate-agent:
+    gates: []
+  skill:edge-concept-synthesizer:
+    gates: []
+  skill:edge-hint-extractor:
+    gates: []
+  skill:edge-pipeline-orchestrator:
+    gates: []
+  skill:edge-signal-aggregator:
+    gates: [OP-A4]
+  skill:edge-strategy-designer:
+    gates: []
+  skill:edge-strategy-reviewer:
+    gates: []
+  skill:exposure-coach:
+    gates: [OP-A4]
+  skill:finviz-screener:
+    gates: []
+  skill:ftd-detector:
+    gates: []
+  skill:futures-position-sizer:
+    gates: []
+  skill:ibd-distribution-day-monitor:
+    gates: [OP-A4]
+  skill:institutional-flow-tracker:
+    gates: [OP-A4]
+  skill:kanchi-dividend-review-monitor:
+    gates: []
+  skill:kanchi-dividend-sop:
+    gates: [OP-A4]
+  skill:kanchi-dividend-us-tax-accounting:
+    gates: []
+  skill:macro-regime-detector:
+    gates: []
+  skill:manifoldbt-backtester:
+    gates: []
+  skill:market-breadth-analyzer:
+    gates: []
+  skill:market-environment-analysis:
+    gates: []
+  skill:market-news-analyst:
+    gates: []
+  skill:market-top-detector:
+    gates: [OP-A4]
+  skill:mt5-robot-tester:
+    gates: []
+  skill:news-reaction-failure-analyzer:
+    gates: []
+  skill:options-strategy-advisor:
+    gates: [OP-A4]
+  skill:pair-trade-screener:
+    gates: [OP-A4]
+  skill:parabolic-short-trade-planner:
+    gates: [G7, OP-A4]
+  skill:pead-screener:
+    gates: [OP-A4]
+  skill:portfolio-manager:
+    gates: [G5, OP-A4]
+  skill:position-sizer:
+    gates: []
+  skill:pre-trade-discipline-gate:
+    gates: []
+  skill:residual-edge-analyzer:
+    gates: []
+  skill:scenario-analyzer:
+    gates: [OP-A4]
+  skill:sector-analyst:
+    gates: [OP-A4]
+  skill:signal-postmortem:
+    gates: []
+  skill:skill-designer:
+    gates: []
+  skill:skill-idea-miner:
+    gates: []
+  skill:skill-integration-tester:
+    gates: []
+  skill:stanley-druckenmiller-investment:
+    gates: []
+  skill:stockbee-20pct-study:
+    gates: []
+  skill:stockbee-episodic-pivot-analyzer:
+    gates: [G7, OP-A4]
+  skill:stockbee-exhaustion-hammer-screener:
+    gates: [OP-A4]
+  skill:stockbee-momentum-burst-screener:
+    gates: [OP-A4]
+  skill:stockbee-setup-fluency-trainer:
+    gates: []
+  skill:strategy-pivot-designer:
+    gates: []
+  skill:technical-analyst:
+    gates: []
+  skill:theme-detector:
+    gates: []
+  skill:trade-hypothesis-ideator:
+    gates: []
+  skill:trade-performance-coach:
+    gates: []
+  skill:trader-memory-core:
+    gates: []
+  skill:trading-skills-navigator:
+    gates: []
+  skill:uptrend-analyzer:
+    gates: []
+  skill:us-market-bubble-detector:
+    gates: [OP-A4]
+  skill:us-stock-analysis:
+    gates: [OP-A4]
+  skill:value-dividend-screener:
+    gates: [OP-A4]
+  skill:vcp-screener:
+    gates: [OP-A4]
+  skill:vcp-intraday-entry:
+    gates: [OP-A4]
+  skill:weekly-performance-digest:
+    gates: []
+  skill:us-undervalued-growth-screener:
+    gates: [OP-A4]
+  workflow:core-portfolio-weekly:
+    gates: [G5, OP-A4]
+  workflow:earnings-weekly:
+    gates: [OP-A4]
+  workflow:kanchi-dividend-weekly:
+    gates: [OP-A4]
+  workflow:market-regime-daily:
+    gates: [OP-A4]
+  workflow:monthly-performance-review:
+    gates: []
+  workflow:multi-asset-opportunity-daily:
+    gates: [OP-A4]
+  workflow:portfolio-holdings-review:
+    gates: [G5, OP-A4]
+  workflow:shapiro-contrarian:
+    gates: [OP-A4]
+  workflow:stockbee-20pct-study-daily:
+    gates: [G7, OP-A4]
+  workflow:stockbee-ep-daily:
+    gates: [G7, OP-A4]
+  workflow:stockbee-fluency-loop:
+    gates: []
+  workflow:strategy-research-pipeline:
+    gates: []
+  workflow:swing-opportunity-daily:
+    gates: [G7, OP-A4]
+  workflow:trade-memory-loop:
+    gates: []
+  skillset:core-portfolio:
+    gates: []
+  skillset:dividend-income:
+    gates: []
+  skillset:market-regime:
+    gates: []
+  skillset:strategy-research:
+    gates: []
+  skillset:swing-opportunity:
+    gates: []
+  skillset:trade-memory:
+    gates: []
+  agent:scenario-analyst:
+    gates: []
+  agent:strategy-reviewer:
+    gates: []
+  command:scenario-analyzer:
+    gates: []
+  command:us-undervalued-growth-screen:
+    gates: []
+  bundle:analysis:
+    gates: []
+  bundle:backtesting:
+    gates: []
+  bundle:portfolio:
+    gates: []
+  bundle:screeners:
+    gates: []
+  maintainer:ci-pipeline:
+    gates: []
+  maintainer:provider-contract-canaries:
+    gates: []
+  maintainer:release-pipeline:
+    gates: []
+  maintainer:quality-dashboard:
+    gates: []
+  maintainer:repo-hygiene:
+    gates: []
+  maintainer:static-quality-checks:
+    gates: []
+  maintainer:shared-code-generators:
+    gates: []
+  maintainer:provider-contracts:
+    gates: []
+  maintainer:workflow-replay-and-runners:
+    gates: []
+  maintainer:weekly-core-collect:
+    gates: []
+  maintainer:autonomous-skill-loop:
+    gates: []
+  maintainer:docs-generation:
+    gates: []
+  maintainer:dev-utilities:
+    gates: []
+  maintainer:maintainer-tests:
+    gates: []

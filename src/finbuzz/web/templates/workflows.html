@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "said.html" import given %}
+{% block title %}Workflows{% endblock %}
+{% block main %}
+<h1>Workflows</h1>
+<p>A workflow does several services in order. It stops and asks before it saves or changes anything.</p>
+<ul>{% for w, wrong in workflows %}<li><a href="/workflows/{{ w.id }}">{{ w.title }}</a>: {{ w.does }}.{% if wrong %} <strong>Cannot run today:</strong> {{ wrong | join("; ") }}.{% endif %}</li>{% endfor %}</ul>
+<h2>Your runs</h2>
+{% if runs %}<div class="scroll"><table>
+<thead><tr><th scope="col">When</th><th scope="col">Workflow</th><th scope="col">State</th><th scope="col">What it says</th></tr></thead>
+<tbody>{% for r in runs %}<tr><td class="nowrap">{{ r.created_at | when }}</td><td><a href="/runs/{{ r.id }}">{{ r.title | signs }}</a></td><td>{{ r.state }}</td><td>{{ (r.reason or (r.progress if r.status in ("running", "paused") else "") or "") | signs }}{% if r.left_out %}Left out: {{ r.left_out | join("; ") | signs }}{% endif %}</td></tr>
+{% endfor %}</tbody></table></div>
+{% for r in runs %}{% for a in asked.get(r.id, []) %}<article><h3>{{ r.title | signs }} asks</h3><p><strong>{{ a.says | exact }}</strong></p>
+{{ given(a | said) }}
+<p class="quiet">Asked {{ a.asked_at | when }}. Ends {{ a.expires_at | when }}. <a href="/runs/{{ a.run_id }}">See the run</a></p>
+<form class="buttons" method="post" action="/approvals/{{ a.id }}"><button name="answer" value="yes">Yes, do exactly this</button> <button class="second" name="answer" value="no">No</button></form></article>
+{% endfor %}{% endfor %}
+{% else %}<p>Nothing yet.</p>{% endif %}
+{% endblock %}

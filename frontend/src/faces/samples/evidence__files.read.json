@@ -1,0 +1,241 @@
+{
+ "capability": "files.read",
+ "run_id": "f90144ee-9a9a-48c7-b3ec-b74de79daa64",
+ "made": "2026-12-26 01:52:32.718309+05:30",
+ "given": {
+  "slow": false,
+  "asked": "",
+  "given": {
+   "file": "508f5f9a-c435-477c-8ea6-95010b9d3934",
+   "page": null
+  },
+  "explain": false,
+  "user_class": "founder"
+ },
+ "result": {
+  "as_of": "2026-12-25T20:22:34.111072Z",
+  "market": "IN",
+  "run_id": "f90144ee-9a9a-48c7-b3ec-b74de79daa64",
+  "status": "ok",
+  "payload": {
+   "data": {},
+   "facts": [
+    {
+     "how": "",
+     "unit": "",
+     "label": "Pages or sheets",
+     "value": 2
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Tables",
+     "value": 2
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Paragraphs",
+     "value": 8
+    }
+   ],
+   "files": [],
+   "notes": [],
+   "charts": [],
+   "market": "IN",
+   "tables": [
+    {
+     "rows": [
+      [
+       1,
+       1,
+       "Particulars",
+       "FY2026",
+       "FY2025",
+       "FY2024"
+      ],
+      [
+       1,
+       2,
+       "Revenue from operations",
+       "1,248.6",
+       "1,092.3",
+       "968.4"
+      ],
+      [
+       1,
+       3,
+       "Finance costs",
+       "52.4",
+       "38.6",
+       "31.2"
+      ],
+      [
+       1,
+       4,
+       "Profit before tax",
+       "129.8",
+       "136.2",
+       "118.5"
+      ],
+      [
+       1,
+       5,
+       "Profit after tax",
+       "96.4",
+       "101.7",
+       "88.1"
+      ]
+     ],
+     "told": false,
+     "title": "Cells",
+     "units": [],
+     "columns": [
+      "Page",
+      "Row",
+      "1",
+      "2",
+      "3",
+      "4"
+     ]
+    },
+    {
+     "rows": [
+      [
+       2,
+       1,
+       "Particulars",
+       "FY2026",
+       "FY2025",
+       "FY2024"
+      ],
+      [
+       2,
+       2,
+       "Net cash from operating activities",
+       "38.2",
+       "88.9",
+       "91.6"
+      ],
+      [
+       2,
+       3,
+       "Trade receivables",
+       "412.5",
+       "268.1",
+       "214.7"
+      ],
+      [
+       2,
+       4,
+       "Total borrowings",
+       "540.0",
+       "465.0",
+       "402.0"
+      ],
+      [
+       2,
+       5,
+       "Total equity",
+       "712.3",
+       "640.9",
+       "561.8"
+      ]
+     ],
+     "told": false,
+     "title": "Cells",
+     "units": [],
+     "columns": [
+      "Page",
+      "Row",
+      "1",
+      "2",
+      "3",
+      "4"
+     ]
+    },
+    {
+     "rows": [
+      [
+       1,
+       "heading",
+       "Example Textiles Limited - Annual report FY2026"
+      ],
+      [
+       1,
+       "text",
+       "This company does not exist. The report was invented to try out Finbuzz."
+      ],
+      [
+       1,
+       "text",
+       "Revenue grew by 14.3 percent. Cash from operations fell because customers paid later."
+      ],
+      [
+       1,
+       "text",
+       "Statement of profit and loss (Rs in crore)"
+      ],
+      [
+       2,
+       "heading",
+       "Cash flow and balance sheet"
+      ],
+      [
+       2,
+       "text",
+       "Two customers gave 46 percent of revenue in FY2026."
+      ],
+      [
+       2,
+       "text",
+       "Promoters have pledged 18 percent of their holding."
+      ],
+      [
+       2,
+       "text",
+       "Cash flow and balance sheet (Rs in crore)"
+      ]
+     ],
+     "told": false,
+     "title": "Text",
+     "units": [],
+     "columns": [
+      "Page",
+      "Kind",
+      "Text"
+     ]
+    }
+   ],
+   "headline": "The file has 2 pages or sheets, 2 tables and 8 paragraphs.",
+   "reason_code": "",
+   "output_class": "data"
+  },
+  "sources": [
+   {
+    "hash": "de5b87a852fbc40ba1a714441e6a246668a99b396eee0ded7a8392da76051912",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": false,
+     "display_others": false
+    },
+    "dataset": "your pdf file 508f5f9a",
+    "provider": "you",
+    "licence_id": "own",
+    "retrieved_at": "2026-12-26T01:52:32.583494+05:30"
+   }
+  ],
+  "capability": "files.read@1",
+  "reason_code": "",
+  "output_class": "data",
+  "schema_version": 1,
+  "provenance_kind": "byok"
+ }
+}

@@ -1,0 +1,131 @@
+# Weekdays on which the exchange is closed. A holiday file the user saved counts before this.
+
+- name: calendar.in.holidays
+  value: ["2024-01-22", "2024-01-26", "2024-03-08", "2024-03-25", "2024-03-29", "2024-04-11", "2024-04-17", "2024-05-01", "2024-05-20", "2024-06-17", "2024-07-17", "2024-08-15", "2024-10-02", "2024-11-15", "2024-11-20", "2024-12-25"]
+  unit: days
+  from: 2024-01-01
+  to: 2024-12-31
+  source: https://www.nseindia.com/resources/exchange-communication-holidays
+  verified: false
+  checked: 2026-12-24
+  note: "From lists on broker pages. The same weekdays have no price of the Nifty 50 at Yahoo Finance. 1 November had only the hour of the Diwali session, so it counts as open. A holiday file you save counts before this list."
+
+- name: calendar.in.holidays
+  value: ["2025-02-26", "2025-03-14", "2025-03-31", "2025-04-10", "2025-04-14", "2025-04-18", "2025-05-01", "2025-08-15", "2025-08-27", "2025-10-02", "2025-10-22", "2025-11-05", "2025-12-25"]
+  unit: days
+  from: 2025-01-01
+  to: 2025-12-31
+  source: https://www.nseindia.com/resources/exchange-communication-holidays
+  verified: false
+  checked: 2026-12-24
+  note: "From lists on broker pages. The same weekdays have no price of the Nifty 50 at Yahoo Finance. 21 October had only the hour of the Diwali session, so it counts as open. A holiday file you save counts before this list."
+
+- name: calendar.in.extra_days
+  value: ["2024-01-20", "2024-03-02", "2024-05-18"]
+  unit: days
+  from: 2024-01-01
+  to: 2024-12-31
+  source: https://www.nseindia.com/resources/exchange-communication-holidays
+  verified: false
+  checked: 2026-12-24
+  note: "Saturdays with trading: one in place of 22 January and two short tests of the second computer centre. From broker pages and the press of those days."
+
+- name: calendar.in.extra_days
+  value: ["2025-02-01"]
+  unit: days
+  from: 2025-01-01
+  to: 2025-12-31
+  source: https://www.nseindia.com/resources/exchange-communication-holidays
+  verified: false
+  checked: 2026-12-24
+  note: "The Saturday of the budget. Yahoo Finance has a price of the Nifty 50 for it."
+
+- name: calendar.in.holidays
+  value: ["2026-01-15", "2026-01-26", "2026-03-03", "2026-03-26", "2026-03-31", "2026-04-03", "2026-04-14", "2026-05-01", "2026-05-28", "2026-06-26", "2026-09-14", "2026-10-02", "2026-10-20", "2026-11-10", "2026-11-24", "2026-12-25"]
+  unit: days
+  from: 2026-01-01
+  to: 2026-12-31
+  source: https://www.nseindia.com/resources/exchange-communication-holidays
+  verified: false
+  checked: 2026-12-24
+  note: "Read on a broker page that quotes NSE circular FAOP/71777, with the election day added later. A holiday file you save counts before this list."
+
+- name: calendar.in.holidays
+  value: ["2027-01-26", "2027-03-10", "2027-03-22", "2027-03-26", "2027-04-14", "2027-04-15", "2027-04-19", "2027-05-17", "2027-06-16", "2027-10-29"]
+  unit: days
+  from: 2027-01-01
+  to: 2027-12-31
+  source: https://nsearchives.nseindia.com/content/circulars/FAOP78112.pdf
+  verified: true
+  checked: 2026-12-26
+  note: "NSE circular FAOP/78112 of 22 December 2026. On 29 October there is only the hour of Diwali. A holiday file you save counts before this list."
+
+- name: calendar.in.extra_days
+  value: ["2026-02-01", "2026-11-08"]
+  unit: days
+  from: 2026-01-01
+  to: 2026-12-31
+  source: https://www.nseindia.com/resources/exchange-communication-holidays
+  verified: false
+  checked: 2026-12-24
+  note: "The Sunday of the budget, as the press reported in January 2026, and the Diwali session on a Sunday."
+
+- name: calendar.in.extra_days
+  value: ["2027-10-29"]
+  unit: days
+  from: 2027-01-01
+  to: 2027-12-31
+  source: https://nsearchives.nseindia.com/content/circulars/FAOP78112.pdf
+  verified: true
+  checked: 2026-12-26
+  note: "The Diwali session (Muhurat). The exchange names its hour later. Other special days, such as a Saturday of the budget, are named during the year."
+
+- name: calendar.us.holidays
+  value: ["2026-01-01", "2026-01-19", "2026-02-16", "2026-04-03", "2026-05-25", "2026-06-19", "2026-07-03", "2026-09-07", "2026-11-26", "2026-12-25"]
+  unit: days
+  from: 2026-01-01
+  to: 2026-12-31
+  source: https://www.nyse.com/markets/hours-calendars
+  verified: true
+  checked: 2026-12-24
+  note: ""
+
+- name: calendar.us.holidays
+  value: ["2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31", "2027-06-18", "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24"]
+  unit: days
+  from: 2027-01-01
+  to: 2027-12-31
+  source: https://www.nyse.com/markets/hours-calendars
+  verified: true
+  checked: 2026-12-24
+  note: ""
+
+- name: calendar.us.holidays
+  value: ["2028-01-17", "2028-02-21", "2028-04-14", "2028-05-29", "2028-06-19", "2028-07-04", "2028-09-04", "2028-11-23", "2028-12-25"]
+  unit: days
+  from: 2028-01-01
+  to: 2028-12-31
+  source: https://www.nyse.com/markets/hours-calendars
+  verified: true
+  checked: 2026-12-24
+  note: ""
+
+- name: calendar.in.festivals
+  value: [["2026-01-26", "Republic Day"], ["2026-02-15", "Mahashivratri"], ["2026-03-03", "Holi"], ["2026-03-21", "Id-Ul-Fitr (Ramadan Eid)"], ["2026-03-26", "Shri Ram Navami"], ["2026-03-31", "Shri Mahavir Jayanti"], ["2026-04-03", "Good Friday"], ["2026-04-14", "Dr. Baba Saheb Ambedkar Jayanti"], ["2026-05-01", "Maharashtra Day"], ["2026-05-28", "Bakri Id"], ["2026-06-26", "Muharram"], ["2026-08-15", "Independence Day"], ["2026-09-14", "Ganesh Chaturthi"], ["2026-10-02", "Mahatma Gandhi Jayanti"], ["2026-10-20", "Dussehra"], ["2026-11-08", "Diwali Laxmi Pujan"], ["2026-11-10", "Diwali-Balipratipada"], ["2026-11-24", "Prakash Gurpurb Sri Guru Nanak Dev"], ["2026-12-25", "Christmas"]]
+  unit: name of the holiday
+  from: 2026-01-01
+  to: 2026-12-31
+  source: https://nsearchives.nseindia.com/content/circulars/FAOP71777.pdf
+  verified: true
+  checked: 2026-12-26
+  note: "NSE circular FAOP/71777 of 12 December 2025, with the holidays that fall on a Saturday or Sunday."
+
+- name: calendar.in.festivals
+  value: [["2027-01-26", "Republic Day"], ["2027-03-06", "Mahashivratri"], ["2027-03-10", "Id-Ul-Fitr (Ramadan Eid)"], ["2027-03-22", "Holi"], ["2027-03-26", "Good Friday"], ["2027-04-14", "Dr. Baba Saheb Ambedkar Jayanti"], ["2027-04-15", "Shri Ram Navami"], ["2027-04-19", "Shri Mahavir Jayanti"], ["2027-05-01", "Maharashtra Day"], ["2027-05-17", "Bakri Id"], ["2027-06-16", "Muharram"], ["2027-08-15", "Independence Day"], ["2027-09-04", "Ganesh Chaturthi"], ["2027-10-02", "Mahatma Gandhi Jayanti"], ["2027-10-09", "Dussehra"], ["2027-10-29", "Diwali Laxmi Pujan"], ["2027-10-30", "Diwali-Balipratipada"], ["2027-11-14", "Prakash Gurpurb Sri Guru Nanak Dev"], ["2027-12-25", "Christmas"]]
+  unit: name of the holiday
+  from: 2027-01-01
+  to: 2027-12-31
+  source: https://nsearchives.nseindia.com/content/circulars/FAOP78112.pdf
+  verified: true
+  checked: 2026-12-26
+  note: "NSE circular FAOP/78112 of 22 December 2026, with the holidays that fall on a Saturday or Sunday."

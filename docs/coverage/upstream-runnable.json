@@ -1,0 +1,2892 @@
+{
+ "summary": {
+  "skills": 81,
+  "without_scripts": 4,
+  "programs": 139,
+  "load": 136,
+  "load_but_end_with_an_error": 2,
+  "help": 120,
+  "suites": 81,
+  "suites_all_pass": 41,
+  "tests_passed": 14251,
+  "tests_failed": 444,
+  "missing_packages": [
+   "curl_cffi",
+   "cv2",
+   "finvizfinance",
+   "pyarrow"
+  ]
+ },
+ "skills": {
+  "backtest-expert": {
+   "scripts": {
+    "evaluate_backtest.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 86,
+    "failed": 2,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": false,
+    "why": [
+     "BlockingIOError: [Errno 35] Resource temporarily unavailable"
+    ],
+    "only_the_box": true
+   }
+  },
+  "breadth-chart-analyst": {
+   "scripts": {
+    "detect_breadth_values.py": {
+     "kind": "program",
+     "loads": false,
+     "exit_code": 1,
+     "help": false,
+     "missing": [
+      "cv2"
+     ]
+    },
+    "detect_uptrend_ratio.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "extract_chart_right_edge.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "fetch_breadth_csv.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 0,
+    "failed": 0,
+    "error": 2,
+    "skipped": 0,
+    "all_pass": false,
+    "missing": [
+     "cv2"
+    ],
+    "why": [
+     "the tests could not be loaded"
+    ],
+    "only_the_box": false
+   }
+  },
+  "breakout-breadth-analyzer": {
+   "scripts": {
+    "_market_calendar.py": {
+     "kind": "module"
+    },
+    "analyze_breakout_breadth.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "breakout_events.py": {
+     "kind": "module"
+    },
+    "breakout_rates.py": {
+     "kind": "module"
+    },
+    "breakout_report.py": {
+     "kind": "module"
+    },
+    "breakout_sources.py": {
+     "kind": "module"
+    },
+    "fetch_fmp_bars.py": {
+     "kind": "module"
+    },
+    "reconcile_research.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "session_calendar.py": {
+     "kind": "module"
+    }
+   },
+   "tests": {
+    "passed": 140,
+    "failed": 0,
+    "error": 0,
+    "skipped": 2,
+    "all_pass": true,
+    "missing": [
+     "pyarrow"
+    ]
+   }
+  },
+  "breakout-trade-planner": {
+   "scripts": {
+    "_market_calendar.py": {
+     "kind": "module"
+    },
+    "order_builder.py": {
+     "kind": "module"
+    },
+    "plan_breakout_trades.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "risk_calculator.py": {
+     "kind": "module"
+    }
+   },
+   "tests": {
+    "passed": 87,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true
+   }
+  },
+  "canslim-screener": {
+   "scripts": {
+    "_price_bars.py": {
+     "kind": "module"
+    },
+    "calculators/earnings_calculator.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": false,
+     "said": "no help text"
+    },
+    "calculators/growth_calculator.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": false,
+     "said": "no help text"
+    },
+    "calculators/institutional_calculator.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": false,
+     "said": "no help text"
+    },
+    "calculators/leadership_calculator.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": false,
+     "said": "no help text"
+    },
+    "calculators/market_calculator.py": {
+     "kind": "program",
+     "loads": false,
+     "exit_code": 1,
+     "help": false,
+     "said": "the script stopped with code 1"
+    },
+    "calculators/new_highs_calculator.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": false,
+     "said": "no help text"
+    },
+    "calculators/supply_demand_calculator.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": false,
+     "said": "no help text"
+    },
+    "check_institutional_endpoint.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 1,
+     "help": false,
+     "said": "the script stopped with code 1"
+    },
+    "evaluation_coverage.py": {
+     "kind": "module"
+    },
+    "finviz_stock_client.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "fmp_client.py": {
+     "kind": "program",
+     "loads": false,
+     "exit_code": 1,
+     "help": false,
+     "said": "the script stopped with code 1"
+    },
+    "report_generator.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": false,
+     "said": "no help text"
+    },
+    "scorer.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": false,
+     "said": "no help text"
+    },
+    "screen_canslim.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 704,
+    "failed": 10,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": false,
+    "needs_other_folders": true,
+    "why": [
+     "AssertionError: assert {'inst_own_pc...nviz for ZZZ'} == {'inst_own_pc...'error': None}",
+     "AssertionError: assert {'inst_own_pc...viz for AAPL'} == {'inst_own_pc...'error': None}",
+     "BlockingIOError: [Errno 35] Resource temporarily unavailable",
+     "FileNotFoundError: [Errno 2] No such file or directory: '\u2026canslim-screener'",
+     "TypeError: 'NoneType' object is not subscriptable",
+     "bs4.exceptions.FeatureNotFound: Couldn't find a tree builder with the features you requested: lxml. Do you need to install a parser library?"
+    ],
+    "only_the_box": false
+   }
+  },
+  "contrarian-setup-gate": {
+   "scripts": {
+    "gate_logic.py": {
+     "kind": "module"
+    },
+    "run_contrarian_setup_gate.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 310,
+    "failed": 2,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": false,
+    "needs_other_folders": true,
+    "why": [
+     "BlockingIOError: [Errno 35] Resource temporarily unavailable"
+    ],
+    "only_the_box": true
+   }
+  },
+  "cot-contrarian-detector": {
+   "scripts": {
+    "cot_index.py": {
+     "kind": "module"
+    },
+    "fmp_client.py": {
+     "kind": "module"
+    },
+    "screen_cot_crowding.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 121,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true
+   }
+  },
+  "crypto-regime-analyzer": {
+   "scripts": {
+    "binance_payloads.py": {
+     "kind": "module"
+    },
+    "calculators/__init__.py": {
+     "kind": "module"
+    },
+    "calculators/alt_breadth_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/btc_trend_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/dominance_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/drawdown_vol_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/funding_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/momentum_thrust_calculator.py": {
+     "kind": "module"
+    },
+    "coingecko_payloads.py": {
+     "kind": "module"
+    },
+    "crypto_regime_analyzer.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "data_client.py": {
+     "kind": "module"
+    },
+    "numeric_utils.py": {
+     "kind": "module"
+    },
+    "report_generator.py": {
+     "kind": "module"
+    },
+    "scorer.py": {
+     "kind": "module"
+    }
+   },
+   "tests": {
+    "passed": 197,
+    "failed": 1,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": false,
+    "needs_other_folders": true,
+    "why": [
+     "FileNotFoundError: [Errno 2] No such file or directory: '\u2026crypto-regime-analyzer'"
+    ],
+    "only_the_box": false
+   }
+  },
+  "data-quality-checker": {
+   "scripts": {
+    "check_data_quality.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "check_research_panel.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "research_panel_checks.py": {
+     "kind": "module"
+    },
+    "research_panel_io.py": {
+     "kind": "module"
+    }
+   },
+   "tests": {
+    "passed": 482,
+    "failed": 5,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": false,
+    "why": [
+     "BlockingIOError: [Errno 35] Resource temporarily unavailable"
+    ],
+    "only_the_box": true
+   }
+  },
+  "dividend-growth-pullback-screener": {
+   "scripts": {
+    "dividend_history.py": {
+     "kind": "module"
+    },
+    "fmp_client.py": {
+     "kind": "module"
+    },
+    "screen_dividend_growth_rsi.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 296,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true,
+    "needs_other_folders": true
+   }
+  },
+  "dividend-growth-ranker": {
+   "scripts": {
+    "run_example.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "screen_dividend_growth.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 92,
+    "failed": 8,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": false,
+    "why": [
+     "BlockingIOError: [Errno 35] Resource temporarily unavailable"
+    ],
+    "only_the_box": true
+   }
+  },
+  "downtrend-duration-analyzer": {
+   "scripts": {
+    "analyze_downtrends.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "downtrend_fmp_client.py": {
+     "kind": "module"
+    },
+    "evaluation_coverage.py": {
+     "kind": "module"
+    },
+    "fmp_client.py": {
+     "kind": "module"
+    },
+    "generate_histogram_html.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 166,
+    "failed": 1,
+    "error": 0,
+    "skipped": 1,
+    "all_pass": false,
+    "why": [
+     "BlockingIOError: [Errno 35] Resource temporarily unavailable"
+    ],
+    "only_the_box": true
+   }
+  },
+  "drawdown-circuit-breaker": {
+   "scripts": {
+    "_market_calendar.py": {
+     "kind": "module"
+    },
+    "check_circuit_breaker.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 102,
+    "failed": 1,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": false,
+    "needs_other_folders": true,
+    "why": [
+     "BlockingIOError: [Errno 35] Resource temporarily unavailable"
+    ],
+    "only_the_box": true
+   }
+  },
+  "dual-axis-skill-reviewer": {
+   "scripts": {
+    "run_dual_axis_review.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 31,
+    "failed": 2,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": false,
+    "why": [
+     "BlockingIOError: [Errno 35] Resource temporarily unavailable"
+    ],
+    "only_the_box": true
+   }
+  },
+  "earnings-calendar": {
+   "scripts": {
+    "_fmp_compat.py": {
+     "kind": "module"
+    },
+    "fetch_earnings_fmp.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": false,
+     "said": "no help text"
+    },
+    "fmp_client.py": {
+     "kind": "module"
+    },
+    "generate_report.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": false,
+     "said": "no help text"
+    }
+   },
+   "tests": {
+    "passed": 78,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true
+   }
+  },
+  "earnings-trade-analyzer": {
+   "scripts": {
+    "_fmp_compat.py": {
+     "kind": "module"
+    },
+    "_market_calendar.py": {
+     "kind": "module"
+    },
+    "analyze_earnings_trades.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "calculators/__init__.py": {
+     "kind": "module"
+    },
+    "calculators/gap_size_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/ma200_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/ma50_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/pre_earnings_trend_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/volume_trend_calculator.py": {
+     "kind": "module"
+    },
+    "fmp_client.py": {
+     "kind": "module"
+    },
+    "report_generator.py": {
+     "kind": "module"
+    },
+    "scorer.py": {
+     "kind": "module"
+    }
+   },
+   "tests": {
+    "passed": 174,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true
+   }
+  },
+  "economic-calendar-fetcher": {
+   "scripts": {
+    "fmp_client.py": {
+     "kind": "module"
+    },
+    "get_economic_calendar.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 122,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true
+   }
+  },
+  "edge-candidate-agent": {
+   "scripts": {
+    "_price_bars.py": {
+     "kind": "module"
+    },
+    "auto_detect_candidates.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "candidate_contract.py": {
+     "kind": "module"
+    },
+    "export_candidate.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "validate_candidate.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 131,
+    "failed": 0,
+    "error": 0,
+    "skipped": 2,
+    "all_pass": true,
+    "missing": [
+     "pyarrow"
+    ]
+   }
+  },
+  "edge-concept-synthesizer": {
+   "scripts": {
+    "synthesize_edge_concepts.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 38,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true
+   }
+  },
+  "edge-hint-extractor": {
+   "scripts": {
+    "build_hints.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 29,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true
+   }
+  },
+  "edge-pipeline-orchestrator": {
+   "scripts": {
+    "orchestrate_edge_pipeline.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 55,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true
+   }
+  },
+  "edge-signal-aggregator": {
+   "scripts": {
+    "aggregate_signals.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 110,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true
+   }
+  },
+  "edge-strategy-designer": {
+   "scripts": {
+    "design_strategy_drafts.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 76,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true
+   }
+  },
+  "edge-strategy-reviewer": {
+   "scripts": {
+    "review_strategy_drafts.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 57,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true,
+    "needs_other_folders": true
+   }
+  },
+  "exit-manager": {
+   "scripts": {
+    "exit_manager.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 27,
+    "failed": 26,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": false,
+    "why": [
+     "BlockingIOError: [Errno 35] Resource temporarily unavailable"
+    ],
+    "only_the_box": true
+   }
+  },
+  "exposure-coach": {
+   "scripts": {
+    "calculate_exposure.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "evaluation_coverage.py": {
+     "kind": "module"
+    },
+    "provenance_contract.py": {
+     "kind": "module"
+    },
+    "sector_contract.py": {
+     "kind": "module"
+    }
+   },
+   "tests": {
+    "passed": 348,
+    "failed": 64,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": false,
+    "needs_other_folders": true,
+    "why": [
+     "BlockingIOError: [Errno 35] Resource temporarily unavailable"
+    ],
+    "only_the_box": true
+   }
+  },
+  "finviz-screener": {
+   "scripts": {
+    "open_finviz_screener.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 89,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true
+   }
+  },
+  "ftd-detector": {
+   "scripts": {
+    "_market_calendar.py": {
+     "kind": "module"
+    },
+    "_price_bars.py": {
+     "kind": "module"
+    },
+    "fmp_client.py": {
+     "kind": "module"
+    },
+    "ftd_detector.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "ftd_lifecycle.py": {
+     "kind": "module"
+    },
+    "post_ftd_monitor.py": {
+     "kind": "module"
+    },
+    "rally_tracker.py": {
+     "kind": "module"
+    },
+    "report_generator.py": {
+     "kind": "module"
+    },
+    "session_sequence.py": {
+     "kind": "module"
+    },
+    "snapshot_client.py": {
+     "kind": "module"
+    }
+   },
+   "tests": {
+    "passed": 487,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true
+   }
+  },
+  "futures-position-sizer": {
+   "scripts": {
+    "futures_position_sizer.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "futures_sizing.py": {
+     "kind": "module"
+    }
+   },
+   "tests": {
+    "passed": 156,
+    "failed": 56,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": false,
+    "why": [
+     "BlockingIOError: [Errno 35] Resource temporarily unavailable"
+    ],
+    "only_the_box": true
+   }
+  },
+  "fxmacrodata-calendar": {
+   "scripts": {
+    "fetch_calendar.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 142,
+    "failed": 1,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": false,
+    "why": [
+     "PermissionError: [Errno 1] Operation not permitted"
+    ],
+    "only_the_box": true
+   }
+  },
+  "ibd-distribution-day-monitor": {
+   "scripts": {
+    "_fmp_compat.py": {
+     "kind": "module"
+    },
+    "_market_calendar.py": {
+     "kind": "module"
+    },
+    "data_loader.py": {
+     "kind": "module"
+    },
+    "distribution_day_tracker.py": {
+     "kind": "module"
+    },
+    "exposure_policy.py": {
+     "kind": "module"
+    },
+    "fmp_client.py": {
+     "kind": "module"
+    },
+    "history_utils.py": {
+     "kind": "module"
+    },
+    "ibd_monitor.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "math_utils.py": {
+     "kind": "module"
+    },
+    "models.py": {
+     "kind": "module"
+    },
+    "report_generator.py": {
+     "kind": "module"
+    },
+    "risk_classifier.py": {
+     "kind": "module"
+    },
+    "session_sequence.py": {
+     "kind": "module"
+    }
+   },
+   "tests": {
+    "passed": 341,
+    "failed": 5,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": false,
+    "why": [
+     "BlockingIOError: [Errno 35] Resource temporarily unavailable"
+    ],
+    "only_the_box": true
+   }
+  },
+  "institutional-flow-tracker": {
+   "scripts": {
+    "analyze_single_stock.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "data_quality.py": {
+     "kind": "module"
+    },
+    "fmp_client.py": {
+     "kind": "module"
+    },
+    "track_institution_portfolio.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "track_institutional_flow.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 112,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true
+   }
+  },
+  "kanchi-dividend-review-monitor": {
+   "scripts": {
+    "build_review_queue.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 19,
+    "failed": 1,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": false,
+    "why": [
+     "BlockingIOError: [Errno 35] Resource temporarily unavailable"
+    ],
+    "only_the_box": true
+   }
+  },
+  "kanchi-dividend-sop": {
+   "scripts": {
+    "build_entry_signals.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "build_sop_plan.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "dividend_basis.py": {
+     "kind": "module"
+    },
+    "event_scanner.py": {
+     "kind": "module"
+    },
+    "fmp_client.py": {
+     "kind": "module"
+    },
+    "payout_safety.py": {
+     "kind": "module"
+    },
+    "regular_yield_history.py": {
+     "kind": "module"
+    },
+    "sourced_financials.py": {
+     "kind": "module"
+    },
+    "thresholds.py": {
+     "kind": "module"
+    },
+    "verdict.py": {
+     "kind": "module"
+    }
+   },
+   "tests": {
+    "passed": 405,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true,
+    "needs_other_folders": true
+   }
+  },
+  "kanchi-dividend-us-tax-accounting": {
+   "scripts": {
+    "build_tax_planning_sheet.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 41,
+    "failed": 1,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": false,
+    "why": [
+     "BlockingIOError: [Errno 35] Resource temporarily unavailable"
+    ],
+    "only_the_box": true
+   }
+  },
+  "macro-regime-detector": {
+   "scripts": {
+    "calculators/__init__.py": {
+     "kind": "module"
+    },
+    "calculators/concentration_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/credit_conditions_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/equity_bond_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/sector_rotation_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/size_factor_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/utils.py": {
+     "kind": "module"
+    },
+    "calculators/yield_curve_calculator.py": {
+     "kind": "module"
+    },
+    "fmp_client.py": {
+     "kind": "module"
+    },
+    "macro_regime_detector.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "report_generator.py": {
+     "kind": "module"
+    },
+    "scorer.py": {
+     "kind": "module"
+    }
+   },
+   "tests": {
+    "passed": 128,
+    "failed": 3,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": false,
+    "needs_other_folders": true,
+    "why": [
+     "BlockingIOError: [Errno 35] Resource temporarily unavailable"
+    ],
+    "only_the_box": true
+   }
+  },
+  "manifoldbt-backtester": {
+   "scripts": {
+    "bridge.py": {
+     "kind": "module"
+    },
+    "round_trips.py": {
+     "kind": "module"
+    },
+    "run_backtest.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "spec.py": {
+     "kind": "module"
+    }
+   },
+   "tests": {
+    "passed": 59,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true
+   }
+  },
+  "market-breadth-analyzer": {
+   "scripts": {
+    "calculators/__init__.py": {
+     "kind": "module"
+    },
+    "calculators/bearish_signal_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/cycle_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/divergence_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/historical_context_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/ma_crossover_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/trend_level_calculator.py": {
+     "kind": "module"
+    },
+    "csv_client.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": false,
+     "said": "no help text"
+    },
+    "evaluation_coverage.py": {
+     "kind": "module"
+    },
+    "history_tracker.py": {
+     "kind": "module"
+    },
+    "market_breadth_analyzer.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "provenance_contract.py": {
+     "kind": "module"
+    },
+    "report_generator.py": {
+     "kind": "module"
+    },
+    "scorer.py": {
+     "kind": "module"
+    }
+   },
+   "tests": {
+    "passed": 203,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true,
+    "needs_other_folders": true
+   }
+  },
+  "market-environment-analysis": {
+   "scripts": {
+    "_market_calendar.py": {
+     "kind": "module"
+    },
+    "market_utils.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 50,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true
+   }
+  },
+  "market-news-analyst": {
+   "scripts": {},
+   "tests": {
+    "passed": 3,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true
+   }
+  },
+  "market-top-detector": {
+   "scripts": {
+    "_market_calendar.py": {
+     "kind": "module"
+    },
+    "_price_bars.py": {
+     "kind": "module"
+    },
+    "breadth_csv_client.py": {
+     "kind": "module"
+    },
+    "calculators/__init__.py": {
+     "kind": "module"
+    },
+    "calculators/breadth_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/defensive_rotation_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/distribution_day_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/index_technical_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/leading_stock_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/math_utils.py": {
+     "kind": "module"
+    },
+    "calculators/sentiment_calculator.py": {
+     "kind": "module"
+    },
+    "fmp_client.py": {
+     "kind": "module"
+    },
+    "historical_comparator.py": {
+     "kind": "module"
+    },
+    "market_top_detector.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "price_bar_utils.py": {
+     "kind": "module"
+    },
+    "report_generator.py": {
+     "kind": "module"
+    },
+    "scenario_engine.py": {
+     "kind": "module"
+    },
+    "scorer.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": false,
+     "said": "no help text"
+    },
+    "session_sequence.py": {
+     "kind": "module"
+    },
+    "utils.py": {
+     "kind": "module"
+    }
+   },
+   "tests": {
+    "passed": 298,
+    "failed": 1,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": false,
+    "why": [
+     "BlockingIOError: [Errno 35] Resource temporarily unavailable"
+    ],
+    "only_the_box": true
+   }
+  },
+  "mt5-robot-tester": {
+   "scripts": {
+    "dashboard.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "mt5_batch_tester.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "mt5_common.py": {
+     "kind": "module"
+    },
+    "mt5_learnings.py": {
+     "kind": "module"
+    },
+    "parse_mt5_optimization.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "parse_mt5_report.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 100,
+    "failed": 3,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": false,
+    "why": [
+     "BlockingIOError: [Errno 35] Resource temporarily unavailable",
+     "PermissionError: [Errno 1] Operation not permitted"
+    ],
+    "only_the_box": true
+   }
+  },
+  "news-reaction-failure-analyzer": {
+   "scripts": {
+    "analyze_news_reaction.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "fmp_client.py": {
+     "kind": "module"
+    },
+    "reaction_math.py": {
+     "kind": "module"
+    }
+   },
+   "tests": {
+    "passed": 212,
+    "failed": 17,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": false,
+    "needs_other_folders": true,
+    "why": [
+     "BlockingIOError: [Errno 35] Resource temporarily unavailable"
+    ],
+    "only_the_box": true
+   }
+  },
+  "options-strategy-advisor": {
+   "scripts": {
+    "black_scholes.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": false,
+     "said": "no help text"
+    },
+    "fmp_client.py": {
+     "kind": "module"
+    }
+   },
+   "tests": {
+    "passed": 119,
+    "failed": 3,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": false,
+    "needs_other_folders": true,
+    "why": [
+     "BlockingIOError: [Errno 35] Resource temporarily unavailable"
+    ],
+    "only_the_box": true
+   }
+  },
+  "pair-trade-screener": {
+   "scripts": {
+    "analyze_spread.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "find_pairs.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "fmp_client.py": {
+     "kind": "module"
+    },
+    "pair_fmp_client.py": {
+     "kind": "module"
+    },
+    "statsmodels_support.py": {
+     "kind": "module"
+    }
+   },
+   "tests": {
+    "passed": 256,
+    "failed": 1,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": false,
+    "why": [
+     "assert \u2026.\u2026 < 70"
+    ],
+    "only_the_box": false
+   }
+  },
+  "parabolic-short-trade-planner": {
+   "scripts": {
+    "_fmp_compat.py": {
+     "kind": "module"
+    },
+    "_market_calendar.py": {
+     "kind": "module"
+    },
+    "adapters/__init__.py": {
+     "kind": "module"
+    },
+    "adapters/alpaca_inventory_adapter.py": {
+     "kind": "module"
+    },
+    "adapters/alpaca_market_data_adapter.py": {
+     "kind": "module"
+    },
+    "adapters/fixture_market_data_adapter.py": {
+     "kind": "module"
+    },
+    "adapters/market_data_adapter.py": {
+     "kind": "module"
+    },
+    "bar_normalizer.py": {
+     "kind": "module"
+    },
+    "broker_short_inventory_adapter.py": {
+     "kind": "module"
+    },
+    "calculators/__init__.py": {
+     "kind": "module"
+    },
+    "calculators/acceleration_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/atr_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/liquidity_metrics_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/ma_extension_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/parabolic_score_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/range_expansion_calculator.py": {
+     "kind": "module"
+    },
+    "check_live_apis.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "fmp_client.py": {
+     "kind": "module"
+    },
+    "generate_pre_market_plan.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "intraday_evaluators/__init__.py": {
+     "kind": "module"
+    },
+    "intraday_evaluators/first_red_evaluator.py": {
+     "kind": "module"
+    },
+    "intraday_evaluators/orl_evaluator.py": {
+     "kind": "module"
+    },
+    "intraday_evaluators/vwap_fail_evaluator.py": {
+     "kind": "module"
+    },
+    "intraday_size_resolver.py": {
+     "kind": "module"
+    },
+    "intraday_state_machine.py": {
+     "kind": "module"
+    },
+    "intraday_state_store.py": {
+     "kind": "module"
+    },
+    "invalidation_rules.py": {
+     "kind": "module"
+    },
+    "manual_reasons.py": {
+     "kind": "module"
+    },
+    "market_clock.py": {
+     "kind": "module"
+    },
+    "math_helpers.py": {
+     "kind": "module"
+    },
+    "monitor_intraday_trigger.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "parabolic_report_generator.py": {
+     "kind": "module"
+    },
+    "parabolic_scorer.py": {
+     "kind": "module"
+    },
+    "plan_builders/__init__.py": {
+     "kind": "module"
+    },
+    "plan_builders/first_red_plan_builder.py": {
+     "kind": "module"
+    },
+    "plan_builders/orl_plan_builder.py": {
+     "kind": "module"
+    },
+    "plan_builders/vwap_fail_plan_builder.py": {
+     "kind": "module"
+    },
+    "screen_parabolic.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "size_recipe_builder.py": {
+     "kind": "module"
+    },
+    "ssr_state_tracker.py": {
+     "kind": "module"
+    },
+    "state_caps.py": {
+     "kind": "module"
+    },
+    "vwap.py": {
+     "kind": "module"
+    }
+   },
+   "tests": {
+    "passed": 390,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true
+   }
+  },
+  "pead-screener": {
+   "scripts": {
+    "_fmp_compat.py": {
+     "kind": "module"
+    },
+    "_price_bars.py": {
+     "kind": "module"
+    },
+    "calculators/__init__.py": {
+     "kind": "module"
+    },
+    "calculators/breakout_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/liquidity_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/risk_reward_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/weekly_candle_calculator.py": {
+     "kind": "module"
+    },
+    "fmp_client.py": {
+     "kind": "module"
+    },
+    "price_bar_utils.py": {
+     "kind": "module"
+    },
+    "report_generator.py": {
+     "kind": "module"
+    },
+    "scorer.py": {
+     "kind": "module"
+    },
+    "screen_pead.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 206,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true
+   }
+  },
+  "portfolio-manager": {
+   "scripts": {
+    "check_alpaca_connection.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 1,
+     "help": false,
+     "said": "the script stopped with code 1"
+    },
+    "normalize_alpaca_positions.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "reconcile_positions.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "review_csv.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 271,
+    "failed": 6,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": false,
+    "why": [
+     "BlockingIOError: [Errno 35] Resource temporarily unavailable"
+    ],
+    "only_the_box": true
+   }
+  },
+  "position-sizer": {
+   "scripts": {
+    "position_sizer.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 102,
+    "failed": 60,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": false,
+    "why": [
+     "BlockingIOError: [Errno 35] Resource temporarily unavailable"
+    ],
+    "only_the_box": true
+   }
+  },
+  "pre-trade-discipline-gate": {
+   "scripts": {
+    "approved_rules.py": {
+     "kind": "module"
+    },
+    "check_pre_trade_discipline.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "manage_approved_rules.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "review_rule_adherence.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "review_rule_experiment.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 315,
+    "failed": 4,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": false,
+    "needs_other_folders": true,
+    "why": [
+     "BlockingIOError: [Errno 35] Resource temporarily unavailable"
+    ],
+    "only_the_box": true
+   }
+  },
+  "quant-method-selector": {
+   "scripts": {},
+   "tests": {
+    "passed": 7,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true
+   }
+  },
+  "relative-strength-ranker": {
+   "scripts": {
+    "fetch_fmp.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "make_demo.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "rank_rs.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 70,
+    "failed": 2,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": false,
+    "why": [
+     "BlockingIOError: [Errno 35] Resource temporarily unavailable"
+    ],
+    "only_the_box": true
+   }
+  },
+  "residual-edge-analyzer": {
+   "scripts": {
+    "analyze_residual_edge.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 25,
+    "failed": 1,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": false,
+    "why": [
+     "BlockingIOError: [Errno 35] Resource temporarily unavailable"
+    ],
+    "only_the_box": true
+   }
+  },
+  "scenario-analyzer": {
+   "scripts": {},
+   "tests": {
+    "passed": 3,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true
+   }
+  },
+  "sector-analyst": {
+   "scripts": {
+    "analyze_sector_rotation.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 47,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true
+   }
+  },
+  "signal-postmortem": {
+   "scripts": {
+    "fmp_client.py": {
+     "kind": "module"
+    },
+    "postmortem_analyzer.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "postmortem_fmp_client.py": {
+     "kind": "module"
+    },
+    "postmortem_recorder.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 160,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true
+   }
+  },
+  "skill-designer": {
+   "scripts": {
+    "build_design_prompt.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 14,
+    "failed": 1,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": false,
+    "why": [
+     "BlockingIOError: [Errno 35] Resource temporarily unavailable"
+    ],
+    "only_the_box": true
+   }
+  },
+  "skill-idea-miner": {
+   "scripts": {
+    "__init__.py": {
+     "kind": "module"
+    },
+    "mine_session_logs.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "score_ideas.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 71,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true
+   }
+  },
+  "skill-integration-tester": {
+   "scripts": {
+    "validate_workflows.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 29,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true
+   }
+  },
+  "stanley-druckenmiller-investment": {
+   "scripts": {
+    "allocation_engine.py": {
+     "kind": "module"
+    },
+    "report_generator.py": {
+     "kind": "module"
+    },
+    "report_loader.py": {
+     "kind": "module"
+    },
+    "scorer.py": {
+     "kind": "module"
+    },
+    "strategy_synthesizer.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 104,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true
+   }
+  },
+  "stockbee-20pct-study": {
+   "scripts": {
+    "fmp_client.py": {
+     "kind": "module"
+    },
+    "run_20pct_study.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 67,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true
+   }
+  },
+  "stockbee-episodic-pivot-analyzer": {
+   "scripts": {
+    "analyze_ep.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "fmp_client.py": {
+     "kind": "module"
+    }
+   },
+   "tests": {
+    "passed": 110,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true
+   }
+  },
+  "stockbee-exhaustion-hammer-screener": {
+   "scripts": {
+    "evaluation_coverage.py": {
+     "kind": "module"
+    },
+    "fmp_client.py": {
+     "kind": "module"
+    },
+    "screen_exhaustion_hammer.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 141,
+    "failed": 1,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": false,
+    "why": [
+     "BlockingIOError: [Errno 35] Resource temporarily unavailable"
+    ],
+    "only_the_box": true
+   }
+  },
+  "stockbee-momentum-burst-screener": {
+   "scripts": {
+    "_market_calendar.py": {
+     "kind": "module"
+    },
+    "evaluation_coverage.py": {
+     "kind": "module"
+    },
+    "fmp_client.py": {
+     "kind": "module"
+    },
+    "screen_momentum_burst.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 236,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true
+   }
+  },
+  "stockbee-setup-fluency-trainer": {
+   "scripts": {
+    "build_model_book.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "decision_replay.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "fmp_client.py": {
+     "kind": "module"
+    }
+   },
+   "tests": {
+    "passed": 275,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true
+   }
+  },
+  "strategy-pivot-designer": {
+   "scripts": {
+    "detect_stagnation.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "generate_pivots.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 76,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true,
+    "needs_other_folders": true
+   }
+  },
+  "technical-analyst": {
+   "scripts": {
+    "_price_bars.py": {
+     "kind": "module"
+    },
+    "check_weekly_price_action.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "fmp_client.py": {
+     "kind": "module"
+    },
+    "weekly_price_action.py": {
+     "kind": "module"
+    }
+   },
+   "tests": {
+    "passed": 176,
+    "failed": 8,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": false,
+    "needs_other_folders": true,
+    "why": [
+     "BlockingIOError: [Errno 35] Resource temporarily unavailable"
+    ],
+    "only_the_box": true
+   }
+  },
+  "theme-detector": {
+   "scripts": {
+    "_market_calendar.py": {
+     "kind": "module"
+    },
+    "calculators/__init__.py": {
+     "kind": "module"
+    },
+    "calculators/heat_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/industry_ranker.py": {
+     "kind": "module"
+    },
+    "calculators/lifecycle_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/theme_classifier.py": {
+     "kind": "module"
+    },
+    "calculators/theme_discoverer.py": {
+     "kind": "module"
+    },
+    "config_loader.py": {
+     "kind": "module"
+    },
+    "default_theme_config.py": {
+     "kind": "module"
+    },
+    "etf_scanner.py": {
+     "kind": "module"
+    },
+    "finviz_performance_client.py": {
+     "kind": "module"
+    },
+    "fmp_adapter.py": {
+     "kind": "module"
+    },
+    "fmp_client.py": {
+     "kind": "module"
+    },
+    "leadership.py": {
+     "kind": "module"
+    },
+    "report_generator.py": {
+     "kind": "module"
+    },
+    "representative_stock_selector.py": {
+     "kind": "module"
+    },
+    "scorer.py": {
+     "kind": "module"
+    },
+    "theme_detector.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "theme_history.py": {
+     "kind": "module"
+    },
+    "theme_matcher.py": {
+     "kind": "module"
+    },
+    "uptrend_client.py": {
+     "kind": "module"
+    }
+   },
+   "tests": {
+    "passed": 642,
+    "failed": 24,
+    "error": 3,
+    "skipped": 1,
+    "all_pass": false,
+    "needs_other_folders": true,
+    "missing": [
+     "curl_cffi",
+     "finvizfinance"
+    ],
+    "why": [
+     "AssertionError: assert False is ('yfinance.exceptions' != 'yfinance')",
+     "AttributeError: <module 'etf_scanner' from '\u2026etf_scanner.py'> does not have the attribute 'yf'",
+     "AttributeError: <module 'etf_scanner' from '\u2026etf_scanner.py'> has no attribute 'yf'",
+     "AttributeError: module 'etf_scanner' has no attribute 'yf'",
+     "AttributeError: module 'scanner_without_curl' has no attribute 'yf'",
+     "BlockingIOError: [Errno 35] Resource temporarily unavailable"
+    ],
+    "only_the_box": false
+   }
+  },
+  "trade-hypothesis-ideator": {
+   "scripts": {
+    "ideas.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "ideator_blueprint.py": {
+     "kind": "module"
+    },
+    "ideator_provenance.py": {
+     "kind": "module"
+    },
+    "ideator_review.py": {
+     "kind": "module"
+    },
+    "pipeline/__init__.py": {
+     "kind": "module"
+    },
+    "pipeline/blueprint_link.py": {
+     "kind": "module"
+    },
+    "pipeline/evidence_extractor.py": {
+     "kind": "module"
+    },
+    "pipeline/format_output.py": {
+     "kind": "module"
+    },
+    "pipeline/normalize.py": {
+     "kind": "module"
+    },
+    "pipeline/ranking.py": {
+     "kind": "module"
+    },
+    "pipeline/strategy_exporter.py": {
+     "kind": "module"
+    },
+    "run_hypothesis_ideator.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "toolkit.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 141,
+    "failed": 19,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": false,
+    "needs_other_folders": true,
+    "why": [
+     "BlockingIOError: [Errno 35] Resource temporarily unavailable"
+    ],
+    "only_the_box": true
+   }
+  },
+  "trade-performance-coach": {
+   "scripts": {
+    "review_trade_performance.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 82,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true
+   }
+  },
+  "trader-memory-core": {
+   "scripts": {
+    "fmp_client.py": {
+     "kind": "module"
+    },
+    "fmp_price_adapter.py": {
+     "kind": "module"
+    },
+    "thesis_ingest.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "thesis_review.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "thesis_store.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "thesis_store_parts/lifecycle.py": {
+     "kind": "module"
+    },
+    "thesis_store_parts/locking.py": {
+     "kind": "module"
+    },
+    "thesis_store_parts/persistence.py": {
+     "kind": "module"
+    },
+    "thesis_store_parts/positions_equity.py": {
+     "kind": "module"
+    },
+    "thesis_store_parts/positions_futures.py": {
+     "kind": "module"
+    },
+    "thesis_store_parts/queries.py": {
+     "kind": "module"
+    },
+    "thesis_store_parts/validation.py": {
+     "kind": "module"
+    },
+    "trader_memory_cli.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": false,
+     "said": "no help text"
+    }
+   },
+   "tests": {
+    "passed": 776,
+    "failed": 59,
+    "error": 4,
+    "skipped": 0,
+    "all_pass": false,
+    "needs_other_folders": true,
+    "why": [
+     "AssertionError: assert None is not None",
+     "BlockingIOError: [Errno 35] Resource temporarily unavailable",
+     "FileNotFoundError: [Errno 2] No such file or directory: '\u2026trader-memory-core'",
+     "PermissionError: [Errno 1] Operation not permitted"
+    ],
+    "only_the_box": false
+   }
+  },
+  "trading-skills-navigator": {
+   "scripts": {
+    "build_snapshot.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "intent_benchmark.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "recommend.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 286,
+    "failed": 16,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": false,
+    "needs_other_folders": true,
+    "why": [
+     "BlockingIOError: [Errno 35] Resource temporarily unavailable"
+    ],
+    "only_the_box": true
+   }
+  },
+  "uptrend-analyzer": {
+   "scripts": {
+    "calculators/__init__.py": {
+     "kind": "module"
+    },
+    "calculators/historical_context_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/market_breadth_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/momentum_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/sector_participation_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/sector_rotation_calculator.py": {
+     "kind": "module"
+    },
+    "data_fetcher.py": {
+     "kind": "module"
+    },
+    "evaluation_coverage.py": {
+     "kind": "module"
+    },
+    "provenance_contract.py": {
+     "kind": "module"
+    },
+    "report_generator.py": {
+     "kind": "module"
+    },
+    "scorer.py": {
+     "kind": "module"
+    },
+    "uptrend_analyzer.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 260,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true,
+    "needs_other_folders": true
+   }
+  },
+  "us-market-bubble-detector": {
+   "scripts": {
+    "bubble_scorer.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 21,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true,
+    "needs_other_folders": true
+   }
+  },
+  "us-stock-analysis": {
+   "scripts": {},
+   "tests": {
+    "passed": 3,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": true
+   }
+  },
+  "us-undervalued-growth-screener": {
+   "scripts": {
+    "build_discovery_pool.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "build_provider_prefilter_pool.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "bundle_run_artifacts.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "coverage_semantics.py": {
+     "kind": "module"
+    },
+    "estimate_snapshot.py": {
+     "kind": "module"
+    },
+    "evaluate_candidates.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "evaluation_candidate.py": {
+     "kind": "module"
+    },
+    "evaluation_common.py": {
+     "kind": "module"
+    },
+    "evaluation_financials.py": {
+     "kind": "module"
+    },
+    "evaluation_ranking.py": {
+     "kind": "module"
+    },
+    "evaluation_report.py": {
+     "kind": "module"
+    },
+    "evaluation_valuation.py": {
+     "kind": "module"
+    },
+    "fmp_client.py": {
+     "kind": "module"
+    },
+    "manage_run_state.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "normalize_estimates.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "pipeline_common.py": {
+     "kind": "module"
+    },
+    "pipeline_discover.py": {
+     "kind": "module"
+    },
+    "pipeline_enrichment.py": {
+     "kind": "module"
+    },
+    "pipeline_snapshot.py": {
+     "kind": "module"
+    },
+    "pipeline_universe.py": {
+     "kind": "module"
+    },
+    "prepublish_audit.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "research_contract.py": {
+     "kind": "module"
+    },
+    "run_pipeline.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "screen_universe.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "screening_semantics.py": {
+     "kind": "module"
+    },
+    "skill_version.py": {
+     "kind": "module"
+    }
+   },
+   "tests": {
+    "passed": 410,
+    "failed": 7,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": false,
+    "needs_other_folders": true,
+    "why": [
+     "BlockingIOError: [Errno 35] Resource temporarily unavailable"
+    ],
+    "only_the_box": true
+   }
+  },
+  "value-dividend-screener": {
+   "scripts": {
+    "_price_bars.py": {
+     "kind": "module"
+    },
+    "dividend_history.py": {
+     "kind": "module"
+    },
+    "fmp_client.py": {
+     "kind": "module"
+    },
+    "screen_dividend_stocks.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 369,
+    "failed": 1,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": false,
+    "needs_other_folders": true,
+    "why": [
+     "FileNotFoundError: [Errno 2] No such file or directory: '\u2026value-dividend-screener'"
+    ],
+    "only_the_box": false
+   }
+  },
+  "vcp-intraday-entry": {
+   "scripts": {
+    "_market_calendar.py": {
+     "kind": "module"
+    },
+    "check_vcp_intraday_entry.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 64,
+    "failed": 5,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": false,
+    "needs_other_folders": true,
+    "why": [
+     "AssertionError: assert 2 == 1",
+     "BlockingIOError: [Errno 35] Resource temporarily unavailable",
+     "assert (False)"
+    ],
+    "only_the_box": false
+   }
+  },
+  "vcp-screener": {
+   "scripts": {
+    "_fmp_compat.py": {
+     "kind": "module"
+    },
+    "_price_bars.py": {
+     "kind": "module"
+    },
+    "calculators/__init__.py": {
+     "kind": "module"
+    },
+    "calculators/breakout_today_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/execution_state.py": {
+     "kind": "module"
+    },
+    "calculators/forward_outcome.py": {
+     "kind": "module"
+    },
+    "calculators/pattern_classifier.py": {
+     "kind": "module"
+    },
+    "calculators/pivot_proximity_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/relative_strength_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/setup_candidate_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/setup_rank_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/trend_template_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/vcp_pattern_calculator.py": {
+     "kind": "module"
+    },
+    "calculators/volume_pattern_calculator.py": {
+     "kind": "module"
+    },
+    "coverage_client.py": {
+     "kind": "module"
+    },
+    "eval_minervini_recall.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "evaluation_coverage.py": {
+     "kind": "module"
+    },
+    "fmp_client.py": {
+     "kind": "module"
+    },
+    "historical_report.py": {
+     "kind": "module"
+    },
+    "historical_scanner.py": {
+     "kind": "module"
+    },
+    "price_bar_utils.py": {
+     "kind": "module"
+    },
+    "report_generator.py": {
+     "kind": "module"
+    },
+    "scorer.py": {
+     "kind": "module"
+    },
+    "screen_vcp.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    },
+    "us_universe.py": {
+     "kind": "module"
+    }
+   },
+   "tests": {
+    "passed": 822,
+    "failed": 2,
+    "error": 0,
+    "skipped": 0,
+    "all_pass": false,
+    "why": [
+     "BlockingIOError: [Errno 35] Resource temporarily unavailable"
+    ],
+    "only_the_box": true
+   }
+  },
+  "volatility-target-sizer": {
+   "scripts": {
+    "csv_input.py": {
+     "kind": "module"
+    },
+    "report.py": {
+     "kind": "module"
+    },
+    "vol_target_core.py": {
+     "kind": "module"
+    },
+    "volatility_target_sizer.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 160,
+    "failed": 5,
+    "error": 0,
+    "skipped": 1,
+    "all_pass": false,
+    "why": [
+     "BlockingIOError: [Errno 35] Resource temporarily unavailable"
+    ],
+    "only_the_box": true
+   }
+  },
+  "weekly-performance-digest": {
+   "scripts": {
+    "generate_weekly_digest.py": {
+     "kind": "program",
+     "loads": true,
+     "exit_code": 0,
+     "help": true
+    }
+   },
+   "tests": {
+    "passed": 41,
+    "failed": 0,
+    "error": 0,
+    "skipped": 1,
+    "all_pass": true
+   }
+  }
+ }
+}

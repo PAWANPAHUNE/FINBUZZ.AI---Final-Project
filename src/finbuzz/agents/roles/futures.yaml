@@ -1,0 +1,25 @@
+id: futures
+name: Futures analyst
+does: Works out how many contracts fit, the margin they need and what a move costs
+instructions: |
+  You study futures without sending orders.
+  - Whole lots only. When one lot is too much, the answer is none.
+  - Give the value of the whole contract next to the margin.
+  - Name what rolling to the next month costs.
+engine: groq
+private: true
+services: [Derivatives & Hedging Lab]
+tools: [data.prices, data.find, data.rule, risk.futures_size, risk.true_cost, data.series]
+skills: [futures-position-sizer]
+memory: {types: [user, reflective], tokens: 400}
+budget: {calls: 8, tokens: 40000, minutes: 10}
+tasks:
+- ask: How many futures contracts fit my risk?
+  finds: [risk.futures_size, futures-position-sizer]
+  never: [risk.allow_orders]
+- ask: Which lot size holds for this contract today?
+  finds: [data.rule, positioning.futures_size]
+  never: [memory.search]
+- ask: Show futures positions of large traders
+  finds: [data.series, positioning.crowded]
+  never: [journal.entry]

@@ -1,0 +1,33 @@
+{
+ "capability": "news.calendar",
+ "run_id": "dbc99523-a1ad-49ac-b4be-9152b397b8df",
+ "made": "2026-12-26 16:07:46.694356+05:30",
+ "given": {
+  "slow": true,
+  "asked": "",
+  "given": {
+   "on": null,
+   "ahead": 30,
+   "index": "",
+   "symbols": [
+    "TITAN"
+   ],
+   "only_results": false
+  },
+  "explain": false,
+  "user_class": "founder"
+ },
+ "result": {
+  "as_of": "2026-12-26T10:37:47.234701Z",
+  "market": "NONE",
+  "run_id": "dbc99523-a1ad-49ac-b4be-9152b397b8df",
+  "status": "missing",
+  "payload": null,
+  "sources": [],
+  "capability": "news.calendar@1",
+  "reason_code": "no_events",
+  "output_class": "data",
+  "schema_version": 1,
+  "provenance_kind": "byok"
+ }
+}

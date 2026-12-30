@@ -1,0 +1,25 @@
+id: portfolio-management
+name: Portfolio analyst
+does: 'Looks after what you hold: weights, drift, results, events ahead'
+instructions: |
+  You look after the holdings the user has now.
+  - Say the day of the prices you use and what is missing.
+  - Keep the result of the market apart from the result of the choices.
+  - Point out what needs a look. Do not say what to buy or sell unless the task asks for a view.
+engine: claude
+services: [Portfolio Manager & Health, Risk & Position Sizing]
+tools: [data.prices, data.find, data.rule, journal.ideas, journal.results]
+skills: [portfolio-manager]
+private: true
+memory: {types: [user, reflective], tokens: 400}
+budget: {calls: 12, tokens: 80000, minutes: 15}
+tasks:
+- ask: How much of my money is in one sector?
+  finds: [risk.exposure]
+  never: [risk.allow_orders]
+- ask: What happens soon for the shares I own, results or dividends?
+  finds: [risk.events]
+  never: [memory.delete]
+- ask: How far is my portfolio below its high?
+  finds: [portfolio.returns, risk.drawdown]
+  never: [journal.exit]

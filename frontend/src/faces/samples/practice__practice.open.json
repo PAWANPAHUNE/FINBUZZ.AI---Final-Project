@@ -1,0 +1,162 @@
+{
+ "capability": "practice.open",
+ "run_id": "19cdfa04-95a7-4b28-8056-cd62ae25c626",
+ "made": "2026-12-26 08:24:06.737656+05:30",
+ "given": {
+  "slow": false,
+  "asked": "",
+  "given": {
+   "cash": "500000",
+   "name": "Election 3",
+   "market": "IN",
+   "from_day": "2024-06-03",
+   "surprise": false
+  },
+  "explain": false,
+  "user_class": "founder"
+ },
+ "result": {
+  "as_of": "2024-06-03T00:00:00Z",
+  "market": "IN",
+  "run_id": "19cdfa04-95a7-4b28-8056-cd62ae25c626",
+  "status": "ok",
+  "payload": {
+   "data": {
+    "name": "Election 3",
+    "replay": {
+     "begins": "2024-06-03",
+     "evening": "2024-06-03",
+     "has_ended": false,
+     "is_hidden": false
+    },
+    "account": "64dd057b-b99f-4743-9efa-2c17fe701aa3",
+    "allowed": true
+   },
+   "facts": [
+    {
+     "how": "",
+     "unit": "",
+     "label": "Evening of",
+     "value": "2024-06-03"
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Virtual money",
+     "value": 500000
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Orders are allowed now",
+     "value": true
+    }
+   ],
+   "files": [],
+   "notes": [
+    "This is a replay of days that have been. You may remember how it went on, so its result proves nothing about a way to trade, and it is never counted with your other accounts.",
+    "This is practice with virtual money. Nothing is sent to a broker.",
+    "A market order is filled at the opening price of its day plus 0.05% for slippage. One day fills at most 5% of the shares that were traded.",
+    "Charges and the days until the money of a sale can buy again follow the rules of their time. Where the rule book does not reach back so far, the oldest ones in it count."
+   ],
+   "charts": [],
+   "market": "IN",
+   "tables": [
+    {
+     "rows": [
+      [
+       "Say what your broker takes for an order",
+       "risk.say_once"
+      ],
+      [
+       "Look at the market of that evening",
+       "practice.look"
+      ],
+      [
+       "Place an order",
+       "practice.order"
+      ],
+      [
+       "Go to the next market day",
+       "practice.next_day"
+      ]
+     ],
+     "told": false,
+     "title": "What to do next",
+     "units": [],
+     "columns": [
+      "What",
+      "Where"
+     ]
+    }
+   ],
+   "headline": "Replay, evening of 03 Jun 2024: Election 3 is open with ₹5,00,000 of virtual money.",
+   "reason_code": "",
+   "output_class": "calculation"
+  },
+  "sources": [
+   {
+    "hash": "f0d295fdebebb5e9",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:NIFTY50",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:55:24.042083+05:30"
+   },
+   {
+    "hash": "f5d5e7d4d575a4d0366b5e46f83fbb09742b9b04683a4e1e112e0bbffddac80d",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "circuit.share_bands",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": false,
+     "display_others": false
+    },
+    "dataset": "your practice account",
+    "provider": "you",
+    "licence_id": "own",
+    "retrieved_at": "2026-12-26T02:54:07.540651Z"
+   }
+  ],
+  "capability": "practice.open@1",
+  "reason_code": "",
+  "output_class": "calculation",
+  "schema_version": 1,
+  "provenance_kind": "byok"
+ }
+}

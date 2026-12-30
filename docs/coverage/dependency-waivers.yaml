@@ -1,0 +1,13 @@
+# Scheduling waivers for scripts/check_docs.py (dependency order of backlog rows).
+# upstream's depends_on lists every artifact a skill can read, including optional ones.
+# A waiver says the dependency is an optional input in the scheduled path: the skill runs with it
+# typed as "missing" until the skill that produces it is delivered. Each needs a reason.
+waivers:
+  - capability: skill:exposure-coach
+    needs: [skill:macro-regime-detector, skill:market-top-detector, skill:ftd-detector, skill:theme-detector, skill:sector-analyst, skill:institutional-flow-tracker]
+    scheduled_in: B-20
+    reason: >
+      The market-regime-daily workflow requires only market-breadth-analyzer and uptrend-analyzer as inputs
+      (market-top-detector and macro-regime-detector are its optional steps). exposure-coach accepts missing inputs
+      (docs/research/upstream-audit.md section 7 records the fail-open defect Finbuzz must fix first).
+      Phase 2 therefore runs it with the other inputs typed as missing; the producing skills arrive in Waves B to D.

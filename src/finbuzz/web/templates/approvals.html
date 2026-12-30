@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% from "said.html" import given %}
+{% block title %}Waiting for you{% endblock %}
+{% block main %}
+<h1>Waiting for you</h1>
+{% for a in waiting %}<article><p><strong>{{ a.says | exact }}</strong></p>
+{% if a.given %}{{ given(a | said) }}{% endif %}
+<p class="quiet">Asked {{ a.asked_at | when }}. Ends {{ a.expires_at | when }}.{% if a.run_id %} <a href="/runs/{{ a.run_id }}">See the run</a>{% endif %}</p>
+<form class="buttons" method="post" action="/approvals/{{ a.id }}"><button name="answer" value="yes">Yes, do exactly this</button> <button class="second" name="answer" value="no">No</button></form></article>
+{% else %}<p>Nothing is waiting.</p>{% endfor %}
+{% endblock %}

@@ -1,0 +1,15 @@
+id: portfolio-import
+title: From a statement to a saved portfolio
+does: Reads a statement in a closed box, shows every row, and saves it after your yes
+inputs:
+  file: {type: string, widget: file, description: A statement you added under Files}
+  name: {type: string, default: Main, description: Name of the portfolio}
+required: [file]
+example: {file: 00000000-0000-0000-0000-000000000000, name: Main}
+steps:
+  - {id: draft, uses: portfolio.draft, given: {file: $input.file, name: $input.name}}
+  - id: save
+    uses: portfolio.save
+    given: {name: $input.name, draft: $draft.draft, replaces: $draft.replaces}
+    says: Save these holdings as a new version of {name}? Every row is listed below.
+shows: [draft, save]

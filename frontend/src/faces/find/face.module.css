@@ -1,0 +1,53 @@
+.head[data-old] header { opacity: 0.35; }
+.sieve { position: relative; }
+.fall { position: absolute; inset: -90px 0 0; width: 100%; height: calc(100% + 90px); pointer-events: none; transition: opacity 0.2s; }
+/* The rules were changed and not sifted again: what lies there belongs to the rules before. */
+.sieve[data-old] .tray { opacity: 0.35; }
+.layers { --tall: clamp(36px, (100vh - 652px) / var(--n) - 8px, var(--most)); display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.layer { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 36%) minmax(0, 0.5fr); align-items: end; gap: 26px; }
+.mesh { justify-self: center; width: var(--wide); height: var(--tall); }
+.rule { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 2px 7px; padding-bottom: calc(var(--tall) * 0.13); font-size: 21px; line-height: 1.35; }
+.count { padding-bottom: calc(var(--tall) * 0.15); font-size: 17px; color: var(--c-ink-2); white-space: nowrap; }
+.count b { margin-right: 4px; font-size: 32px; line-height: 1; font-weight: var(--w-light); letter-spacing: -0.02em; color: var(--c-ink); font-variant-numeric: normal; font-feature-settings: "pnum", "lnum"; }
+
+/* A word that can be changed, as in the sentence above the picture. */
+.word { display: inline-flex; align-items: baseline; padding: 0 3px; border-radius: 8px; color: var(--c-yours); font-weight: var(--w-strong); white-space: nowrap; background: linear-gradient(color-mix(in srgb, var(--c-press) 70%, transparent), color-mix(in srgb, var(--c-press) 70%, transparent)) 3px calc(100% - 1px) / calc(100% - 6px) 1.5px no-repeat; transition: background-color var(--m-fast); }
+.name { color: var(--c-ink); background-image: linear-gradient(var(--c-line-2), var(--c-line-2)); }
+.word:hover { background-color: var(--c-press-tint); }
+.word:focus-within { background-color: var(--c-press-tint); box-shadow: 0 0 0 2px var(--c-press); }
+.word select, .word input { max-width: 100%; padding: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; appearance: none; cursor: pointer; }
+.word select option { background: var(--c-sheet-2); color: var(--c-ink); }
+.word input { width: calc(var(--long) * 1ch + 0.3ch); cursor: text; appearance: textfield; font-feature-settings: "pnum", "lnum"; font-variant-numeric: normal; }
+.word input::-webkit-inner-spin-button { display: none; }
+@supports (field-sizing: content) { .word input, .word select { width: auto; field-sizing: content; } }
+.off { display: inline-grid; place-items: center; align-self: center; width: 32px; height: 32px; margin-right: -6px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--c-ink-3); cursor: pointer; }
+.off:hover { color: var(--c-ink); background: color-mix(in srgb, var(--c-glow) 9%, transparent); }
+.off :global(.icon) { width: 16px; height: 16px; }
+.add { position: absolute; left: 0; bottom: 26px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 10px; border: 0; border-radius: 99px; background: none; color: var(--c-yours); font-size: 17px; cursor: pointer; }
+.add:hover { background: var(--c-press-tint); }
+.add :global(.icon) { width: 19px; height: 19px; }
+
+.tray { position: relative; min-height: 74px; width: min(100%, 62%); margin: 24px auto 0; transition: opacity 0.2s; }
+.tray ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tray button { display: inline-flex; align-items: center; gap: 9px; min-height: 40px; padding: 0 16px 0 12px; border: 0; border-radius: 99px; background: color-mix(in srgb, var(--c-glow) 8%, transparent); color: var(--c-ink); font-size: 17px; cursor: pointer; transition: background-color var(--m-fast); }
+.tray button:hover { background: color-mix(in srgb, var(--c-glow) 17%, transparent); }
+.tray button[data-owned] { color: var(--c-yours); background: var(--c-press-tint); }
+.tray button i { flex: none; width: 15px; height: 15px; }
+.says { min-height: 28px; padding-top: 6px; text-align: center; font-size: 17px; color: var(--c-ink-2); }
+.land li { animation: land 340ms var(--m-curve, var(--ease)) both; }
+@keyframes land { from { opacity: 0; } }
+
+@container (max-width: 60rem) { .layer { grid-template-columns: minmax(0, 1fr) minmax(0, 38%) auto; gap: 16px; } .rule { font-size: 19px; } .tray { width: 100%; } .add { position: static; margin: 6px auto 0; display: flex; } }
+@container (max-width: 40rem) {
+  .sieve { margin-top: 18px; }
+  .layers { --tall: 92px; gap: 18px; }
+  .layer { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0 6px; }
+  .rule { justify-content: flex-start; gap: 2px 4px; padding: 0 24px 0 0; font-size: 15px; }
+  .off { position: absolute; top: -3px; right: 0; width: 24px; height: 24px; margin: 0; }
+  .word { padding: 0 1px; }
+  .mesh { grid-column: 1 / -1; order: 3; }
+  .count { padding: 0; font-size: 15px; }
+  .count b { font-size: 24px; }
+  .tray { margin-top: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .land li { animation: none; } }

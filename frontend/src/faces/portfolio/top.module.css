@@ -1,0 +1,15 @@
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px clamp(20px, 3cqi, 40px); min-height: 104px; }
+@media (max-height: 53rem) { .top { min-height: 84px; } .top b { font-size: clamp(40px, 5.4cqi, 60px) !important; } }
+.top h2 { order: 2; flex: 1 1 11em; max-width: 21em; font-size: clamp(22px, 2.5cqi, 32px); font-weight: var(--w-light, 500); line-height: 1.24; text-wrap: balance; }
+.top p { order: 1; color: var(--c-ink-2); }
+.top b { display: block; font-size: clamp(44px, 6.2cqi, 78px); font-weight: var(--w-light, 500); line-height: 1.08; letter-spacing: -.03em; color: var(--c-ink); font-feature-settings: "pnum", "lnum"; white-space: nowrap; }
+.top p[data-tone="loss"] b { color: var(--c-loss); }
+.top p[data-tone="yours"] b { color: var(--c-yours); }
+.top p[data-tone="gain"] b { color: var(--c-gain); }
+.top p span { display: block; font-size: 16px; }
+.top > div { order: 3; margin-left: auto; }
+@container (max-width: 640px) {
+  .top { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .top h2 { order: 2; flex: none; }
+  .top > div { width: 100%; margin: 8px 0 0; }
+}

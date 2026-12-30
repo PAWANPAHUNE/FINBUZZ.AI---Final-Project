@@ -1,0 +1,28 @@
+# Secrets and personal data
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+# Python and Node
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+node_modules/
+.next/
+dist/
+# Local data and upstream working copies
+/data/
+/var/
+/upstream/
+.DS_Store
+.upstream-checkout/
+
+# Tests of the frontend
+/frontend/test-results/

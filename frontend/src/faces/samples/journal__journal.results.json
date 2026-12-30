@@ -1,0 +1,177 @@
+{
+ "capability": "journal.results",
+ "run_id": "c2c389cb-808d-444f-b191-034eb4088feb",
+ "made": "2026-12-26 16:01:28.04311+05:30",
+ "given": {
+  "slow": false,
+  "asked": "Example: Results of your trades",
+  "given": {
+   "end": null,
+   "start": null,
+   "market": "IN"
+  },
+  "explain": false,
+  "user_class": "founder"
+ },
+ "result": {
+  "as_of": "2026-12-26T10:31:28.574875Z",
+  "market": "IN",
+  "run_id": "c2c389cb-808d-444f-b191-034eb4088feb",
+  "status": "ok",
+  "payload": {
+   "data": {
+    "ideas": [
+     "bbb800d4-c579-4c8b-a8c1-73ad36da5132",
+     "4650d175-11d2-4326-b463-146cc1305164",
+     "9494e09a-9fd7-4c48-8ab7-13622e33d785",
+     "de770e33-6f3c-44b7-a9c6-06aef4b1f2c5",
+     "608a0062-b046-45c0-aed9-4bed02967ebc"
+    ],
+    "total": {
+     "wins": 3,
+     "losses": 2,
+     "result": 15761.5,
+     "trades": 5,
+     "win_rate": 60.0,
+     "expectancy": 3152.3,
+     "times_risk": 1.13,
+     "average_win": 8650.5,
+     "average_loss": -5095.0,
+     "profit_factor": 2.55
+    },
+    "proven_wrong": 0,
+    "result_of_all": 15761.5,
+    "result_proven_wrong": 0,
+    "result_of_part_sales": 0
+   },
+   "facts": [
+    {
+     "how": "wins / finished trades",
+     "unit": "%",
+     "label": "Win rate",
+     "value": 60.0
+    },
+    {
+     "how": "after all charges, with those proven wrong and part sales of open trades",
+     "unit": "INR",
+     "label": "Result of all trades",
+     "value": 15761.5
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Result of trades proven wrong",
+     "value": 0
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Result of part sales of open trades",
+     "value": 0
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Average win",
+     "value": 8650.5
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Average loss",
+     "value": -5095.0
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Average result of one trade",
+     "value": 3152.3
+    },
+    {
+     "how": "sum of wins / sum of losses",
+     "unit": "x",
+     "label": "Wins for each rupee lost",
+     "value": 2.55
+    },
+    {
+     "how": "",
+     "unit": "x",
+     "label": "Average in units of the first risk",
+     "value": 1.13
+    }
+   ],
+   "files": [],
+   "notes": [
+    "A win is a finished trade with a result above zero after charges.",
+    "Only 5 trades: too few to say anything about your skill."
+   ],
+   "charts": [],
+   "market": "IN",
+   "tables": [
+    {
+     "rows": [
+      [
+       "breakout",
+       2,
+       50.0,
+       9014.5,
+       4507.25
+      ],
+      [
+       "pullback",
+       3,
+       66.7,
+       6747.0,
+       2249.0
+      ]
+     ],
+     "told": false,
+     "title": "By type of trade",
+     "units": [
+      "",
+      "",
+      "%",
+      "INR",
+      "INR"
+     ],
+     "columns": [
+      "Type",
+      "Trades",
+      "Win rate",
+      "Result",
+      "Average"
+     ]
+    }
+   ],
+   "headline": "3 of 5 finished trades made money; all trades together gave ₹15,761.50.",
+   "reason_code": "",
+   "output_class": "calculation"
+  },
+  "sources": [
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": false,
+     "display_others": false
+    },
+    "dataset": "your trade journal",
+    "provider": "you",
+    "licence_id": "own",
+    "retrieved_at": "2026-12-26T10:31:28.574604Z"
+   }
+  ],
+  "capability": "journal.results@1",
+  "reason_code": "",
+  "output_class": "calculation",
+  "schema_version": 1,
+  "provenance_kind": "byok"
+ }
+}

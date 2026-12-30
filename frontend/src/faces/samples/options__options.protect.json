@@ -1,0 +1,505 @@
+{
+ "capability": "options.protect",
+ "run_id": "eabc22eb-e500-4509-92b3-e86ee9e4ffae",
+ "made": "2026-12-26 01:54:42.545094+05:30",
+ "given": {
+  "slow": false,
+  "asked": "",
+  "given": {
+   "lot": 400,
+   "rate": "6",
+   "spot": "1500",
+   "broker": null,
+   "expiry": "2027-01-26",
+   "shares": 800,
+   "symbol": "INFY",
+   "old_file": false,
+   "put_price": "22",
+   "call_price": "25",
+   "put_strike": "1420",
+   "volatility": null,
+   "call_strike": "1580"
+  },
+  "explain": false,
+  "user_class": "founder"
+ },
+ "result": {
+  "as_of": "2026-12-26T00:00:00Z",
+  "market": "IN",
+  "run_id": "eabc22eb-e500-4509-92b3-e86ee9e4ffae",
+  "status": "ok",
+  "payload": {
+   "data": {
+    "ways": {
+     "Collar": {
+      "best": 66400.0,
+      "paid": -2400.0,
+      "worst": -61600.0
+     },
+     "Do nothing": {
+      "best": null,
+      "paid": 0,
+      "worst": -1200000.0
+     },
+     "Covered call": {
+      "best": 84000.0,
+      "paid": -20000.0,
+      "worst": -1180000.0
+     },
+     "Protective put": {
+      "best": null,
+      "paid": 17600.0,
+      "worst": -81600.0
+     }
+    },
+    "covered": 800
+   },
+   "facts": [
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Your shares are worth",
+     "value": 1200000.0
+    },
+    {
+     "how": "whole lots only",
+     "unit": "shares",
+     "label": "Shares covered",
+     "value": 800
+    },
+    {
+     "how": "",
+     "unit": "shares",
+     "label": "Shares not covered",
+     "value": 0
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Cost of the put",
+     "value": 17600.0
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Taken in for the call",
+     "value": 20000.0
+    },
+    {
+     "how": "below zero: you take in more than you pay",
+     "unit": "INR",
+     "label": "Cost of both together",
+     "value": -2400.0
+    }
+   ],
+   "files": [],
+   "notes": [
+    "Counted from today's price and not from what you paid. The worst case of an unprotected share is a price of zero.",
+    "With the call you give up every gain above 1,580 on the covered shares.",
+    "Whoever sells an option or trades a future must leave margin with the broker. Its sum is not in here: the exchange's risk file is not read by Finbuzz. Your broker's margin calculator shows it.",
+    "Options and futures on single shares end in delivery of the shares (not verified at the official page). One that is in the money at the end needs the whole sum or the shares, and brokers ask for more margin in the last days. 'Expiry-day risk' shows the sum.",
+    "Shares that are taken from you through a call count as sold: tax on the gain is due.",
+    "Brokerage is counted as zero. Enter your broker's plan.",
+    "Rates come from the dated rule book.",
+    "Not yet checked at the official page: Exchange charge, NSE, options; GST on brokerage and charges; SEBI turnover fee; Stamp duty, options, when you buy."
+   ],
+   "charts": [
+    {
+     "x": [
+      1200.0,
+      1275.0,
+      1350.0,
+      1425.0,
+      1500.0,
+      1575.0,
+      1650.0,
+      1725.0,
+      1800.0
+     ],
+     "kind": "line",
+     "unit": "INR",
+     "marks": [],
+     "title": "Gain and loss by price",
+     "series": {
+      "Collar": [
+       -61600.0,
+       -61600.0,
+       -61600.0,
+       -57600.0,
+       2400.0,
+       62400.0,
+       66400.0,
+       66400.0,
+       66400.0
+      ],
+      "Do nothing": [
+       -240000.0,
+       -180000.0,
+       -120000.0,
+       -60000.0,
+       0.0,
+       60000.0,
+       120000.0,
+       180000.0,
+       240000.0
+      ],
+      "Covered call": [
+       -220000.0,
+       -160000.0,
+       -100000.0,
+       -40000.0,
+       20000.0,
+       80000.0,
+       84000.0,
+       84000.0,
+       84000.0
+      ],
+      "Protective put": [
+       -81600.0,
+       -81600.0,
+       -81600.0,
+       -77600.0,
+       -17600.0,
+       42400.0,
+       102400.0,
+       162400.0,
+       222400.0
+      ]
+     }
+    }
+   ],
+   "market": "IN",
+   "tables": [
+    {
+     "rows": [
+      [
+       "Do nothing",
+       0,
+       0.0,
+       -1200000.0,
+       "no limit",
+       1500.0
+      ],
+      [
+       "Covered call",
+       -20000.0,
+       38.41,
+       -1180000.0,
+       84000.0,
+       1475.0
+      ],
+      [
+       "Protective put",
+       17600.0,
+       7.93,
+       -81600.0,
+       "no limit",
+       1522.0
+      ],
+      [
+       "Collar",
+       -2400.0,
+       46.34,
+       -61600.0,
+       66400.0,
+       1497.0
+      ]
+     ],
+     "told": false,
+     "title": "Side by side",
+     "units": [
+      "",
+      "INR",
+      "INR",
+      "INR",
+      "INR",
+      "INR"
+     ],
+     "columns": [
+      "Way",
+      "Paid for options",
+      "Charges",
+      "Worst case",
+      "Best case",
+      "Even at a price of"
+     ]
+    },
+    {
+     "rows": [
+      [
+       1200.0,
+       -20.0,
+       -240000.0,
+       -220000.0,
+       -81600.0,
+       -61600.0
+      ],
+      [
+       1275.0,
+       -15.0,
+       -180000.0,
+       -160000.0,
+       -81600.0,
+       -61600.0
+      ],
+      [
+       1350.0,
+       -10.0,
+       -120000.0,
+       -100000.0,
+       -81600.0,
+       -61600.0
+      ],
+      [
+       1425.0,
+       -5.0,
+       -60000.0,
+       -40000.0,
+       -77600.0,
+       -57600.0
+      ],
+      [
+       1500.0,
+       0.0,
+       0.0,
+       20000.0,
+       -17600.0,
+       2400.0
+      ],
+      [
+       1575.0,
+       5.0,
+       60000.0,
+       80000.0,
+       42400.0,
+       62400.0
+      ],
+      [
+       1650.0,
+       10.0,
+       120000.0,
+       84000.0,
+       102400.0,
+       66400.0
+      ],
+      [
+       1725.0,
+       15.0,
+       180000.0,
+       84000.0,
+       162400.0,
+       66400.0
+      ],
+      [
+       1800.0,
+       20.0,
+       240000.0,
+       84000.0,
+       222400.0,
+       66400.0
+      ]
+     ],
+     "told": false,
+     "title": "Gain and loss if the price ends at",
+     "units": [
+      "INR",
+      "%",
+      "INR",
+      "INR",
+      "INR",
+      "INR"
+     ],
+     "columns": [
+      "Price",
+      "Change",
+      "Do nothing",
+      "Covered call",
+      "Protective put",
+      "Collar"
+     ]
+    }
+   ],
+   "headline": "A put at 1,420 costs ₹17,600, like 1.47% of your shares, and holds the loss at ₹81,600.",
+   "reason_code": "",
+   "output_class": "calculation"
+  },
+  "sources": [
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": false,
+     "display_others": false
+    },
+    "dataset": "the shares you entered",
+    "provider": "you",
+    "licence_id": "own",
+    "retrieved_at": "2026-12-25T20:25:22.482531Z"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": false,
+     "display_others": false
+    },
+    "dataset": "the price you entered",
+    "provider": "you",
+    "licence_id": "own",
+    "retrieved_at": "2026-12-25T20:25:22.485399Z"
+   },
+   {
+    "hash": "1becc0f7478a96e30fc116a1e87896d602b0bfa33e5dbe811ff8836c4d33a669",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "sebi.turnover_fee",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "275329899a460cc14765e4d6a1b6a3c6619204c292019781951f45b71578b23e",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "gst.broker_services",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "b11bde5b268434c4ae6e56b9b54a6af0c824cfe5a0763b024e87c6149c29e5c5",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "stt.option.buy",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "9dbfc5c2268ff3fa6ed591ac6a7edb9ffca67dc3bf2751abaaff19856a8766b0",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "stt.option.sell",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "18647cdef1ece273a037e078a0664fe2f116abdb516934c12cfdc53424108a17",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "stamp_duty.option.buy",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "5cab5d9df69024fa5504f4190b5d8b9c1995eeaa17c43d72082d27a1455fcb92",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "exchange_charge.nse.option",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "2d92109ca347d9ab85af8acadb42e0b5c9bcd6ff99ab2cb9dff1693da262e124",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "fo.share_settlement",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-25T00:00:00Z"
+   }
+  ],
+  "capability": "options.protect@1",
+  "reason_code": "",
+  "output_class": "calculation",
+  "schema_version": 1,
+  "provenance_kind": "byok"
+ }
+}

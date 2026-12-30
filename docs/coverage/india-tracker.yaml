@@ -1,0 +1,276 @@
+# India verdict for every upstream skill and every Finbuzz addition, for the founder's OWN use.
+# Rule (founder, 2026-12-19): never mark something paid or US-only if it can be done for India free.
+# verdict: full = whole job, free | part = works free with the named limit | paid = cannot be done without paying
+#          (a provider charging is not proof: list the free places checked)
+#          us = applies to the US (or foreign platforms) only. paid and us need proof and instead.
+# "Free" means free data and tools exist. It does not mean the feature is built.
+# Serving other people needs exchange licences and approvals: see docs/registry/costs.md and regulatory-gates.md.
+checked: 2026-12-20
+sources:
+  upstox: {name: "Upstox token", terms: licence, note: "Free one-year read-only token. Your own private use only. Daily prices from 2000, minute prices from January 2022. Foreign and domestic fund flows only from 1 April 2026.", url: "https://upstox.com/developer/api-documentation/api-usage-policy/"}
+  yahoo: {name: "Yahoo Finance", terms: risk, note: "Free and tested on Indian shares, but Yahoo's terms forbid collecting data by program without permission. You accepted this for your own use on 2026-12-19. It can stop working any day.", url: "https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html"}
+  nse_list: {name: "Index member list, saved by you", terms: manual, note: "Free file on the NSE Indices site. Its terms bar automated collection, so you download it by hand. Today's members only; past members come from the project below.", url: "https://www.niftyindices.com/terms-of-use"}
+  nse_files: {name: "NSE daily files, saved by you", terms: manual, note: "Free files with every share, option and futures contract traded each day, futures positions by investor type, margin debt and the ban list. Samples opened from 2008 (prices) and 2012 (positions). Prices are not adjusted for splits. The terms bar collecting by program.", url: "https://www.nseindia.com/all-reports"}
+  nse_rss: {name: "NSE announcement feeds", terms: unclear, note: "23 free feeds: announcements, results, board meetings, insider trades, buybacks and more, marked to refresh every 5 minutes. NSE invites feed readers, while its general terms bar automated collection. Feeds hold only recent items.", url: "https://www.nseindia.com/static/rss-feed"}
+  index_history: {name: "Past index members project", terms: official, note: "Free MIT-licensed lists for 41 Indian indices from 2015, with every change dated. An independent rebuild, not official data.", url: "https://github.com/marketcalls/india-index-pit-universe"}
+  fyers: {name: "FYERS free plan", terms: licence, note: "Expired options and futures: daily prices for the last 2 years, and 10 within-day requests a day. Needs a FYERS account and a daily sign-in. Its terms bar building a database from it without consent.", url: "https://fyers.in/products/api/"}
+  icici: {name: "ICICI Breeze", terms: licence, note: "Says futures and options history for 3 years is free. Whether that includes expired contracts is not confirmed and needs a test with your key.", url: "https://www.icicidirect.com/futures-and-options/api/breeze"}
+  amfi: {name: "AMFI fund values", terms: official, note: "Free daily file for personal use.", url: "https://www.amfiindia.com/terms-of-use"}
+  mospi: {name: "MoSPI statistics", terms: official, note: "Inflation, GDP, industrial output and jobs. No key seen.", url: "https://github.com/nso-india/esankhyiki-mcp"}
+  rbi: {name: "RBI files, saved by you", terms: manual, note: "Interest rates and bond yields, downloaded by hand.", url: "https://data.rbi.org.in/"}
+  iima: {name: "IIM Ahmedabad factor library", terms: official, note: "Free daily Indian market, size, value and momentum returns, corrected for survivorship. Latest file seen: December 2025. No licence statement checked.", url: "https://faculty.iima.ac.in/iffm/Indian-Fama-French-Momentum/"}
+  cftc: {name: "US futures positioning file", terms: official, note: "Free US government file: gold, crude, dollar, indices.", url: "https://www.cftc.gov/dea/newcot/deafut.txt"}
+  crypto: {name: "CoinGecko and Binance", terms: official, note: "Free public data. Binance answered from this computer.", url: "https://docs.coingecko.com/docs/mcp-server"}
+  search: {name: "Web search", terms: licence, note: "Tavily free key, 1,000 credits a month.", url: "https://docs.tavily.com/documentation/api-credits"}
+  documents: {name: "Documents you upload", terms: manual, note: "Annual reports, results and notices you download.", url: ""}
+  you: {name: "Your own entries", terms: own, note: "Numbers, files, trades and rules you provide.", url: ""}
+  finbuzz: {name: "Finbuzz's own code", terms: own, note: "Needs no outside data, or uses the result of an earlier step.", url: ""}
+# Where each kind of data an upstream skill needs comes from, for India, free.
+need_sources:
+  eod_prices: [upstox]
+  intraday: [upstox]
+  quotes: [upstox]
+  fundamentals: [upstox, yahoo]
+  estimates: [yahoo]
+  earnings_calendar: [yahoo, nse_rss]
+  corporate_actions: [upstox]
+  dividends: [upstox, yahoo]
+  index_constituents: [nse_list, index_history]
+  sector_taxonomy: [upstox, nse_list]
+  ownership: [upstox]
+  futures_positioning: [cftc, nse_files]
+  options: [upstox]
+  macro: [mospi, rbi]
+  news_search: [upstox, nse_rss, search]
+  filings: [nse_rss, documents, search]
+  breadth_csv: [upstox, nse_list, index_history]
+  crypto: [crypto]
+  chart_image: [you]
+  user_input: [you]
+  upstream_artifacts: [finbuzz]
+  none: [finbuzz]
+# Upstream's depends_on includes inputs a skill can run without. These are the ones it can run without,
+# read from each SKILL.md at the pinned commit. Every other dependency passes its limits and step on.
+optional_inputs:
+  trader-memory-core: [kanchi-dividend-sop, earnings-trade-analyzer, vcp-screener, pead-screener, canslim-screener, edge-candidate-agent]
+  pre-trade-discipline-gate: [trader-memory-core, drawdown-circuit-breaker, exposure-coach]
+  futures-position-sizer: [contrarian-setup-gate]
+  technical-analyst: [cot-contrarian-detector]
+  signal-postmortem: [edge-signal-aggregator]
+extra_sources:
+  residual-edge-analyzer: [iima]
+  macro-regime-detector: [upstox]
+skills:
+  breakout-breadth-analyzer: [part, "Past members are free from 2015. The few since delisted need prices from NSE daily files, saved by hand."]
+  quant-method-selector: [full, ""]
+  relative-strength-ranker: [full, "Today's ranking is complete. Past members are free from 2015."]
+  exit-manager: [full, "Adds Indian circuit limits."]
+  volatility-target-sizer: [full, ""]
+  backtest-expert: [full, "Indian charges must be entered from official rate tables first."]
+  breadth-chart-analyst: [part, "Finbuzz computes the breadth and draws the chart. Past members are free from 2015; the few since delisted need NSE files saved by hand."]
+  breakout-trade-planner: [full, "Tick and lot sizes come from the free Upstox instrument file."]
+  canslim-screener: [part, "Institutional ownership comes as quarterly totals. Fund by fund works for Indian mutual funds, from monthly files you save."]
+  contrarian-setup-gate: [part, "Full for world futures such as gold and crude. For India, foreign fund positions go back to 2012 but cover all index futures together, not Nifty alone."]
+  cot-contrarian-detector: [part, "World futures work fully from the free US file. For India it uses NSE's files of foreign fund, domestic fund and retail positions, back to 2012, saved by hand. They cover all index futures together, not Nifty alone."]
+  crypto-regime-analyzer: [full, "Crypto is the same worldwide. Indian tax is extra."]
+  data-quality-checker: [full, ""]
+  dividend-growth-pullback-screener: [full, ""]
+  dividend-growth-ranker: [full, ""]
+  downtrend-duration-analyzer: [part, "Upstox and Yahoo miss many delisted companies, so the worst falls are under-counted unless you save NSE daily files for them."]
+  drawdown-circuit-breaker: [full, ""]
+  dual-axis-skill-reviewer: [full, ""]
+  earnings-calendar: [part, "Results dates are read one company at a time. Some are estimates and some small companies have none."]
+  earnings-trade-analyzer: [part, "New results arrive with a time from NSE's free feed. Older results have only a date, so the reaction day is judged from the price move."]
+  economic-calendar-fetcher: [part, "Official past figures are free. Release dates and analyst forecasts can be read free on public calendars, but have to be typed in."]
+  fxmacrodata-calendar: [part, "The vendor's Indian coverage is not checked. MoSPI and RBI replace it; analyst forecasts have to be typed in."]
+  edge-candidate-agent: [full, "It calls an outside checking program that is not in the repository. Finbuzz's own backtester takes that job."]
+  edge-concept-synthesizer: [full, ""]
+  edge-hint-extractor: [full, ""]
+  edge-pipeline-orchestrator: [full, ""]
+  edge-signal-aggregator: [full, ""]
+  edge-strategy-designer: [full, ""]
+  edge-strategy-reviewer: [full, ""]
+  exposure-coach: [full, "Combines eight market-condition skills."]
+  finviz-screener: [full, "FINVIZ covers US shares, so Finbuzz gets its own Indian screener with the same kind of filters."]
+  ftd-detector: [full, "Index volume is often blank, so volume comes from the Nifty ETF or the member shares."]
+  futures-position-sizer: [full, "Lot sizes come from the Upstox file and margin from its margin service."]
+  ibd-distribution-day-monitor: [full, "India has no 3x ETF, so that one suggestion is replaced by lower exposure."]
+  institutional-flow-tracker: [part, "Quarterly totals by investor type are automatic. Named mutual funds come from monthly files you save from each fund house. Foreign funds are not named share by share."]
+  kanchi-dividend-review-monitor: [full, "Company notices arrive through NSE's free feeds."]
+  kanchi-dividend-sop: [part, "Works for ordinary companies. Safety limits for banks, finance companies and REITs still have to be set from RBI and SEBI documents."]
+  kanchi-dividend-us-tax-accounting: [us, "Applies US tax law: qualified dividends and US account types."]
+  macro-regime-detector: [part, "Corporate bond risk uses a stand-in: top-rated public company bond ETFs against government bond ETFs, from 2021. It understates risk in weaker companies."]
+  manifoldbt-backtester: [part, "The engine is free for your own use. Free edition: daily output, 256 tests per sweep, no walk-forward. Finbuzz's own engine does the rest."]
+  market-breadth-analyzer: [part, "Finbuzz computes it for Nifty 500. Past members are free from 2015; the few since delisted need NSE files saved by hand."]
+  market-environment-analysis: [full, "Upstox also gives GIFT Nifty, Dow, crude and the rupee."]
+  market-news-analyst: [full, "Upstox news covers the last 7 days; web search covers older stories."]
+  market-top-detector: [part, "Put-call data is free. Margin debt comes from an NSE daily file you save. Longer-term volatility is calculated from later-dated options, so its history starts when we begin saving."]
+  mt5-robot-tester: [us, "Runs robots inside MetaTrader 5 on Windows, built for foreign currency and CFD brokers."]
+  news-reaction-failure-analyzer: [part, "Works for world futures. For India the positions cover all index futures together, not Nifty alone."]
+  options-strategy-advisor: [full, "Live chain, Greeks and payoffs are free. Testing on expired contracts is item N-29."]
+  pair-trade-screener: [full, "Holding a short overnight works only through futures, so pairs are limited to shares that have them."]
+  parabolic-short-trade-planner: [part, "Same-day shorts and futures only. NSE lists a free share-lending file, not opened yet. The ban list is a free file you save."]
+  pead-screener: [part, "Uses results dates from Yahoo, which are missing for some smaller companies."]
+  portfolio-manager: [full, "Reads your holdings from a file you upload or type."]
+  position-sizer: [full, "Adds rupees and lot sizes."]
+  pre-trade-discipline-gate: [full, ""]
+  residual-edge-analyzer: [full, "Uses the free IIM Ahmedabad factor returns; the latest file seen ends in December 2025."]
+  scenario-analyzer: [full, ""]
+  sector-analyst: [full, "Sector strength is computed from member shares and sector indices."]
+  signal-postmortem: [full, ""]
+  skill-designer: [full, ""]
+  skill-idea-miner: [full, ""]
+  skill-integration-tester: [full, ""]
+  stanley-druckenmiller-investment: [part, "Combines the market-condition skills into one score."]
+  stockbee-20pct-study: [part, "Current shares are covered. Delisted ones need NSE daily files saved by hand; without them the study leans towards survivors."]
+  stockbee-episodic-pivot-analyzer: [part, "The news trigger comes from NSE's free feed, up to about five minutes late."]
+  stockbee-exhaustion-hammer-screener: [full, "The exchange surveillance list is checked by hand."]
+  stockbee-momentum-burst-screener: [full, "The exchange surveillance list is checked by hand."]
+  stockbee-setup-fluency-trainer: [full, ""]
+  strategy-pivot-designer: [full, ""]
+  technical-analyst: [full, ""]
+  theme-detector: [full, "Uses an Indian theme list that we write and you can edit."]
+  trade-hypothesis-ideator: [full, ""]
+  trade-performance-coach: [full, ""]
+  trader-memory-core: [full, ""]
+  trading-skills-navigator: [full, ""]
+  uptrend-analyzer: [part, "Computed by Finbuzz from the written rule. Past members are free from 2015; the few since delisted need NSE files saved by hand."]
+  us-market-bubble-detector: [part, "Valuation, IPO, volatility and put-call inputs are free. Margin debt is an NSE file you save, new-account counts are typed in, and the limits need Indian testing."]
+  us-stock-analysis: [full, "Runs on Indian companies with Upstox accounts and Yahoo estimates."]
+  value-dividend-screener: [full, ""]
+  vcp-screener: [full, "Scans today's Nifty 500 or any list you give."]
+  vcp-intraday-entry: [full, ""]
+  weekly-performance-digest: [full, ""]
+  us-undervalued-growth-screener: [part, "Analyst estimates are thin or missing for many smaller companies."]
+blocked:
+  kanchi-dividend-us-tax-accounting: {proof: "https://github.com/tradermonty/claude-trading-skills/blob/314ee8b3d4a604d0440cb7c068f694ed18471706/skills/kanchi-dividend-us-tax-accounting/SKILL.md", instead: "Item N-45 does the same job for Indian tax, free. The original only helps someone who pays US tax."}
+  mt5-robot-tester: {proof: "https://github.com/tradermonty/claude-trading-skills/blob/314ee8b3d4a604d0440cb7c068f694ed18471706/skills/mt5-robot-tester/SKILL.md", instead: "Item N-18 runs the same three-round contest on Indian prices in Finbuzz's own engine, free. The original needs a Windows computer."}
+# Finbuzz additions. Longest matching prefix wins. [verdict, sources, note]
+additions:
+  X-DIV: [full, [upstox], "Uses the free data of the skills inside it."]
+  X-DIV-02: [part, [mospi, rbi, upstox], "Corporate bond risk uses a bond ETF stand-in, and analyst forecasts are typed in."]
+  X-DIV-03: [part, [upstox, nse_rss, search], "News is free; institutional ownership is quarterly totals."]
+  X-DIV-07: [full, [upstox, amfi, you], ""]
+  X-DIV-08: [full, [upstox, amfi, you], "Holdings come from files you upload or type."]
+  X-DIV-09: [part, [upstox, yahoo], "Bank, finance company and REIT safety limits still to be set."]
+  X-DIV-11: [part, [yahoo, upstox], "Results dates are missing for some smaller companies, and times are not given."]
+  X-DIV-12: [part, [upstox, fyers], "Live options and futures are free. Expired contracts: two years free from FYERS."]
+  X-DIV-14: [full, [crypto, upstox], ""]
+  X-DIV-15: [full, [upstox, iima], ""]
+  X-DIV-16: [part, [upstox, index_history, fyers, nse_files], "Past index members from 2015 and two years of expired contracts are free. Delisted shares and older contracts need NSE files saved by hand."]
+  X-DIV-17: [full, [upstox, you], ""]
+  X-DIV-18: [full, [you], ""]
+  X-DIV-19: [full, [finbuzz], ""]
+  X-DIV-20: [full, [finbuzz], ""]
+  X-WF: [full, [upstox, you], ""]
+  X-WF-04: [full, [upstox, yahoo, documents, search], ""]
+  X-WF-06: [part, [upstox, fyers], "Live analysis is free. Past tests reach back two years."]
+  X-WF-09: [full, [upstox], "Virtual money only."]
+  X-WF-10: [full, [upstox], "Runs end to end with virtual money. The real-order step stays switched off."]
+  X-WF-11: [full, [finbuzz], ""]
+  X-AT-00: [full, [upstox], "Plans and virtual trades only; no real orders."]
+  X-AT-01: [full, [upstox], "Plans and virtual trades only; no real orders."]
+  X-AT-004: [part, [upstox, yahoo, nse_list], "Institutional ownership is quarterly totals."]
+  X-AT-005: [part, [yahoo, upstox], "Results dates are missing for some smaller companies."]
+  X-AT-006: [part, [yahoo, upstox], "Results dates are missing for some smaller companies."]
+  X-AT-007: [part, [upstox, nse_rss], "The news trigger is up to about five minutes late."]
+  X-AT-009: [part, [upstox], "Same-day shorts and futures only. NSE's share-lending file is not opened yet."]
+  X-AT-011: [part, [cftc, nse_files], "World futures work fully. Indian positions cover all index futures together, from files you save."]
+  X-AT-016: [full, [you, upstox, amfi], ""]
+  X-AT-017: [full, [you, upstox, amfi], ""]
+  X-AT-018: [full, [you, upstox, amfi], ""]
+  X-AT-019: [full, [you, upstox, amfi], ""]
+  X-AT-02: [full, [you, upstox, amfi], ""]
+  X-AT-028: [full, [upstox, search], ""]
+  X-AT-029: [full, [upstox, search], ""]
+  X-AT-03: [full, [upstox, search], ""]
+  X-AT-030: [part, [upstox, nse_list, index_history], "Breadth history from 2015 misses a few delisted shares."]
+  X-AT-031: [part, [upstox, nse_files], "Margin debt is a file you save. Longer-term volatility history starts when we begin saving."]
+  X-AT-032: [part, [upstox, nse_files, you], "Margin debt is a file you save; account counts are typed in."]
+  X-AT-036: [part, [upstox, documents], "Quarterly totals are automatic. Named mutual funds come from monthly files you save."]
+  X-AT-037: [full, [crypto], ""]
+  X-AT-038: [part, [mospi, rbi], "Release dates and analyst forecasts are typed in."]
+  X-AT-039: [part, [yahoo], "One company at a time, and some dates are estimates."]
+  X-AT-04: [full, [upstox, search], ""]
+  X-AT-042: [full, [upstox, finbuzz], ""]
+  X-AT-043: [full, [finbuzz], ""]
+  X-AT-044: [part, [upstox, index_history, fyers, nse_files], "Two years of expired contracts are free. Delisted shares and older contracts need NSE files saved by hand."]
+  X-AT-045: [full, [upstox], ""]
+  X-AT-046: [full, [upstox], ""]
+  X-AT-047: [full, [finbuzz], ""]
+  X-AT-048: [full, [finbuzz], ""]
+  X-AT-049: [part, [upstox, nse_files], "Delisted shares need NSE files saved by hand; without them it leans towards survivors."]
+  X-AT-05: [full, [upstox, you], ""]
+  X-AT-052: [full, [finbuzz], "The review runs. Going live stays switched off."]
+  X-AT-06: [full, [you, finbuzz], ""]
+  X-AT-07: [full, [finbuzz], ""]
+  X-EM-1: [full, [upstox], ""]
+  X-EM-2: [part, [upstox, index_history, fyers, nse_files], "Two years of expired contracts are free. Delisted shares and older contracts need NSE files saved by hand."]
+  X-EM-3: [full, [upstox], "Virtual rupees for Indian shares; Alpaca paper for US shares."]
+  X-EM-4: [full, [finbuzz], "Built and tested on pretend brokers. Real orders stay switched off until legal, broker and security checks pass. They would also need a fixed internet address."]
+  X-EM-5: [full, [finbuzz], "Built and tested on pretend brokers. Real orders stay switched off until legal, broker and security checks pass."]
+  X-PF: [full, [finbuzz], ""]
+  X-PF-01: [full, [finbuzz], "Built on simulated accounts. Upstox prices may not be shown to other people."]
+  X-PF-04: [full, [finbuzz], "Built, but selling strategies needs legal approval."]
+  X-PF-07: [full, [finbuzz], "Built for separation of accounts. Letting others in needs licences and approval."]
+  X-PF-08: [full, [finbuzz], "Adapters tested on pretend brokers and free sandboxes."]
+  X-CV: [full, [upstox, yahoo, documents, you], ""]
+  X-CV-3: [part, [upstox, index_history, fyers, nse_files], "Two years of expired contracts are free. Delisted shares and older contracts need NSE files saved by hand."]
+  X-CV-5: [full, [finbuzz], ""]
+  X-CV-6: [full, [upstox], "Runs up to virtual trading. Real orders stay switched off."]
+  X-CV-7: [full, [finbuzz], ""]
+  X-ER: [full, [finbuzz], ""]
+  X-AF: [full, [finbuzz], ""]
+  X-AF-1: [full, [documents], "You upload the filings."]
+  X-AF-3: [full, [upstox], ""]
+  X-AF-4: [full, [you], ""]
+  X-AF-9: [part, [amfi, you], "Fund values are free. Each fund's share list is a monthly file you download from the fund house."]
+  X-AF-10: [part, [rbi, upstox, you], "Government yields are free. Corporate bond trades are in NSE's debt reports, not opened yet, so you type prices in for now."]
+  X-AF-11: [full, [upstox, you], ""]
+  X-AF-12: [full, [upstox, documents], "Upstox gives dates, price band and subscription; the offer document is uploaded."]
+  X-AF-13: [part, [upstox, documents], "Prices are free. Distributions are read from filings you upload."]
+  X-AF-14: [full, [upstox], "Conditions set by the RBI must be checked before any real use."]
+  X-AF-15: [full, [you], ""]
+# What money buys in India. checked = the free places looked at first (founder's rule: one provider charging proves nothing).
+paid_pieces:
+  - name: "Expired option prices beyond two years, or minute by minute"
+    why: "FYERS gives two years of daily prices free. Longer or finer history is on its Prime plan or on Upstox Plus."
+    checked: ["FYERS free plan: 2 years daily", "ICICI Breeze: says 3 years, not confirmed for expired contracts", "NSE daily files: daily prices since at least 2008, one file a day"]
+    price: "Not stated on the pages read"
+    instead: "NSE's daily files hold the same daily prices free, if you save them or allow a program."
+    url: "https://fyers.in/products/api/"
+  - name: "Clean, ready-made prices of delisted shares"
+    why: "Free price services drop many dead companies, and NSE's files are raw: not adjusted for splits."
+    checked: ["Yahoo: 5 of 17 dead names tested had prices", "NSE daily files: have them", "Past index members project: lists only, no prices"]
+    price: "Vendor quote"
+    instead: "Build them from NSE's daily files and adjust for splits ourselves."
+    url: "https://www.nseindia.com/all-reports"
+  - name: "Company accounts as first published, for every company at once"
+    why: "Free services show the latest version, not what was known on the day."
+    checked: ["Upstox and Yahoo: latest version only", "NSE results feed: original filings, recent ones only", "IIM Ahmedabad: factor returns, no accounts"]
+    price: "Tapetide sells dated accounts; see the keys page"
+    instead: "Save each quarter's figures from now on, and open original filings one company at a time."
+    url: "https://upstox.com/developer/api-documentation/get-income-statement/"
+  - name: "Company announcements within seconds"
+    why: "The free NSE feed is marked to refresh every five minutes. Faster feeds are licensed."
+    checked: ["NSE announcement feeds: about five minutes", "Upstox news: company news, delay not measured"]
+    price: "Exchange quote"
+    instead: "Five minutes is enough for end-of-day and swing decisions."
+    url: "https://www.nseindia.com/static/rss-feed"
+  - name: "Analyst forecasts for economic releases, as a data feed"
+    why: "Public calendars show them free on a web page. No free data feed was found."
+    checked: ["Trading Economics calendar: free to read", "MQL5 calendar: free to read", "MoSPI and RBI: past figures only"]
+    price: "Not checked"
+    instead: "Type in the few forecasts that matter each month."
+    url: "https://tradingeconomics.com/india/calendar"
+  - name: "Corporate bond risk by rating"
+    why: "No free ready-made series was found."
+    checked: ["RBI: government yields only", "Bond ETF prices on Yahoo: free, top-rated companies only", "NSE debt reports: listed, not opened"]
+    price: "Not found"
+    instead: "Compare a top-rated company bond ETF with a government bond ETF."
+  - name: "Reading a live Upstox account all year without signing in"
+    why: "The one-year token reads accounts only from a fixed internet address."
+    checked: ["Daily sign-in: free", "Uploading a holdings file: free"]
+    price: "Your internet provider's charge, not checked"
+    instead: "Not needed now: you said you will not invest through Upstox."
+    url: "https://upstox.com/developer/api-documentation/analytics-token/"

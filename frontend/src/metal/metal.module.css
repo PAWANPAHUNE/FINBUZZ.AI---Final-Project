@@ -1,0 +1,31 @@
+.core { position: relative; display: inline-block; flex: none; vertical-align: middle; }
+.core canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Where a browser cannot draw metal */
+.core canvas[data-plain] { inset: 20%; width: 60%; height: 60%; border-radius: 50%; background: radial-gradient(circle at 34% 26%, #fff, #c3c7cb 34%, #33383e 72%, #8f959b); }
+
+.main {
+  position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0 1.75rem;
+  border: 0; background: none; border-radius: 99px; color: var(--c-on-press); cursor: pointer; white-space: nowrap; text-decoration: none;
+  font: 650 1.0625rem/1 var(--f-sans); letter-spacing: -.004em; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.main:hover { color: var(--c-on-press); }
+.main canvas { position: absolute; left: -26px; top: -26px; width: calc(100% + 52px); height: calc(100% + 52px); z-index: -1; pointer-events: none; }
+.main canvas[data-plain] { left: 0; top: 0; width: 100%; height: 100%; border-radius: 99px; background: var(--metal); }
+.main:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 5px; border-radius: 99px; }
+.words { transition: color 160ms, translate 220ms var(--m-curve); }
+.main:active .words { translate: 0 1px; }
+.main[data-doing="works"] { cursor: progress; padding: 0 .75rem 0 4rem; }
+.main[data-doing="works"] .words { color: var(--c-ink); }
+.main[data-doing="refused"] .words, .main:disabled .words, .main[aria-disabled="true"]:not([data-doing="works"]) .words { color: var(--c-ink); }
+.main:disabled, .main[aria-disabled="true"]:not([data-doing="works"]) { cursor: not-allowed; }
+
+.room { position: fixed; inset: 0; z-index: -2; width: 100%; height: 100%; background: radial-gradient(70rem 46rem at 6% -8%, #3a3e44, transparent 66%), radial-gradient(60rem 40rem at 104% 104%, #5a2f08, transparent 62%), var(--c-land); }
+@media (forced-colors: active) {
+  .main { border: 2px solid ButtonText; color: ButtonText; }
+  .main canvas { display: none; }
+}
+
+/* The metal of a picture lies under its words (Under.tsx). */
+.under { --room: 32px; position: absolute; z-index: 0; inset: calc(-1 * var(--room)); width: calc(100% + 2 * var(--room)); height: calc(100% + 2 * var(--room)); max-width: none; pointer-events: none; }
+/* Below a wide screen the page has less room at its sides than the light reaches: 4 px of sideways scroll at 768. */
+@media (max-width: 63.99rem) { .under { --room: 14px; } }

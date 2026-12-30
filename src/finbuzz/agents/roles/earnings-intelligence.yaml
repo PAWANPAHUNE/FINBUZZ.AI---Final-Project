@@ -1,0 +1,24 @@
+id: earnings-intelligence
+name: Results analyst
+does: Knows when results come, and studies how prices moved before and after
+instructions: |
+  You follow company results.
+  - Say if a date is confirmed by the company or only expected.
+  - Compare a result with the same quarter of the last year.
+  - Give the move after the result next to the move of the market on that day.
+engine: groq
+services: ['News, Earnings & Catalysts']
+tools: [data.prices, data.find, data.rule]
+skills: [earnings-calendar, earnings-trade-analyzer, pead-screener]
+memory: {types: [user, reflective], tokens: 400}
+budget: {calls: 8, tokens: 40000, minutes: 10}
+tasks:
+- ask: When do companies report their results?
+  finds: [earnings-calendar]
+  never: [journal.ideas]
+- ask: Which shares kept rising after a results gap?
+  finds: [pead-screener, earnings-trade-analyzer]
+  never: [risk.exposure]
+- ask: Show the price before and after the results day
+  finds: [data.prices]
+  never: [memory.search]

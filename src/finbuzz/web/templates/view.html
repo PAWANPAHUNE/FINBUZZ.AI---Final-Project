@@ -1,0 +1,23 @@
+{% macro table(t, rows, market) %}<div class="scroll"><table><thead><tr>{% for c in t.columns %}<th scope="col">{{ c }}</th>{% endfor %}</tr></thead>
+<tbody>{% for row in rows %}<tr>{% for v in row | cells(t, market) %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>{% endmacro %}
+{% macro answer(p, market) %}
+<p><strong>{{ p.headline }}</strong></p>
+{% if p.text %}<div class="answer">{{ p.text | model_text }}</div>{% endif %}
+{% if p.text_note %}<p class="quiet">{{ p.text_note }}.</p>{% endif %}
+{% if p.facts %}<dl>{% for f in p.facts %}<dt>{{ f.label }}</dt><dd>{{ f.value | cell(f.label, f.unit, market) }}{% if f.how %} <span class="quiet">{{ f.how }}</span>{% endif %}</dd>{% endfor %}</dl>{% endif %}
+{% for c in p.charts or [] %}{{ c | chart }}{% endfor %}
+{% for t in p.tables or [] %}<h2>{{ t.title }}</h2>
+{% if not t.rows %}<p>This list is empty.</p>
+{% elif t.rows | length > 30 %}{{ table(t, t.rows[:15], market) }}<details><summary>All {{ t.rows | length }} rows</summary>{{ table(t, t.rows, market) }}</details>
+{% else %}{{ table(t, t.rows, market) }}{% endif %}{% endfor %}
+{% if p.notes %}<h2>Good to know</h2><ul>{% for n in p.notes %}<li>{{ n }}</li>{% endfor %}</ul>{% endif %}
+{% endmacro %}
+{% set p = run.result.payload %}
+{% if run.result.status == "partial" %}<p class="flag"><strong>Partial.</strong> Something is missing or was not told, so figures here can change. The first lines say what.</p>{% endif %}
+{% if run.result.status == "stale" %}<p class="flag"><strong>Old data.</strong> The newest figures were not to be had, so this is not the state of today.</p>{% endif %}
+{% if run.result.provenance_kind == "synthetic" %}<p class="flag"><strong>Made-up data.</strong> This result is a test and says nothing about a real market.</p>{% endif %}
+{% if run.result.output_class == "security_opinion" %}<p class="flag">This is a model's opinion for your own use. It is not a fact and not advice from a registered adviser.</p>{% endif %}
+{% if p.parts is defined %}{% if p.headline not in p.parts | map(attribute="headline") | list %}<p><strong>{{ p.headline }}</strong></p>{% endif %}{% for part in p.parts %}<h2>{{ part.title }}</h2>{{ answer(part, run.result.market) }}{% endfor %}
+{% if p.left_out %}<h2>Left out</h2><ul>{% for n in p.left_out %}<li>{{ n }}</li>{% endfor %}</ul>{% endif %}
+{% else %}{{ answer(p, run.result.market) }}{% endif %}
+<p class="quiet">Sources: {{ run.result.sources | named | join("; ") }}</p>

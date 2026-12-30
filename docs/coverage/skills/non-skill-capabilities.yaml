@@ -1,0 +1,1845 @@
+# Upstream audit: non-skill capabilities (workflows, skillsets, agents, commands, bundles, maintainer tools)
+# Source: claude-trading-skills at commit 314ee8b3d4a604d0440cb7c068f694ed18471706. Nothing upstream was executed.
+# Workflow ids, cadence, steps, artifacts and gate questions are copied from workflows/*.yaml; step 'line' gives path:line.
+# Notes starting 'optional skill', 'required skill', 'step N consumes/produces' or 'artifact' are derived mechanically.
+# Hand-written fields: india_change, policy_class, notes (first entries), finbuzz_mapping, side_effects, safe_to_run_offline.
+workflows:
+- id: core-portfolio-weekly
+  paths:
+  - workflows/core-portfolio-weekly.yaml
+  display_name: Core Portfolio Weekly
+  cadence: weekly
+  api_profile: alpaca-required
+  required_skills:
+  - portfolio-manager
+  - trader-memory-core
+  optional_skills:
+  - kanchi-dividend-review-monitor
+  - value-dividend-screener
+  - kanchi-dividend-us-tax-accounting
+  prerequisite_workflows: []
+  steps:
+  - step: 1
+    name: Fetch holdings snapshot
+    skill: portfolio-manager
+    optional: false
+    decision_gate: false
+    consumes: []
+    produces:
+    - holdings_snapshot
+    line: workflows/core-portfolio-weekly.yaml:54
+  - step: 2
+    name: Review allocation and concentration
+    skill: portfolio-manager
+    optional: false
+    decision_gate: true
+    consumes:
+    - holdings_snapshot
+    produces:
+    - allocation_report
+    line: workflows/core-portfolio-weekly.yaml:62
+  - step: 3
+    name: Check dividend health (T1-T5 anomaly check)
+    skill: kanchi-dividend-review-monitor
+    optional: true
+    decision_gate: false
+    consumes:
+    - holdings_snapshot
+    produces:
+    - dividend_review_findings
+    line: workflows/core-portfolio-weekly.yaml:87
+  - step: 4
+    name: Decide rebalance actions
+    skill: portfolio-manager
+    optional: false
+    decision_gate: true
+    consumes:
+    - allocation_report
+    - dividend_review_findings
+    produces:
+    - rebalance_actions
+    line: workflows/core-portfolio-weekly.yaml:98
+  - step: 5
+    name: Journal the weekly review
+    skill: trader-memory-core
+    optional: false
+    decision_gate: false
+    consumes:
+    - rebalance_actions
+    produces:
+    - weekly_journal_entry
+    line: workflows/core-portfolio-weekly.yaml:115
+  artifacts: 5
+  gate_questions:
+  - 'step 2: Before allocation review, run portfolio-manager/scripts/reconcile_positions.py on complete, same-account broker and ACTIVE / PARTIALLY_CLOSED memory snapshots per portfolio-manager/references/position-reconciliation.md. Retain the JSON and Markdown reconciliation_report. Stop here if can_continue is false or completeness, account attribution or freshness is unresolved. After a verified match, are sector and single-name concentrations within target bands? If not, what specific reallocation does the trader propose?'
+  - 'step 4: Which rebalance actions (if any) will be executed next week? Confirm explicit buy / sell / hold list with sizing.'
+  india_change: Replace Alpaca positions with read-only Zerodha/Upstox holdings adapters or a CDSL/NSDL CAS or broker CSV import in INR; reconcile T+1 settlement, pledged and corporate-action adjusted quantities; drop the US tax and US value-dividend optional skills in favour of an India tax engine; dividend checks use Indian record dates and TDS.
+  policy_class: security_opinion
+  notes:
+  - Step 2 decision question requires portfolio-manager reconcile_positions.py output, but reconciliation_report is not a declared artifact and manual_review says replay fixtures do not enforce it (workflows/core-portfolio-weekly.yaml:62)
+  - 'api_profile alpaca-required: Finbuzz has no Alpaca in India; spec section 10.1 maps to broker adapters plus CSV fallback'
+  - Spec section 5 'Core Portfolio Weekly' matches cadence weekly
+  - optional skill value-dividend-screener is declared but no step uses it (workflows/core-portfolio-weekly.yaml:29)
+  - optional skill kanchi-dividend-us-tax-accounting is declared but no step uses it (workflows/core-portfolio-weekly.yaml:29)
+- id: earnings-weekly
+  paths:
+  - workflows/earnings-weekly.yaml
+  display_name: Earnings Momentum Weekly
+  cadence: weekly
+  api_profile: fmp-required
+  required_skills:
+  - earnings-trade-analyzer
+  - pead-screener
+  - drawdown-circuit-breaker
+  - technical-analyst
+  - position-sizer
+  - trader-memory-core
+  - pre-trade-discipline-gate
+  optional_skills: []
+  prerequisite_workflows:
+  - market-regime-daily:exposure_decision
+  steps:
+  - step: 1
+    name: Check account circuit breaker
+    skill: drawdown-circuit-breaker
+    optional: false
+    decision_gate: true
+    consumes: []
+    produces:
+    - circuit_breaker_decision
+    line: workflows/earnings-weekly.yaml:103
+  - step: 2
+    name: Score recent earnings reactions
+    skill: earnings-trade-analyzer
+    optional: false
+    decision_gate: false
+    consumes: []
+    produces:
+    - earnings_trade_analysis
+    line: workflows/earnings-weekly.yaml:117
+  - step: 3
+    name: Screen graded candidates for PEAD weekly setups
+    skill: pead-screener
+    optional: false
+    decision_gate: true
+    consumes:
+    - earnings_trade_analysis
+    produces:
+    - pead_screen
+    line: workflows/earnings-weekly.yaml:125
+  - step: 4
+    name: Confirm the weekly chart by hand
+    skill: technical-analyst
+    optional: false
+    decision_gate: true
+    consumes:
+    - pead_screen
+    produces:
+    - validated_earnings_setups
+    line: workflows/earnings-weekly.yaml:144
+  - step: 5
+    name: Calculate position size
+    skill: position-sizer
+    optional: false
+    decision_gate: false
+    consumes:
+    - validated_earnings_setups
+    produces:
+    - earnings_position_sizing
+    line: workflows/earnings-weekly.yaml:163
+  - step: 6
+    name: Register the earnings-drift thesis
+    skill: trader-memory-core
+    optional: false
+    decision_gate: true
+    consumes:
+    - pead_screen
+    - validated_earnings_setups
+    - earnings_position_sizing
+    produces:
+    - earnings_journal_entry
+    line: workflows/earnings-weekly.yaml:173
+  - step: 7
+    name: Run manual execution discipline gate
+    skill: pre-trade-discipline-gate
+    optional: false
+    decision_gate: true
+    consumes:
+    - circuit_breaker_decision
+    - earnings_position_sizing
+    - earnings_journal_entry
+    produces:
+    - pre_trade_discipline_decision
+    line: workflows/earnings-weekly.yaml:193
+  artifacts: 7
+  gate_questions:
+  - 'step 1: Is the account circuit breaker clear (TRADING_ALLOWED) for new earnings-momentum risk this week?'
+  - 'step 3: Which graded names are in a BREAKOUT or SIGNAL_READY stage worth a chart review, and which MONITORING or EXPIRED names stay on the watchlist or are dropped? Was the screener run in Mode B on step 2''s JSON with a minimum grade chosen on purpose?'
+  - 'step 4: Does the weekly chart confirm a clean post-earnings drift with the red candle low as a sensible stop, acceptable liquidity, and no thesis-breaking news? Reject any setup where the chart is unclear even if the stage and score look good.'
+  - 'step 6: Which validated names deserve a registered earnings-drift thesis with the written entry, stop, and size, and which stay on the watchlist? A registered thesis is IDEA only; it is not an order approval.'
+  - 'step 7: Before placing any manual broker order, does each actionable candidate pass the written-plan, predefined-stop, position-size, recent-loss, market-regime, and circuit-breaker discipline checks? Treat watchlist names as no-action journal entries, not order approvals.'
+  india_change: Earnings calendar from exchange board-meeting intimations and results filings with disclosure timestamps (many results land after 15:30 IST or during market hours); PEAD and earnings reaction recalibrated for price bands; keep circuit-breaker and pre-trade discipline gates; position sizing in whole shares with India costs.
+  policy_class: security_opinion
+  notes:
+  - Requires market-regime-daily exposure_decision as a prerequisite artifact (workflows/earnings-weekly.yaml prerequisite_workflows)
+  - api_profile fmp-required; estimates and surprise data need a licensed India vendor
+- id: kanchi-dividend-weekly
+  paths:
+  - workflows/kanchi-dividend-weekly.yaml
+  display_name: Kanchi Dividend Weekly
+  cadence: weekly
+  api_profile: mixed
+  required_skills:
+  - kanchi-dividend-sop
+  - trader-memory-core
+  optional_skills:
+  - value-dividend-screener
+  - dividend-growth-pullback-screener
+  - kanchi-dividend-us-tax-accounting
+  - kanchi-dividend-review-monitor
+  prerequisite_workflows:
+  - core-portfolio-weekly:holdings_snapshot
+  steps:
+  - step: 1
+    name: Screen for high-yield candidates
+    skill: value-dividend-screener
+    optional: true
+    decision_gate: false
+    consumes: []
+    produces:
+    - high_yield_candidates
+    line: workflows/kanchi-dividend-weekly.yaml:113
+  - step: 2
+    name: Screen for dividend-growth pullbacks
+    skill: dividend-growth-pullback-screener
+    optional: true
+    decision_gate: false
+    consumes: []
+    produces:
+    - pullback_candidates
+    line: workflows/kanchi-dividend-weekly.yaml:122
+  - step: 3
+    name: Run the Kanchi 5-step underwriting
+    skill: kanchi-dividend-sop
+    optional: false
+    decision_gate: true
+    consumes:
+    - high_yield_candidates
+    - pullback_candidates
+    produces:
+    - kanchi_candidates
+    - stock_memo
+    line: workflows/kanchi-dividend-weekly.yaml:131
+    depends_on_steps:
+    - 1
+    - 2
+  - step: 4
+    name: Check US tax and account-location treatment
+    skill: kanchi-dividend-us-tax-accounting
+    optional: true
+    decision_gate: false
+    consumes: []
+    produces:
+    - account_location_advice
+    line: workflows/kanchi-dividend-weekly.yaml:159
+  - step: 5
+    name: Check existing-holding review triggers
+    skill: kanchi-dividend-review-monitor
+    optional: true
+    decision_gate: false
+    consumes: []
+    produces:
+    - review_queue
+    line: workflows/kanchi-dividend-weekly.yaml:168
+  - step: 6
+    name: Register the candidate thesis
+    skill: trader-memory-core
+    optional: false
+    decision_gate: true
+    consumes:
+    - kanchi_candidates
+    - stock_memo
+    - account_location_advice
+    - review_queue
+    produces:
+    - thesis_record
+    line: workflows/kanchi-dividend-weekly.yaml:177
+    depends_on_steps:
+    - 3
+    - 4
+    - 5
+  artifacts: 7
+  gate_questions:
+  - 'step 3: For each candidate, does the Kanchi verdict reach an actionable tier (CLEAN-PASS / PASS-CAUTION / CONDITIONAL-PASS)? A HOLD-REVIEW, STEP1-RECHECK, or FAIL verdict is fail-closed -- it stops here, not forward to sizing or registration. Candidates may come from step 1/2 screeners (use if available) or a manually supplied ticker list -- neither screener is required to run this step.'
+  - 'step 6: For each actionable candidate, ingest the kanchi_candidates verdict as an IDEA thesis, then link the saved stock_memo file (and, if available, tax/account-location advice and any review-monitor flags) to it with thesis_store.link_report() so the fully-documented Kanchi memo is part of the auditable record, not just referenced in prose. Confirm no unresolved blockers, sizing, sector concentration, and tranche plan before entering an order. Never transition the thesis to ACTIVE until a real broker fill happens -- this step only reaches IDEA / ENTRY_READY.'
+  india_change: Dividend history and record dates from exchange corporate-action data; Kanchi SOP yield and growth thresholds recalibrated to lower Indian yields; replace kanchi-dividend-us-tax-accounting (step 4) with an India dividend tax note (slab-rate taxation, TDS) after verify; holdings from the India core-portfolio snapshot.
+  policy_class: security_opinion
+  notes:
+  - Steps 4 and 5 consume nothing although the prerequisite says they use core-portfolio-weekly holdings_snapshot (workflows/kanchi-dividend-weekly.yaml:159, :168)
+  - Upstream scope is US-listed dividend stocks only
+- id: market-regime-daily
+  paths:
+  - workflows/market-regime-daily.yaml
+  display_name: Market Regime Daily
+  cadence: daily
+  api_profile: mixed
+  required_skills:
+  - market-breadth-analyzer
+  - uptrend-analyzer
+  - exposure-coach
+  optional_skills:
+  - market-top-detector
+  - macro-regime-detector
+  prerequisite_workflows: []
+  steps:
+  - step: 1
+    name: Analyze market breadth
+    skill: market-breadth-analyzer
+    optional: false
+    decision_gate: false
+    consumes: []
+    produces:
+    - market_breadth_report
+    line: workflows/market-regime-daily.yaml:54
+  - step: 2
+    name: Analyze uptrend participation
+    skill: uptrend-analyzer
+    optional: false
+    decision_gate: false
+    consumes: []
+    produces:
+    - uptrend_report
+    line: workflows/market-regime-daily.yaml:62
+  - step: 3
+    name: Check market top risk (optional FMP key required)
+    skill: market-top-detector
+    optional: true
+    decision_gate: false
+    consumes: []
+    produces:
+    - top_risk_report
+    line: workflows/market-regime-daily.yaml:70
+  - step: 4
+    name: Decide exposure posture
+    skill: exposure-coach
+    optional: false
+    decision_gate: true
+    consumes:
+    - market_breadth_report
+    - uptrend_report
+    - top_risk_report
+    produces:
+    - exposure_decision
+    line: workflows/market-regime-daily.yaml:79
+  artifacts: 4
+  gate_questions:
+  - 'step 4: Given today''s breadth, uptrend participation, and top risk, is new swing trade risk allowed, restricted, or cash-priority?'
+  india_change: Rebuild breadth on a point-in-time NIFTY 500 universe, sector uptrend on NSE sector indices, top detection on NIFTY 50; keep exposure_decision as a typed contract because four other workflows gate on it; IST session calendar and NSE holidays.
+  policy_class: commentary
+  notes:
+  - exposure_decision (step 4) is consumed as a prerequisite by earnings-weekly, multi-asset-opportunity-daily, stockbee-ep-daily and swing-opportunity-daily
+  - manual_review requires confirming output is not used as a buy/sell signal
+  - optional skill macro-regime-detector is declared but no step uses it (workflows/market-regime-daily.yaml:30)
+- id: monthly-performance-review
+  paths:
+  - workflows/monthly-performance-review.yaml
+  display_name: Monthly Performance Review
+  cadence: monthly
+  api_profile: no-api-basic
+  required_skills:
+  - trader-memory-core
+  - signal-postmortem
+  optional_skills:
+  - trade-performance-coach
+  - backtest-expert
+  - dual-axis-skill-reviewer
+  prerequisite_workflows: []
+  steps:
+  - step: 1
+    name: Aggregate the month's trades and theses
+    skill: trader-memory-core
+    optional: false
+    decision_gate: false
+    consumes: []
+    produces:
+    - monthly_aggregate
+    line: workflows/monthly-performance-review.yaml:99
+  - step: 2
+    name: Pattern-level postmortem across the month
+    skill: signal-postmortem
+    optional: false
+    decision_gate: true
+    consumes:
+    - monthly_aggregate
+    produces:
+    - aggregate_postmortem
+    line: workflows/monthly-performance-review.yaml:107
+  - step: 3
+    name: Coach monthly process, risk, and behavior patterns
+    skill: trade-performance-coach
+    optional: true
+    decision_gate: true
+    consumes:
+    - monthly_aggregate
+    - aggregate_postmortem
+    produces:
+    - monthly_performance_coach_report
+    - monthly_behavior_patterns
+    - next_month_operating_rules
+    line: workflows/monthly-performance-review.yaml:123
+  - step: 4
+    name: Re-validate hypotheses via backtest
+    skill: backtest-expert
+    optional: true
+    decision_gate: false
+    consumes:
+    - aggregate_postmortem
+    produces:
+    - hypothesis_revalidation
+    line: workflows/monthly-performance-review.yaml:142
+  - step: 5
+    name: Review which skills helped or hurt
+    skill: dual-axis-skill-reviewer
+    optional: true
+    decision_gate: false
+    consumes:
+    - aggregate_postmortem
+    produces:
+    - skill_review_findings
+    line: workflows/monthly-performance-review.yaml:153
+  - step: 6
+    name: Produce decision log and rule changes
+    skill: trader-memory-core
+    optional: false
+    decision_gate: true
+    consumes:
+    - aggregate_postmortem
+    - monthly_performance_coach_report
+    - monthly_behavior_patterns
+    - next_month_operating_rules
+    - hypothesis_revalidation
+    - skill_review_findings
+    produces:
+    - monthly_decision_log
+    - rule_changes_for_next_month
+    - skill_improvement_backlog
+    line: workflows/monthly-performance-review.yaml:164
+  artifacts: 10
+  gate_questions:
+  - 'step 2: What recurring patterns appear across the month''s outcomes? Classify by thesis quality, execution, market environment, and randomness.'
+  - 'step 3: Which next-month operating rules should be accepted, modified, deferred, or journaled only?'
+  - 'step 6: Based on this month''s evidence, what specific rules will change next month? Record the coach accept/modify/defer/journal-only decision when coaching ran; final approval preserves that decision without activating rules. Trade-side rules vs repo-side improvements should stay separate.'
+  india_change: Aggregate P&L in INR net of the versioned India cost table, with STCG/LTCG holding-period tags; logic otherwise market-neutral.
+  policy_class: commentary
+  notes:
+  - Declares a final_outputs block in addition to artifacts
+  - Optional backtest-expert step 4 can only score summary metrics, not revalidate a hypothesis on data
+- id: multi-asset-opportunity-daily
+  paths:
+  - workflows/multi-asset-opportunity-daily.yaml
+  display_name: Multi-Asset Opportunity Daily
+  cadence: daily
+  api_profile: mixed
+  required_skills:
+  - macro-regime-detector
+  - theme-detector
+  - trade-hypothesis-ideator
+  - position-sizer
+  - trader-memory-core
+  optional_skills:
+  - market-news-analyst
+  - market-environment-analysis
+  - sector-analyst
+  - scenario-analyzer
+  - stanley-druckenmiller-investment
+  prerequisite_workflows:
+  - market-regime-daily:exposure_decision
+  steps:
+  - step: 1
+    name: Refresh macro regime context
+    skill: macro-regime-detector
+    optional: false
+    decision_gate: false
+    consumes: []
+    produces:
+    - macro_regime_brief
+    line: workflows/multi-asset-opportunity-daily.yaml:101
+  - step: 2
+    name: Detect hot themes + sector rotation
+    skill: theme-detector
+    optional: false
+    decision_gate: false
+    consumes:
+    - macro_regime_brief
+    produces:
+    - hot_themes
+    line: workflows/multi-asset-opportunity-daily.yaml:109
+  - step: 3
+    name: Scan news + catalyst landscape
+    skill: market-news-analyst
+    optional: true
+    decision_gate: false
+    consumes:
+    - hot_themes
+    produces:
+    - catalyst_news_brief
+    line: workflows/multi-asset-opportunity-daily.yaml:119
+  - step: 4
+    name: Synthesize ranked hypothesis cards
+    skill: trade-hypothesis-ideator
+    optional: false
+    decision_gate: true
+    consumes:
+    - macro_regime_brief
+    - hot_themes
+    - catalyst_news_brief
+    produces:
+    - hypothesis_cards
+    line: workflows/multi-asset-opportunity-daily.yaml:130
+  - step: 5
+    name: Apply risk-based sizing to hypothesis cards
+    skill: position-sizer
+    optional: false
+    decision_gate: false
+    consumes:
+    - hypothesis_cards
+    produces:
+    - sized_hypotheses
+    line: workflows/multi-asset-opportunity-daily.yaml:149
+  - step: 6
+    name: Persist as IDEA / ENTRY_READY entries
+    skill: trader-memory-core
+    optional: false
+    decision_gate: true
+    consumes:
+    - hypothesis_cards
+    - sized_hypotheses
+    produces:
+    - opportunity_journal_entries
+    line: workflows/multi-asset-opportunity-daily.yaml:159
+  artifacts: 6
+  gate_questions:
+  - 'step 4: For each hypothesis, does layer 1 (macro) align with layer 2 (theme) and is what-is-priced-in still favorable? Reject any card where the gap to consensus is unclear or already closed.'
+  - 'step 6: Which hypotheses should be promoted from IDEA to ENTRY_READY, which stay as IDEA pending more confirmation, and which are rejected?'
+  india_change: Macro regime from RBI policy, G-sec curve, INR, crude and CPI; themes on NSE sector taxonomy; commodity exposure via MCX or gold/silver ETFs; FX limited to research and exchange-traded INR pairs (verify RBI permissibility); options expressions only on NSE F&O-eligible underlyings with lot sizes.
+  policy_class: security_opinion
+  notes:
+  - Spec section 5 calls it 'Cross-asset research'; upstream scope is equities plus commodities via equity proxies plus options expressions, with forex research-only
+  - Requires market-regime-daily exposure_decision as a prerequisite artifact
+  - optional skill market-environment-analysis is declared but no step uses it (workflows/multi-asset-opportunity-daily.yaml:40)
+  - optional skill sector-analyst is declared but no step uses it (workflows/multi-asset-opportunity-daily.yaml:40)
+  - optional skill scenario-analyzer is declared but no step uses it (workflows/multi-asset-opportunity-daily.yaml:40)
+  - optional skill stanley-druckenmiller-investment is declared but no step uses it (workflows/multi-asset-opportunity-daily.yaml:40)
+- id: portfolio-holdings-review
+  paths:
+  - workflows/portfolio-holdings-review.yaml
+  display_name: Offline Holdings Review
+  cadence: weekly
+  api_profile: no-api-basic
+  required_skills:
+  - portfolio-manager
+  optional_skills: []
+  prerequisite_workflows: []
+  steps:
+  - step: 1
+    name: Validate local holdings and review gross allocation
+    skill: portfolio-manager
+    optional: false
+    decision_gate: false
+    consumes: []
+    produces:
+    - holdings_allocation_report
+    line: workflows/portfolio-holdings-review.yaml:48
+  artifacts: 1
+  gate_questions: []
+  india_change: Accept broker holdings exports or CAS in INR with ISIN, quantity and average cost; allocation by NSE sector taxonomy and market-cap buckets (SEBI large/mid/small classification).
+  policy_class: calculation
+  notes:
+  - Spec section 5 says 'on demand/weekly'; upstream cadence is weekly
+  - 'Single step: allocation of a validated USD-equity CSV or saved Alpaca JSON only, not a full holdings review (workflows/portfolio-holdings-review.yaml:48)'
+- id: shapiro-contrarian
+  paths:
+  - workflows/shapiro-contrarian.yaml
+  display_name: Shapiro COT Contrarian
+  cadence: weekly
+  api_profile: fmp-required
+  required_skills:
+  - cot-contrarian-detector
+  - news-reaction-failure-analyzer
+  - technical-analyst
+  - contrarian-setup-gate
+  - futures-position-sizer
+  - trader-memory-core
+  optional_skills: []
+  prerequisite_workflows: []
+  steps:
+  - step: 1
+    name: Screen COT crowding
+    skill: cot-contrarian-detector
+    optional: false
+    decision_gate: true
+    consumes: []
+    produces:
+    - cot_crowding_report
+    line: workflows/shapiro-contrarian.yaml:68
+  - step: 2
+    name: Check for news-reaction failure
+    skill: news-reaction-failure-analyzer
+    optional: false
+    decision_gate: true
+    consumes:
+    - cot_crowding_report
+    produces:
+    - news_failure_verdict
+    line: workflows/shapiro-contrarian.yaml:83
+    depends_on_steps:
+    - 1
+  - step: 3
+    name: Confirm weekly price-action reversal
+    skill: technical-analyst
+    optional: false
+    decision_gate: true
+    consumes:
+    - cot_crowding_report
+    produces:
+    - price_action_confirmation_report
+    line: workflows/shapiro-contrarian.yaml:104
+    depends_on_steps:
+    - 1
+  - step: 4
+    name: Synthesize the contrarian setup gate
+    skill: contrarian-setup-gate
+    optional: false
+    decision_gate: true
+    consumes:
+    - cot_crowding_report
+    - news_failure_verdict
+    - price_action_confirmation_report
+    produces:
+    - contrarian_setup_gate_report
+    line: workflows/shapiro-contrarian.yaml:124
+    depends_on_steps:
+    - 1
+    - 2
+    - 3
+  - step: 5
+    name: Size the futures position
+    skill: futures-position-sizer
+    optional: false
+    decision_gate: false
+    consumes:
+    - contrarian_setup_gate_report
+    produces:
+    - futures_position_size
+    line: workflows/shapiro-contrarian.yaml:150
+    depends_on_steps:
+    - 4
+  - step: 6
+    name: Register the contrarian thesis
+    skill: trader-memory-core
+    optional: false
+    decision_gate: true
+    consumes:
+    - futures_position_size
+    - contrarian_setup_gate_report
+    produces:
+    - contrarian_thesis_entry
+    line: workflows/shapiro-contrarian.yaml:162
+    depends_on_steps:
+    - 4
+    - 5
+  artifacts: 6
+  gate_questions:
+  - 'step 1: Which futures markets are at a 3-year COT-index crowding extreme (CROWDED_LONG / CROWDED_SHORT) this week? Crowding alone is not a signal — carry only the extremes forward.'
+  - 'step 2: For each crowded market, did price fail to react to news favorable to the crowd''s direction (CONFIRMED, against a curated primary/wire-source events file built via WebSearch)? Drop NOT_CONFIRMED / INSUFFICIENT_EVIDENCE markets.'
+  - 'step 3: On the weekly chart, is there a reversal against the crowd (key reversal, failed breakout, or failed extreme) — CONFIRMED — with a defined swing stop? Reject NOT_CONFIRMED / INSUFFICIENT_DATA.'
+  - 'step 4: Does the gate reach READY_FOR_PLAN (crowding, news failure, and price action all CONFIRMED, fail-closed)? Only READY_FOR_PLAN markets proceed to sizing; CROWDED / WATCHING_PRICE / REJECTED / INSUFFICIENT_EVIDENCE stop here.'
+  - 'step 6: Register each fade whose sizer output is sizing_status SIZED — never a NO_TRADE result — in this order: (1) create the IDEA thesis first (manual ingest or register() — attach-futures-position only attaches to an EXISTING thesis, it never creates one); (2) attach the SIZED report with attach-futures-position, which persists contracts / direction / multiplier / USD currency / risk onto the thesis position; (3) link the upstream cot_crowding_report, news_failure_verdict, price_action_confirmation_report, and contrarian_setup_gate_report to the thesis with thesis_store.link_report() so the fade''s full evidence chain is auditable; (4) only transition to ACTIVE with open-position once the order actually fills at the broker. Confirm per-trade risk matches the sizer output and total portfolio heat is within budget.'
+  india_change: No India equivalent of CFTC COT. Use NSE participant-wise open interest (FII/DII/Pro/Client) as a proxy only, labelled lagged and aggregate; MCX positioning data availability verify; futures sizing on NSE/MCX lot sizes and SPAN plus exposure margins.
+  policy_class: security_opinion
+  notes:
+  - COT covers about 65 CFTC markets with a Tuesday snapshot released Friday 3:30pm ET (manual_review)
+  - Every step except sizing is a decision gate (workflows/shapiro-contrarian.yaml:68-162)
+- id: stockbee-20pct-study-daily
+  paths:
+  - workflows/stockbee-20pct-study-daily.yaml
+  display_name: Stockbee 20% Study Daily
+  cadence: daily
+  api_profile: mixed
+  required_skills:
+  - stockbee-20pct-study
+  optional_skills:
+  - trader-memory-core
+  - edge-candidate-agent
+  - edge-hint-extractor
+  - stockbee-episodic-pivot-analyzer
+  - theme-detector
+  - backtest-expert
+  prerequisite_workflows: []
+  steps:
+  - step: 1
+    name: Scan daily +20% and -20% movers
+    skill: stockbee-20pct-study
+    optional: false
+    decision_gate: false
+    consumes: []
+    produces:
+    - twenty_pct_mover_events
+    line: workflows/stockbee-20pct-study-daily.yaml:68
+  - step: 2
+    name: Classify catalyst, chart context, theme cluster, and risk flags
+    skill: stockbee-20pct-study
+    optional: false
+    decision_gate: false
+    consumes:
+    - twenty_pct_mover_events
+    produces:
+    - classified_event_study
+    line: workflows/stockbee-20pct-study-daily.yaml:76
+  - step: 3
+    name: Update matured forward outcomes for prior 20% study records
+    skill: stockbee-20pct-study
+    optional: false
+    decision_gate: false
+    consumes:
+    - classified_event_study
+    produces:
+    - matured_event_outcomes
+    line: workflows/stockbee-20pct-study-daily.yaml:86
+  - step: 4
+    name: Summarize cohorts and export edge hints
+    skill: stockbee-20pct-study
+    optional: false
+    decision_gate: true
+    consumes:
+    - matured_event_outcomes
+    produces:
+    - twenty_pct_cohort_summary
+    - edge_hints_yaml
+    line: workflows/stockbee-20pct-study-daily.yaml:96
+  - step: 5
+    name: Log accepted lessons
+    skill: trader-memory-core
+    optional: true
+    decision_gate: true
+    consumes:
+    - twenty_pct_cohort_summary
+    - edge_hints_yaml
+    produces:
+    - accepted_lessons_log
+    line: workflows/stockbee-20pct-study-daily.yaml:114
+  artifacts: 6
+  gate_questions:
+  - 'step 4: Which 20% mover patterns have enough sample size, stable outcome behavior, and execution realism to promote into edge research rather than journal-only observation?'
+  - 'step 5: Which findings are accepted as operating-rule candidates, which are rejected, and which remain pending more examples?'
+  india_change: Run stockbee-20pct-study on licensed NSE EOD with price-band and circuit-lock fields; cohort by band; catalysts from exchange announcements; survivorship flag unless delisted names included.
+  policy_class: commentary
+  notes:
+  - Edge hints exported at step 4 use a different schema from edge-hint-extractor hints.yaml
+  - optional skill edge-candidate-agent is declared but no step uses it (workflows/stockbee-20pct-study-daily.yaml:33)
+  - optional skill edge-hint-extractor is declared but no step uses it (workflows/stockbee-20pct-study-daily.yaml:33)
+  - optional skill stockbee-episodic-pivot-analyzer is declared but no step uses it (workflows/stockbee-20pct-study-daily.yaml:33)
+  - optional skill theme-detector is declared but no step uses it (workflows/stockbee-20pct-study-daily.yaml:33)
+  - optional skill backtest-expert is declared but no step uses it (workflows/stockbee-20pct-study-daily.yaml:33)
+- id: stockbee-ep-daily
+  paths:
+  - workflows/stockbee-ep-daily.yaml
+  display_name: Stockbee EP Daily
+  cadence: daily
+  api_profile: mixed
+  required_skills:
+  - drawdown-circuit-breaker
+  - stockbee-episodic-pivot-analyzer
+  - technical-analyst
+  - position-sizer
+  - trader-memory-core
+  - pre-trade-discipline-gate
+  optional_skills:
+  - earnings-trade-analyzer
+  - stockbee-momentum-burst-screener
+  - pead-screener
+  - theme-detector
+  - breakout-trade-planner
+  prerequisite_workflows:
+  - market-regime-daily:exposure_decision
+  steps:
+  - step: 1
+    name: Check account circuit breaker
+    skill: drawdown-circuit-breaker
+    optional: false
+    decision_gate: true
+    consumes: []
+    produces:
+    - circuit_breaker_decision
+    line: workflows/stockbee-ep-daily.yaml:111
+  - step: 2
+    name: Optional earnings candidate scan
+    skill: earnings-trade-analyzer
+    optional: true
+    decision_gate: false
+    consumes: []
+    produces:
+    - earnings_candidates
+    line: workflows/stockbee-ep-daily.yaml:125
+  - step: 3
+    name: Optional momentum confirmation scan
+    skill: stockbee-momentum-burst-screener
+    optional: true
+    decision_gate: false
+    consumes: []
+    produces:
+    - momentum_burst_candidates
+    line: workflows/stockbee-ep-daily.yaml:134
+  - step: 4
+    name: Analyze Day 1 Episodic Pivot candidates
+    skill: stockbee-episodic-pivot-analyzer
+    optional: false
+    decision_gate: true
+    consumes:
+    - earnings_candidates
+    - momentum_burst_candidates
+    produces:
+    - episodic_pivot_candidates
+    - pead_handoff_candidates
+    - delayed_ep_watchlist
+    line: workflows/stockbee-ep-daily.yaml:143
+  - step: 5
+    name: Validate EP chart quality
+    skill: technical-analyst
+    optional: false
+    decision_gate: true
+    consumes:
+    - episodic_pivot_candidates
+    produces:
+    - validated_ep_setups
+    line: workflows/stockbee-ep-daily.yaml:164
+  - step: 6
+    name: Calculate EP position size
+    skill: position-sizer
+    optional: false
+    decision_gate: false
+    consumes:
+    - validated_ep_setups
+    produces:
+    - ep_position_sizing
+    line: workflows/stockbee-ep-daily.yaml:180
+  - step: 7
+    name: Build optional EP trade plan
+    skill: breakout-trade-planner
+    optional: true
+    decision_gate: false
+    consumes:
+    - validated_ep_setups
+    - ep_position_sizing
+    produces:
+    - ep_trade_plan
+    line: workflows/stockbee-ep-daily.yaml:190
+  - step: 8
+    name: Register EP thesis or watchlist entry
+    skill: trader-memory-core
+    optional: false
+    decision_gate: true
+    consumes:
+    - validated_ep_setups
+    - ep_position_sizing
+    - ep_trade_plan
+    produces:
+    - ep_journal_entry
+    line: workflows/stockbee-ep-daily.yaml:202
+  - step: 9
+    name: Run EP manual execution discipline gate
+    skill: pre-trade-discipline-gate
+    optional: false
+    decision_gate: true
+    consumes:
+    - circuit_breaker_decision
+    - ep_journal_entry
+    - ep_position_sizing
+    - ep_trade_plan
+    produces:
+    - pre_trade_discipline_decision
+    line: workflows/stockbee-ep-daily.yaml:220
+  artifacts: 11
+  gate_questions:
+  - 'step 1: Is the account circuit breaker clear (TRADING_ALLOWED) for new EP trade risk today?'
+  - 'step 4: Which candidates have a true game-changing catalyst plus price/volume confirmation? Separate ACTIONABLE_DAY1 from DELAYED_EP_WATCH and reject low-quality headline-only moves.'
+  - 'step 5: Does the chart confirm a clean EP reaction with acceptable close quality, liquidity, and risk to the EP-day low?'
+  - 'step 8: Which candidates deserve an active thesis, which belong on delayed EP / PEAD watch, and which should be ignored despite a high initial score?'
+  - 'step 9: Before placing any manual broker order, do ACTIONABLE_DAY1 or ENTRY_READY EP candidates pass the written-plan, predefined-stop, position-size, recent-loss, market-regime, and circuit-breaker discipline checks? Treat delayed EP, PEAD handoff, ignored, or rejected candidates as no-action journal entries, not order approvals.'
+  india_change: Episodic pivots on results and exchange announcements; gaps capped by price bands and the 09:00-09:15 IST pre-open call auction sets the open; keep circuit-breaker and discipline gates; momentum-burst thresholds recalibrated.
+  policy_class: security_opinion
+  notes:
+  - Requires market-regime-daily exposure_decision as a prerequisite artifact
+  - Step 4 consumes outputs of two optional steps (2, 3), so it can run with no inputs
+  - optional skill pead-screener is declared but no step uses it (workflows/stockbee-ep-daily.yaml:39)
+  - optional skill theme-detector is declared but no step uses it (workflows/stockbee-ep-daily.yaml:39)
+  - artifact pead_handoff_candidates (step 4) is consumed by no later step
+  - artifact delayed_ep_watchlist (step 4) is consumed by no later step
+- id: stockbee-fluency-loop
+  paths:
+  - workflows/stockbee-fluency-loop.yaml
+  display_name: Stockbee Setup Fluency Loop
+  cadence: daily
+  api_profile: no-api-basic
+  required_skills:
+  - stockbee-setup-fluency-trainer
+  optional_skills:
+  - trader-memory-core
+  - signal-postmortem
+  - backtest-expert
+  prerequisite_workflows: []
+  steps:
+  - step: 1
+    name: Ingest latest Stockbee momentum burst candidates
+    skill: stockbee-setup-fluency-trainer
+    optional: false
+    decision_gate: false
+    consumes: []
+    produces:
+    - model_book_ingest
+    line: workflows/stockbee-fluency-loop.yaml:61
+  - step: 2
+    name: Update matured 3-day and 5-day outcomes
+    skill: stockbee-setup-fluency-trainer
+    optional: false
+    decision_gate: false
+    consumes:
+    - model_book_ingest
+    produces:
+    - matured_setup_outcomes
+    line: workflows/stockbee-fluency-loop.yaml:69
+  - step: 3
+    name: Summarize setup cohorts and rule candidates
+    skill: stockbee-setup-fluency-trainer
+    optional: false
+    decision_gate: true
+    consumes:
+    - matured_setup_outcomes
+    produces:
+    - setup_fluency_summary
+    - rule_candidates
+    line: workflows/stockbee-fluency-loop.yaml:79
+  - step: 4
+    name: Log accepted lessons
+    skill: trader-memory-core
+    optional: true
+    decision_gate: true
+    consumes:
+    - setup_fluency_summary
+    - rule_candidates
+    produces:
+    - accepted_lessons_log
+    line: workflows/stockbee-fluency-loop.yaml:97
+  artifacts: 5
+  gate_questions:
+  - 'step 3: Which setup tags have enough matured examples to promote, downgrade, or continue monitoring? Require representative chart review before changing trade rules.'
+  - 'step 4: Which findings are accepted as operating-rule changes, and which remain journal-only observations pending more examples?'
+  india_change: Model book from NSE charts and outcomes; otherwise market-neutral training loop.
+  policy_class: commentary
+  notes:
+  - Spec section 5 describes 'Model book and outcome cohorts'; upstream cadence is daily
+  - optional skill signal-postmortem is declared but no step uses it (workflows/stockbee-fluency-loop.yaml:32)
+  - optional skill backtest-expert is declared but no step uses it (workflows/stockbee-fluency-loop.yaml:32)
+- id: strategy-research-pipeline
+  paths:
+  - workflows/strategy-research-pipeline.yaml
+  display_name: Strategy Research Pipeline
+  cadence: ad-hoc
+  api_profile: no-api-basic
+  required_skills:
+  - edge-candidate-agent
+  - edge-hint-extractor
+  - backtest-expert
+  optional_skills: []
+  prerequisite_workflows: []
+  steps:
+  - step: 1
+    name: Detect initial candidates from local OHLCV
+    skill: edge-candidate-agent
+    optional: false
+    decision_gate: false
+    consumes: []
+    produces:
+    - initial_market_summary
+    - initial_anomalies
+    - initial_tickets
+    line: workflows/strategy-research-pipeline.yaml:58
+  - step: 2
+    name: Extract dated deterministic edge hints
+    skill: edge-hint-extractor
+    optional: false
+    decision_gate: false
+    consumes:
+    - initial_market_summary
+    - initial_anomalies
+    produces:
+    - edge_hints
+    line: workflows/strategy-research-pipeline.yaml:68
+    depends_on_steps:
+    - 1
+  - step: 3
+    name: Redetect final tickets with the same OHLCV and as-of date
+    skill: edge-candidate-agent
+    optional: false
+    decision_gate: true
+    consumes:
+    - edge_hints
+    produces:
+    - final_research_tickets
+    line: workflows/strategy-research-pipeline.yaml:81
+    depends_on_steps:
+    - 1
+    - 2
+  - step: 4
+    name: Evaluate separately measured backtest results
+    skill: backtest-expert
+    optional: false
+    decision_gate: true
+    consumes:
+    - final_research_tickets
+    produces:
+    - backtest_quality_assessment
+    line: workflows/strategy-research-pipeline.yaml:102
+    depends_on_steps:
+    - 3
+  artifacts: 6
+  gate_questions:
+  - 'step 3: Was the same local OHLCV file and --as-of date used as in step 1, with --hints pointing to step 2''s hints.yaml and a separate output directory? Is there a final ticket worth testing? If not, stop here.'
+  - 'step 4: Before invoking the evaluator, can the operator match all supplied metrics to this final ticket''s strategy, universe, time period, and cost assumptions? Are all required metrics present, with slippage actually tested? If any answer is no or unknown, HOLD without a verdict. A Deploy/Refine/Abandon score is never approval to trade real funds.'
+  india_change: Run edge-candidate-agent and edge-hint-extractor on an NSE parquet with IST session dates and market-tagged artifacts; replace the summary-metric backtest-expert step with a Finbuzz Quant Lab backtest using India costs, price-band fills and OOS splits.
+  policy_class: commentary
+  notes:
+  - Spec section 5 calls it 'On-demand edge discovery and export', but when_not_to_run forbids backtest execution, export to an external pipeline and strategy authorisation (workflows/strategy-research-pipeline.yaml:22-25)
+  - Does not use edge-pipeline-orchestrator, edge-concept-synthesizer, edge-strategy-designer or edge-strategy-reviewer; only three skills
+  - Step 3 reruns edge-candidate-agent with hints against the same parquet and as-of (workflows/strategy-research-pipeline.yaml:81)
+  - artifact initial_tickets (step 1) is consumed by no later step
+- id: swing-opportunity-daily
+  paths:
+  - workflows/swing-opportunity-daily.yaml
+  display_name: Swing Opportunity Daily
+  cadence: daily
+  api_profile: fmp-required
+  required_skills:
+  - vcp-screener
+  - drawdown-circuit-breaker
+  - technical-analyst
+  - position-sizer
+  - trader-memory-core
+  - pre-trade-discipline-gate
+  optional_skills:
+  - stockbee-momentum-burst-screener
+  - stockbee-exhaustion-hammer-screener
+  - canslim-screener
+  - breakout-trade-planner
+  - theme-detector
+  prerequisite_workflows:
+  - market-regime-daily:exposure_decision
+  steps:
+  - step: 1
+    name: Check account circuit breaker
+    skill: drawdown-circuit-breaker
+    optional: false
+    decision_gate: true
+    consumes: []
+    produces:
+    - circuit_breaker_decision
+    line: workflows/swing-opportunity-daily.yaml:109
+  - step: 2
+    name: Run VCP screener
+    skill: vcp-screener
+    optional: false
+    decision_gate: false
+    consumes: []
+    produces:
+    - vcp_candidates
+    line: workflows/swing-opportunity-daily.yaml:123
+  - step: 3
+    name: Run Stockbee momentum burst screener
+    skill: stockbee-momentum-burst-screener
+    optional: true
+    decision_gate: false
+    consumes: []
+    produces:
+    - momentum_burst_candidates
+    line: workflows/swing-opportunity-daily.yaml:131
+  - step: 4
+    name: Run Stockbee exhaustion hammer screener
+    skill: stockbee-exhaustion-hammer-screener
+    optional: true
+    decision_gate: false
+    consumes: []
+    produces:
+    - exhaustion_hammer_candidates
+    line: workflows/swing-opportunity-daily.yaml:140
+  - step: 5
+    name: Run CANSLIM screener
+    skill: canslim-screener
+    optional: true
+    decision_gate: false
+    consumes: []
+    produces:
+    - canslim_candidates
+    line: workflows/swing-opportunity-daily.yaml:149
+  - step: 6
+    name: Theme detection cross-check
+    skill: theme-detector
+    optional: true
+    decision_gate: false
+    consumes: []
+    produces:
+    - theme_candidates
+    line: workflows/swing-opportunity-daily.yaml:158
+  - step: 7
+    name: Validate setups on weekly chart
+    skill: technical-analyst
+    optional: false
+    decision_gate: true
+    consumes:
+    - vcp_candidates
+    - momentum_burst_candidates
+    - exhaustion_hammer_candidates
+    - canslim_candidates
+    - theme_candidates
+    produces:
+    - validated_setups
+    line: workflows/swing-opportunity-daily.yaml:167
+  - step: 8
+    name: Calculate position size
+    skill: position-sizer
+    optional: false
+    decision_gate: false
+    consumes:
+    - validated_setups
+    produces:
+    - position_sizing
+    line: workflows/swing-opportunity-daily.yaml:192
+  - step: 9
+    name: Build entry plan
+    skill: breakout-trade-planner
+    optional: true
+    decision_gate: false
+    consumes:
+    - validated_setups
+    - position_sizing
+    produces:
+    - trade_plans
+    line: workflows/swing-opportunity-daily.yaml:202
+  - step: 10
+    name: Register thesis in journal
+    skill: trader-memory-core
+    optional: false
+    decision_gate: true
+    consumes:
+    - position_sizing
+    - trade_plans
+    produces:
+    - candidate_journal_entry
+    line: workflows/swing-opportunity-daily.yaml:214
+  - step: 11
+    name: Run manual execution discipline gate
+    skill: pre-trade-discipline-gate
+    optional: false
+    decision_gate: true
+    consumes:
+    - candidate_journal_entry
+    - position_sizing
+    - trade_plans
+    - circuit_breaker_decision
+    produces:
+    - pre_trade_discipline_decision
+    line: workflows/swing-opportunity-daily.yaml:233
+  artifacts: 11
+  gate_questions:
+  - 'step 1: Is the account circuit breaker clear (TRADING_ALLOWED) for new trade risk today?'
+  - 'step 7: Which candidates have a clean weekly setup (Stage 2 uptrend, tight base, or Stockbee-style range expansion from a controlled base) and pass the manual chart review? For exhaustion hammers, confirm the pullback is not thesis-breaking and risk to the day low is acceptable. Reject candidates that don''t pass.'
+  - 'step 10: For each candidate that survived validation, register the thesis with entry / stop / target. Confirm risk per trade matches position-sizer output and total portfolio heat is within budget.'
+  - 'step 11: Before placing any manual broker order, does each actionable candidate pass the written-plan, predefined-stop, position-size, recent-loss, market-regime, and circuit-breaker discipline checks?'
+  india_change: VCP, CANSLIM, momentum-burst and exhaustion screeners on NSE with INR turnover floors; finviz-screener has no India equivalent; sizing in whole shares with India costs; T+1 and circuit-lock aware trade plans.
+  policy_class: security_opinion
+  notes:
+  - Requires market-regime-daily exposure_decision as a prerequisite artifact
+  - api_profile fmp-required
+- id: trade-memory-loop
+  paths:
+  - workflows/trade-memory-loop.yaml
+  display_name: Trade Memory Loop
+  cadence: ad-hoc
+  api_profile: no-api-basic
+  required_skills:
+  - trader-memory-core
+  - signal-postmortem
+  optional_skills:
+  - trade-performance-coach
+  - backtest-expert
+  prerequisite_workflows: []
+  steps:
+  - step: 1
+    name: Record closed trade outcome
+    skill: trader-memory-core
+    optional: false
+    decision_gate: false
+    consumes: []
+    produces:
+    - closed_thesis_record
+    line: workflows/trade-memory-loop.yaml:66
+  - step: 2
+    name: Generate postmortem
+    skill: signal-postmortem
+    optional: false
+    decision_gate: true
+    consumes:
+    - closed_thesis_record
+    produces:
+    - postmortem_findings
+    line: workflows/trade-memory-loop.yaml:74
+  - step: 3
+    name: Coach process, risk, and behavior patterns
+    skill: trade-performance-coach
+    optional: true
+    decision_gate: true
+    consumes:
+    - closed_thesis_record
+    - postmortem_findings
+    produces:
+    - performance_coach_report
+    - next_session_operating_rules
+    line: workflows/trade-memory-loop.yaml:90
+  - step: 4
+    name: Re-validate hypothesis via backtest
+    skill: backtest-expert
+    optional: true
+    decision_gate: false
+    consumes:
+    - postmortem_findings
+    produces:
+    - backtest_validation
+    line: workflows/trade-memory-loop.yaml:108
+  - step: 5
+    name: Append lessons to journal
+    skill: trader-memory-core
+    optional: false
+    decision_gate: false
+    consumes:
+    - postmortem_findings
+    - backtest_validation
+    produces:
+    - lessons_log_entry
+    line: workflows/trade-memory-loop.yaml:119
+  artifacts: 6
+  gate_questions:
+  - 'step 2: What was the root cause of the outcome — thesis quality, execution, market environment, or randomness? Classify and document.'
+  - 'step 3: Which next-session operating rules should the trader accept, modify, defer, or journal only?'
+  india_change: INR P&L net of India costs and tax tags; otherwise market-neutral.
+  policy_class: commentary
+  notes:
+  - Spec section 5 says 'Per trade and review events'; upstream cadence ad-hoc
+  - artifact performance_coach_report (step 3) is consumed by no later step
+  - artifact next_session_operating_rules (step 3) is consumed by no later step
+skillsets:
+- id: core-portfolio
+  paths:
+  - skillsets/core-portfolio.yaml
+  required:
+  - portfolio-manager
+  - trader-memory-core
+  recommended:
+  - kanchi-dividend-review-monitor
+  - value-dividend-screener
+  - kanchi-dividend-us-tax-accounting
+  optional:
+  - dividend-growth-pullback-screener
+  - kanchi-dividend-sop
+  related_workflows:
+  - core-portfolio-weekly
+  api_profile: mixed
+  finbuzz_mapping: 'Finbuzz ''Core portfolio'' pack: India holdings import, allocation and journal; replace kanchi-dividend-us-tax-accounting with an India tax engine.'
+- id: dividend-income
+  paths:
+  - skillsets/dividend-income.yaml
+  required:
+  - kanchi-dividend-sop
+  - trader-memory-core
+  recommended:
+  - value-dividend-screener
+  - dividend-growth-pullback-screener
+  optional:
+  - kanchi-dividend-us-tax-accounting
+  - kanchi-dividend-review-monitor
+  related_workflows:
+  - kanchi-dividend-weekly
+  api_profile: mixed
+  finbuzz_mapping: Finbuzz 'Dividend income' pack on NSE dividend payers; US tax accounting optional skill dropped for India users.
+- id: market-regime
+  paths:
+  - skillsets/market-regime.yaml
+  required:
+  - market-breadth-analyzer
+  - uptrend-analyzer
+  - exposure-coach
+  recommended:
+  - market-top-detector
+  - macro-regime-detector
+  optional:
+  - breadth-chart-analyst
+  - sector-analyst
+  - market-environment-analysis
+  - market-news-analyst
+  - downtrend-duration-analyzer
+  - us-market-bubble-detector
+  related_workflows:
+  - market-regime-daily
+  api_profile: mixed
+  finbuzz_mapping: Finbuzz 'Market regime' pack on NIFTY universes; us-market-bubble-detector and breadth-chart-analyst need India equivalents or are US-only.
+- id: strategy-research
+  paths:
+  - skillsets/strategy-research.yaml
+  required:
+  - edge-candidate-agent
+  - edge-hint-extractor
+  - backtest-expert
+  recommended: []
+  optional:
+  - strategy-pivot-designer
+  related_workflows:
+  - strategy-research-pipeline
+  api_profile: no-api-basic
+  finbuzz_mapping: Finbuzz Quant Lab pack; add residual-edge-analyzer and the edge concept/designer/reviewer chain, which upstream leaves out of every skillset.
+  notes:
+  - 'Strategy-research category skills in no skillset: edge-concept-synthesizer, edge-pipeline-orchestrator, edge-signal-aggregator, edge-strategy-designer, edge-strategy-reviewer, manifoldbt-backtester, mt5-robot-tester, quant-method-selector, residual-edge-analyzer, scenario-analyzer, stanley-druckenmiller-investment, stockbee-20pct-study'
+- id: swing-opportunity
+  paths:
+  - skillsets/swing-opportunity.yaml
+  required:
+  - vcp-screener
+  - drawdown-circuit-breaker
+  - technical-analyst
+  - position-sizer
+  - trader-memory-core
+  - pre-trade-discipline-gate
+  recommended:
+  - canslim-screener
+  - breakout-trade-planner
+  - theme-detector
+  optional:
+  - stockbee-momentum-burst-screener
+  - stockbee-exhaustion-hammer-screener
+  - finviz-screener
+  related_workflows:
+  - swing-opportunity-daily
+  api_profile: fmp-required
+  finbuzz_mapping: Finbuzz 'Swing' pack on NSE; finviz-screener has no India source; position sizing with whole shares and India costs.
+- id: trade-memory
+  paths:
+  - skillsets/trade-memory.yaml
+  required:
+  - trader-memory-core
+  - signal-postmortem
+  recommended:
+  - backtest-expert
+  - trade-performance-coach
+  optional:
+  - trade-hypothesis-ideator
+  related_workflows:
+  - trade-memory-loop
+  - monthly-performance-review
+  api_profile: no-api-basic
+  finbuzz_mapping: Finbuzz journal and review pack; market-neutral, INR and India cost tags added.
+agents:
+- id: scenario-analyst
+  paths:
+  - agents/scenario-analyst.md
+  role: 'Primary analyst: collects two weeks of news via WebSearch, builds 18-month base/bull/bear scenarios, first-to-third-order sector impacts and 3-5 US stocks each way.'
+  model: sonnet
+  tools: No tools field in frontmatter, so the agent inherits every tool of the session, including file writes and shell; body requires WebSearch (agents/scenario-analyst.md:1-10, :28-49)
+  invoked_by:
+  - scenario-analyzer skill (SKILL.md Step 2.1)
+  - commands/scenario-analyzer.md
+  policy_class: security_opinion
+  finbuzz_mapping: Finbuzz agent definition with an explicit tool allowlist (licensed news search only, no shell or file write), India event references and the security_opinion approval gate; US-only stock rule (agents/scenario-analyst.md:118, :199) replaced.
+  notes:
+  - Instructs the agent to save the report itself under reports/ (agents/scenario-analyst.md:202-206), duplicating the skill's own save step
+  - Six further agent files under examples/*/.claude/agents/ are example material (CSV kind example), not shipped agents
+  - 'Embedded agent instructions in skills: only skills/scenario-analyzer/SKILL.md invokes sub-agents (subagent_type scenario-analyst and strategy-reviewer); skills/*/agents/openai.yaml files (11) are UI metadata, not agents'
+- id: strategy-reviewer
+  paths:
+  - agents/strategy-reviewer.md
+  role: 'Second-opinion reviewer of a scenario analysis: blind spots, probability balance, bias, alternative scenarios and timeline realism.'
+  model: sonnet
+  tools: No tools field, inherits all session tools; needs none beyond reading the prompt (agents/strategy-reviewer.md:1-11)
+  invoked_by:
+  - scenario-analyzer skill (SKILL.md Step 2.2)
+  - commands/scenario-analyzer.md
+  policy_class: commentary
+  finbuzz_mapping: Finbuzz review agent with no tools, run on a separate model call; reuse for any LLM research output before it reaches users.
+  notes:
+  - Not the same component as the deterministic edge-strategy-reviewer skill, despite the name
+commands:
+- id: scenario-analyzer
+  paths:
+  - commands/scenario-analyzer.md
+  arguments: "<headline> ($ARGUMENTS); empty asks the user (commands/scenario-analyzer.md:3, :12-24)"
+  invokes:
+  - scenario-analyzer skill references
+  - agent scenario-analyst
+  - agent strategy-reviewer
+  side_effects: writes reports/scenario_analysis_<topic>_YYYYMMDD.md
+  finbuzz_mapping: Web/MCP prompt 'Analyse a headline' that calls the Finbuzz scenario workflow; stock picks gated by policy class.
+  notes:
+  - Restates US-listed-only selection (commands/scenario-analyzer.md:90)
+- id: us-undervalued-growth-screen
+  paths:
+  - commands/us-undervalued-growth-screen.md
+  arguments: "[optional config JSON path or explicit scope override]; default USD 500M-20B market-cap range (commands/us-undervalued-growth-screen.md:3, :16-20)"
+  invokes:
+  - us-undervalued-growth-screener scripts run_pipeline.py, manage_run_state.py, evaluate_candidates.py, prepublish_audit.py, bundle_run_artifacts.py
+  side_effects: Live FMP calls with FMP_API_KEY, SEC filing and company IR fetches for underwriting, run directories and audit ZIP under reports/us-undervalued-growth-screener
+  finbuzz_mapping: US-only research job for global users; India needs a separate GARP screen on licensed fundamentals and exchange filings.
+  notes:
+  - Tells the agent to follow NEXT_ACTION.json without asking for confirmation and never to ask the user to continue (commands/us-undervalued-growth-screen.md:49, :61); conflicts with Finbuzz approval gates and must not be ported as-is
+  - Pins helper fingerprint ug-v3.6.1-claude-code-direct-fmp-20260830 (commands/us-undervalued-growth-screen.md:25)
+bundles:
+- id: analysis
+  paths:
+  - plugins/analysis
+  plugin_name: trading-skills-analysis
+  version: 0.1.0
+  skill_count: 24
+  skills:
+  - breadth-chart-analyst
+  - breakout-breadth-analyzer
+  - cot-contrarian-detector
+  - crypto-regime-analyzer
+  - downtrend-duration-analyzer
+  - earnings-calendar
+  - economic-calendar-fetcher
+  - exposure-coach
+  - ftd-detector
+  - fxmacrodata-calendar
+  - ibd-distribution-day-monitor
+  - macro-regime-detector
+  - market-breadth-analyzer
+  - market-environment-analysis
+  - market-news-analyst
+  - market-top-detector
+  - news-reaction-failure-analyzer
+  - scenario-analyzer
+  - sector-analyst
+  - stanley-druckenmiller-investment
+  - technical-analyst
+  - uptrend-analyzer
+  - us-market-bubble-detector
+  - us-stock-analysis
+  differences_from_skills_source: 'Byte-identical copies of skills/<id> except that tests are excluded (diff -rq shows only ''Only in skills/<id>/scripts: tests'', or the whole scripts/ dir where it held only tests).'
+  manifests:
+  - plugins/analysis/.claude-plugin/plugin.json
+  - plugins/analysis/.codex-plugin/plugin.json
+  notes:
+  - description claims 24 skills; directory holds 24
+  - Codex manifest adds author url and an explicit skills path list; Claude manifest has neither
+  - Listed in .claude-plugin/marketplace.json and .agents/plugins/marketplace.json (marketplace name claude-trading-skills)
+  - Copies are generated by scripts/sync_plugin_skills.py; repo-root agents/ and commands/ are not bundled, so scenario-analyzer in the analysis bundle lacks its two agents
+- id: backtesting
+  paths:
+  - plugins/backtesting
+  plugin_name: trading-skills-backtesting
+  version: 0.1.0
+  skill_count: 13
+  skills:
+  - backtest-expert
+  - edge-candidate-agent
+  - edge-concept-synthesizer
+  - edge-hint-extractor
+  - edge-pipeline-orchestrator
+  - edge-signal-aggregator
+  - edge-strategy-designer
+  - edge-strategy-reviewer
+  - manifoldbt-backtester
+  - mt5-robot-tester
+  - quant-method-selector
+  - residual-edge-analyzer
+  - strategy-pivot-designer
+  differences_from_skills_source: 'Byte-identical copies of skills/<id> except that tests are excluded (diff -rq shows only ''Only in skills/<id>/scripts: tests'', or the whole scripts/ dir where it held only tests).'
+  manifests:
+  - plugins/backtesting/.claude-plugin/plugin.json
+  - plugins/backtesting/.codex-plugin/plugin.json
+  notes:
+  - description claims 13 skills; directory holds 13
+  - Codex manifest adds author url and an explicit skills path list; Claude manifest has neither
+  - Listed in .claude-plugin/marketplace.json and .agents/plugins/marketplace.json (marketplace name claude-trading-skills)
+  - Copies are generated by scripts/sync_plugin_skills.py; repo-root agents/ and commands/ are not bundled, so scenario-analyzer in the analysis bundle lacks its two agents
+  - 'Skills in more than one bundle: edge-candidate-agent'
+- id: portfolio
+  paths:
+  - plugins/portfolio
+  plugin_name: trading-skills-portfolio
+  version: 0.1.0
+  skill_count: 25
+  skills:
+  - contrarian-setup-gate
+  - data-quality-checker
+  - drawdown-circuit-breaker
+  - dual-axis-skill-reviewer
+  - edge-candidate-agent
+  - exit-manager
+  - futures-position-sizer
+  - kanchi-dividend-review-monitor
+  - kanchi-dividend-sop
+  - kanchi-dividend-us-tax-accounting
+  - options-strategy-advisor
+  - portfolio-manager
+  - position-sizer
+  - pre-trade-discipline-gate
+  - signal-postmortem
+  - skill-designer
+  - skill-idea-miner
+  - skill-integration-tester
+  - stockbee-setup-fluency-trainer
+  - trade-hypothesis-ideator
+  - trade-performance-coach
+  - trader-memory-core
+  - trading-skills-navigator
+  - volatility-target-sizer
+  - weekly-performance-digest
+  differences_from_skills_source: 'Byte-identical copies of skills/<id> except that tests are excluded (diff -rq shows only ''Only in skills/<id>/scripts: tests'', or the whole scripts/ dir where it held only tests).'
+  manifests:
+  - plugins/portfolio/.claude-plugin/plugin.json
+  - plugins/portfolio/.codex-plugin/plugin.json
+  notes:
+  - description claims 25 skills; directory holds 25
+  - Codex manifest adds author url and an explicit skills path list; Claude manifest has neither
+  - Listed in .claude-plugin/marketplace.json and .agents/plugins/marketplace.json (marketplace name claude-trading-skills)
+  - Copies are generated by scripts/sync_plugin_skills.py; repo-root agents/ and commands/ are not bundled, so scenario-analyzer in the analysis bundle lacks its two agents
+  - 'Skills in more than one bundle: edge-candidate-agent'
+- id: screeners
+  paths:
+  - plugins/screeners
+  plugin_name: trading-skills-screeners
+  version: 0.1.0
+  skill_count: 20
+  skills:
+  - breakout-trade-planner
+  - canslim-screener
+  - dividend-growth-pullback-screener
+  - dividend-growth-ranker
+  - earnings-trade-analyzer
+  - finviz-screener
+  - institutional-flow-tracker
+  - pair-trade-screener
+  - parabolic-short-trade-planner
+  - pead-screener
+  - relative-strength-ranker
+  - stockbee-20pct-study
+  - stockbee-episodic-pivot-analyzer
+  - stockbee-exhaustion-hammer-screener
+  - stockbee-momentum-burst-screener
+  - theme-detector
+  - us-undervalued-growth-screener
+  - value-dividend-screener
+  - vcp-intraday-entry
+  - vcp-screener
+  differences_from_skills_source: 'Byte-identical copies of skills/<id> except that tests are excluded (diff -rq shows only ''Only in skills/<id>/scripts: tests'', or the whole scripts/ dir where it held only tests).'
+  manifests:
+  - plugins/screeners/.claude-plugin/plugin.json
+  - plugins/screeners/.codex-plugin/plugin.json
+  notes:
+  - description claims 20 skills; directory holds 20
+  - Codex manifest adds author url and an explicit skills path list; Claude manifest has neither
+  - Listed in .claude-plugin/marketplace.json and .agents/plugins/marketplace.json (marketplace name claude-trading-skills)
+  - Copies are generated by scripts/sync_plugin_skills.py; repo-root agents/ and commands/ are not bundled, so scenario-analyzer in the analysis bundle lacks its two agents
+maintainer_tools:
+- id: ci-pipeline
+  paths:
+  - ".github/workflows/ci.yml"
+  - ".github/workflows/compat-nightly.yml"
+  - ".github/workflows/coverage-waiver-expiry.yml"
+  - ".github/workflows/docs-site.yml"
+  - ".github/workflows/packaged-deps-nightly.yml"
+  - ".github/workflows/skill-doc-drift.yml"
+  file_count: 6
+  purpose: 'GitHub Actions CI: lint, complexity ratchet, skill references, doc CLI examples, per-skill test matrix, index validation, docs site, nightly isolated-import and packaged-dependency checks, coverage-waiver expiry.'
+  side_effects:
+    network: GitHub runners, PyPI via uv sync; docs-site checks external links on schedule
+    git: checkout only
+    llm_cli: none
+    file_writes: runner workspace only; coverage-waiver job can open issues via gh
+  finbuzz_mapping: 'Capability-level test matrix, dependency and doc checks, nightly tests, complexity ratchet and doc-example execution, run under controlled budgets (B-1, B-71).'
+  disposition: internal equivalent
+  safe_to_run_offline: false
+  safe_to_run_offline_why: Needs GitHub Actions runners and network for uv sync; the scripts it calls are run separately
+- id: provider-contract-canaries
+  paths:
+  - ".github/workflows/coingecko-contract-canary.yml"
+  - ".github/workflows/fmp-contract-canary.yml"
+  - ".github/workflows/public-csv-contract-canary.yml"
+  file_count: 3
+  purpose: Weekly scheduled canaries calling live FMP, CoinGecko and public CSV endpoints to detect provider schema drift.
+  side_effects:
+    network: financialmodelingprep.com (secrets.FMP_API_KEY), CoinGecko, tradermonty.github.io CSVs
+    git: none
+    llm_cli: none
+    file_writes: runner only; drift notification via gh issue (scripts/notify_provider_drift.py)
+  finbuzz_mapping: 'Scheduled schema and freshness drift checks per provider contract; recorded or mock by default, real calls only when opted in with sandbox credentials (B-71).'
+  disposition: internal equivalent
+  safe_to_run_offline: false
+  safe_to_run_offline_why: Calls live provider APIs, FMP needs a secret
+- id: release-pipeline
+  paths:
+  - ".github/workflows/release.yml"
+  - scripts/package_skills.py
+  - scripts/release_assets.py
+  - scripts/sync_plugin_skills.py
+  file_count: 4
+  purpose: Build .skill packages and plugin copies, then create/publish GitHub draft releases from tags.
+  side_effects:
+    network: GitHub API via gh in release.yml
+    git: 'package_skills.py reads git; release.yml needs contents: write'
+    llm_cli: none
+    file_writes: dist packages, plugins/<theme>/skills copies, release assets
+  finbuzz_mapping: 'Purpose kept, implementation not reused. Finbuzz needs versioned package, manifest and checksum generation, a compatibility matrix, reviewed private releases and rollback. Upstream release.yml publishes GitHub releases and is not run (B-71, B-83).'
+  disposition: internal equivalent
+  safe_to_run_offline: false
+  safe_to_run_offline_why: release.yml publishes releases; sync_plugin_skills.py rewrites plugins/ (safe only in a scratch copy)
+- id: quality-dashboard
+  paths:
+  - ".github/workflows/quality-dashboard-refresh.yml"
+  - scripts/generate_quality_dashboard.py
+  - scripts/propose_quality_dashboard.sh
+  - scripts/refresh_quality_dashboard.py
+  file_count: 4
+  purpose: Weekly regeneration of the skill quality dashboard and an automated PR proposing it.
+  side_effects:
+    network: GitHub API
+    git: git add/commit/push and gh pr create (scripts/propose_quality_dashboard.sh)
+    llm_cli: none
+    file_writes: dashboard docs
+  finbuzz_mapping: 'Evidence-based dashboard of capability, test, provider and version status generated from the registry (capabilities.json), never hand-edited (B-71).'
+  disposition: internal equivalent
+  safe_to_run_offline: false
+  safe_to_run_offline_why: Pushes branches and opens PRs with GITHUB_TOKEN
+- id: repo-hygiene
+  paths:
+  - ".github/FUNDING.yml"
+  - ".github/ISSUE_TEMPLATE/"
+  - ".github/dependabot.yml"
+  - ".github/pull_request_template.md"
+  - ".pre-commit-config.yaml"
+  - ".secrets.baseline"
+  - scripts/hooks/check_docs_completeness.py
+  - scripts/hooks/check_no_absolute_paths.py
+  - scripts/hooks/check_skill_frontmatter.py
+  file_count: 13
+  purpose: 'Repository hygiene: funding link, Dependabot, PR and issue templates, pre-commit hooks (docs completeness, no absolute paths, skill frontmatter) and detect-secrets baseline.'
+  side_effects:
+    network: pre-commit may download hook environments
+    git: pre-commit runs on commit
+    llm_cli: none
+    file_writes: none beyond hook caches
+  finbuzz_mapping: 'Adopt pre-commit hooks, detect-secrets baseline, contribution templates, doc checks and dependency hygiene (B-1, B-71).'
+  disposition: internal equivalent
+  safe_to_run_offline: true
+  safe_to_run_offline_why: Hooks under scripts/hooks are pure file checks; pre-commit itself may fetch environments
+- id: static-quality-checks
+  paths:
+  - config/ci-test-policy.yaml
+  - config/cli-error-allowlist.json
+  - config/compat-import-smoke.json
+  - config/complexity-baseline.json
+  - config/docs-external-link-allowlist.json
+  - config/python-support.json
+  - config/security-exceptions.json
+  - scripts/backfill_security_review.py
+  - scripts/backfill_unit_tests_evidence.py
+  - scripts/check_api_requirements.py
+  - scripts/check_cli_error_conventions.py
+  - scripts/check_compat_matrix.py
+  - scripts/check_complexity_ratchet.py
+  - scripts/check_coverage_waiver_expiry.py
+  - scripts/check_doc_cli_examples.py
+  - scripts/check_docs_site.py
+  - scripts/check_fmp_migration.py
+  - scripts/check_isolated_skill_imports.py
+  - scripts/check_package_drift_for_changed_skills.py
+  - scripts/check_price_bar_defaults.py
+  - scripts/check_private_data_paths.py
+  - scripts/check_skill_catalog.py
+  - scripts/check_skill_deps.py
+  - scripts/check_skill_doc_parity.py
+  - scripts/check_skill_references.py
+  - scripts/check_supply_chain.py
+  - scripts/ci_test_matrix.py
+  - scripts/doctor.py
+  - scripts/evaluation_coverage.py
+  - scripts/pytest_firstparty_warnings.py
+  - scripts/run_all_tests.sh
+  - scripts/security_network_evidence.py
+  - scripts/smoke_contracts_runner.py
+  - scripts/smoke_market_calendar.py
+  - scripts/validate_provenance.py
+  - scripts/validate_skills_index.py
+  - scripts/validate_skillsets.py
+  file_count: 37
+  purpose: 'Repository checks and their config: index/skillset/provenance validation, dependency and supply-chain checks, CLI error conventions, doc-example execution, complexity ratchet, private-path scan, coverage waivers, test matrix, doctor.'
+  side_effects:
+    network: check_docs_site.py (link checks), check_skill_doc_parity.py (api.github.com with GITHUB_TOKEN), check_coverage_waiver_expiry.py (gh); check_skill_deps.py, check_cli_error_conventions.py and security_network_evidence.py only scan source ASTs for network calls (matches are pattern tables, e.g. scripts/security_network_evidence.py:541, :625); others none
+    git: check_private_data_paths.py and check_doc_cli_examples.py read git; no writes
+    llm_cli: none
+    file_writes: some write reports or evidence files (backfill_*, ci_test_matrix, complexity ratchet --update)
+  finbuzz_mapping: 'Index, skillset, provenance, permission, schema, CLI-convention and doc validation ported into registry checks; CI rejects any unmapped capability or path (B-1, B-71).'
+  disposition: internal equivalent
+  safe_to_run_offline: true
+  safe_to_run_offline_why: Most are read-only file checks; exclude check_docs_site, check_skill_doc_parity, check_coverage_waiver_expiry and doc CLI 'execute' mode, which touch network or run skill CLIs
+- id: shared-code-generators
+  paths:
+  - config/market-calendar-dependency.yaml
+  - config/price-bar-default-allowlist.json
+  - config/price-bars-consumers.yaml
+  - scripts/fmp_client/
+  - scripts/generate_fmp_client.py
+  - scripts/generate_market_calendar.py
+  - scripts/generate_price_bars.py
+  - scripts/market_calendar/consumers.txt
+  - scripts/market_calendar/market_calendar.py
+  - scripts/market_calendar/test_market_calendar_contract.py.tmpl
+  - scripts/price_bars/price_bars.py
+  - scripts/price_bars/test_price_bars_contract.py.tmpl
+  file_count: 39
+  purpose: Templates and generators that copy shared modules (FMP client with key redaction and v3-to-stable compat, US market calendar, price-bar loader) into each consuming skill's scripts/.
+  side_effects:
+    network: none (generated FMP client calls financialmodelingprep.com at run time)
+    git: none
+    llm_cli: none
+    file_writes: rewrites scripts/fmp_client.py, market_calendar.py, price_bars.py inside listed skills
+  finbuzz_mapping: 'Reusable provider, calendar, bar-loader and redaction libraries imported rather than copied; generated wrappers where useful; parity tests between wrappers and libraries (B-13, B-71).'
+  disposition: internal equivalent
+  safe_to_run_offline: true
+  safe_to_run_offline_why: Pure template rendering, but it rewrites files inside skills/, so run only on a scratch copy
+- id: provider-contracts
+  paths:
+  - config/provider-contracts/alpaca/alpaca-account.v1.json
+  - config/provider-contracts/alpaca/alpaca-assets.v1.json
+  - config/provider-contracts/alpaca/alpaca-positions.v1.json
+  - config/provider-contracts/binance/premium-index.v1.json
+  - config/provider-contracts/coingecko/coins-markets.v1.json
+  - config/provider-contracts/coingecko/global.v1.json
+  - config/provider-contracts/coingecko/market-chart.v1.json
+  - config/provider-contracts/fmp/
+  - config/provider-contracts/fxmacrodata/calendar-usd.v1.json
+  - config/provider-contracts/trader-monty/
+  - config/provider-contracts/yfinance/download-grouped.v1.json
+  - config/provider-contracts/yfinance/download-single.v1.json
+  - scripts/check_provider_contracts.py
+  - scripts/notify_provider_drift.py
+  - scripts/provider_contracts.py
+  - scripts/replay_offline_fmp_cli.py
+  file_count: 29
+  purpose: Recorded provider contracts (alpaca, binance, coingecko, fmp, fxmacrodata, trader-monty, yfinance) checked offline or live, with drift notification and offline FMP CLI replay.
+  side_effects:
+    network: live mode calls providers (FMP_API_KEY); notify_provider_drift.py uses gh issue
+    git: none
+    llm_cli: none
+    file_writes: drift reports
+  finbuzz_mapping: 'Recorded offline provider contracts with schema versions, drift detection, replay and opt-in live testing, one set per Indian provider as well as the preserved US ones (B-16, B-71).'
+  disposition: adapter
+  safe_to_run_offline: true
+  safe_to_run_offline_why: Offline mode compares recorded fixtures; live and notify modes need network and credentials
+- id: workflow-replay-and-runners
+  paths:
+  - scripts/market_regime_decision_diff.py
+  - scripts/run_market_regime_daily.py
+  - scripts/workflow_replay.py
+  - scripts/workflow_replay_pkg/
+  file_count: 27
+  purpose: Offline replay harness that executes each of the 14 workflows step by step against golden fixtures, a guided fictional market-regime-daily run with a human gate, and a decision diff tool.
+  side_effects:
+    network: none; replay runs on golden fixtures
+    git: none
+    llm_cli: none
+    file_writes: replay outputs and collected snapshots under reports/
+  finbuzz_mapping: 'Frozen fixtures, decision-diff, gate and end-to-end conformance tests for every workflow; one steps module per workflow (B-20, B-26 to B-39).'
+  disposition: reference/test
+  safe_to_run_offline: true
+  safe_to_run_offline_why: workflow_replay.py and the guided runner work offline on fixtures
+- id: weekly-core-collect
+  paths:
+  - scripts/weekly_core_collect.py
+  file_count: 1
+  purpose: Collect weekly core-portfolio data (positions and quotes) for local review workflows.
+  side_effects:
+    network: api.alpaca.markets or paper-api.alpaca.markets and financialmodelingprep.com
+    git: none
+    llm_cli: none
+    file_writes: collected snapshot JSON under reports/
+  finbuzz_mapping: 'Entitled, read-only holdings import: normalised CAS and CSV, plus broker and provider adapters, feeding the scheduled core-portfolio review (B-26, B-81).'
+  disposition: internal equivalent
+  safe_to_run_offline: false
+  safe_to_run_offline_why: Live Alpaca and FMP calls with FMP_API_KEY, Alpaca keys and ALPACA_PAPER; never run in the offline sandbox
+- id: autonomous-skill-loop
+  paths:
+  - launchd/
+  - scripts/claude_cli.py
+  - scripts/install_launchd.py
+  - scripts/job_monitor.py
+  - scripts/run_skill_generation.sh
+  - scripts/run_skill_generation_isolated.py
+  - scripts/run_skill_generation_pipeline.py
+  - scripts/run_skill_heartbeat.sh
+  - scripts/run_skill_improvement.sh
+  - scripts/run_skill_improvement_loop.py
+  file_count: 13
+  purpose: 'Maintainer''s macOS launchd automation: daily/weekly LLM-driven skill generation from session logs, skill improvement loop, heartbeat watchdog and failure notifications.'
+  side_effects:
+    network: GitHub via gh; optional SKILL_LOOP_WEBHOOK_URL notifications; LLM API through the claude CLI
+    git: git checkout/pull/add/commit/push and gh pr create in a dedicated checkout reset to origin/main (scripts/run_skill_improvement.sh)
+    llm_cli: claude -p via scripts/claude_cli.py
+    file_writes: new and edited skills, logs/, reports/, launchd plists in ~/Library/LaunchAgents (install_launchd.py)
+  finbuzz_mapping: 'Purpose kept under governance: consent-scoped, redacted idea mining; sandboxed draft generation; automated review and tests; human approval for code, privilege and publication; versioning, heartbeat and failure alerts. No autonomous self-modification of production. Maps to the skill-development agent and Governed Agent/Workflow Studio (B-68, B-71, B-79).'
+  disposition: internal equivalent
+  safe_to_run_offline: false
+  safe_to_run_offline_why: Calls the claude CLI, pushes to GitHub and installs launchd agents; plists run daily at 07:00 local (launchd/com.trade-analysis.skill-generation-daily.plist)
+- id: docs-generation
+  paths:
+  - scripts/generate_catalog_from_index.py
+  - scripts/generate_skill_docs.py
+  - scripts/generate_skillset_docs.py
+  - scripts/generate_workflow_docs.py
+  - scripts/report_skill_doc_drift.py
+  file_count: 5
+  purpose: Generate the skill catalog, per-skill, skillset and workflow documentation pages from skills-index.yaml, skillsets/ and workflows/, and report doc drift.
+  side_effects:
+    network: none
+    git: report_skill_doc_drift.py reads git history
+    llm_cli: none
+    file_writes: docs/ pages and catalog files
+  finbuzz_mapping: 'Catalog, workflow and skillset documents generated from the canonical registry, with a drift check (scripts/upstream_audit/report.py today; B-71).'
+  disposition: internal equivalent
+  safe_to_run_offline: true
+  safe_to_run_offline_why: Pure file generation from YAML; overwrites docs, so run on a scratch copy
+- id: dev-utilities
+  paths:
+  - scripts/dev/bootstrap_skills_index.py
+  - scripts/dev/generate_earnings_weekly_fixture.py
+  file_count: 2
+  purpose: 'One-off maintainer utilities: bootstrap skills-index.yaml and generate the earnings-weekly replay fixture.'
+  side_effects:
+    network: none observed
+    git: none
+    llm_cli: none
+    file_writes: skills-index.yaml or fixture files
+  finbuzz_mapping: 'Registry bootstrap and replay-fixture generation equivalents, reproducible from a clean checkout. Developer tools, not customer-callable (B-71).'
+  disposition: internal equivalent
+  safe_to_run_offline: true
+  safe_to_run_offline_why: File generation only, but overwrites tracked files; run on a scratch copy
+- id: maintainer-tests
+  paths:
+  - scripts/tests/
+  file_count: 141
+  purpose: Pytest suite (141 files) for the maintainer scripts, replay harness and shared generators.
+  side_effects:
+    network: none expected; some tests may need optional deps
+    git: some tests create temp git repos
+    llm_cli: none (claude CLI is mocked)
+    file_writes: pytest temp dirs
+  finbuzz_mapping: 'Upstream tests are preserved and run in isolation as an evidence source; safe applicable ones run as regressions, and Finbuzz writes equivalents wherever behaviour is adapted. Never a public endpoint (B-5, B-86).'
+  disposition: reference/test
+  safe_to_run_offline: true
+  safe_to_run_offline_why: Offline pytest; verify per row in the baseline report

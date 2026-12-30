@@ -1,0 +1,1026 @@
+{
+ "capability": "risk.trade_coach",
+ "run_id": "8b711f01-ec4f-40ae-a564-e990a87358b8",
+ "made": "2026-12-26T23:21:26.705571+05:30",
+ "given": {
+  "slow": false,
+  "asked": "",
+  "given": {
+   "file": null,
+   "kind": "shares",
+   "market": "IN",
+   "trades": "symbol,trade_date,trade_type,quantity,price\nINFY,2026-01-05,buy,10,1500\nINFY,2026-01-09,sell,10,1550\nTCS,2026-01-12,buy,5,3200\nTCS,2026-01-14,sell,5,3110\nSBIN,2026-01-14,buy,40,780\nSBIN,2026-01-15,sell,40,762\nHDFCBANK,2026-01-19,buy,20,950\nHDFCBANK,2026-02-06,sell,20,1004\nITC,2026-02-09,buy,60,410\nITC,2026-02-12,buy,60,398\nITC,2026-02-20,sell,120,391\nRELIANCE,2026-02-23,buy,12,1290\nRELIANCE,2026-03-13,sell,12,1352\nAXISBANK,2026-03-16,buy,15,1180\nAXISBANK,2026-03-18,sell,15,1201\nMARUTI,2026-03-23,buy,2,12400\nMARUTI,2026-04-10,sell,2,12910",
+   "account": "200000",
+   "charges": "620",
+   "most_loss": "1",
+   "portfolio": "",
+   "most_trades": 5,
+   "stated_result": null
+  },
+  "explain": false,
+  "user_class": "founder"
+ },
+ "result": {
+  "as_of": "2026-04-10T00:00:00Z",
+  "market": "IN",
+  "run_id": "8b711f01-ec4f-40ae-a564-e990a87358b8",
+  "status": "ok",
+  "payload": {
+   "data": {
+    "net": "309",
+    "open": [],
+    "wins": 5,
+    "gross": "929",
+    "broken": [],
+    "groups": {
+     "Direction": [
+      [
+       "bought first",
+       9,
+       55.6,
+       929.0,
+       103.22
+      ]
+     ],
+     "Time held": [
+      [
+       "up to 30 days",
+       5,
+       60.0,
+       1284.0,
+       256.8
+      ],
+      [
+       "up to 5 days",
+       4,
+       50.0,
+       -355.0,
+       -88.75
+      ]
+     ],
+     "Soon after a loss": [
+      [
+       "not after a loss",
+       8,
+       62.5,
+       1649.0,
+       206.12
+      ],
+      [
+       "within a day of a loss",
+       1,
+       0.0,
+       -720.0,
+       -720.0
+      ]
+     ],
+     "Made larger while falling": [
+      [
+       "bought below your average",
+       1,
+       0.0,
+       -420.0,
+       -420.0
+      ],
+      [
+       "other purchases",
+       8,
+       62.5,
+       1349.0,
+       168.62
+      ]
+     ],
+     "First trade of the day or later": [
+      [
+       "first",
+       9,
+       55.6,
+       929.0,
+       103.22
+      ]
+     ]
+    },
+    "trades": 9,
+    "charges": "620",
+    "differs": false,
+    "unmatched": []
+   },
+   "facts": [
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Result before charges",
+     "value": 929.0
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Charges",
+     "value": 620.0
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Result after charges",
+     "value": 309.0
+    },
+    {
+     "how": "",
+     "unit": "%",
+     "label": "Win rate",
+     "value": 55.6
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Average win",
+     "value": 731.8
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Average loss",
+     "value": -682.5
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Days a win was held",
+     "value": 12.0
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Days a loss was held",
+     "value": 5.5
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Limits broken",
+     "value": 0
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Compared with your broker's report",
+     "value": false
+    }
+   ],
+   "files": [],
+   "notes": [
+    "First bought is taken as first sold.",
+    "Only 9 trades: a pattern here may be chance.",
+    "The groups below are before charges, because only their sum is known.",
+    "Whether these had a split or bonus in this time is not known, and one would give a wrong result: INFY, TCS, SBIN, HDFCBANK, ITC, RELIANCE, AXISBANK, MARUTI."
+   ],
+   "charts": [],
+   "market": "IN",
+   "tables": [
+    {
+     "rows": [],
+     "told": false,
+     "title": "Limits broken",
+     "units": [],
+     "columns": [
+      "Day",
+      "Symbol",
+      "What",
+      "Value"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "up to 30 days",
+       5,
+       60.0,
+       1284.0,
+       256.8
+      ],
+      [
+       "up to 5 days",
+       4,
+       50.0,
+       -355.0,
+       -88.75
+      ]
+     ],
+     "told": false,
+     "title": "Time held",
+     "units": [
+      "",
+      "",
+      "%",
+      "INR",
+      "INR"
+     ],
+     "columns": [
+      "Group",
+      "Trades",
+      "Win rate",
+      "Result",
+      "Average"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "first",
+       9,
+       55.6,
+       929.0,
+       103.22
+      ]
+     ],
+     "told": false,
+     "title": "First trade of the day or later",
+     "units": [
+      "",
+      "",
+      "%",
+      "INR",
+      "INR"
+     ],
+     "columns": [
+      "Group",
+      "Trades",
+      "Win rate",
+      "Result",
+      "Average"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "not after a loss",
+       8,
+       62.5,
+       1649.0,
+       206.12
+      ],
+      [
+       "within a day of a loss",
+       1,
+       0.0,
+       -720.0,
+       -720.0
+      ]
+     ],
+     "told": false,
+     "title": "Soon after a loss",
+     "units": [
+      "",
+      "",
+      "%",
+      "INR",
+      "INR"
+     ],
+     "columns": [
+      "Group",
+      "Trades",
+      "Win rate",
+      "Result",
+      "Average"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "bought below your average",
+       1,
+       0.0,
+       -420.0,
+       -420.0
+      ],
+      [
+       "other purchases",
+       8,
+       62.5,
+       1349.0,
+       168.62
+      ]
+     ],
+     "told": false,
+     "title": "Made larger while falling",
+     "units": [
+      "",
+      "",
+      "%",
+      "INR",
+      "INR"
+     ],
+     "columns": [
+      "Group",
+      "Trades",
+      "Win rate",
+      "Result",
+      "Average"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "bought first",
+       9,
+       55.6,
+       929.0,
+       103.22
+      ]
+     ],
+     "told": false,
+     "title": "Direction",
+     "units": [
+      "",
+      "",
+      "%",
+      "INR",
+      "INR"
+     ],
+     "columns": [
+      "Group",
+      "Trades",
+      "Win rate",
+      "Result",
+      "Average"
+     ]
+    }
+   ],
+   "headline": "5 of 9 matched trades made money; the result is ₹309 after charges.",
+   "reason_code": "",
+   "output_class": "calculation"
+  },
+  "sources": [
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": false,
+     "display_others": false
+    },
+    "dataset": "your broker's trade file",
+    "provider": "you",
+    "licence_id": "own",
+    "retrieved_at": "2026-12-26T17:51:27.855678Z"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:AXISBANK",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:HDFCBANK (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:INFY (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:ITC (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:MARUTI",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:RELIANCE (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:SBIN",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:TCS",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:INFY (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:INFY",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:38:20.006353+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:INFY",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:TCS (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:TCS",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:54:54.349130+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:TCS",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:SBIN (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:SBIN",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:59:14.189467+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:SBIN",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:HDFCBANK (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:HDFCBANK",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:38:29.029270+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:HDFCBANK",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:ITC (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:ITC (with nse_files)",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:55:01.244873+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:ITC",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:55:01.244873+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:ITC",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:RELIANCE (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:RELIANCE (with nse_files)",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:38:34.340415+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:RELIANCE",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:38:34.340415+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:RELIANCE",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:AXISBANK (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:AXISBANK",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:58:39.921896+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:AXISBANK",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:MARUTI (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:MARUTI",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:59:07.944915+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:MARUTI",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T07:33:59.340218+05:30"
+   }
+  ],
+  "capability": "risk.trade_coach@1",
+  "reason_code": "",
+  "output_class": "calculation",
+  "schema_version": 1,
+  "provenance_kind": "byok"
+ }
+}

@@ -1,0 +1,208 @@
+# Six real jobs for the start page of the Gym, in the order they are shown (web/missions.py).
+#
+# task, limits   the words that are sent. {name} is the place of the box of that name
+# role           who leads. It must be allowed to use every service named here; a test checks it
+# services       what the agent will probably need. It chooses by itself.
+#   try          values for trying the service without a model: scripts/demo/walk_missions.py.
+#                {name} is a box, `$id.path` a value from the answer of an earlier service
+#   model        this service asks a model itself, so that script leaves it out and says so
+# asks_for       the boxes. `value` is the example; `choose` fills it with what you saved
+# needs          what must be there first: portfolio | trades
+- id: portfolio-health
+  title: "The health of my portfolio, and the three things that could hurt it"
+  you_get:
+    - "What it is worth, at the prices of which day"
+    - "Which of your limits and of the usual marks it breaks"
+    - "Three things that could hurt it, each with its figure and what to watch"
+    - "What could not be checked"
+  task: >-
+    Look at my saved portfolio “{portfolio}”. First say its value and on which day, and which
+    of my limits and of the usual marks it breaks. Then name the three things that could hurt it
+    most. Look for them in the weight of single shares, sectors and business groups, in what past
+    falls would have done to it, in its loss on a bad day, and in the events ahead. For each give
+    the figure, why it matters, and what I should watch. End with what could not be checked.
+    Describe; do not tell me to buy or sell.
+  role: portfolio-management
+  effort: normal
+  reads:
+    - {what: "Your saved holdings", why: "To know what you own", private: true}
+    - {what: "Your limits", why: "To measure against your own marks", private: true}
+    - {what: "Saved prices and company dates", why: "For the worth, past falls and events ahead"}
+  services:
+    - {id: portfolio.health, try: {portfolio: "{portfolio}"}}
+    - {id: portfolio.hidden, try: {portfolio: "{portfolio}"}}
+    - {id: risk.exposure, try: {portfolio: "{portfolio}"}}
+    - {id: risk.moves, try: {portfolio: "{portfolio}"}}
+    - {id: risk.crisis_replay, try: {portfolio: "{portfolio}"}}
+    - {id: risk.events, try: {portfolio: "{portfolio}", days: 30}}
+  asks_for:
+    - {name: portfolio, label: "Portfolio", value: "Main", choose: portfolio,
+       help: "The name you saved it under"}
+  needs: [portfolio]
+
+- id: share-dossier
+  title: "A dossier on one share, with the reasons against it"
+  you_get:
+    - "What the company does, what it earned, and what the price assumes"
+    - "Its accounts check, its trend, the newest news and the dates ahead"
+    - "The strongest reasons against it, each with a figure and its source"
+    - "Every part that could not be done"
+  task: >-
+    Make a dossier on the share {share}, listed in India. Cover what the company does, its figures
+    of the last years, the check of its accounts, what the price assumes about growth, the trend of
+    the price, the news of the last days and the dates ahead. Then argue against it: give the
+    strongest reasons why it could disappoint, each with its figure and its source. Say what would
+    prove each side wrong. Name every part that could not be done. No rating, no target price and
+    no advice to buy or sell.
+  role: master-orchestrator
+  effort: deep
+  reads:
+    - {what: "Company figures, prices and news", why: "From the free sources that Finbuzz keeps"}
+    - {what: "Filings of this company that you saved", why: "As proof, with the page",
+       private: true}
+  services:
+    - {id: research.company, try: {symbol: "{share}"}}
+    - {id: research.forensic, try: {symbol: "{share}"}}
+    - {id: research.fair_value, try: {symbol: "{share}"}}
+    - {id: charts.look, try: {symbol: "{share}"}}
+    - {id: news.monitor, try: {symbols: ["{share}"]}}
+    - {id: news.catalysts, try: {symbols: ["{share}"]}}
+  asks_for:
+    - {name: share, label: "Share", value: "INFY", kind: symbol, help: "Its exchange symbol"}
+
+- id: money-to-work
+  title: "Put ₹{amount} to work inside my limits, with charges and tax"
+  you_get:
+    - "A plan inside your limits, with every order it would take"
+    - "Two real alternatives beside it"
+    - "All charges, and the tax if you sold after a year"
+    - "What the new mix would lose on a bad day"
+  task: >-
+    I have ₹{amount} of new money for my saved portfolio “{portfolio}”. Work out a plan that puts it
+    to work in the shares I hold, inside my limits, and show two alternatives with another goal.
+    For each give the orders, all charges, and what the new mix would lose on a bad day. Take the
+    largest purchase of the plan and show what charges and tax would leave if it stood 10% higher
+    after 13 months and I sold it, living in India. Name every limit you could not check. This is a
+    calculation for me to decide on: place nothing, save nothing, and do not tell me to buy.
+  role: master-orchestrator
+  effort: deep
+  limits:
+    - "At most {most_share}% in one share"
+    - "At most {most_sector}% in one sector"
+  reads:
+    - {what: "Your saved holdings and cash", why: "The plan starts from them", private: true}
+    - {what: "Saved prices", why: "For orders, charges and the bad day"}
+    - {what: "The dated rule book", why: "For charges and tax"}
+  services:
+    - id: portfolio.build
+      try:
+        portfolio: "{portfolio}"
+        new_money: "{amount}"
+        limits:
+          - {what: one_holding, most: "{most_share}"}
+          - {what: one_sector, most: "{most_sector}"}
+    - {id: risk.true_cost, try: {price: 296.5, quantity: 100}}
+    - id: tax.if_i_sell
+      try: {symbol: ITC, quantity: 100, paid: 296.5, bought: "2026-12-24", change_percent: 10,
+            after_months: 13, resident: true}
+    - {id: risk.exposure, try: {portfolio: "{portfolio}", most_position: "{most_share}",
+                                most_sector: "{most_sector}"}}
+  asks_for:
+    - {name: amount, label: "New money in ₹", value: "2,00,000", kind: number}
+    - {name: portfolio, label: "Portfolio", value: "Main", choose: portfolio,
+       help: "The name you saved it under"}
+    - {name: most_share, label: "Most in one share, in %", value: "20", kind: percent}
+    - {name: most_sector, label: "Most in one sector, in %", value: "35", kind: percent}
+  needs: [portfolio]
+
+- id: rule-or-luck
+  title: "Is my rule better than luck?"
+  you_get:
+    - "Your rule as exact steps, with everything you did not say"
+    - "What it did on past prices after charges, beside the Nifty 50"
+    - "How it holds with other numbers, double costs and unseen days"
+    - "How likely plain luck explains it"
+  task: >-
+    This is my rule: “{rule}”. If it is the name of a strategy I saved, use that one. Turn it into
+    exact steps and say what I left open. Test it on past prices from {from} to {to} with all
+    charges and put the result beside the Nifty 50. Then check if it is more than luck: other
+    numbers, twice the costs, other first days, days it was not made on, and how likely luck is
+    after everything that was tried. Give the score, the worst fall, and the plainest reasons
+    against it. A good past proves nothing about the future; say so in your own words.
+  role: master-orchestrator
+  effort: deep
+  reads:
+    - {what: "Your saved strategies", why: "If you give a name instead of a rule", private: true}
+    - {what: "Saved prices and past index members", why: "So that no share is counted too early"}
+  services:
+    - {id: strategy.from_words, try: {words: "{rule}"}, model: true}
+    - {id: strategy.check, try: {strategy: "@backtest.run"}}
+    - {id: backtest.run, try: {strategy: "@backtest.run", start: "{from}", end: "{to}"}}
+    - {id: backtest.robust, try: {run: "$backtest.run"}}
+    - {id: backtest.expert, try: {run: "$backtest.run"}}
+  asks_for:
+    - {name: rule, label: "Your rule, or the name of a saved strategy", kind: words,
+       value: "Buy Nifty 50 shares that close above their 200-day average with RSI under 30, sell
+         after 20 days or 8% down, at most 10 shares, 1% risk each",
+       help: "Which shares, when to buy, when to sell, how much in each"}
+    - {name: from, label: "Test from", value: "2018-01-01", kind: day}
+    - {name: to, label: "Test to", value: "2023-12-29", kind: day}
+
+- id: results-week
+  title: "What this week's results mean for what I own"
+  you_get:
+    - "Which of your shares reported, and how the price took it"
+    - "What that did to your portfolio, in rupees and in percent"
+    - "Which of your shares report next, as far as a day is named"
+    - "A plain no when none of them reported"
+  task: >-
+    Take my saved portfolio “{portfolio}”. Look which of its companies published results in the last
+    {days} days. For each say what was reported, how the price moved after it, and how much of my
+    money that touches. If none of them reported, say so in the first line, and use the weightiest
+    news of those days on my shares in its place. Then list the results days ahead that are named
+    already, with their source, and what a surprise there would mean for my weights and limits.
+    Keep what is reported apart from what is a guess. Do not tell me to buy or sell.
+  role: master-orchestrator
+  effort: deep
+  reads:
+    - {what: "Your saved holdings", why: "To look only at what you own", private: true}
+    - {what: "News, results days and prices", why: "From the free sources that Finbuzz keeps"}
+  services:
+    - {id: portfolio.show, try: {portfolio: "{portfolio}"}}
+    - {id: news.calendar, try: {symbols: "$portfolio.show.symbols", only_results: true}}
+    - {id: news.reactions, try: {symbols: "$portfolio.show.symbols", back: 60}, may_be_empty: true}
+    - {id: news.monitor, try: {symbols: "$portfolio.show.symbols", days: "{days}"}}
+    - {id: portfolio.health, try: {portfolio: "{portfolio}"}}
+  asks_for:
+    - {name: portfolio, label: "Portfolio", value: "Main", choose: portfolio,
+       help: "The name you saved it under"}
+    - {name: days, label: "Days to look back", value: "7", kind: days}
+  needs: [portfolio]
+
+- id: my-trades
+  title: "What my trades of the last months say about me"
+  you_get:
+    - "What your finished trades made or cost, after charges"
+    - "Which kind of trade works for you, and which does not"
+    - "The habits that cost money, with the trades that show it"
+    - "How far so few trades can be trusted"
+  task: >-
+    Look at the trades that I finished in the last {months} months in my journal. Say what they made
+    after charges, how often I won, and how large my wins are beside my losses. Compare the kinds of
+    trade. Then look for habits: did I keep my stops, sell winners early, or break one of my own
+    rules? Show for each habit the trades that prove it. Say how far so few trades can be trusted.
+    End with one question I should ask myself before the next trade. Do not suggest a trade.
+  role: performance-coach
+  effort: deep
+  reads:
+    - {what: "Your trade journal", why: "Ideas, entries, exits and notes", private: true}
+    - {what: "Your trading rules and checks", why: "To see if you kept them", private: true}
+  services:
+    - {id: journal.results, try: {market: "IN"}}
+    - {id: journal.ideas, try: {show: all}}
+    - {id: journal.idea, try: {idea: "$journal.ideas.finished"}}
+    - {id: risk.rules, try: {}}
+    - {id: risk.check_log, try: {days: 180}}
+  asks_for:
+    - {name: months, label: "Months to look back", value: "6", kind: months}
+  needs: [trades]

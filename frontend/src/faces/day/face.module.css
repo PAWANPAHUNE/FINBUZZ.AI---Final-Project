@@ -1,0 +1,72 @@
+/* A falling day is cooler, a rising one warmer in its light. */
+.room { --day: var(--c-light); container-type: inline-size; position: relative; isolation: isolate; border-radius: 28px; padding: 34px 38px 24px; overflow: hidden; color: var(--c-ink);
+  background: radial-gradient(56% 64% at 22% 38%, color-mix(in oklab, var(--day) 46%, transparent), transparent 78%), radial-gradient(44% 34% at 70% 46%, color-mix(in oklab, var(--c-yours) 13%, transparent), transparent 76%), linear-gradient(170deg, var(--c-sheet), var(--c-land) 78%), var(--c-land);
+  background-size: 100% 760px; background-repeat: no-repeat;
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--c-ink) 14%, transparent); }
+.room[data-way="-1"] { --day: color-mix(in oklab, var(--c-doubt) 30%, var(--c-light)); }
+.room p { margin: 0; }
+.room button { font: inherit; cursor: pointer; }
+.room a:focus-visible, .room button:focus-visible, .more summary:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 3px; }
+.verdict { margin: 0; max-width: 16em; font-size: 36px; line-height: 1.18; text-wrap: balance; }
+
+.stage { position: relative; margin-top: 4px; }
+.metal { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.stage p { position: absolute; white-space: nowrap; }
+/* These words stand on the bright top of the metal itself: always the darker of the two ends. */
+.session { translate: -50% -50%; text-align: center; font-size: calc(24px * var(--fit)); line-height: 1; color: light-dark(var(--c-ink), var(--c-land)); pointer-events: none; }
+.session b { margin-left: 6px; font-size: calc(54px * var(--fit)); letter-spacing: -0.03em; }
+[data-plain] .session { padding: 22px 0; border-radius: 99px; background: light-dark(var(--c-sheet-3), var(--c-ink-2)); }
+.clock, .date, .next, .since { font-size: 16px; color: var(--c-ink-2); }
+.clock { translate: -50% 8px; }
+.date { translate: -50% 30px; }
+.next { translate: -50% 8px; }
+.since { translate: 0 -56px; color: var(--c-yours); }
+.mould { position: absolute; box-sizing: border-box; translate: -50% -50%; border-radius: 50%; border: 1.5px solid var(--c-line-2);
+  background: radial-gradient(circle at 50% 118%, color-mix(in oklab, var(--c-ink) 26%, transparent), var(--c-land) 62%); box-shadow: inset 0 8px 18px var(--c-land); }
+.bead { position: absolute; width: 38px; height: 60px; translate: -50% -50%; padding: 0; border: 0; border-radius: 20px; background: none; }
+[data-plain] .bead::before { content: ""; position: absolute; left: 50%; top: 50%; width: 20px; height: 20px; translate: -50% -50%; border-radius: 50%; background: var(--c-yours); }
+
+.beats { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: 38fr 25fr 37fr; }
+.beats li { padding-right: 36px; font-size: 22px; line-height: 1.35; color: var(--c-ink-2); text-wrap: pretty; }
+.beats li:first-child { padding-left: 4%; }
+.beats li:last-child { padding-right: 0; }
+.beats h3 { margin: 0 0 4px; font-size: 22px; line-height: 1.35; color: var(--c-ink); }
+.beats b { color: var(--c-ink); }
+.own { color: var(--c-yours) !important; }
+.told { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; min-height: 2.7em; }
+/* While one goes along the line, the buttons keep their place. */
+.told[data-touched] { min-height: 4.05em; }
+.acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px !important; }
+.main, .second { display: inline-grid; place-items: center; min-height: 48px; box-sizing: border-box; padding: 0 22px; border-radius: 99px; font-size: 17px !important; white-space: nowrap; text-decoration: none; transition: transform 120ms var(--ease), border-color 160ms; }
+.main { border: 0; color: var(--c-on-press); background: var(--c-press); box-shadow: 0 12px 28px -12px color-mix(in oklab, var(--c-press) 60%, transparent); }
+.main:hover { transform: translateY(-1px); }
+.main:active, .second:active { transform: translateY(1px) scale(0.98); }
+.second { border: 1px solid var(--c-line-2); color: var(--c-ink); background: var(--c-press-tint); }
+.second:hover { border-color: var(--c-ink); }
+
+.more { margin-top: 26px; border-top: 1px solid var(--c-line); }
+.more summary { cursor: pointer; padding: 14px 0 4px; color: var(--c-ink-2); border-radius: 6px; }
+.more summary:hover { color: var(--c-ink); }
+.notes { display: grid; gap: 10px; margin: 10px 0 18px; font-size: 16px; color: var(--c-ink-2); max-width: 76ch; }
+.stories { list-style: none; margin: 0; padding: 0; }
+.stories li { display: grid; gap: 2px; padding: 10px 0; border-top: 1px solid var(--c-line); font-size: 16px; }
+.stories a { color: var(--c-ink); text-decoration-color: var(--c-line-2); text-underline-offset: 4px; }
+.stories a:hover { text-decoration-color: currentColor; }
+.stories span, .sub { font-size: 15px; color: var(--c-ink-2); }
+
+@media (max-width: 860px) { .room { padding: 22px 16px; border-radius: 20px; } }
+/* The same limit as in layout.ts: 800 px and the padding. */
+@container (width < 800px) {
+  .verdict { font-size: 25px; }
+  .stage { margin-top: 14px; }
+  .session { font-size: calc(17px * var(--fit)); }
+  .session b { font-size: calc(34px * var(--fit)); }
+  .clock, .date { display: none; }
+  .next { font-size: 15px; translate: calc(-100% + 24px) 8px; }
+  .bead { width: 24px; height: 48px; }
+  .beats { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 6px; }
+  .beats li, .beats li:first-child { padding: 0; font-size: 19px; }
+  .beats h3 { font-size: 19px; }
+  .told { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .main, .second { transition: none; } }

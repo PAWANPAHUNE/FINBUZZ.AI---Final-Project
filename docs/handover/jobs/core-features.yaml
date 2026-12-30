@@ -1,0 +1,1155 @@
+# The features the first version stands on, in the order of a person's day.
+# One source for the guide in the app (web/tour.py, frontend/src/tour) and for the video (job video-1):
+# neither may say anything that is not here. The job that uses a line checks it against the code and
+# the running app and corrects it here. No line gives advice.
+#
+# state       set by the lead after using the feature in the app: works | partly | not yet
+# sources     where its figures came from when it was used on 26 Dec; [] is none seen, not none needed
+# example     the service whose saved answer is the picture, and which "Try it" opens
+# first       a service to use once before the example can answer: it makes the record it reads
+# give, get, how, also, limits   at most 20 words a line
+# agent_task  what an agent can do with the answer (web/after.py). `uses`: what it needs; a test checks
+#             that its role may use each one. `takes`: where each {place} gets its value. `from` is
+#             only something the person typed: given.<box>, or `entered` for all boxes. A figure of
+#             an answer never goes in, because the text goes to a hosted model. `example` is shown
+#             without an answer; `without` stands there when the box was left empty
+# next        features that follow. `brings`: what goes along into the form, from given.<box>, from
+#             `run`, or a name out of the answer (data.<path>)
+# built_with  what its services really use. `where`: the file (under src/finbuzz, or from frontend/)
+#             and a word in it that shows the use. A test looks each one up.
+- key: day
+  title: "Your day"
+  promise: "What changed since yesterday, before the market opens"
+  services: [market.morning_brief, market.board, risk.events, market.closing_review]
+  state: works
+  state_note: "Real figures of 24 Dec. Company events come from the files Finbuzz fetches from NSE each evening."
+  sources: [NSE daily files, Yahoo Finance, RBI, NSDL, Google News, Economic Times, Mint, Frankfurter (European Central Bank), US Treasury, Past index members project]
+  example: market.board
+  example_note: "Real closing figures of 24 December 2026."
+  give:
+    - "Nothing. It reads the last finished trading day by itself."
+    - "If you like, the shares you follow. Left empty, it takes those of your trade ideas."
+    - "What your broker shows for GIFT Nifty this morning, if you have it."
+  get:
+    - "What changed since the brief before."
+    - "How India, the US, Asia, Europe, crude, gold and the rupee ended, each with its day."
+    - "Results days, dividends and meetings ahead for your shares."
+    - "In the evening, the day's moves, the sectors and the fund flows."
+  how:
+    - "Finbuzz finds the last day with final prices."
+    - "It reads each market and names every value that is old."
+    - "Fixed rules count the signs of risk and of care."
+    - "Code writes each sentence, and each figure points to its saved value."
+  also:
+    - "Read the market as it was known on an earlier day."
+    - "See which source had nothing new, and from when its newest value is."
+    - "Let the brief be made by itself, by the timetable."
+  built_with:
+    - name: "Yahoo Finance"
+      why: "Closing prices of Indian and world markets."
+      where: ["data/order.py:yahoo"]
+    - name: "US Treasury"
+      why: "The American ten-year yield."
+      where: ["data/order.py:treasury"]
+    - name: "Frankfurter"
+      why: "The rupee against other currencies, from the European Central Bank."
+      where: ["data/order.py:frankfurter"]
+    - name: "NSE daily files"
+      why: "Dividends, meetings and other company events."
+      where: ["data/order.py:nse_files"]
+    - name: "Saved answers"
+      why: "Each brief is kept, so the next one can say what changed."
+      where: ["services/market/looks.py:last_look"]
+  limits:
+    - "No free source here has GIFT Nifty, so you type it in."
+    - "It says what happened, not how the market will open."
+    - "The steps for the fear index were made for the US market."
+  agent_task:
+    role: master-orchestrator
+    effort: normal
+    button: "Let an agent read the day for my shares"
+    task: >-
+      Read the market of {day} for me. Say in one sentence how the day was, then what changed for
+      the shares I hold or follow, with the news that moved them. Then name what is due in the next
+      ten days for these shares. Say which figures are old and what is missing. No advice.
+    uses: [market.morning_brief, market.board, news.monitor, risk.events]
+    takes:
+      - {name: day, from: given.on, example: "the last trading day", without: "the last trading day"}
+  next:
+    - {key: news, opens: news.monitor, why: "See the reports behind the moves of your own shares"}
+    - {key: portfolio, opens: portfolio.health, why: "See what the day did to what you own"}
+    - {key: market, opens: market.breadth, why: "See if most shares moved, or only a few"}
+
+- key: market
+  title: "Health of the market"
+  promise: "Is the whole market rising, or only a few big names?"
+  services: [market.breadth, market.regime_daily, market.uptrends, market.top_risk, risk.posture]
+  state: works
+  state_note: "Real figures. All eight scores of the daily reading are there; foreign funds count by NSDL's final figures. Three scores rest on part of their figures."
+  sources: [NSE daily files, Yahoo Finance, RBI, NSDL, Past index members project]
+  example: market.breadth
+  example_note: "Real closing prices of the Nifty 50 shares up to 24 December 2026."
+  give:
+    - "An index, such as NIFTY50 or NIFTY500."
+    - "How many trading days to look back over."
+    - "For the daily reading nothing more. It collects its scores by itself."
+  get:
+    - "How many shares of the index stand above their 200-day average."
+    - "A score from 0 to 100, with every part of it shown."
+    - "A line of the past months, with its turning points."
+    - "The daily reading of all scores together, and what changed."
+  how:
+    - "It takes the members that the index had on each day."
+    - "It counts how many of them close above their averages."
+    - "It scores breadth, uptrends, signs of a top, themes and fund flows."
+    - "The daily reading puts the scores together and compares them with the last one."
+  also:
+    - "Look at an earlier day, as the market was known then."
+    - "See which sectors hold the shares in an uptrend."
+    - "Go through six signs of a market top, each with its points."
+  built_with:
+    - name: "Yahoo Finance"
+      why: "Daily prices of every member of the index."
+      where: ["data/order.py:yahoo"]
+    - name: "Past index members project"
+      why: "Which shares an index held on each day, so that no member is counted too early."
+      where: ["data/adapters/indices.py:index_history"]
+    - name: "NSDL"
+      why: "What foreign investors bought and sold, for one of the scores."
+      where: ["data/order.py:nsdl"]
+    - name: "claude-trading-skills"
+      why: "The written method and its limits, worked out again in our own code."
+      where: ["finance/breadth.py:market-breadth-analyzer", "finance/tops.py:market-top-detector"]
+  limits:
+    - "The limits of the method were chosen on the US market. They are not tested for India."
+    - "A part without data is left out by name, and the others count for more."
+    - "NIFTY500 asks for ten times as many prices as NIFTY50, so it takes longer."
+  agent_task:
+    role: market-intelligence
+    effort: normal
+    button: "Let an agent weigh all the signs"
+    task: >-
+      How healthy is the market behind {index}? Look at how many shares stand above their averages,
+      at the uptrends, the days of heavy selling and the signs of a top. Say which signs agree and
+      which contradict each other, how the picture changed over the last weeks, and what would prove
+      your reading wrong. Say that the limits come from the US market. No advice.
+    uses: [market.breadth, market.uptrends, market.distribution_days, market.top_risk, market.regime_daily]
+    takes:
+      - {name: index, from: given.index, example: NIFTY50, without: NIFTY50}
+  next:
+    - key: sectors
+      opens: sectors.rotation
+      why: "See which sectors carry the market"
+      brings: [{name: index, from: given.index}]
+    - key: find
+      opens: screens.filter
+      why: "Look for shares of the same index by your own rules"
+      brings: [{name: index, from: given.index}]
+
+- key: sectors
+  title: "Sectors and themes"
+  promise: "Where the money moves"
+  services: [sectors.rotation, sectors.themes, sectors.flows]
+  state: works
+  state_note: "Rotation, themes and flows work. Flows show only foreign investors by NSDL; Indian institutions have no free source that allows it."
+  sources: [NSE daily files, NSDL, Yahoo Finance, Past index members project]
+  example: sectors.rotation
+  example_note: "Real closing prices of the Nifty sector indices up to 24 December 2026."
+  give:
+    - "Nothing, or an index whose members show how broad each rise is."
+    - "For a theme of your own, its name and at least four shares."
+  get:
+    - "The Nifty sectors in order of their last three months, each beside the Nifty 50."
+    - "Themes with their heat, and how far along each one is."
+    - "What foreign investors bought and sold in shares."
+  how:
+    - "It reads the closing prices of every sector index."
+    - "It puts them in order by their change over three months."
+    - "It counts how many shares of a sector are in an uptrend."
+    - "It compares the order with the phases of a business cycle."
+  also:
+    - "Turn the relief and follow each sector through 26 weeks."
+    - "Read only your own theme, without the ready ones."
+    - "See the order as it stood on an earlier day."
+  built_with:
+    - name: "Yahoo Finance"
+      why: "Closing prices of the sector indices and of the shares in each theme."
+      where: ["data/order.py:yahoo"]
+    - name: "NSDL"
+      why: "The trades of foreign investors."
+      where: ["data/adapters/flows.py:nsdl"]
+    - name: "claude-trading-skills"
+      why: "The method for the cycle and for the heat of a theme."
+      where: ["finance/sectors.py:theme-detector"]
+    - name: "three.js"
+      why: "Draws the relief, only while it is on the screen."
+      where: ["frontend/src/land/stage.ts:WebGLRenderer"]
+  limits:
+    - "Which sector leads in which phase is a rule of thumb, not tested on Indian cycles."
+    - "Indian institutions are missing, because no free source allows the use of their figures."
+    - "A sector without three months of prices is named and left out."
+  agent_task:
+    role: sector-intelligence
+    effort: normal
+    button: "Let an agent explain the rotation"
+    task: >-
+      Explain where money moves between the sectors of India, with {index} as the yardstick. Say
+      which sectors lead and trail over three months, whether many shares carry each rise or only a
+      few, which themes run hot, and what foreign investors did. Say where the order changed lately,
+      and what is missing. Which sector leads in which phase is a rule of thumb; say so.
+    uses: [sectors.rotation, sectors.themes, sectors.flows]
+    takes:
+      - {name: index, from: given.index, example: NIFTY50, without: NIFTY50}
+  next:
+    - {key: find, opens: screens.relative_strength, why: "Find the strongest single shares"}
+    - {key: portfolio, opens: risk.exposure, why: "See how much of your own money sits in one sector"}
+
+- key: news
+  title: "News that names your shares"
+  promise: "Headlines sorted by rules, never rewritten by a model"
+  services: [news.monitor, news.catalysts, news.calendar]
+  state: works
+  state_note: "NSE's announcements come first, then headlines from Google News and three newspapers, as titles with links."
+  sources: [NSE daily files, Google News, Economic Times, Mint, BusinessLine, Yahoo Finance]
+  example: news.monitor
+  example_note: "Three of 37 real events on one share, 26 December 2026. The headlines are the newspapers' own words."
+  give:
+    - "The shares you follow. Left empty, it takes those of your trade ideas."
+    - "How many days to look back."
+    - "What the events mean for the time ahead, if you judge it."
+  get:
+    - "Reports of one event put together, the weightiest first."
+    - "How the share moved that day, and how many places told it."
+    - "How many headlines were good, bad or not clear for each share."
+    - "Results days, dividends, splits and meetings ahead."
+  how:
+    - "It reads the company notices of NSE, Google News and Indian newspapers."
+    - "It keeps headlines that name your share, and sets the others apart."
+    - "It joins reports that tell of the same event."
+    - "Fixed lists of words give each event its kind and its tone."
+    - "The move of the day and the number of places give the weight."
+  also:
+    - "See only the results days of a whole index."
+    - "List what is known to come for your shares in the next weeks."
+    - "Go back to the days around a sudden move."
+  built_with:
+    - name: "NSE announcements"
+      why: "What companies tell the exchange."
+      where: ["data/order.py:announcements"]
+    - name: "Google News"
+      why: "Headlines from many newspapers, with their links."
+      where: ["data/adapters/feeds.py:google"]
+    - name: "Economic Times, Mint, BusinessLine"
+      why: "Their public feeds of headlines."
+      where: ["data/order.py:economic_times", "data/order.py:businessline"]
+    - name: "defusedxml"
+      why: "Opens feeds from outside without running anything in them."
+      where: ["data/adapters/feeds.py:defusedxml"]
+    - name: "claude-trading-skills"
+      why: "The steps that turn a move and its reach into a weight."
+      where: ["finance/stories.py:market-news-analyst"]
+  limits:
+    - "Tone comes from lists of words. Read the story before you rely on it."
+    - "No model writes about the news, so nothing explains it to you either."
+    - "A free feed can miss a story."
+  agent_task:
+    role: master-orchestrator
+    effort: normal
+    button: "Let an agent sort the news of my shares"
+    task: >-
+      Go through the news of the last {days} days on {symbols}. Put reports of one event together,
+      and prefer the company's own notice to a report about it. Name the three events that matter
+      most, what each could change in the business, and how the price took it. Keep what is reported
+      apart from what is a guess, and give the link for each. End with the dates ahead. No advice.
+    uses: [news.monitor, news.catalysts, news.calendar]
+    takes:
+      - {name: days, from: given.days, example: "10", without: "10"}
+      - {name: symbols, from: given.symbols, example: "INFY", without: "the shares of my trade ideas"}
+  next:
+    - key: share
+      opens: research.company
+      why: "Look at the company behind a report"
+      brings: [{name: symbol, from: given.symbols}]
+    - key: journal
+      opens: journal.new_idea
+      why: "Write down why you would act, before you do"
+      brings: [{name: symbol, from: given.symbols}]
+
+- key: find
+  title: "Find shares"
+  promise: "Say what you look for in words, get rules you can check, and a list"
+  services: [screens.read_filter, screens.filter, screens.canslim, screens.vcp, screens.relative_strength, screens.shortlist]
+  state: not yet
+  state_note: "Part 9 is not joined."
+  sources: []
+  example: screens.filter
+  example_note: "Ten made-up companies, to show what an answer looks like."
+  give:
+    - "An index, or your own list of shares."
+    - "Rules, one on each line, such as: price on profit below 20."
+    - "Or a sentence. A model turns it into rules, and you check them."
+  get:
+    - "The shares that fit every rule, with each figure."
+    - "How many shares broke which rule."
+    - "The shares that nobody could judge, by name."
+  how:
+    - "It takes the members of the list on that day."
+    - "It works out each measure from prices and accounts known by then."
+    - "A share stays only when every rule holds."
+    - "A figure that is not known never counts as good."
+  also:
+    - "Start from a ready set of rules."
+    - "Put a list in order by its strength over 3 to 12 months."
+    - "Look for a base with ever smaller swings."
+    - "Lay several screens side by side as one shortlist."
+  built_with:
+    - name: "Yahoo Finance"
+      why: "Prices and yearly accounts."
+      where: ["data/order.py:yahoo"]
+    - name: "Past index members project"
+      why: "Which shares an index held on each day, so that no member is counted too early."
+      where: ["data/adapters/indices.py:index_history"]
+    - name: "claude-trading-skills"
+      why: "The original screens, run unchanged on our own prices."
+      where: ["services/screens/original.py:unchanged"]
+    - name: "Closed box"
+      why: "The original scripts run without network and keys."
+      where: ["upstream/runner.py:closed box"]
+    - name: "A model on Groq"
+      why: "Turns your sentence into rules. It never picks a share."
+      where: ["models/catalog.py:groq"]
+  limits:
+    - "The limits of the original screens were chosen on US shares."
+    - "The free source lacks some quarters of Indian companies, so few get a CANSLIM score."
+    - "A share on the list fits your rules. That is all it says."
+  agent_task:
+    role: stock-screening
+    effort: normal
+    button: "Let an agent question this list"
+    task: >-
+      My rules for shares of {index} are: {rules} Run them and say how many shares fit and which
+      almost do. Then question the rules: what kind of company do they miss, what weakness could the
+      ones that fit share, and which single rule throws out the most? Compare the result with the
+      strength of the shares against their index. Name every share that could not be judged. This is
+      a list to study, no advice.
+    uses: [screens.filter, screens.relative_strength, screens.vcp]
+    takes:
+      - {name: index, from: given.index, example: NIFTY50, without: "the shares I named"}
+      - {name: rules, from: given.rules, example: "price on profit below 25, and return on equity above 15."}
+  next:
+    - key: share
+      opens: research.company
+      why: "Study the first share that fits"
+      brings: [{name: symbol, from: data.fits}]
+    - key: test
+      opens: backtest.run
+      why: "See what a rule did on past prices before you trust it"
+
+- key: share
+  title: "One share"
+  promise: "Accounts, value range, chart and warnings on one page"
+  services: [research.company, research.fair_value, research.forensic, charts.look]
+  state: not yet
+  state_note: "Part 9 is not joined."
+  sources: []
+  example: research.company
+  example_note: "A made-up company, to show what a report looks like."
+  give:
+    - "The symbol of a company, such as INFY."
+    - "Similar companies to put beside it, at most five."
+    - "Figures you read in its report, where the data has none."
+  get:
+    - "Years of sales, profit, debt and cash, with their growth."
+    - "Warning signs in the accounts, with three known scores."
+    - "A range of value with its assumptions, never one number."
+    - "A chart with averages and the levels where the price turned."
+  how:
+    - "It reads prices and accounts as they were public on that day."
+    - "Fixed formulas work out growth, returns and scores."
+    - "It puts similar companies beside it."
+    - "It lists every part it could not do, and why."
+  also:
+    - "See the company as it was known on an earlier day."
+    - "Check only the accounts, without the rest."
+    - "See how much growth today's price assumes."
+  built_with:
+    - name: "Yahoo Finance"
+      why: "Prices and yearly accounts."
+      where: ["data/order.py:yahoo"]
+    - name: "Piotroski, Altman and Beneish"
+      why: "Three published tests of accounts, each with its source."
+      where: ["finance/accounts.py:Piotroski", "finance/accounts.py:Beneish"]
+    - name: "pandas"
+      why: "Averages, momentum and levels of the chart."
+      where: ["services/charts/look.py:pandas"]
+    - name: "Your saved filings"
+      why: "Promises and passages come with their page."
+      where: ["services/research/company.py:filings"]
+  limits:
+    - "It gives no rating and no target price."
+    - "Banks, insurers and lenders get no score, because the tests were not made for them."
+    - "A figure that is missing gives no result, never a good one."
+  agent_task:
+    role: master-orchestrator
+    effort: deep
+    button: "Let an agent argue for and against"
+    task: >-
+      Study {symbol}. Say what the company does, how its figures went, what the price assumes, and
+      what the check of its accounts found. Then make the strongest case for it and the strongest
+      case against it, each point with its figure and source, and say what would prove each side
+      wrong. Name every part that is missing. No rating, no target price and no advice.
+    uses: [research.company, research.fair_value, research.forensic, charts.look, news.monitor]
+    takes:
+      - {name: symbol, from: given.symbol, example: INFY}
+  next:
+    - key: size
+      opens: risk.position_size
+      why: "See how many shares your risk would allow"
+      brings: [{name: symbol, from: given.symbol}]
+    - key: news
+      opens: news.monitor
+      why: "Read what was reported lately"
+      brings: [{name: symbols, from: given.symbol}]
+    - key: journal
+      opens: journal.new_idea
+      why: "Write down your reason, and what would prove you wrong"
+      brings: [{name: symbol, from: given.symbol}]
+
+- key: evidence
+  title: "Proof from the document"
+  promise: "Every figure leads back to its page"
+  services: [files.read, files.explain, research.save_filing, research.find_in_filings, files.check_text]
+  state: partly
+  state_note: "Reading, explaining and checking a document work: 15 figures traced to their cells, a wrong figure caught. Filings of a company come with part 9."
+  sources: []
+  example: files.explain
+  try_with: {question: "Why did cash from operations fall while revenue rose?"}
+  try_file: example-textiles-fy2026.pdf
+  example_note: "The report of a made-up company. The words came from a real model."
+  give:
+    - "A document with figures, such as an annual report."
+    - "A question about its figures."
+    - "Or a text whose numbers you want to check."
+  get:
+    - "An answer in which each figure leads to its page and cell."
+    - "Each number of a text marked as proven, different or not checked."
+    - "Every table of the file, cell by cell."
+  how:
+    - "Your file is kept encrypted and opened in a closed box."
+    - "Code reads each cell with its unit, period and sign."
+    - "A model writes the words and leaves places for the figures."
+    - "Code puts in the saved figures, each with its source."
+    - "An answer that reads like advice is held back."
+  also:
+    - "Check a message or an article against the annual report."
+    - "Look up the cell behind a figure that somebody quotes."
+    - "Keep the reports of a company and search them by page."
+  built_with:
+    - name: "pdfplumber"
+      why: "Finds the tables and words of a PDF."
+      where: ["files/pdf_inside.py:pdfplumber"]
+    - name: "openpyxl"
+      why: "Reads spreadsheets."
+      where: ["files/inside.py:openpyxl"]
+    - name: "Closed box"
+      why: "A file from outside is opened without network and keys."
+      where: ["sandbox/box.py:sandbox-exec"]
+    - name: "Figures by reference"
+      why: "The model never writes a figure, only the place for one."
+      where: ["harness/figures.py:reference"]
+    - name: "A model on Groq"
+      why: "Writes the words between the figures."
+      where: ["models/groq.py:LiteLLM"]
+  limits:
+    - "It checks figures and quotes, not what the words around them claim."
+    - "A figure without a clear unit or period is left open."
+    - "The model has not passed an exam for this work, and the answer says so."
+  agent_task:
+    role: master-orchestrator
+    effort: normal
+    button: "Let an agent read the whole document"
+    task: >-
+      Read the document I attached and answer this: {question} Give the page and the exact line behind
+      every figure. Then name two things in the document that a careful reader would ask next, and
+      where it stays silent. Use nothing from outside the document.
+    uses: [files.read, files.explain, files.check_text]
+    files: given.file
+    takes:
+      - {name: question, from: given.question, example: "Why did cash from operations fall while revenue rose?"}
+  next:
+    - key: share
+      opens: research.company
+      why: "See the company's figures of several years beside it"
+    - key: evidence
+      opens: research.save_filing
+      why: "Keep the document as proof for later questions"
+      brings: [{name: file, from: given.file}]
+
+- key: size
+  title: "Size and true cost"
+  promise: "How many shares, what you lose if you are wrong, and every charge"
+  services: [risk.position_size, risk.true_cost, risk.check_trade]
+  state: works
+  state_note: "Checked by hand. The check before a trade compares with the last price."
+  sources: [NSE daily files, Yahoo Finance]
+  example: risk.position_size
+  example_note: "A made-up account and share price, with the real charges of the rule book."
+  give:
+    - "The value of your account, the price you would buy at, and your stop."
+    - "The most you may lose, in percent. Left empty, your saved limit counts."
+    - "Your broker's charges. Left empty, brokerage counts as zero."
+  get:
+    - "The number of shares, and which rule set it."
+    - "What you lose at the stop, charges included."
+    - "Every tax and charge of a trade, and the price that pays them back."
+    - "A look at plan, stop, size, recent losses and events before you order."
+  how:
+    - "It works out what one share can lose down to your stop."
+    - "It adds the taxes and charges of the rule book."
+    - "It takes the smallest of what risk, cash and limits allow."
+    - "It rounds down to whole shares or lots."
+  also:
+    - "Let the stop follow the usual daily range of the share."
+    - "Work out the size from your own wins and losses."
+    - "See what a trade costs before you place it."
+  built_with:
+    - name: "Dated rule book"
+      why: "Every rate with the day from which it holds."
+      where: ["data/rulebook.py:Dated Indian market rules"]
+    - name: "Exact decimals"
+      why: "Money is never rounded on the way."
+      where: ["finance/money.py:decimals"]
+    - name: "Your journal"
+      why: "The check knows your open trades and your last losses."
+      where: ["services/risk/checks.py:after_loss"]
+    - name: "Yahoo Finance"
+      why: "The last price, to see whether yours is far away."
+      where: ["data/order.py:yahoo"]
+  limits:
+    - "Rates that nobody has checked at the official page yet are named in the answer."
+    - "Income tax on a profit is not one of the charges."
+    - "Finbuzz places no order. You do that at your broker."
+  agent_task:
+    role: risk-management
+    effort: normal
+    button: "Let an agent test this size"
+    task: >-
+      I think about a trade: account {account} rupees, entry {entry}, stop {stop}, and I accept to
+      lose {risk_percent} percent of the account. Work out the size and the full cost of the round
+      trip. Then test it: what if the price opens below the stop, what if I am wrong three times in
+      a row, and how does it sit beside what I hold already? Say which limit binds. Do not tell me
+      to take the trade.
+    uses: [risk.position_size, risk.true_cost, risk.exposure, risk.center]
+    takes:
+      - {name: account, from: given.account, example: "5,00,000"}
+      - {name: entry, from: given.entry, example: "1,500"}
+      - {name: stop, from: given.stop, example: "1,425"}
+      - {name: risk_percent, from: given.risk_percent, example: "1"}
+  next:
+    - key: journal
+      opens: journal.new_idea
+      why: "Write the plan down with its stop"
+      brings:
+        - {name: symbol, from: given.symbol}
+        - {name: planned_entry, from: given.entry}
+        - {name: stop, from: given.stop}
+    - key: practice
+      opens: practice.order
+      why: "Try it with practice money first"
+      brings: [{name: symbol, from: given.symbol}]
+    - key: tax
+      opens: tax.if_i_sell
+      why: "See what charges and tax would leave"
+      brings: [{name: symbol, from: given.symbol}, {name: paid, from: given.entry}]
+
+- key: portfolio
+  title: "Your portfolio"
+  promise: "What you really own, and what a bad month would do"
+  services: [portfolio.health, portfolio.hidden, risk.exposure, risk.crisis_replay, portfolio.what_if]
+  state: works
+  state_note: "Value, falls and limits checked by hand."
+  sources: [Yahoo Finance, NSE daily files, Past index members project]
+  example: portfolio.health
+  example_note: "Made-up holdings at real closing prices of 24 December 2026."
+  first: portfolio.save
+  give:
+    - "Your holdings, typed or from a file of your broker."
+    - "Your limits, such as 20% in one sector."
+    - "A fall to try, such as banks by 30%."
+  get:
+    - "The value today, by share and by sector."
+    - "Which of your limits is kept, broken or not known."
+    - "Holdings that move together or belong to one business group."
+    - "What the falls of 2008 and 2020 would have done to them."
+  how:
+    - "It takes your saved holdings and reads their last prices."
+    - "It counts each share, sector and group."
+    - "It compares how the shares moved over the past year."
+    - "It tests every limit and names what it could not test."
+  also:
+    - "Try a purchase or a sale without changing anything."
+    - "See what you held on an earlier day."
+    - "Look at several accounts as one."
+  built_with:
+    - name: "Yahoo Finance"
+      why: "The last prices, and a year of daily moves."
+      where: ["data/order.py:yahoo"]
+    - name: "SciPy"
+      why: "The statistics behind the risk figures."
+      where: ["finance/risk.py:scipy"]
+    - name: "Private space"
+      why: "The database itself keeps each person's holdings apart."
+      where: ["core/db.py:only this tenant's rows"]
+    - name: "Closed box"
+      why: "Your broker's file is opened without network and keys."
+      where: ["files/apart.py:closed box"]
+  limits:
+    - "The next fall will look different from the last one."
+    - "The list of business groups is our own, and not checked against filings."
+    - "A replayed fall counts no dividends and no charges."
+  agent_task:
+    role: portfolio-management
+    effort: normal
+    button: "Let an agent look for what could hurt it"
+    task: >-
+      Look at my saved portfolio “{portfolio}”. Name the three things that could hurt it most: in the
+      weight of single shares, sectors and business groups, in past falls, and in the days ahead. For
+      each give the figure, why it matters and what I should watch. Say which of my limits are broken
+      and what could not be checked. Describe; do not tell me to buy or sell.
+    uses: [portfolio.health, portfolio.hidden, risk.exposure, risk.crisis_replay, risk.events]
+    takes:
+      - {name: portfolio, from: given.portfolio, example: Main}
+  next:
+    - key: build
+      opens: portfolio.rebalance
+      why: "See which orders would bring it back inside your limits"
+      brings: [{name: portfolio, from: given.portfolio}]
+    - key: news
+      opens: news.monitor
+      why: "Read what was reported on your shares"
+    - key: day
+      opens: risk.events
+      why: "See the results days and dividends ahead"
+      brings: [{name: portfolio, from: given.portfolio}]
+
+- key: build
+  title: "Build and rebalance"
+  promise: "A plan in whole shares that keeps to your limits"
+  services: [portfolio.read_limits, portfolio.build, portfolio.rebalance, portfolio.contribute]
+  state: works
+  state_note: "Whole shares; charges counted, brokerage as entered."
+  sources: [Yahoo Finance, NSE daily files, Past index members project]
+  example: portfolio.build
+  example_note: "Made-up holdings at real closing prices of 24 December 2026."
+  first: portfolio.save
+  give:
+    - "A saved portfolio, new money, or both."
+    - "Your limits in your own words, or as exact figures."
+    - "Shares that must stay, and others that may be bought."
+  get:
+    - "A plan in whole shares, with every charge."
+    - "Two real alternatives beside it."
+    - "Each limit again, after rounding and charges."
+    - "For a monthly sum, what to buy each time without selling."
+  how:
+    - "A model turns your words into limits, and you confirm them."
+    - "A solver looks for whole shares that keep every limit."
+    - "Exact decimals test the plan again, with its charges."
+    - "A second model argues against it, without seeing your figures."
+  also:
+    - "Bring a portfolio that has drifted back to your targets."
+    - "Spread a monthly sum so that your targets come nearer."
+    - "Ask for the least change instead of an even spread."
+  built_with:
+    - name: "HiGHS in SciPy"
+      why: "The solver that finds the whole shares."
+      where: ["finance/allocate.py:milp"]
+    - name: "Dated rule book"
+      why: "Taxes and charges of each order."
+      where: ["data/rulebook.py:Dated Indian market rules"]
+    - name: "Claude"
+      why: "Writes the case against the plan. No other model takes its place."
+      where: ["services/portfolio/opponent.py:Claude"]
+    - name: "Yahoo Finance"
+      why: "The prices at which the plan is counted."
+      where: ["data/order.py:yahoo"]
+  limits:
+    - "A plan is a proposal. Nothing is ordered."
+    - "Income tax on sales is not counted."
+    - "Brokerage counts as zero until you enter your broker's plan."
+  agent_task:
+    role: portfolio-construction
+    effort: normal
+    button: "Let an agent compare more ways"
+    task: >-
+      My saved portfolio is “{portfolio}”, and I would add {new_money} rupees. Work out a plan inside
+      my saved limits, and two others with another goal: the least change, and the smallest loss in
+      bad weeks. Put orders, charges and the loss on a bad day side by side and say what each way
+      gives up. Name every limit you could not check. This is a calculation for me to decide on:
+      place nothing and save nothing.
+    uses: [portfolio.build, portfolio.rebalance, risk.exposure, risk.moves]
+    takes:
+      - {name: portfolio, from: given.portfolio, example: Main}
+      - {name: new_money, from: given.new_money, example: "2,00,000", without: "no"}
+  next:
+    - key: portfolio
+      opens: portfolio.health
+      why: "Look at what you have now beside the plan"
+      brings: [{name: portfolio, from: given.portfolio}]
+    - key: tax
+      opens: tax.if_i_sell
+      why: "See the tax before you sell anything for it"
+    - key: practice
+      opens: practice.account
+      why: "Try the orders with practice money first"
+
+- key: goals
+  title: "Funds, goals and retirement"
+  promise: "What a monthly sum becomes, and whether two funds are one"
+  services: [sums.sip, goals.plan, goals.retire, funds.overlap, funds.returns]
+  state: works
+  state_note: "Part 10. Tax cases worked by hand; tried in the app."
+  sources: [AMFI through mfapi.in, NSE daily files, Yahoo Finance]
+  example: goals.plan
+  example_note: "Made-up goals, with the growth that Finbuzz assumes at first."
+  give:
+    - "Each goal with its cost today, the years left and what is saved."
+    - "What you can put in each month."
+    - "The growth and the rise of prices you assume. Cautious round figures stand there first."
+  get:
+    - "The monthly sum that is enough in as many futures as you ask for."
+    - "The first age at which stopping work holds in those futures."
+    - "How much of two funds lies in the same shares."
+    - "What a fund gave over every holding period, the worst one included."
+  how:
+    - "It makes 4,000 futures with good and bad years."
+    - "It lets the cost of each goal rise with prices."
+    - "It finds the payment that is enough often enough."
+    - "It shares out your money, the first goal first."
+  also:
+    - "See what a monthly investment grows to, with a yearly step-up."
+    - "Plan for the time after work, with a house on the way."
+    - "Compare monthly payments into a fund with one payment at the start."
+  built_with:
+    - name: "NumPy"
+      why: "Works out thousands of futures at once."
+      where: ["finance/goals.py:default_rng"]
+    - name: "AMFI through mfapi.in"
+      why: "The daily value of every Indian fund."
+      where: ["data/adapters/funds.py:mfapi"]
+    - name: "Fixed formulas"
+      why: "A model never does the sum."
+      where: ["finance/returns.py:def xirr"]
+  limits:
+    - "These are tried-out futures and no forecast."
+    - "Costs of illness, a longer life and new taxes are not in them."
+    - "To compare two funds you bring their share lists. The fund houses publish them."
+  agent_task:
+    role: master-orchestrator
+    effort: normal
+    button: "Let an agent test my plan"
+    task: >-
+      These are my goals and what I can put in each month: {entered}. Say if it is enough, for each
+      goal and for all together, and in how many of a hundred futures. Then test the plan: prices
+      rise faster, returns are two points lower, I stop paying for a year. Say which goal suffers
+      first, and what one change helps most. Say on which assumptions it rests. No product and no
+      advice.
+    uses: [goals.plan, goals.retire, sums.sip]
+    takes:
+      - {name: entered, from: entered, example: "a house deposit of ₹25,00,000 in 6 years with ₹4,00,000 saved, and I can put in ₹40,000 a month"}
+  next:
+    - {key: goals, opens: funds.overlap, why: "See if your funds hold the same shares twice"}
+    - {key: tax, opens: income.compare, why: "Compare a deposit, a bond and a debt fund after tax"}
+
+- key: tax
+  title: "Tax in India"
+  promise: "What is left after tax, with the rule and its date"
+  services: [tax.india, income.compare]
+  state: works
+  state_note: "Part 10. Tax cases worked by hand; tried in the app."
+  sources: [NSE daily files, Yahoo Finance]
+  example: tax.india
+  example_note: "Four made-up trades of 2025-26, with the real rules of that year."
+  give:
+    - "Your trades, from your broker's file or pasted as text."
+    - "The financial year."
+    - "Your highest tax rate, old losses and dividends, if you have them."
+  get:
+    - "Short-term and long-term gains, lot by lot."
+    - "Losses set off, and what is carried forward."
+    - "The tax in all, with every rule and its date."
+    - "A deposit, a bond and a debt fund side by side after tax."
+  how:
+    - "It matches each sale with the oldest purchase."
+    - "It takes the rates that held on the day of the sale."
+    - "It sets off losses, then uses the free amount."
+    - "It lists each rule, and says which nobody has checked yet."
+  also:
+    - "Go through the checklist before the financial year ends."
+    - "See what a bonus or a split does to your lots."
+    - "Compare what a deposit and a bond leave after your tax."
+  built_with:
+    - name: "Dated rule book"
+      why: "Rates, months and free amounts, each with its first day."
+      where: ["data/rulebook.py:Dated Indian market rules"]
+    - name: "Exact fractions"
+      why: "No paisa is lost between two lots."
+      where: ["finance/lots.py:Fraction"]
+    - name: "Yahoo Finance"
+      why: "Dividends of your shares, if you do not type them."
+      where: ["data/order.py:yahoo"]
+  limits:
+    - "These are the rules for people who live in India."
+    - "It is a calculation for a tax professional to look over, not tax advice."
+    - "Sales outside an exchange are taxed differently and are not covered."
+  agent_task:
+    role: master-orchestrator
+    effort: normal
+    button: "Let an agent check my tax year"
+    task: >-
+      Work out the Indian tax on my trades of the year {year}. My trades: {trades}
+      Show short-term and long-term gains, losses set off, the free amount used, and which date
+      changes the rate. Then say what in these rows could be wrong or missing, and what I should ask
+      my accountant. Name each rule with the day it holds from. This is a calculation, no tax advice.
+    uses: [tax.india, tax.if_i_sell]
+    files: given.file
+    takes:
+      - {name: year, from: given.year, example: "2025-26"}
+      - {name: trades, from: given.trades, example: "bought 100 INFY on 1 June 2023 at 1,300, sold 60 on 1 August 2025 at 1,500.", without: "they are in the file I attached."}
+  next:
+    - {key: tax, opens: tax.if_i_sell, why: "See from which day a sale is taxed less"}
+    - {key: journal, opens: journal.results, why: "See which trades made the gain"}
+
+- key: options
+  title: "Options and protection"
+  promise: "The most you can lose, before you pay"
+  services: [options.strategy, options.protect, options.expiry]
+  state: works
+  state_note: "Part 10, formulas worked by hand. The board of all options reads NSE's daily file, which Finbuzz fetches itself."
+  sources: [NSE daily files, Yahoo Finance]
+  example: options.strategy
+  example_note: "Made-up option prices on the Nifty 50."
+  give:
+    - "The share or index, your strikes and the last day."
+    - "The prices of the options, or the exchange's daily file."
+    - "The number of lots, and your broker's charges."
+  get:
+    - "The most you can lose and gain, and the break-even price."
+    - "A line of the result at every price."
+    - "How the options react to price, time and volatility."
+    - "A put, a covered call and a collar beside doing nothing."
+  how:
+    - "It builds the combination from your strikes."
+    - "It works out the result at the end for many prices."
+    - "A published formula gives the worth before the end."
+    - "It adds the charges of the rule book."
+  also:
+    - "See what a small move does on the last day."
+    - "Mix options, futures and shares line by line."
+    - "See how many lots fit the most you may lose."
+  built_with:
+    - name: "NSE daily files"
+      why: "Prices of options and futures after the close."
+      where: ["services/saved.py:Files of futures and options"]
+    - name: "Black-Scholes"
+      why: "The published formula for the worth of an option."
+      where: ["finance/options.py:Black-Scholes"]
+    - name: "Dated rule book"
+      why: "Taxes and charges on options and futures."
+      where: ["data/rulebook.py:Dated Indian market rules"]
+  limits:
+    - "The margin that your broker asks for is not counted."
+    - "Real prices differ from the formula, most of all far from today's price."
+    - "It does not know whether results come before the last day."
+  agent_task:
+    role: futures
+    effort: normal
+    button: "Let an agent test this position"
+    task: >-
+      Look at this position in options: {entered}. Show the most it can gain and lose, where it
+      breaks even, and how it moves when the price, the volatility and the days change. Then test it:
+      a gap of 5 percent against it, a fall in volatility, and the last week before the end. Say what
+      it costs in charges and margin as far as that is known, and what is an estimate. No advice.
+    uses: [options.strategy, options.expiry, risk.true_cost]
+    takes:
+      - {name: entered, from: entered, example: "NIFTY50 at 24,000, a bull call spread with strikes 24,000 and 24,500, one lot of 65"}
+  next:
+    - key: options
+      opens: options.expiry
+      why: "See what happens on the last day"
+      brings: [{name: symbol, from: given.symbol}, {name: expiry, from: given.expiry}]
+    - key: portfolio
+      opens: risk.crisis_replay
+      why: "See what a fall would do to the shares you would protect"
+
+- key: test
+  title: "Test a strategy"
+  promise: "Would these rules have worked, after costs and without looking ahead?"
+  services: [backtest.run, backtest.robust, backtest.evidence]
+  state: works
+  state_note: "Real prices, NIFTY 50, 2018 to 2022, in 106 seconds; index figures agree with history. Prices are NSE's own with our corrections, Yahoo is the check. A company that left the exchange is sold at its last price once NSE old days has been fetched (page Sources, 6 to 8 hours); until then the answer names it as missing."
+  sources: [NSE old days, Yahoo Finance, Past index members project]
+  example: backtest.run
+  example_note: "A made-up market of eight companies, to show what a test looks like."
+  give:
+    - "A strategy you saved, or the text of a strategy file."
+    - "The first and the last day."
+    - "The money at the beginning."
+  get:
+    - "What the money became, beside the index."
+    - "The worst fall on the way."
+    - "Every trade with its charges, and every order that was refused."
+  how:
+    - "It reads prices and index members as they were on each day."
+    - "It checks that no rule sees a later price."
+    - "It decides after the close, as somebody who looks once a day."
+    - "When a daily price leaves a doubt, it counts against the trader."
+    - "It holds back the last fifth of the time for a later test."
+  also:
+    - "Say an idea in words and confirm the rules it becomes."
+    - "Test the same rules on your own list of shares."
+    - "Save a strategy and compare its tries."
+  built_with:
+    - name: "Yahoo Finance"
+      why: "Daily prices, corrected for splits and bonuses, where NSE's own are not fetched yet."
+      where: ["data/order.py:yahoo"]
+    - name: "NSE old days"
+      why: "The real price of every share on every day since 2016, once you have fetched them."
+      where: ["data/real_prices.py:old"]
+    - name: "Past index members project"
+      why: "Which shares an index held on each day, so that no member is counted too early."
+      where: ["data/adapters/indices.py:index_history"]
+    - name: "Our own test engine"
+      why: "The same rules for fills and costs as in the practice account."
+      where: ["quant/engine.py:practice account"]
+    - name: "Look into the future"
+      why: "Cuts the prices off and asks the rules again. Each answer must stay the same."
+      where: ["quant/cheats.py:future"]
+    - name: "Dated rule book"
+      why: "The charges of each day."
+      where: ["data/rulebook.py:Dated Indian market rules"]
+  limits:
+    - "What worked in the past need not work again."
+    - "Before NSE old days is fetched, companies that left the exchange can be missing. The answer says so."
+    - "For very old orders the oldest rates in the rule book count."
+  agent_task:
+    role: backtesting
+    effort: normal
+    button: "Let an agent try to break this rule"
+    task: >-
+      Try to break this strategy, tested from {start} to {end}: {strategy}
+      Test it after all charges, put it beside its index, and then look for the ways it could fool
+      me: other numbers, twice the costs, other first days, days it was not made on, and how likely
+      luck is after everything that was tried. Give the worst fall and the plainest reasons against
+      it. Past results of rules prove nothing about the future; say so.
+    uses: [backtest.run, backtest.robust, backtest.expert]
+    takes:
+      - {name: start, from: given.start, example: "2018-01-01"}
+      - {name: end, from: given.end, example: "2023-12-29"}
+      - {name: strategy, from: given.strategy, example: "“Above the 200-day average”, which I saved."}
+  next:
+    - key: test
+      opens: backtest.robust
+      why: "Ask if this result is more than luck"
+      brings: [{name: run, from: run}]
+    - key: practice
+      opens: practice.open
+      why: "Follow the rule with practice money on new days"
+
+- key: practice
+  title: "Practice account"
+  promise: "Trade with virtual money at real prices, from today on or on days that have been"
+  services: [practice.open, practice.next_day, practice.look, practice.order, practice.ticket, practice.review, practice.account, practice.catch_up]
+  state: works
+  state_note: "The election week of June 2024 was played on real prices by the lead: a purchase refused for too much risk, one filled, charges and index checked. Four of five fills of March 2020 equal NSE's opening prices; a share with a later demerger or bonus can stand lower than it was, as the page says."
+  sources: [Yahoo Finance, Past index members project, NSE daily files]
+  example: practice.account
+  example_note: "An account in a made-up market, to show what it looks like."
+  first: practice.open
+  give:
+    - "A name for the account and its virtual money, once."
+    - "If you like, a first evening of the past. Or let chance pick one and hide it."
+    - "For each order the share, buy or sell, how many, and where you would give up."
+    - "If you like, a condition, and Finbuzz asks you when it holds."
+  get:
+    - "The money, the shares, and the value on each day."
+    - "Every order with what became of it, and why."
+    - "Every charge, line by line."
+    - "A review beside the index, and beside keeping what you bought first."
+  how:
+    - "A purchase goes through the check before a trade first."
+    - "It waits for the next market day, and is filled at the prices of that day."
+    - "On days of the past, you press for the next day. Otherwise you wait for it."
+    - "Charges, dividends and splits are counted."
+    - "The money of a sale can be used only when it would have arrived."
+  also:
+    - "Let chance pick the time. Shares are called A, B, C until you end it."
+    - "Go on by itself until something happens, for at most 60 market days."
+    - "Let a ticket watch a condition. It skips the check before a trade, and only your yes places the order."
+    - "Practise on the US market in virtual dollars."
+  built_with:
+    - name: "Yahoo Finance and NSE daily files"
+      why: "The opening, high, low and close of each day."
+      where: ["data/order.py:yahoo", "data/order.py:nse_files"]
+    - name: "Past index members project"
+      why: "Which shares the index held on that evening of the past."
+      where: ["data/adapters/indices.py:index_history", "services/practice/look.py:ctx.data.members"]
+    - name: "One door to the past"
+      why: "On days that have been, prices, names and news end with that evening."
+      where: ["quant/practice/past.py:The one door through which a replay sees the market"]
+    - name: "The engine of the strategy test"
+      why: "The same rules for fills and costs, so a test and practice can be compared."
+      where: ["quant/practice/day.py:from finbuzz.quant import costs, fills, store"]
+    - name: "Dated rule book"
+      why: "Taxes and fees of the day, price limits, and when money arrives."
+      where: ["quant/practice/seen.py:settlement.equity_days", "quant/practice/seen.py:circuit.share_bands"]
+    - name: "Check before a trade"
+      why: "Looks at size, stop, limits and your own rules before a purchase is kept."
+      where: ["services/practice/order.py:Checks a purchase first", "services/practice/gate.py:checks.of_rules"]
+    - name: "Stop switch"
+      why: "While it is on, no order is taken and those that wait end."
+      where: ["quant/practice/day.py:from finbuzz.services.risk import switch"]
+    - name: "PostgreSQL"
+      why: "Each day is saved whole or not at all."
+      where: ["quant/practice/day.py:in one transaction"]
+  limits:
+    - "Nothing is ever sent to a broker."
+    - "Before NSE old days is fetched, an old price can stand lower than it was, corrected for later events."
+    - "Where the rule book does not reach back so far, its oldest charges count."
+    - "It knows one price range a day, so it cannot show what happened within the day."
+    - "An order is filled for at most 5% of the shares traded that day."
+    - "Dividends count on the ex-day; in life they arrive weeks later."
+    - "Virtual losses do not hurt, so it says little about how you act with real money."
+  agent_task:
+    role: trade-execution
+    effort: normal
+    button: "Let an agent review my practice"
+    task: >-
+      Look at my practice account “{account}”. Give its value now, what is open, what the costs
+      took, and how my orders were filled against the prices of those days. Name the two habits that
+      cost me most, with the orders that show it, and say how far so few orders can be trusted. If
+      nothing was filled yet, say so and stop there. Suggest no order.
+    uses: [practice.account, practice.review, practice.look]
+    takes:
+      - {name: account, from: given.account, example: Try, without: "the only one I have"}
+  next:
+    - {key: journal, opens: journal.new_idea, why: "Give each practice trade a written reason"}
+    - {key: size, opens: risk.position_size, why: "Work out the size before the next order"}
+
+- key: journal
+  title: "Journal"
+  promise: "Idea, plan, result, lesson"
+  services: [journal.new_idea, journal.look_back, journal.idea, journal.results, risk.trade_coach]
+  state: works
+  state_note: "Result of five example trades checked by hand; prices are compared with the day."
+  sources: [Yahoo Finance, NSE daily files]
+  example: journal.results
+  first: journal.new_idea
+  example_note: "Five example trades at real prices. Nobody made them."
+  give:
+    - "The share, why it should work, and your entry, stop and target."
+    - "What would prove you wrong."
+    - "For the look at your habits, the trade file of your broker."
+  get:
+    - "Each idea with everything that happened to it."
+    - "The result, the days, and the best and worst price on the way."
+    - "How many trades won, and the average result, by type."
+    - "What you did after a loss, and which limits you broke."
+  how:
+    - "You write the plan before the trade."
+    - "Finbuzz asks you before it saves anything."
+    - "After the trade it lays the prices beside your plan."
+    - "It counts finished trades by type, after charges."
+  also:
+    - "Set a day on which to look at an idea again."
+    - "Keep ideas on US shares beside the Indian ones."
+    - "See whether your first trade of a day does better than the later ones."
+  built_with:
+    - name: "PostgreSQL"
+      why: "Keeps ideas and trades in your private space on this computer."
+      where: ["services/theses/store.py:FROM theses"]
+    - name: "Your yes"
+      why: "An approval counts for one exact action and works once."
+      where: ["harness/approvals.py:works once"]
+    - name: "Yahoo Finance"
+      why: "The best and worst price while you held a share."
+      where: ["data/order.py:yahoo"]
+  limits:
+    - "A few trades say nothing about skill, and the answer says so."
+    - "It counts. It never tells you what to trade."
+    - "Files of brokers were tried with made-up samples, not with a real person's statement."
+  agent_task:
+    role: performance-coach
+    effort: normal
+    button: "Let an agent look for my habits"
+    task: >-
+      Look at my finished trades from {start} to {end}. Say what they made after charges and which
+      kind of trade works for me. Then look for habits: stops not kept, winners sold early, my own
+      rules broken. Show for each habit the trades that prove it, and say how far so few trades can be
+      trusted. End with one question I should ask myself before the next trade. Suggest no trade.
+    uses: [journal.results, journal.ideas, journal.idea, risk.rules, risk.check_log]
+    takes:
+      - {name: start, from: given.start, example: "the first one", without: "the first one"}
+      - {name: end, from: given.end, example: "today", without: "today"}
+  next:
+    - {key: size, opens: risk.position_size, why: "Set the size of the next trade by your risk"}
+    - {key: tax, opens: tax.india, why: "See what tax these trades cost"}
+
+- key: gym
+  title: "Agent Gym"
+  promise: "Give a whole task, watch each step, say yes before anything is saved"
+  services: [gym.task, memory.search, studio.skills, risk.stop_orders]
+  state: works
+  state_note: "A loan task with checks took 26 seconds."
+  sources: []
+  example: gym.task
+  example_note: "A real task on 26 December 2026, with a loan that nobody took."
+  give:
+    - "A task in your own words."
+    - "Rules that must hold, and files that belong to it."
+    - "The effort: quick, normal or deep."
+  get:
+    - "An answer whose figures lead to a saved step."
+    - "Every step, open for you to read."
+    - "A question to you before anything is changed."
+  how:
+    - "It finds the few services that fit your task."
+    - "A model chooses the next step, and the services do the sums."
+    - "It asks you before every change."
+    - "It checks every number of the answer, and repairs what has no source."
+  also:
+    - "Let one of 30 roles lead the work."
+    - "Read the 81 written methods, or add your own."
+    - "Ask what Finbuzz remembers from earlier."
+    - "Stop all orders with one switch."
+  built_with:
+    - name: "Claude Agent SDK"
+      why: "The main engine, one saved turn at a time."
+      where: ["models/claude.py:claude_agent_sdk", "gym/claude.py:Agent SDK"]
+    - name: "Deep Agents and LiteLLM"
+      why: "The second engine, on the free plan of Groq."
+      where: ["gym/deep.py:deepagents", "models/groq.py:litellm"]
+    - name: "DBOS"
+      why: "A task goes on after a restart, from its last saved step."
+      where: ["harness/worker.py:DBOS"]
+    - name: "fastembed"
+      why: "Finds services and notes by meaning, on this computer."
+      where: ["memory/embed.py:fastembed"]
+    - name: "Rule of three"
+      why: "Private data, outside text and a way out never come together."
+      where: ["gym/powers.py:never has all three"]
+  limits:
+    - "The models have not passed an exam for every kind of work, and the answer says so."
+    - "The free plans have limits. A task then waits and goes on later."
+    - "An answer can miss something, so its open points stand below it."
+  agent_task:
+    role: master-orchestrator
+    effort: deep
+    button: "Give this task again, with more care"
+    task: "{task}"
+    uses: [gym.find, memory.search]
+    takes:
+      - {name: task, from: given.task, example: "What is the monthly payment on 50 lakh at 8.5% for 20 years?"}
+  next:
+    - {key: portfolio, opens: portfolio.health, why: "Give an agent something of your own to look at"}
+    - {key: evidence, opens: files.explain, why: "Ask it about a document, with the page as proof"}

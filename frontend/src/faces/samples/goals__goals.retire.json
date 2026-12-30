@@ -1,0 +1,456 @@
+{
+ "capability": "goals.retire",
+ "run_id": "feea5570-7938-43df-9586-79cafc886b7d",
+ "made": "2026-12-26 01:54:42.524016+05:30",
+ "given": {
+  "slow": true,
+  "asked": "",
+  "given": {
+   "age": 34,
+   "like": "",
+   "sure": "80",
+   "grows": "9",
+   "needs": [
+    {
+     "age": 40,
+     "cost": "4000000",
+     "name": "House"
+    }
+   ],
+   "saved": "1500000",
+   "swings": null,
+   "can_pay": "70000",
+   "live_to": 90,
+   "step_up": "6",
+   "stop_at": 55,
+   "spending": "60000",
+   "grows_after": "7",
+   "prices_rise": "6",
+   "fixed_income": "0",
+   "other_income": "0",
+   "swings_after": "6"
+  },
+  "explain": false,
+  "user_class": "founder"
+ },
+ "result": {
+  "as_of": "2026-12-25T20:25:14.041875Z",
+  "market": "IN",
+  "run_id": "feea5570-7938-43df-9586-79cafc886b7d",
+  "status": "partial",
+  "payload": {
+   "data": {
+    "ages": {
+     "53": 0.26075,
+     "54": 0.35025,
+     "55": 0.44425,
+     "56": 0.53075,
+     "57": 0.6185,
+     "60": 0.8235
+    },
+    "share": 0.44425,
+    "needed": 99649.95367120852
+   },
+   "facts": [
+    {
+     "how": "with what you put in now",
+     "unit": "of 100 futures",
+     "label": "Lasts in",
+     "value": 44
+    },
+    {
+     "how": "so that it lasts in the part of the futures you asked for",
+     "unit": "INR",
+     "label": "Needed each month until you stop",
+     "value": 99650.0
+    },
+    {
+     "how": "middle future, if you pay what is needed",
+     "unit": "INR",
+     "label": "In hand on the first day without work",
+     "value": 103585293.0
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "The same in today's money",
+     "value": 30470174.0
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Spending in the first month without work",
+     "value": 203974.0
+    },
+    {
+     "how": "",
+     "unit": "%",
+     "label": "Growth a year assumed until then",
+     "value": 9.0
+    },
+    {
+     "how": "",
+     "unit": "%",
+     "label": "Growth a year assumed after it",
+     "value": 7.0
+    },
+    {
+     "how": "",
+     "unit": "%",
+     "label": "Rise of prices assumed",
+     "value": 6.0
+    }
+   ],
+   "files": [],
+   "notes": [
+    "These are tried-out futures and no forecast. Nothing here is certain.",
+    "The swing of 12% a year is an assumption.",
+    "Finbuzz starts with 9% growth, 12% swing and 6% rise of prices a year. These are cautious round figures and not a measurement or a forecast. Put in your own.",
+    "After work Finbuzz starts with 7% growth and 6% swing: less in shares.",
+    "Costs of illness, a longer life and new taxes are not in it. EPF and PPF belong into what is saved; a pension from EPF or NPS into the income after work."
+   ],
+   "charts": [
+    {
+     "x": [
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90
+     ],
+     "kind": "line",
+     "unit": "INR",
+     "marks": [],
+     "title": "Your money by age, in today's rupees",
+     "series": {
+      "Half is below": [
+       2374018.0,
+       3272979.0,
+       4200059.0,
+       5159532.0,
+       6139974.0,
+       3158203.0,
+       4064588.0,
+       4998976.0,
+       5977175.0,
+       6984931.0,
+       8011973.0,
+       9094362.0,
+       10216337.0,
+       11337709.0,
+       12527472.0,
+       13733033.0,
+       14962181.0,
+       16272575.0,
+       17609891.0,
+       18944079.0,
+       20364159.0,
+       19741080.0,
+       19287719.0,
+       18714520.0,
+       18129226.0,
+       17592136.0,
+       17049401.0,
+       16486647.0,
+       15865955.0,
+       15333005.0,
+       14820541.0,
+       14131860.0,
+       13596243.0,
+       13011821.0,
+       12328331.0,
+       11812059.0,
+       11130261.0,
+       10506723.0,
+       9864576.0,
+       9196668.0,
+       8541258.0,
+       7895807.0,
+       7259310.0,
+       6600645.0,
+       5911642.0,
+       5249707.0,
+       4666939.0,
+       3897856.0,
+       3205584.0,
+       2520716.0,
+       1839900.0,
+       1147446.0,
+       423795.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "One of ten is above": [
+       2708814.0,
+       3851962.0,
+       5114245.0,
+       6434632.0,
+       7822088.0,
+       5359538.0,
+       6470522.0,
+       7642004.0,
+       8954890.0,
+       10363174.0,
+       11823571.0,
+       13393410.0,
+       14960698.0,
+       16671190.0,
+       18634981.0,
+       20675290.0,
+       22719527.0,
+       24849253.0,
+       27132035.0,
+       29674801.0,
+       32452705.0,
+       31906069.0,
+       31761280.0,
+       31311739.0,
+       31231803.0,
+       31111918.0,
+       30573026.0,
+       30441520.0,
+       30427595.0,
+       29809996.0,
+       29641937.0,
+       29525193.0,
+       28991914.0,
+       28947017.0,
+       28158393.0,
+       28023512.0,
+       27644089.0,
+       27483838.0,
+       26899594.0,
+       26841930.0,
+       26601432.0,
+       25829964.0,
+       25639035.0,
+       25206990.0,
+       24679893.0,
+       24525840.0,
+       23789786.0,
+       23194823.0,
+       22687158.0,
+       22123297.0,
+       21831677.0,
+       21327182.0,
+       20705310.0,
+       20377993.0,
+       19760565.0,
+       19439813.0
+      ],
+      "One of ten is below": [
+       2083759.0,
+       2787649.0,
+       3472855.0,
+       4175821.0,
+       4877127.0,
+       1546388.0,
+       2373465.0,
+       3215130.0,
+       4035199.0,
+       4841477.0,
+       5601162.0,
+       6426983.0,
+       7211539.0,
+       7967283.0,
+       8749647.0,
+       9511184.0,
+       10256534.0,
+       11079667.0,
+       11786584.0,
+       12584478.0,
+       13265603.0,
+       12554905.0,
+       11947377.0,
+       11270424.0,
+       10600060.0,
+       9846231.0,
+       9171775.0,
+       8413269.0,
+       7714654.0,
+       7131218.0,
+       6475148.0,
+       5757436.0,
+       5078490.0,
+       4371644.0,
+       3644775.0,
+       2947675.0,
+       2202017.0,
+       1506412.0,
+       821168.0,
+       102426.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "market": "IN",
+   "tables": [
+    {
+     "rows": [
+      [
+       53,
+       26,
+       "no"
+      ],
+      [
+       54,
+       35,
+       "no"
+      ],
+      [
+       55,
+       44,
+       "no"
+      ],
+      [
+       56,
+       53,
+       "no"
+      ],
+      [
+       57,
+       62,
+       "no"
+      ],
+      [
+       60,
+       82,
+       "yes"
+      ]
+     ],
+     "told": false,
+     "title": "If you stopped at another age, paying the same",
+     "units": [
+      "",
+      "of 100",
+      ""
+     ],
+     "columns": [
+      "Age",
+      "Lasts in",
+      "Is that enough?"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "In the worst ten of 100",
+       74
+      ],
+      [
+       "In half of them",
+       87
+      ]
+     ],
+     "told": false,
+     "title": "Until what age it lasts",
+     "units": [
+      "",
+      ""
+     ],
+     "columns": [
+      "Futures",
+      "Age"
+     ]
+    }
+   ],
+   "headline": "Stopping at 55 works in only 44 of 100 futures. ₹99,650 a month would last in 80 of 100 futures. The first age that works is 60.",
+   "reason_code": "goal_not_reached",
+   "output_class": "calculation"
+  },
+  "sources": [
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": false,
+     "display_others": false
+    },
+    "dataset": "the plan you entered",
+    "provider": "you",
+    "licence_id": "own",
+    "retrieved_at": "2026-12-25T20:25:13.398868Z"
+   }
+  ],
+  "capability": "goals.retire@1",
+  "reason_code": "goal_not_reached",
+  "output_class": "calculation",
+  "schema_version": 1,
+  "provenance_kind": "byok"
+ }
+}

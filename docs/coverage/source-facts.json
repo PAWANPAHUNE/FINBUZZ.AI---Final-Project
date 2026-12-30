@@ -1,0 +1,546 @@
+{
+  "kinds": {
+    "agent": 2,
+    "asset": 1,
+    "bundle-copy": 974,
+    "bundle-manifest": 14,
+    "ci": 21,
+    "command": 2,
+    "documentation": 305,
+    "environment": 5,
+    "errata": 1,
+    "example": 542,
+    "legal": 1,
+    "maintainer-config": 35,
+    "maintainer-schedule": 4,
+    "maintainer-tool": 264,
+    "registry": 1,
+    "skill-asset": 60,
+    "skill-config": 1,
+    "skill-dependencies": 77,
+    "skill-doc": 5,
+    "skill-example": 4,
+    "skill-instructions": 81,
+    "skill-interface-metadata": 11,
+    "skill-package": 81,
+    "skill-prompt": 3,
+    "skill-reference": 270,
+    "skill-schema": 5,
+    "skill-script": 445,
+    "skill-test": 654,
+    "skillset": 6,
+    "state-template": 2,
+    "workflow": 14
+  },
+  "statuses": {
+    "generated-duplicate": 1055,
+    "internal-maintainer": 329,
+    "mapped": 1657,
+    "preserved-doc": 850
+  },
+  "bundle_copies_differing": [],
+  "package_differences": {},
+  "packages_checked": 81,
+  "source": {
+    "(maintainer tools)": {
+      "env_vars": [
+        "ALPACA_PAPER",
+        "FMP_API_KEY",
+        "GH_TOKEN",
+        "GITHUB_ACTIONS",
+        "GITHUB_REPOSITORY",
+        "GITHUB_RUN_ID",
+        "GITHUB_TOKEN",
+        "HOME",
+        "PATH",
+        "SKILL_GENERATION_CHECKOUT",
+        "SKILL_LOOP_CHECKOUT",
+        "SKILL_LOOP_NOTIFY",
+        "SKILL_LOOP_WEBHOOK_URL"
+      ],
+      "hosts": [
+        "api.alpaca.markets",
+        "api.coingecko.com",
+        "api.fxmacrodata.com",
+        "api.github.com",
+        "financialmodelingprep.com",
+        "github.com",
+        "paper-api.alpaca.markets",
+        "pypi.org"
+      ],
+      "risky_calls": [
+        "os.unlink @ scripts/generate_skill_docs.py",
+        "os.unlink @ scripts/run_skill_generation_pipeline.py",
+        "shutil.rmtree @ scripts/smoke_contracts_runner.py",
+        "shutil.rmtree @ scripts/sync_plugin_skills.py",
+        "shutil.rmtree @ scripts/workflow_replay_pkg/execution.py",
+        "subprocess.run @ scripts/backfill_unit_tests_evidence.py",
+        "subprocess.run @ scripts/check_complexity_ratchet.py",
+        "subprocess.run @ scripts/check_coverage_waiver_expiry.py",
+        "subprocess.run @ scripts/check_doc_cli_examples.py",
+        "subprocess.run @ scripts/check_private_data_paths.py",
+        "subprocess.run @ scripts/check_supply_chain.py",
+        "subprocess.run @ scripts/ci_test_matrix.py",
+        "subprocess.run @ scripts/claude_cli.py",
+        "subprocess.run @ scripts/install_launchd.py",
+        "subprocess.run @ scripts/job_monitor.py",
+        "subprocess.run @ scripts/notify_provider_drift.py",
+        "subprocess.run @ scripts/package_skills.py",
+        "subprocess.run @ scripts/refresh_quality_dashboard.py",
+        "subprocess.run @ scripts/report_skill_doc_drift.py",
+        "subprocess.run @ scripts/run_skill_generation_isolated.py",
+        "subprocess.run @ scripts/run_skill_generation_pipeline.py",
+        "subprocess.run @ scripts/run_skill_improvement_loop.py",
+        "subprocess.run @ scripts/smoke_contracts_runner.py",
+        "subprocess.run @ scripts/smoke_market_calendar.py",
+        "subprocess.run @ scripts/workflow_replay_pkg/common.py"
+      ]
+    },
+    "backtest-expert": {},
+    "breadth-chart-analyst": {
+      "hosts": [
+        "raw.githubusercontent.com",
+        "tradermonty.github.io"
+      ]
+    },
+    "breakout-breadth-analyzer": {
+      "env_vars": [
+        "FMP_API_KEY"
+      ],
+      "hosts": [
+        "financialmodelingprep.com"
+      ]
+    },
+    "breakout-trade-planner": {},
+    "canslim-screener": {
+      "env_vars": [
+        "FMP_API_KEY"
+      ],
+      "hosts": [
+        "financialmodelingprep.com",
+        "finviz.com"
+      ]
+    },
+    "contrarian-setup-gate": {},
+    "cot-contrarian-detector": {
+      "env_vars": [
+        "FMP_API_KEY"
+      ],
+      "hosts": [
+        "financialmodelingprep.com"
+      ]
+    },
+    "crypto-regime-analyzer": {
+      "hosts": [
+        "api.coingecko.com",
+        "fapi.binance.com"
+      ]
+    },
+    "data-quality-checker": {},
+    "dividend-growth-pullback-screener": {
+      "env_vars": [
+        "FINVIZ_API_KEY",
+        "FMP_API_KEY"
+      ],
+      "hosts": [
+        "elite.finviz.com",
+        "financialmodelingprep.com"
+      ]
+    },
+    "dividend-growth-ranker": {},
+    "downtrend-duration-analyzer": {
+      "env_vars": [
+        "FMP_API_KEY"
+      ],
+      "hosts": [
+        "cdn.plot.ly",
+        "financialmodelingprep.com"
+      ]
+    },
+    "drawdown-circuit-breaker": {},
+    "dual-axis-skill-reviewer": {
+      "risky_calls": [
+        "subprocess.run @ skills/dual-axis-skill-reviewer/scripts/run_dual_axis_review.py"
+      ]
+    },
+    "earnings-calendar": {
+      "env_vars": [
+        "FMP_API_KEY"
+      ],
+      "hosts": [
+        "finance.yahoo.com",
+        "financialmodelingprep.com",
+        "seekingalpha.com",
+        "site.financialmodelingprep.com"
+      ]
+    },
+    "earnings-trade-analyzer": {
+      "env_vars": [
+        "FMP_API_KEY"
+      ],
+      "hosts": [
+        "financialmodelingprep.com"
+      ]
+    },
+    "economic-calendar-fetcher": {
+      "env_vars": [
+        "FMP_API_KEY"
+      ],
+      "hosts": [
+        "financialmodelingprep.com"
+      ]
+    },
+    "edge-candidate-agent": {
+      "risky_calls": [
+        "subprocess.run @ skills/edge-candidate-agent/scripts/auto_detect_candidates.py",
+        "subprocess.run @ skills/edge-candidate-agent/scripts/validate_candidate.py"
+      ]
+    },
+    "edge-concept-synthesizer": {},
+    "edge-hint-extractor": {
+      "risky_calls": [
+        "subprocess.run @ skills/edge-hint-extractor/scripts/build_hints.py"
+      ]
+    },
+    "edge-pipeline-orchestrator": {
+      "risky_calls": [
+        "subprocess.run @ skills/edge-pipeline-orchestrator/scripts/orchestrate_edge_pipeline.py"
+      ]
+    },
+    "edge-signal-aggregator": {},
+    "edge-strategy-designer": {},
+    "edge-strategy-reviewer": {},
+    "exit-manager": {},
+    "exposure-coach": {},
+    "finviz-screener": {
+      "env_vars": [
+        "FINVIZ_API_KEY"
+      ],
+      "risky_calls": [
+        "subprocess.run @ skills/finviz-screener/scripts/open_finviz_screener.py",
+        "webbrowser.open @ skills/finviz-screener/scripts/open_finviz_screener.py"
+      ]
+    },
+    "ftd-detector": {
+      "env_vars": [
+        "FMP_API_KEY"
+      ],
+      "hosts": [
+        "financialmodelingprep.com"
+      ]
+    },
+    "futures-position-sizer": {
+      "hosts": [
+        "www.cboe.com",
+        "www.cmegroup.com",
+        "www.ice.com"
+      ]
+    },
+    "fxmacrodata-calendar": {
+      "env_vars": [
+        "FXMACRODATA_API_KEY"
+      ],
+      "hosts": [
+        "api.fxmacrodata.com"
+      ]
+    },
+    "ibd-distribution-day-monitor": {
+      "env_vars": [
+        "FMP_API_KEY"
+      ],
+      "hosts": [
+        "financialmodelingprep.com"
+      ]
+    },
+    "institutional-flow-tracker": {
+      "env_vars": [
+        "FMP_API_KEY"
+      ],
+      "hosts": [
+        "financialmodelingprep.com",
+        "whalewisdom.com",
+        "www.dataroma.com",
+        "www.sec.gov"
+      ]
+    },
+    "kanchi-dividend-review-monitor": {},
+    "kanchi-dividend-sop": {
+      "env_vars": [
+        "FMP_API_KEY"
+      ],
+      "hosts": [
+        "financialmodelingprep.com"
+      ]
+    },
+    "kanchi-dividend-us-tax-accounting": {},
+    "macro-regime-detector": {
+      "env_vars": [
+        "FMP_API_KEY"
+      ],
+      "hosts": [
+        "financialmodelingprep.com"
+      ]
+    },
+    "manifoldbt-backtester": {},
+    "market-breadth-analyzer": {
+      "hosts": [
+        "example.com",
+        "tradermonty.github.io"
+      ]
+    },
+    "market-environment-analysis": {},
+    "market-top-detector": {
+      "env_vars": [
+        "FMP_API_KEY"
+      ],
+      "hosts": [
+        "financialmodelingprep.com",
+        "tradermonty.github.io"
+      ]
+    },
+    "mt5-robot-tester": {
+      "env_vars": [
+        "MT5_TERMINAL_PATH",
+        "ProgramFiles",
+        "ProgramFiles(x86)"
+      ],
+      "risky_calls": [
+        "os.remove @ skills/mt5-robot-tester/scripts/mt5_learnings.py",
+        "os.unlink @ skills/mt5-robot-tester/scripts/mt5_batch_tester.py",
+        "subprocess.Popen @ skills/mt5-robot-tester/scripts/dashboard.py",
+        "subprocess.Popen @ skills/mt5-robot-tester/scripts/mt5_batch_tester.py",
+        "subprocess.run @ skills/mt5-robot-tester/scripts/dashboard.py",
+        "webbrowser.open @ skills/mt5-robot-tester/scripts/dashboard.py"
+      ]
+    },
+    "news-reaction-failure-analyzer": {
+      "env_vars": [
+        "FMP_API_KEY"
+      ],
+      "hosts": [
+        "financialmodelingprep.com"
+      ]
+    },
+    "options-strategy-advisor": {
+      "env_vars": [
+        "FMP_API_KEY"
+      ],
+      "hosts": [
+        "financialmodelingprep.com"
+      ]
+    },
+    "pair-trade-screener": {
+      "env_vars": [
+        "FMP_API_KEY"
+      ],
+      "hosts": [
+        "financialmodelingprep.com"
+      ]
+    },
+    "parabolic-short-trade-planner": {
+      "env_vars": [
+        "ALPACA_API_KEY",
+        "ALPACA_PAPER",
+        "ALPACA_SECRET_KEY",
+        "FMP_API_KEY"
+      ],
+      "hosts": [
+        "api.alpaca.markets",
+        "data.alpaca.markets",
+        "financialmodelingprep.com",
+        "paper-api.alpaca.markets",
+        "raw.githubusercontent.com"
+      ]
+    },
+    "pead-screener": {
+      "env_vars": [
+        "FMP_API_KEY"
+      ],
+      "hosts": [
+        "financialmodelingprep.com"
+      ]
+    },
+    "portfolio-manager": {
+      "env_vars": [
+        "ALPACA_API_KEY",
+        "ALPACA_PAPER",
+        "ALPACA_SECRET_KEY"
+      ],
+      "hosts": [
+        "api.alpaca.markets",
+        "data.alpaca.markets",
+        "paper-api.alpaca.markets",
+        "status.alpaca.markets"
+      ]
+    },
+    "position-sizer": {},
+    "pre-trade-discipline-gate": {
+      "risky_calls": [
+        "os.unlink @ skills/pre-trade-discipline-gate/scripts/approved_rules.py"
+      ]
+    },
+    "relative-strength-ranker": {
+      "env_vars": [
+        "FMP_API_KEY"
+      ],
+      "hosts": [
+        "financialmodelingprep.com",
+        "site.financialmodelingprep.com"
+      ],
+      "risky_calls": [
+        "os.unlink @ skills/relative-strength-ranker/scripts/rank_rs.py",
+        "shutil.rmtree @ skills/relative-strength-ranker/scripts/rank_rs.py"
+      ]
+    },
+    "residual-edge-analyzer": {},
+    "sector-analyst": {
+      "hosts": [
+        "github.com",
+        "raw.githubusercontent.com"
+      ]
+    },
+    "signal-postmortem": {
+      "env_vars": [
+        "FMP_API_KEY"
+      ],
+      "hosts": [
+        "financialmodelingprep.com"
+      ]
+    },
+    "skill-designer": {},
+    "skill-idea-miner": {
+      "env_vars": [
+        "SKILL_LOOP_CLAUDE_BIN"
+      ],
+      "risky_calls": [
+        "os.unlink @ skills/skill-idea-miner/scripts/score_ideas.py",
+        "subprocess.run @ skills/skill-idea-miner/scripts/mine_session_logs.py",
+        "subprocess.run @ skills/skill-idea-miner/scripts/score_ideas.py"
+      ]
+    },
+    "skill-integration-tester": {},
+    "stanley-druckenmiller-investment": {},
+    "stockbee-20pct-study": {
+      "env_vars": [
+        "FMP_API_KEY"
+      ],
+      "hosts": [
+        "financialmodelingprep.com"
+      ]
+    },
+    "stockbee-episodic-pivot-analyzer": {
+      "env_vars": [
+        "FMP_API_KEY"
+      ],
+      "hosts": [
+        "financialmodelingprep.com"
+      ]
+    },
+    "stockbee-exhaustion-hammer-screener": {
+      "env_vars": [
+        "FMP_API_KEY"
+      ],
+      "hosts": [
+        "financialmodelingprep.com"
+      ]
+    },
+    "stockbee-momentum-burst-screener": {
+      "env_vars": [
+        "FMP_API_KEY"
+      ],
+      "hosts": [
+        "financialmodelingprep.com"
+      ]
+    },
+    "stockbee-setup-fluency-trainer": {
+      "env_vars": [
+        "FMP_API_KEY"
+      ],
+      "hosts": [
+        "financialmodelingprep.com"
+      ]
+    },
+    "strategy-pivot-designer": {},
+    "technical-analyst": {
+      "env_vars": [
+        "FMP_API_KEY"
+      ],
+      "hosts": [
+        "financialmodelingprep.com"
+      ]
+    },
+    "theme-detector": {
+      "env_vars": [
+        "FINVIZ_API_KEY",
+        "FMP_API_KEY"
+      ],
+      "hosts": [
+        "elite.finviz.com",
+        "financialmodelingprep.com",
+        "github.com",
+        "raw.githubusercontent.com"
+      ]
+    },
+    "trade-hypothesis-ideator": {},
+    "trade-performance-coach": {},
+    "trader-memory-core": {
+      "env_vars": [
+        "FMP_API_KEY"
+      ],
+      "hosts": [
+        "docs.astral.sh",
+        "financialmodelingprep.com"
+      ],
+      "risky_calls": [
+        "exec @ skills/trader-memory-core/scripts/thesis_store.py",
+        "os.unlink @ skills/trader-memory-core/scripts/thesis_store_parts/persistence.py",
+        "subprocess.call @ skills/trader-memory-core/scripts/trader_memory_cli.py"
+      ]
+    },
+    "trading-skills-navigator": {},
+    "uptrend-analyzer": {
+      "hosts": [
+        "raw.githubusercontent.com"
+      ]
+    },
+    "us-market-bubble-detector": {},
+    "us-undervalued-growth-screener": {
+      "env_vars": [
+        "FMP_API_KEY"
+      ],
+      "hosts": [
+        "financialmodelingprep.com"
+      ],
+      "risky_calls": [
+        "shutil.rmtree @ skills/us-undervalued-growth-screener/scripts/manage_run_state.py"
+      ]
+    },
+    "value-dividend-screener": {
+      "env_vars": [
+        "FINVIZ_API_KEY",
+        "FMP_API_KEY"
+      ],
+      "hosts": [
+        "elite.finviz.com",
+        "financialmodelingprep.com"
+      ]
+    },
+    "vcp-intraday-entry": {},
+    "vcp-screener": {
+      "env_vars": [
+        "FMP_API_KEY"
+      ],
+      "hosts": [
+        "financialmodelingprep.com",
+        "finviz.com",
+        "raw.githubusercontent.com"
+      ]
+    },
+    "volatility-target-sizer": {
+      "risky_calls": [
+        "os.unlink @ skills/volatility-target-sizer/scripts/report.py"
+      ]
+    },
+    "weekly-performance-digest": {}
+  }
+}

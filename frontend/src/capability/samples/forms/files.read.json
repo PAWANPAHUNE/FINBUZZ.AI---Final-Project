@@ -1,0 +1,92 @@
+{
+ "id": "files.read",
+ "service": "Data & Rulebook",
+ "title": "Read a file",
+ "does": "Shows the text and the cells of an uploaded file with their page, row and column",
+ "items": [],
+ "writes": false,
+ "private": true,
+ "explains": true,
+ "example": {
+  "file": "00000000-0000-0000-0000-000000000000"
+ },
+ "fields": [
+  {
+   "name": "file",
+   "path": "file",
+   "label": "File",
+   "widget": "file",
+   "help": "One of your uploaded files",
+   "options": null,
+   "required": true,
+   "must": true,
+   "empty": false,
+   "items": null,
+   "whole": false,
+   "usual": null,
+   "start": null,
+   "yours": "",
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "page",
+   "path": "page",
+   "label": "Page",
+   "widget": "number",
+   "help": "Only this page or sheet",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": true,
+   "usual": null,
+   "start": null,
+   "yours": "",
+   "example": "",
+   "own": false
+  }
+ ],
+ "schema": {
+  "additionalProperties": false,
+  "properties": {
+   "file": {
+    "description": "One of your uploaded files",
+    "format": "uuid",
+    "title": "File",
+    "type": "string",
+    "widget": "file"
+   },
+   "page": {
+    "anyOf": [
+     {
+      "minimum": 1,
+      "type": "integer"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "description": "Only this page or sheet",
+    "title": "Page"
+   }
+  },
+  "required": [
+   "file"
+  ],
+  "title": "ReadInput",
+  "type": "object"
+ },
+ "slow": false,
+ "has_example": false,
+ "off": "",
+ "own_page": "",
+ "files": [
+  {
+   "id": "0049d561-bc53-46d3-bc33-c4fd401a556f",
+   "name": "example-textiles-fy2026.pdf"
+  }
+ ]
+}

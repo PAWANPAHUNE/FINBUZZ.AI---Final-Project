@@ -1,0 +1,21 @@
+/* `--bar`: what the bar for questions takes at the foot of the screen. Where it rests in the corner,
+   only that corner stays free. */
+.view { --bar: 88; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+:global(.to-foot) .view { --bar: 22; --corner: 4.75rem; }
+.head { min-height: 1.5em; font-weight: var(--w-strong); color: var(--c-ink-2); animation: focus 360ms var(--m-curve); }
+.text { max-width: 30rem; font-size: var(--say, var(--t-written)); line-height: 1.42; color: var(--c-ink); text-wrap: balance; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--lines, 3); overflow: hidden; animation: focus 420ms var(--m-curve); }
+.text[data-end] { font-size: var(--t-body); color: var(--c-ink-2); text-wrap: pretty; }
+@keyframes focus { from { opacity: 0; filter: blur(7px); } }
+.plate { display: inline-flex; align-items: center; gap: var(--s-2); font-size: min(var(--plate, 2.125rem), var(--wide, 10rem) / (var(--signs, 7) * .56)); font-weight: 560; letter-spacing: -.03em; line-height: 1; font-variant-numeric: proportional-nums; font-feature-settings: "pnum", "lnum"; }
+.plate[data-long] { font-size: min(1.3125rem, var(--plate, 2.125rem)); letter-spacing: -.015em; }
+/* The two answers are always in sight; only the values scroll. */
+.question { display: flex; width: 100%; min-height: 0; border-radius: var(--r-sheet); background: var(--c-sheet); }
+.question > * { display: flex; flex-direction: column; width: 100%; min-height: 0; }
+.question :global(.inside) { min-height: 5rem; padding-block: var(--s-4); overflow: auto; overscroll-behavior: contain; }
+.question footer { padding-top: var(--s-4); border-top: 1px solid var(--c-line); }
+.question dl > div { grid-template-columns: 7.5rem minmax(0, 1fr); gap: var(--s-3); }
+.behind { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--m-open) var(--m-curve); }
+.behind[data-open] { grid-template-rows: 1fr; }
+.behind > div { min-height: 0; overflow: hidden; }
+@media (max-width: 47.99rem) { .question :global(.approval) > footer { flex-wrap: nowrap; } .question :global(.approval) > footer :global(.button) { flex: 1 1 auto; white-space: nowrap; padding-inline: var(--s-4); } .plate[data-long] { font-size: 1.0625rem; } .text { font-size: var(--t-body); } }
+@media (prefers-reduced-motion: reduce) { .head, .text { animation: none; } }

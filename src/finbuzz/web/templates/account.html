@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Your account{% endblock %}
+{% block main %}
+<h1>Your account</h1>
+<p>{{ user.email }}</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% if done %}<p role="status">{{ done }}</p>{% endif %}
+<h2>New password</h2>
+<form class="note" method="post" action="/account/password">
+  <label>Password now <input type="password" name="now" required autocomplete="current-password"></label>
+  <label>New password <input type="password" name="new" required minlength="{{ least }}" autocomplete="new-password">
+  <span class="quiet">At least {{ least }} characters.</span></label>
+  <label>New password again <input type="password" name="again" required minlength="{{ least }}" autocomplete="new-password"></label>
+  <button>Change it</button>
+</form>
+<p class="quiet">Every other browser that is signed in with your account has to sign in again. A backup keeps the password that you gave for it.</p>
+<h2>Where you are signed in</h2>
+<p>{% if others == 0 %}Only here.{% elif others == 1 %}Here and in 1 other browser.{% else %}Here and in {{ others }} other browsers.{% endif %} A sign-in ends by itself after 7 days.</p>
+<form method="post" action="/account/others"><button class="second">End every other sign-in</button></form>
+{% endblock %}

@@ -1,0 +1,375 @@
+# More rules on gains, for the tax view of part 10. Each was looked up on the day in `checked`.
+# What is not here is refused by name; nothing was filled in from memory.
+
+- name: tax.listed.long_term_after
+  value: 12
+  unit: months held
+  from: 2024-07-23
+  to: null
+  source: https://www.amfiindia.com/investor/knowledge-center-info?zoneName=TaxRegimeForMutualFunds
+  verified: true
+  checked: 2026-12-25
+  note: "Listed fund units such as gold ETFs, listed bonds and gold bonds. AMFI names it for units; for bonds it is from the bill of 2025 in the copy of PRS."
+
+- name: tax.unlisted.long_term_after
+  value: 36
+  unit: months held
+  from: 2018-04-01
+  to: 2024-07-22
+  source: https://www.amfiindia.com/investor/knowledge-center-info?zoneName=TaxRegimeForMutualFunds
+  verified: true
+  checked: 2026-12-25
+  note: "Units of funds that are not equity funds, listed or not. The page gives no first day."
+
+- name: tax.unlisted.long_term_after
+  value: 24
+  unit: months held
+  from: 2024-07-23
+  to: null
+  source: https://www.amfiindia.com/investor/knowledge-center-info?zoneName=TaxRegimeForMutualFunds
+  verified: true
+  checked: 2026-12-25
+  note: "Units of funds that are not equity funds and are not listed."
+
+- name: tax.other.long_term
+  value: 20
+  unit: percent of the gain above the cost raised by the inflation index
+  from: 2018-04-01
+  to: 2024-07-22
+  source: https://www.amfiindia.com/investor/knowledge-center-info?zoneName=TaxRegimeForMutualFunds
+  verified: true
+  checked: 2026-12-25
+  note: "Units of funds that are not equity funds. The page gives no first day."
+
+- name: tax.specified_fund
+  value: "at most 35 percent in shares of Indian companies"
+  unit: which funds are always taxed like other income
+  from: 2023-04-01
+  to: 2025-03-31
+  source: https://www.amfiindia.com/investor/knowledge-center-info?zoneName=TaxRegimeForMutualFunds
+  verified: true
+  checked: 2026-12-25
+  note: "By the day of the sale, for units bought since 1 April 2023. AMFI counts gold ETFs and most funds of funds among them."
+
+- name: tax.specified_fund
+  value: "more than 65 percent in debt and money market instruments"
+  unit: which funds are always taxed like other income
+  from: 2025-04-01
+  to: null
+  source: https://www.amfiindia.com/investor/knowledge-center-info?zoneName=TaxRegimeForMutualFunds
+  verified: true
+  checked: 2026-12-25
+  note: "By the day of the sale, for units bought since 1 April 2023. Funds that hold 65 percent or more of such funds count too."
+
+- name: tax.unlisted_bond
+  value: "slab"
+  unit: how the gain is taxed
+  from: 2024-07-23
+  to: null
+  source: https://prsindia.org/files/bills_acts/bills_parliament/2025/Bill_as_passed_by_LS_Income_Tax_(No.2)_Bill.pdf
+  verified: false
+  checked: 2026-12-25
+  note: "Read in the Income-tax Bill, 2025 as the Lok Sabha passed it, in the copy of PRS. The site of the tax department did not open for a program, so the Act itself was not read."
+
+- name: tax.market_linked_debenture
+  value: "slab"
+  unit: how the gain is taxed
+  from: 2023-04-01
+  to: null
+  source: https://prsindia.org/files/bills_acts/bills_parliament/2025/Bill_as_passed_by_LS_Income_Tax_(No.2)_Bill.pdf
+  verified: false
+  checked: 2026-12-25
+  note: "Read in the Income-tax Bill, 2025 as the Lok Sabha passed it, in the copy of PRS. The site of the tax department did not open for a program, so the Act itself was not read."
+
+- name: tax.equity.valued_on
+  value: "2018-01-31"
+  unit: day whose highest price may stand for the cost
+  from: 2018-04-01
+  to: null
+  source: https://www.incometax.gov.in/iec/foportal/sites/default/files/2021-05/Instructions_ITR2_AY2020_21_V1_0.pdf
+  verified: true
+  checked: 2026-12-25
+  note: "For shares and equity funds bought before 1 February 2018 and held long: the cost is the higher of what was paid and the lower of that value and the sale. Read in the instructions of the tax department for 2019-20."
+  not_used: "Told only. The day is part of the law and stands in finance/tax.py as value_2018; another day would need other code."
+
+- name: tax.loss_carried
+  value: 8
+  unit: years after the year of the loss
+  from: null
+  to: null
+  source: https://prsindia.org/files/bills_acts/bills_parliament/2025/Bill_as_passed_by_LS_Income_Tax_(No.2)_Bill.pdf
+  verified: false
+  checked: 2026-12-25
+  note: "Only when the return was filed in time. Read in the Income-tax Bill, 2025 as the Lok Sabha passed it, in the copy of PRS. The site of the tax department did not open for a program, so the Act itself was not read."
+
+- name: tax.stt_lowers_gain
+  value: false
+  unit: whether transaction tax may be taken off a gain
+  from: null
+  to: null
+  source: https://prsindia.org/files/bills_acts/bills_parliament/2025/Bill_as_passed_by_LS_Income_Tax_(No.2)_Bill.pdf
+  verified: false
+  checked: 2026-12-25
+  note: "Read in the Income-tax Bill, 2025 as the Lok Sabha passed it, in the copy of PRS. The site of the tax department did not open for a program, so the Act itself was not read."
+  not_used: "Told only. finance/lots.py never takes transaction tax off a gain. If the law changes, that code must change."
+
+- name: tax.bonus_shares.cost
+  value: 0
+  unit: INR for a share
+  from: null
+  to: null
+  source: https://prsindia.org/files/bills_acts/bills_parliament/2025/Bill_as_passed_by_LS_Income_Tax_(No.2)_Bill.pdf
+  verified: false
+  checked: 2026-12-25
+  note: "The time held begins on the day of allotment. Read in the Income-tax Bill, 2025 as the Lok Sabha passed it, in the copy of PRS. The site of the tax department did not open for a program, so the Act itself was not read."
+  not_used: "Told only. finance/lots.py gives a bonus share a cost of zero. If the law changes, that code must change."
+
+- name: tax.bonus_stripping.shares
+  value: 9
+  unit: months after the record date
+  from: 2026-04-01
+  to: null
+  source: https://prsindia.org/files/bills_acts/bills_parliament/2025/Bill_as_passed_by_LS_Income_Tax_(No.2)_Bill.pdf
+  verified: false
+  checked: 2026-12-25
+  note: "A loss on shares bought in the three months before the record date of a bonus and sold in these months does not count, while bonus shares are still held. It is added to the cost of the bonus shares. Read in the Income-tax Bill, 2025 as the Lok Sabha passed it, in the copy of PRS. The site of the tax department did not open for a program, so the Act itself was not read."
+
+- name: tax.bonus_stripping.shares_perhaps
+  value: 9
+  unit: months after the record date
+  from: 2022-04-01
+  to: 2026-03-31
+  source: https://caclub.in/bonus-dividend-stripping-it-provisions-to-apply-on-securities-units/
+  verified: false
+  checked: 2026-12-25
+  note: "Only a notice of advisers: the Finance Act of 2022 is said to have brought shares under the rule since the assessment year 2023-24. The official pages refused a program, so no official text was read. The page names both days and shows the dearer case."
+
+- name: tax.bonus_stripping.units
+  value: 9
+  unit: months after the record date
+  from: 2018-04-01
+  to: null
+  source: https://www.amfiindia.com/investor/knowledge-center-info?zoneName=TaxRegimeForMutualFunds
+  verified: true
+  checked: 2026-12-25
+  note: "A loss on units bought in the three months before the record date of a bonus and sold in these months does not count. The page gives no first day."
+
+- name: tax.cess
+  value: 4
+  unit: percent of tax and surcharge
+  from: 2019-04-01
+  to: 2020-03-31
+  source: https://www.incometax.gov.in/iec/foportal/sites/default/files/2021-05/Instructions_ITR2_AY2020_21_V1_0.pdf
+  verified: true
+  checked: 2026-12-25
+  note: "The instructions of the tax department for income of 2019-20."
+
+- name: tax.inflation_index
+  value: 100
+  unit: index of the financial year
+  from: 2001-04-01
+  to: 2002-03-31
+  source: https://wm.incometaxindia.gov.in/w/view-all-cii
+  verified: false
+  checked: 2026-12-25
+  note: "The official page did not open for a program; the figure is from a search engine's extract of it."
+
+- name: tax.inflation_index
+  value: 105
+  unit: index of the financial year
+  from: 2002-04-01
+  to: 2003-03-31
+  source: https://wm.incometaxindia.gov.in/w/view-all-cii
+  verified: false
+  checked: 2026-12-25
+  note: "The official page did not open for a program; the figure is from a search engine's extract of it."
+
+- name: tax.inflation_index
+  value: 109
+  unit: index of the financial year
+  from: 2003-04-01
+  to: 2004-03-31
+  source: https://wm.incometaxindia.gov.in/w/view-all-cii
+  verified: false
+  checked: 2026-12-25
+  note: "The official page did not open for a program; the figure is from a search engine's extract of it."
+
+- name: tax.inflation_index
+  value: 113
+  unit: index of the financial year
+  from: 2004-04-01
+  to: 2005-03-31
+  source: https://wm.incometaxindia.gov.in/w/view-all-cii
+  verified: false
+  checked: 2026-12-25
+  note: "The official page did not open for a program; the figure is from a search engine's extract of it."
+
+- name: tax.inflation_index
+  value: 117
+  unit: index of the financial year
+  from: 2005-04-01
+  to: 2006-03-31
+  source: https://wm.incometaxindia.gov.in/w/view-all-cii
+  verified: false
+  checked: 2026-12-25
+  note: "The official page did not open for a program; the figure is from a search engine's extract of it."
+
+- name: tax.inflation_index
+  value: 122
+  unit: index of the financial year
+  from: 2006-04-01
+  to: 2007-03-31
+  source: https://wm.incometaxindia.gov.in/w/view-all-cii
+  verified: false
+  checked: 2026-12-25
+  note: "The official page did not open for a program; the figure is from a search engine's extract of it."
+
+- name: tax.inflation_index
+  value: 129
+  unit: index of the financial year
+  from: 2007-04-01
+  to: 2008-03-31
+  source: https://wm.incometaxindia.gov.in/w/view-all-cii
+  verified: false
+  checked: 2026-12-25
+  note: "The official page did not open for a program; the figure is from a search engine's extract of it."
+
+- name: tax.inflation_index
+  value: 137
+  unit: index of the financial year
+  from: 2008-04-01
+  to: 2009-03-31
+  source: https://wm.incometaxindia.gov.in/w/view-all-cii
+  verified: false
+  checked: 2026-12-25
+  note: "The official page did not open for a program; the figure is from a search engine's extract of it."
+
+- name: tax.inflation_index
+  value: 240
+  unit: index of the financial year
+  from: 2014-04-01
+  to: 2015-03-31
+  source: https://wm.incometaxindia.gov.in/w/view-all-cii
+  verified: false
+  checked: 2026-12-25
+  note: "The official page did not open for a program; the figure is from a search engine's extract of it."
+
+- name: tax.inflation_index
+  value: 254
+  unit: index of the financial year
+  from: 2015-04-01
+  to: 2016-03-31
+  source: https://wm.incometaxindia.gov.in/w/view-all-cii
+  verified: false
+  checked: 2026-12-25
+  note: "The official page did not open for a program; the figure is from a search engine's extract of it."
+
+- name: tax.inflation_index
+  value: 264
+  unit: index of the financial year
+  from: 2016-04-01
+  to: 2017-03-31
+  source: https://wm.incometaxindia.gov.in/w/view-all-cii
+  verified: false
+  checked: 2026-12-25
+  note: "The official page did not open for a program; the figure is from a search engine's extract of it."
+
+- name: tax.inflation_index
+  value: 272
+  unit: index of the financial year
+  from: 2017-04-01
+  to: 2018-03-31
+  source: https://wm.incometaxindia.gov.in/w/view-all-cii
+  verified: false
+  checked: 2026-12-25
+  note: "The official page did not open for a program; the figure is from a search engine's extract of it."
+
+- name: tax.inflation_index
+  value: 280
+  unit: index of the financial year
+  from: 2018-04-01
+  to: 2019-03-31
+  source: https://wm.incometaxindia.gov.in/w/view-all-cii
+  verified: false
+  checked: 2026-12-25
+  note: "The official page did not open for a program; the figure is from a search engine's extract of it."
+
+- name: tax.inflation_index
+  value: 289
+  unit: index of the financial year
+  from: 2019-04-01
+  to: 2020-03-31
+  source: https://wm.incometaxindia.gov.in/w/view-all-cii
+  verified: false
+  checked: 2026-12-25
+  note: "The official page did not open for a program; the figure is from a search engine's extract of it."
+
+- name: tax.inflation_index
+  value: 301
+  unit: index of the financial year
+  from: 2020-04-01
+  to: 2021-03-31
+  source: https://wm.incometaxindia.gov.in/w/view-all-cii
+  verified: false
+  checked: 2026-12-25
+  note: "The official page did not open for a program; the figure is from a search engine's extract of it."
+
+- name: tax.inflation_index
+  value: 317
+  unit: index of the financial year
+  from: 2021-04-01
+  to: 2022-03-31
+  source: https://wm.incometaxindia.gov.in/w/view-all-cii
+  verified: false
+  checked: 2026-12-25
+  note: "The official page did not open for a program; the figure is from a search engine's extract of it."
+
+- name: tax.inflation_index
+  value: 331
+  unit: index of the financial year
+  from: 2022-04-01
+  to: 2023-03-31
+  source: https://wm.incometaxindia.gov.in/w/view-all-cii
+  verified: false
+  checked: 2026-12-25
+  note: "The official page did not open for a program; the figure is from a search engine's extract of it."
+
+- name: tax.inflation_index
+  value: 348
+  unit: index of the financial year
+  from: 2023-04-01
+  to: 2024-03-31
+  source: https://wm.incometaxindia.gov.in/w/view-all-cii
+  verified: false
+  checked: 2026-12-25
+  note: "The official page did not open for a program; the figure is from a search engine's extract of it."
+
+- name: tax.inflation_index
+  value: 363
+  unit: index of the financial year
+  from: 2024-04-01
+  to: 2025-03-31
+  source: https://wm.incometaxindia.gov.in/w/view-all-cii
+  verified: false
+  checked: 2026-12-25
+  note: "The official page did not open for a program; the figure is from a search engine's extract of it."
+
+- name: tax.inflation_index
+  value: 376
+  unit: index of the financial year
+  from: 2025-04-01
+  to: 2026-03-31
+  source: https://wm.incometaxindia.gov.in/w/view-all-cii
+  verified: false
+  checked: 2026-12-25
+  note: "The official page did not open for a program; the figure is from a search engine's extract of it."
+
+- name: tax.inflation_index
+  value: 384
+  unit: index of the financial year
+  from: 2026-04-01
+  to: 2027-03-31
+  source: https://wm.incometaxindia.gov.in/w/view-all-cii
+  verified: false
+  checked: 2026-12-25
+  note: "The official page did not open for a program; the figure is from a search engine's extract of it."

@@ -1,0 +1,496 @@
+{
+ "id": "risk.exposure",
+ "service": "Risk & Position Sizing",
+ "title": "Exposure and concentration",
+ "does": "Share of each holding and sector of what you type or have saved, how concentrated you are and which limit is broken",
+ "items": [
+  "X-AT-055",
+  "X-AT-056"
+ ],
+ "writes": false,
+ "private": true,
+ "explains": true,
+ "example": {
+  "holdings": [
+   {
+    "symbol": "INFY",
+    "quantity": 10,
+    "average_cost": 1400,
+    "price": 1500,
+    "sector": "IT"
+   },
+   {
+    "symbol": "HDFCBANK",
+    "quantity": 20,
+    "average_cost": 1500,
+    "price": 1700,
+    "sector": "Banks"
+   }
+  ],
+  "cash": 10000
+ },
+ "fields": [
+  {
+   "name": "holdings",
+   "path": "holdings",
+   "label": "Holdings",
+   "widget": "rows",
+   "help": "What you hold, one share on each line. Or choose a saved portfolio below",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": "object",
+   "whole": false,
+   "usual": [],
+   "start": "Symbol | Quantity | Average cost | Price | Sector\nINFY | 10 | 1400 | 1500 | IT\nHDFCBANK | 20 | 1500 | 1700 | Banks",
+   "yours": "",
+   "columns": [
+    {
+     "name": "symbol",
+     "path": "holdings.symbol",
+     "label": "Symbol",
+     "widget": "text",
+     "help": "Exchange symbol, such as INFY",
+     "options": null,
+     "required": true,
+     "must": false,
+     "empty": false,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    },
+    {
+     "name": "quantity",
+     "path": "holdings.quantity",
+     "label": "Quantity",
+     "widget": "number",
+     "help": "Shares held",
+     "options": null,
+     "required": true,
+     "must": false,
+     "empty": false,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    },
+    {
+     "name": "average_cost",
+     "path": "holdings.average_cost",
+     "label": "Average cost",
+     "widget": "number",
+     "help": "Average price paid for one share",
+     "options": null,
+     "required": false,
+     "must": false,
+     "empty": true,
+     "items": null,
+     "whole": false,
+     "usual": "0",
+     "start": null,
+     "yours": ""
+    },
+    {
+     "name": "price",
+     "path": "holdings.price",
+     "label": "Price",
+     "widget": "number",
+     "help": "Price now. Leave it out to use the last price from the data",
+     "options": null,
+     "required": false,
+     "must": false,
+     "empty": true,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    },
+    {
+     "name": "sector",
+     "path": "holdings.sector",
+     "label": "Sector",
+     "widget": "text",
+     "help": "Sector; left out, it comes from the data",
+     "options": null,
+     "required": false,
+     "must": false,
+     "empty": true,
+     "items": null,
+     "whole": false,
+     "usual": "",
+     "start": null,
+     "yours": ""
+    }
+   ],
+   "example": "symbol INFY, quantity 10, average cost 1400, price 1500, sector IT; symbol HDFCBANK, quantity 20, average cost 1500, price 1700, sector Banks",
+   "own": false
+  },
+  {
+   "name": "portfolio",
+   "path": "portfolio",
+   "label": "Portfolio",
+   "widget": "portfolio",
+   "help": "Or a saved portfolio by its name, or * for all together",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": "",
+   "start": "",
+   "yours": "",
+   "choices": [
+    {
+     "value": "Example",
+     "text": "Example, version 1, counted on 26 Dec 2026"
+    }
+   ],
+   "none": "None",
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "account",
+   "path": "account",
+   "label": "Account",
+   "widget": "account",
+   "help": "Only this account of it. Left empty, all of its accounts",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": "",
+   "start": "",
+   "yours": "",
+   "choices": [],
+   "none": "All accounts",
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "on",
+   "path": "on",
+   "label": "On",
+   "widget": "date",
+   "help": "An earlier day: what you held then, at the prices of then",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": null,
+   "start": null,
+   "yours": "",
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "cash",
+   "path": "cash",
+   "label": "Cash",
+   "widget": "number",
+   "help": "Money not invested, counted in the total. Left empty, the money saved with the portfolio",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": null,
+   "start": 10000,
+   "yours": "",
+   "example": "10000",
+   "own": false
+  },
+  {
+   "name": "most_position",
+   "path": "most_position",
+   "label": "Most position",
+   "widget": "number",
+   "help": "Your limit for one holding, in percent of everything. Left empty, the one saved with the portfolio, or else the usual mark of 20",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": null,
+   "start": null,
+   "yours": "",
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "most_sector",
+   "path": "most_sector",
+   "label": "Most sector",
+   "widget": "number",
+   "help": "Your limit for one sector, in percent of everything. Left empty, the one saved with the portfolio, or else the usual mark of 35",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": null,
+   "start": null,
+   "yours": "",
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "most_invested",
+   "path": "most_invested",
+   "label": "Most invested",
+   "widget": "number",
+   "help": "Your limit for all holdings together, in percent of everything. Left empty, the one saved with the portfolio",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": null,
+   "start": null,
+   "yours": "",
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "market",
+   "path": "market",
+   "label": "Market",
+   "widget": "choice",
+   "help": "IN for India, US for the United States",
+   "options": [
+    "IN",
+    "US"
+   ],
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": "IN",
+   "start": "IN",
+   "yours": "",
+   "example": "",
+   "own": false
+  }
+ ],
+ "schema": {
+  "$defs": {
+   "Holding": {
+    "additionalProperties": false,
+    "properties": {
+     "symbol": {
+      "description": "Exchange symbol, such as INFY",
+      "pattern": "^[A-Za-z0-9&.^=_-]{1,40}$",
+      "shape": "is one exchange symbol without spaces, such as INFY",
+      "title": "Symbol",
+      "type": "string"
+     },
+     "quantity": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0.0,
+        "maximum": 1000000000000.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "description": "Shares held",
+      "title": "Quantity"
+     },
+     "average_cost": {
+      "anyOf": [
+       {
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "default": "0",
+      "description": "Average price paid for one share",
+      "title": "Average Cost"
+     },
+     "price": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Price now. Leave it out to use the last price from the data",
+      "title": "Price"
+     },
+     "sector": {
+      "default": "",
+      "description": "Sector; left out, it comes from the data",
+      "maxLength": 100,
+      "title": "Sector",
+      "type": "string"
+     }
+    },
+    "required": [
+     "symbol",
+     "quantity"
+    ],
+    "title": "Holding",
+    "type": "object"
+   }
+  },
+  "additionalProperties": false,
+  "properties": {
+   "holdings": {
+    "default": [],
+    "description": "What you hold, one share on each line. Or choose a saved portfolio below",
+    "items": {
+     "$ref": "#/$defs/Holding"
+    },
+    "maxItems": 300,
+    "title": "Holdings",
+    "type": "array"
+   },
+   "portfolio": {
+    "all": true,
+    "default": "",
+    "description": "Or a saved portfolio by its name, or * for all together",
+    "maxLength": 60,
+    "title": "Portfolio",
+    "type": "string",
+    "widget": "portfolio"
+   },
+   "account": {
+    "default": "",
+    "description": "Only this account of it. Left empty, all of its accounts",
+    "maxLength": 40,
+    "title": "Account",
+    "type": "string",
+    "widget": "account"
+   },
+   "on": {
+    "anyOf": [
+     {
+      "format": "date",
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "description": "An earlier day: what you held then, at the prices of then",
+    "title": "On"
+   },
+   "cash": {
+    "anyOf": [
+     {
+      "minimum": 0.0,
+      "type": "number"
+     },
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "description": "Money not invested, counted in the total. Left empty, the money saved with the portfolio",
+    "title": "Cash"
+   },
+   "most_position": {
+    "anyOf": [
+     {
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "type": "number"
+     },
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "description": "Your limit for one holding, in percent of everything. Left empty, the one saved with the portfolio, or else the usual mark of 20",
+    "title": "Most Position"
+   },
+   "most_sector": {
+    "anyOf": [
+     {
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "type": "number"
+     },
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "description": "Your limit for one sector, in percent of everything. Left empty, the one saved with the portfolio, or else the usual mark of 35",
+    "title": "Most Sector"
+   },
+   "most_invested": {
+    "anyOf": [
+     {
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "type": "number"
+     },
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "description": "Your limit for all holdings together, in percent of everything. Left empty, the one saved with the portfolio",
+    "title": "Most Invested"
+   },
+   "market": {
+    "default": "IN",
+    "description": "IN for India, US for the United States",
+    "enum": [
+     "IN",
+     "US"
+    ],
+    "title": "Market",
+    "type": "string"
+   }
+  },
+  "title": "ExposureInput",
+  "type": "object"
+ },
+ "slow": false,
+ "has_example": true,
+ "off": "",
+ "own_page": "",
+ "files": []
+}

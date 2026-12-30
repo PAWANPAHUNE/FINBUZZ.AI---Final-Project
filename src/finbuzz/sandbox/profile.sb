@@ -1,0 +1,34 @@
+; What a program in the box may do. Everything that is not named is refused: network, name lookup,
+; new processes, other programs, signals to others, POSIX shared memory and the user's files.
+; macOS has no rule for the System V calls (shmget, semget, msgget): neither this list nor a deny
+; for them has any effect. box.py removes the shared memory that a script made. A script can still
+; read System V memory of the same user's programs that is open at that moment, and can leave
+; semaphores and message queues behind.
+(version 1)
+(deny default)
+; These two are not covered by the line above, and would show other programs' settings and keys.
+(deny process-info*)
+(deny nvram*)
+
+(allow process-exec (literal (param "PYTHON")) (literal (param "PROGRAM")))
+(allow process-info* (target self))
+(allow sysctl-read
+    (sysctl-name-prefix "hw.")
+    (sysctl-name "kern.ostype") (sysctl-name "kern.osrelease") (sysctl-name "kern.osversion")
+    (sysctl-name "kern.osproductversion") (sysctl-name "kern.hostname") (sysctl-name "kern.version")
+    (sysctl-name "kern.maxfilesperproc") (sysctl-name "kern.argmax"))
+
+(allow file-read-metadata
+    (path-ancestors (param "RUNTIME")) (path-ancestors (param "LIBRARIES"))
+    (path-ancestors (param "BOX"))
+    (literal "/etc") (literal "/var") (literal "/tmp"))
+(allow file-read* file-map-executable
+    (subpath (param "RUNTIME")) (subpath (param "LIBRARIES"))
+    (subpath "/usr/lib") (subpath "/System/Library"))
+(allow file-read*
+    (literal "/") (subpath (param "BOX"))
+    (subpath "/usr/share/zoneinfo") (subpath "/usr/share/zoneinfo.default")
+    (subpath "/private/var/db/timezone") (literal "/private/etc/localtime")
+    (literal "/private/etc/apache2/mime.types")
+    (literal "/dev/null") (literal "/dev/random") (literal "/dev/urandom"))
+(allow file-write* (subpath (param "OUT")) (literal "/dev/null"))

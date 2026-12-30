@@ -1,0 +1,101 @@
+# EPF shares, the PPF day and the way out of NPS, used by the goal services of part 10.
+
+- name: epf.share
+  value: 12
+  unit: percent of the pay, from you and again from the employer
+  from: null
+  to: null
+  source: https://www.epfindia.gov.in/site_en/FAQ.php
+  verified: false
+  checked: 2026-12-25
+  note: "Read as a search engine's extract of the page; the page did not open for a program. Some small employers pay 10 percent."
+
+- name: epf.pension_share
+  value: 8.33
+  unit: percent of the pay up to the ceiling, taken from the employer's part
+  from: null
+  to: null
+  source: https://www.epfindia.gov.in/site_en/FAQ.php
+  verified: false
+  checked: 2026-12-25
+  note: "Read as a search engine's extract of the page. The money goes into the pension scheme and not into your balance."
+
+- name: epf.pay_ceiling
+  value: 15000
+  unit: INR a month
+  from: 2014-09-01
+  to: 2026-09-16
+  source: https://www.epfindia.gov.in/site_en/FAQ.php
+  verified: false
+  checked: 2026-12-25
+  note: "Read as a search engine's extract of the page."
+
+- name: epf.pay_ceiling
+  value: 25000
+  unit: INR a month
+  from: 2026-09-17
+  to: null
+  source: https://www.pmindia.gov.in/en/news_updates/cabinet-approves-enhancement-of-epfo-wage-ceiling-from-rs-15000-to-rs-25000-per-month/
+  verified: false
+  checked: 2026-12-25
+  note: "Gazette notification S.O. 5109(E) of 17 September 2026 as reported by several sites. The official pages refused a program."
+
+- name: epf.own_payments_free_up_to
+  value: 250000
+  unit: INR of your own payments in a financial year; interest on the part above is taxed
+  from: 2021-04-01
+  to: null
+  source: https://incometaxindia.gov.in/w/rule-9d
+  verified: false
+  checked: 2026-12-25
+  note: "Rule 9D, notification 95/2021, read as a search engine's extract. 500,000 when the employer pays nothing into the fund."
+
+- name: ppf.counts_from_day
+  value: 5
+  unit: day of the month; money that comes later earns nothing for that month
+  from: 2019-12-12
+  to: null
+  source: https://www.indiapost.gov.in/documents/offerings/schemesandservices/posb/PublicProvidentFundScheme2019English.pdf
+  verified: false
+  checked: 2026-12-25
+  note: "Read as a search engine's extract of the scheme. Interest counts on the lowest balance between the close of the fifth day and the end of the month."
+
+- name: ppf.longer_by
+  value: 5
+  unit: years for each extension
+  from: 2019-12-12
+  to: null
+  source: https://www.indiapost.gov.in/documents/offerings/schemesandservices/posb/PublicProvidentFundScheme2019English.pdf
+  verified: false
+  checked: 2026-12-25
+  note: "Read as a search engine's extract of the scheme."
+
+- name: nps.pension_part
+  value: 40
+  unit: percent of the balance at least, which must buy a pension at the normal exit
+  from: null
+  to: 2025-12-15
+  source: https://www.pfrda.org.in/documents/33652/86710/Press+Release+-+Key+changes+-+Exit+Regulations+.pdf
+  verified: true
+  checked: 2026-12-25
+  note: "For people who do not work for the government. The press release of 19 December 2025 names it as the rule before."
+
+- name: nps.pension_part
+  value: 20
+  unit: percent of the balance at least, which must buy a pension at the normal exit
+  from: 2025-12-16
+  to: null
+  source: https://www.pfrda.org.in/documents/33652/86710/Press+Release+-+Key+changes+-+Exit+Regulations+.pdf
+  verified: true
+  checked: 2026-12-25
+  note: "For people who do not work for the government, after 15 years or at 60. Government staff: 40 percent."
+
+- name: nps.all_at_once_up_to
+  value: 800000
+  unit: INR that may be taken whole at the normal exit
+  from: 2025-12-16
+  to: null
+  source: https://www.pfrda.org.in/documents/33652/86710/Press+Release+-+Key+changes+-+Exit+Regulations+.pdf
+  verified: true
+  checked: 2026-12-25
+  note: "From 8 up to 12 lakh other ways exist: up to 6 lakh at once and the rest over at least six years."

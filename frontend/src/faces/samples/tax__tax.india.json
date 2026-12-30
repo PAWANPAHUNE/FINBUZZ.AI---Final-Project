@@ -1,0 +1,545 @@
+{
+ "capability": "tax.india",
+ "run_id": "2067594a-401e-4ed2-a836-41cb8a66c80c",
+ "made": "2026-12-26 16:02:43.944201+05:30",
+ "given": {
+  "slow": false,
+  "asked": "Example: Indian tax on gains and dividends",
+  "given": {
+   "file": null,
+   "year": "2025-26",
+   "income": null,
+   "trades": "symbol,date,side,quantity,price\nINFY,2023-06-01,buy,100,1300\nINFY,2025-08-01,sell,60,1500\nTCS,2025-05-02,buy,10,3500\nTCS,2025-09-01,sell,10,3100",
+   "happened": [],
+   "resident": true,
+   "top_rate": null,
+   "dividends": "0",
+   "taken_off": null,
+   "old_losses": [],
+   "securities": [],
+   "filed_in_time": null
+  },
+  "explain": false,
+  "user_class": "founder"
+ },
+ "result": {
+  "as_of": "2026-03-31T00:00:00Z",
+  "market": "IN",
+  "run_id": "2067594a-401e-4ed2-a836-41cb8a66c80c",
+  "status": "ok",
+  "payload": {
+   "data": {
+    "tax": 0.0,
+    "long": 12000.0,
+    "year": "2025-26",
+    "short": -4000.0,
+    "carried": [],
+    "refused": {},
+    "rests_on": [],
+    "dividends": 0.0,
+    "free_used": 8000.0,
+    "like_income": 0.0,
+    "tax_at_fixed_rates": 0.0,
+    "tax_with_other_order": null
+   },
+   "facts": [
+    {
+     "how": "tax and cess, without surcharge, before what was already taken off",
+     "unit": "INR",
+     "label": "Tax in all",
+     "value": 0.0
+    },
+    {
+     "how": "sale - charges - cost, all lots, losses taken off",
+     "unit": "INR",
+     "label": "Short-term gains",
+     "value": -4000.0
+    },
+    {
+     "how": "sale - charges - cost, all lots, losses taken off",
+     "unit": "INR",
+     "label": "Long-term gains",
+     "value": 12000.0
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Free amount used",
+     "value": 8000.0
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Tax at fixed rates",
+     "value": 0.0
+    },
+    {
+     "how": "gains taxed like income and dividends x the highest slab",
+     "unit": "INR",
+     "label": "Tax at your own rate",
+     "value": 0.0
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Cess",
+     "value": 0.0
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Losses to carry forward",
+     "value": 0.0
+    }
+   ],
+   "files": [],
+   "notes": [
+    "For review by a tax professional. This is a calculation and not tax advice.",
+    "Not verified against the official page: Years a loss is carried on.",
+    "Listed shares and equity funds count as sold on an exchange with transaction tax paid. Sales outside it are taxed differently and are not covered.",
+    "Transaction tax may not lower a gain. If the charges in your file hold it and there is no column called stt, the gains here are a little too low.",
+    "A short-term loss lowers short-term gains first, the ones with the highest rate before the others, and then long-term gains. The free amount goes to the dearer gains first.",
+    "Not included: surcharge, the lower tax for people whose other income is below the tax-free amount, and futures and options, which are business income."
+   ],
+   "charts": [],
+   "market": "IN",
+   "tables": [
+    {
+     "rows": [
+      [
+       "Short, shares and equity funds",
+       20.0,
+       -4000.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       "Long, shares and equity funds",
+       12.5,
+       12000.0,
+       4000.0,
+       0.0,
+       8000.0,
+       0.0
+      ]
+     ],
+     "told": false,
+     "title": "From gains to what is taxed",
+     "units": [
+      "",
+      "%",
+      "INR",
+      "INR",
+      "INR",
+      "INR",
+      "INR"
+     ],
+     "columns": [
+      "Sort",
+      "Rate",
+      "Gain or loss",
+      "Losses of the year",
+      "Older losses",
+      "Free amount",
+      "Taxed"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "INFY",
+       "2023-06-01",
+       "2025-08-01",
+       60.0,
+       90000.0,
+       78000.0,
+       "what you paid",
+       12000.0,
+       "long",
+       12.5
+      ],
+      [
+       "TCS",
+       "2025-05-02",
+       "2025-09-01",
+       10.0,
+       31000.0,
+       35000.0,
+       "what you paid",
+       -4000.0,
+       "short",
+       20.0
+      ]
+     ],
+     "told": false,
+     "title": "Sold lots, first in first out",
+     "units": [
+      "",
+      "",
+      "",
+      "",
+      "INR",
+      "INR",
+      "",
+      "INR",
+      "",
+      "%"
+     ],
+     "columns": [
+      "Symbol",
+      "Held from",
+      "Sold on",
+      "Quantity",
+      "Sale",
+      "Cost that counts",
+      "Cost comes from",
+      "Gain",
+      "Held",
+      "Rate"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "Health and education cess",
+       "4",
+       "percent of tax and surcharge",
+       "2025-04-01",
+       true,
+       "https://www.indiabudget.gov.in/doc/memo.pdf"
+      ],
+      [
+       "Long gains on shares and share funds",
+       "12.5",
+       "percent of the gain above the free amount",
+       "2024-07-23",
+       true,
+       "https://www.indiabudget.gov.in/budget2024-25/doc/memo.pdf"
+      ],
+      [
+       "Shares and share funds: long after",
+       "12",
+       "months held",
+       null,
+       true,
+       "https://www.indiabudget.gov.in/budget2024-25/doc/memo.pdf"
+      ],
+      [
+       "Long gains on shares free each year",
+       "125000",
+       "INR a year",
+       "2024-04-01",
+       true,
+       "https://www.indiabudget.gov.in/budget2024-25/doc/memo.pdf"
+      ],
+      [
+       "Short gains on shares and share funds",
+       "20",
+       "percent of the gain",
+       "2024-07-23",
+       true,
+       "https://www.indiabudget.gov.in/budget2024-25/doc/memo.pdf"
+      ],
+      [
+       "Years a loss is carried on",
+       "8",
+       "years after the year of the loss",
+       null,
+       false,
+       "https://prsindia.org/files/bills_acts/bills_parliament/2025/Bill_as_passed_by_LS_Income_Tax_(No.2)_Bill.pdf"
+      ]
+     ],
+     "told": false,
+     "title": "Rules that were used",
+     "units": [],
+     "columns": [
+      "Rule",
+      "Value",
+      "Unit",
+      "From",
+      "Verified",
+      "Page"
+     ]
+    }
+   ],
+   "headline": "The tax on your gains and dividends in 2025-26 is about ₹0.",
+   "reason_code": "",
+   "output_class": "calculation"
+  },
+  "sources": [
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": false,
+     "display_others": false
+    },
+    "dataset": "your trades",
+    "provider": "you",
+    "licence_id": "own",
+    "retrieved_at": "2026-12-26T10:32:44.874446Z"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:INFY (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:TCS",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:INFY",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:38:20.006353+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:TCS",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:54:54.349130+05:30"
+   },
+   {
+    "hash": "e13060a1b520315d00cc76a1e1f53aa5e1846294a9eb31a9c1bc98acdda2ebea",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "tax.new_regime.slabs",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "e00a98d41a4cf7f5fa3d9b9e5027528d3dfe2b5ac0474dc9869fdc2605c7b6a5",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "tax.equity.long_term_after",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "ee33d7f0171a71342ccb825c82bdbcb036cacbd73940ccc477b02f95e83b8d77",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "tax.equity.long_term",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "f2c3d6f78d187cfce8102c6de3d3e42b7f8555006de82c155035e76e2f881382",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "tax.equity.short_term",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "8226d974e8faf30c444d795902bde946d9d4b2fbdf2a0239db70c17023355189",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "tax.loss_carried",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-25T00:00:00Z"
+   },
+   {
+    "hash": "8524a26626a69d49ea53bc88ee6736c2bcba01b512c997aa75226b321f336733",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "tax.equity.long_term_free",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "b6ce14e467ad85f2a8398854e44d70256698c0e34127961e2249d613bc14afc9",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "tax.new_regime.surcharge",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "cedae161aa877940912dff01d9d0075b52cc59ca723eb69b9098cd2f4fcb99ff",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "tax.cess",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "10e8967a312c012a0f8f674e87b2ea3fd5808676d892cea5f109dd88c93433a7",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "sgb.years",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   }
+  ],
+  "capability": "tax.india@1",
+  "reason_code": "",
+  "output_class": "calculation",
+  "schema_version": 1,
+  "provenance_kind": "byok"
+ }
+}

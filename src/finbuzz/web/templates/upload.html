@@ -1,0 +1,8 @@
+<form class="note" method="post" action="/files" enctype="multipart/form-data">
+  {% if held is defined %}<input type="hidden" name="for" value="{{ held.id }}">{% endif %}
+  <label>File <input type="file" name="file" required></label>
+  <label>Password of the file (optional) <input type="password" name="password" maxlength="128" autocomplete="off">
+  <span class="quiet">For a locked statement. It is kept encrypted with the file and deleted with it.</span></label>
+  <label class="tick"><input type="checkbox" name="model_may_read"> Groq or Claude may read this file. Without this it never leaves your computer.</label>
+  <button>Add the file</button>
+</form>

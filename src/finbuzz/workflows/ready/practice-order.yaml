@@ -1,0 +1,22 @@
+id: practice-order
+title: Check and place a practice order
+does: Looks whether orders are allowed, places a practice order after its check and your yes, and shows the account
+items: [X-WF-09]
+inputs:
+  symbol: {type: string, minLength: 1, maxLength: 40, description: "Exchange symbol of a share or ETF, such as INFY"}
+  side: {type: string, enum: [buy, sell], description: "buy, or sell shares that the account holds"}
+  quantity: {type: integer, minimum: 1, description: Number of shares}
+  give_up: {type: number, exclusiveMinimum: 0, description: "For a purchase: the price at which you would sell with a loss"}
+  account: {type: string, default: "", maxLength: 120, description: "Name of the practice account. Left out, your only one counts"}
+required: [symbol, side, quantity]
+example: {symbol: INFY, side: buy, quantity: 10, give_up: 1425}
+steps:
+  - {id: switch, uses: risk.switch}
+  - id: order
+    uses: practice.order
+    when: {value: $switch.allowed, is: "==", than: true}
+    given: {symbol: $input.symbol, side: $input.side, quantity: $input.quantity, give_up: $input.give_up,
+            account: $input.account}
+    says: Place this practice order with virtual money? {side} {quantity} {symbol}. Nothing is sent to a broker.
+  - {id: account, uses: practice.account, given: {account: $input.account}, after: [order], if_missing: skip}
+shows: [switch, order, account]

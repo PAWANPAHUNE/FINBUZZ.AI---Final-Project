@@ -1,0 +1,60 @@
+id: swing-reversal-daily
+title: Reversal trades, once a day
+does: Checks your loss stop, looks for shares that were sold hard and closed strong, and takes the one you choose through chart, size and journal to the check before an order. No order is placed
+items: ["X-AT-008"]
+inputs:
+  index: {type: string, maxLength: 30, description: "All members of this index, such as NIFTY50"}
+  symbols: {type: array, items: {type: string}, maxItems: 1000, description: "Or your own list of exchange symbols"}
+  market: {type: string, enum: [IN, US], default: IN, description: "IN for India, US for the United States"}
+  posture: {type: string, enum: [NEW_ENTRY_ALLOWED, REDUCE_ONLY, CASH_PRIORITY, not known], description: "What your check of the whole market says today. With REDUCE_ONLY or CASH_PRIORITY nothing is looked for"}
+  prices_now: {type: array, items: {type: object, properties: {symbol: {type: string, description: Share}, price: {type: number, description: Its price now}}, required: [symbol, price], additionalProperties: false}, description: "Prices now of the shares you hold, needed only while the market is open"}
+  symbol: {type: string, description: "The one share you want to go on with. Leave it empty the first time: you then get the candidates"}
+  entry: {type: number, exclusiveMinimum: 0, description: "Price you would pay for that share"}
+  stop: {type: number, exclusiveMinimum: 0, description: "Price at which you would give up"}
+  target: {type: number, exclusiveMinimum: 0, description: "Price at which you would take the profit"}
+  why: {type: string, maxLength: 4000, description: "Why this trade should work, in your own words"}
+  wrong_if: {type: array, items: {type: string}, maxItems: 30, widget: lines, description: "What would prove you wrong, one on each line"}
+  account: {type: number, exclusiveMinimum: 0, yours: limits.account, description: "Value of your whole trading account"}
+  intent: {type: string, enum: [watch, order], default: watch, description: "order: you want to place the order yourself today. watch: only on your list"}
+required: [posture]
+example: {index: NIFTY50, posture: NEW_ENTRY_ALLOWED}
+steps:
+  - {id: gate, uses: risk.loss_stop, given: {market: $input.market, prices_now: $input.prices_now}}
+  - id: hammer
+    uses: screens.exhaustion_hammer
+    given: {index: $input.index, symbols: $input.symbols, market: $input.market}
+    when:
+      - {value: $input.posture, is: in, than: [NEW_ENTRY_ALLOWED, not known]}
+      - {value: $gate.allowed, is: "==", than: true}
+  - id: chart
+    uses: charts.look
+    given: {symbol: $input.symbol, market: $input.market, each: day}
+    after: [hammer]
+    when:
+      - {value: $input.posture, is: in, than: [NEW_ENTRY_ALLOWED, not known]}
+      - {value: $gate.allowed, is: "==", than: true}
+      - {value: $input.symbol, is: present}
+  - id: chart_fits
+    uses: approve
+    when: {value: $chart.symbol, is: present}
+    given: {symbol: $chart.symbol, close: $chart.close, trend: $chart.trend, support: $chart.support, resistance: $chart.resistance}
+    says: "Is this fall of {symbol} no answer to bad news that changes the company, and is the low of the day near enough for a stop? It closed at {close}, trend: {trend}. If you are not sure, say no"
+  - id: size
+    uses: risk.position_size
+    when: {value: $chart_fits.symbol, is: present}
+    given: {account: $input.account, entry: $input.entry, stop: $input.stop, symbol: $chart_fits.symbol, market: $input.market}
+    if_missing: skip
+  - id: keep
+    uses: journal.new_idea
+    when: {value: $size.shares, is: ">", than: 0}
+    given: {symbol: $chart_fits.symbol, market: $input.market, kind: exhaustion hammer, statement: $input.why, planned_entry: $size.entry, stop: $size.stop, target: $input.target, wrong_if: $input.wrong_if, review_every: 3, source: swing-reversal-daily, source_day: $chart.day}
+    says: "Keep this trade in {symbol} as an idea in your journal? Nothing is bought or sold."
+    if_missing: skip
+  - id: check
+    uses: risk.check_trade
+    when: {value: $keep.id, is: present}
+    given: {orders: [{symbol: $chart_fits.symbol, action: $input.intent, entry: $size.entry, stop: $size.stop, quantity: $size.shares, idea: $keep.id}], posture: $input.posture, prices_now: $input.prices_now, market: $input.market}
+    says: "Check this trade against your own rules and limits and keep the answer? No order is placed."
+    if_missing: skip
+shows: [hammer, gate, chart, size, keep, check]
+headline: hammer

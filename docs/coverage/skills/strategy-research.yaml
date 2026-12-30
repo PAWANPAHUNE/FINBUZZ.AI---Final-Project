@@ -1,0 +1,620 @@
+# Upstream audit: strategy-research category (16 skills)
+# Source: claude-trading-skills at commit 314ee8b3d4a604d0440cb7c068f694ed18471706
+# Paths are relative to skills/<id>/ unless stated otherwise. Nothing upstream was executed.
+#
+# Edge artifact contracts (the typed contracts Finbuzz must define; none carry market, currency,
+# exchange, instrument_id or a schema_version except where noted; conditions are free-text strings, not a DSL):
+#   A1 ohlcv.parquet: symbol,timestamp,open,high,low,close,volume (edge-candidate-agent scripts/auto_detect_candidates.py:20-28)
+#   A2 market_summary.json: as_of, universe_count, pct_above_ma50, pct_above_ma200, avg_pair_corr_20, rv20, rv60,
+#      vol_trend, spy_above_ma200, spy_return_1d, risk_on_score, risk_off_score, regime_label RiskOn|Neutral|RiskOff (:821-835)
+#   A3 anomalies.json: [{scope, symbol, metric, value, z, abs_z, comment}] (:867-879, :896-926)
+#   A4 ticket YAML (tickets/exportable|research_only): id, date, rank, name, description, regime, hypothesis_type,
+#      mechanism_tag, priority_score, holding_horizon, observation{...}, hypothesis, rationale[], signal_definition,
+#      test_spec, rejection_criteria, market_context, entry_family+entry+validation{method: full_sample} | research_only (:404-470)
+#   A5 hints.yaml: generated_at_utc, as_of, hints[{title, observation, symbols[], regime_bias, mechanism_tag,
+#      preferred_entry_family?, hypothesis_type?}], meta (edge-hint-extractor scripts/build_hints.py:185-197, 514-524)
+#   A6 news_reactions csv/json: symbol, timestamp, reaction_1d, headline?
+#   A7 edge_concepts.yaml: generated_at_utc, as_of, source, concept_count, concepts[{id, title, hypothesis_type,
+#      mechanism_tag, regime, support{...}, abstraction{thesis, invalidation_signals}, strategy_design{playbooks,
+#      recommended_entry_family, export_ready_v1}, evidence{ticket_ids, matched_hint_titles}}]
+#   A8 strategy draft YAML: id, as_of, concept_id, variant, risk_profile, name, hypothesis_type, mechanism_tag, regime,
+#      export_ready_v1, entry_family, entry{conditions, trend_filter, note}, exit{stop_loss_pct, take_profit_rr,
+#      time_stop_days, trailing_stop_hint?}, risk{...}, validation_plan, thesis, invalidation_signals
+#      (edge-strategy-designer scripts/design_strategy_drafts.py:302-347)
+#   A9 review.yaml: generated_at_utc, source, summary{total, PASS, REVISE, REJECT, export_eligible},
+#      reviews[{draft_id, verdict, confidence_score, export_eligible, findings[{criterion, score, severity, reason,
+#      revision_instruction}], revision_instructions[], bias_review?}]
+#   A10 strategy.yaml + metadata.json {interface_version 'edge-finder-candidate/v1', candidate_id, generated_at_utc,
+#      generator, research_context} (edge-candidate-agent scripts/candidate_contract.py:11)
+#   A11 backtest eval JSON (backtest-expert): total_score, dimensions[{name, score}], red_flags[], inputs{}, decision,
+#      expectancy, profit_factor(_status) -> consumed by strategy-pivot-designer history
+skills:
+  - id: "backtest-expert"
+    purpose: "Score a strategy from eight self-reported summary metrics into a 0-100 robustness rating with red flags and a Deploy/Refine/Abandon style verdict; it never sees prices or trades."
+    entrypoints:
+      - "scripts/evaluate_backtest.py --total-trades --win-rate --avg-win-pct --avg-loss-pct --max-drawdown-pct --years-tested(int) --num-parameters [--slippage-tested] [--max-acceptable-drawdown-pct 50] [--output-dir]"
+    engine: "deterministic"
+    data_needs: ["user_input", "upstream_artifacts"]
+    network: []
+    env_vars: []
+    side_effects: ["writes backtest_eval_<ts>.json and .md to --output-dir"]
+    outputs: ["backtest eval JSON (A11: total_score, dimensions, red_flags, decision)", "Markdown report"]
+    depends_on: []
+    us_assumptions:
+      - "Fixed thresholds tuned on US swing practice: sample <30 trades scores 0, 200 trades full (scripts/evaluate_backtest.py:38); expectancy 0.5/1.5% bands (:99-114)"
+      - "Years tested <5 scores 0, 10+ full (scripts/evaluate_backtest.py:159-191), assumes long clean US history"
+      - "Execution realism is a self-declared boolean worth 20 points (scripts/evaluate_backtest.py:194-200); no cost model at all"
+    india_method: "Keep the scoring shell and red-flag logic. Replace the self-declared slippage boolean with a computed net-of-cost check against a dated, versioned India cost table (brokerage, STT by product and side, exchange transaction charges, SEBI fee, stamp duty on buy side, GST on charges, DP charge on delivery sells). Add India gates: OOS/walk-forward evidence, survivorship flag, price-band (circuit) censoring count, T+1 delivery and no overnight cash shorting. Recalibrate years-tested for shorter clean NSE histories and newer listings."
+    india_status: "adaptable"
+    india_data: "Trade list or equity curve from the Finbuzz backtester (not summary numbers), India cost table version id, instrument price-band history, universe snapshot id."
+    india_tests:
+      - "win_rate 55, avg_win 2.0%, avg_loss 1.5%, 250 trades, net of a delivery cost table costing ~0.25% round trip -> expectancy shrinks and the score falls versus gross; report records the cost table version"
+      - "--slippage-tested set but no cost table version supplied -> Finbuzz wrapper refuses the execution-realism points"
+      - "Backtest with 40 of 250 entries on upper-circuit-locked bars -> red flag 'unfillable entries' and verdict at most Refine"
+    policy_class: "calculation"
+    surface: "tool"
+    integration: "overlay_needed"
+    difficulty: 2
+    blockers:
+      - reason: "Current India cost schedule (STT, stamp duty, exchange charges, GST, DP) as dated versioned rows is not yet compiled."
+        unblock: "verify each rate against NSE/BSE circulars and the Indian Stamp Act schedule and record effective dates."
+    notes:
+      - "Contract A11 (produced, eval JSON): total_score, dimensions[{name, score}], red_flags[{id, ...}], inputs{the eight CLI metrics, slippage_tested, max_drawdown_pct}, decision, expectancy, profit_factor, profit_factor_status; strategy-pivot-designer requires these keys (strategy-pivot-designer scripts/detect_stagnation.py:25-66, :155-194)"
+      - "skills-index lists historical_ohlcv as input but the code takes only eight summary metrics (scripts/evaluate_backtest.py:4-9)"
+      - "Verdict >=70 is labelled Deploy (scripts/evaluate_backtest.py:208-214); Finbuzz must not surface 'Deploy' as advice"
+      - "No OOS, survivorship, look-ahead or cost-table check; red flags are heuristics only (scripts/evaluate_backtest.py:222-299)"
+      - "years_tested is an int, so 4.9 years must be rounded by caller (manifoldbt bridge truncates to 4)"
+      - "Decision codes NOT_EVALUABLE/REJECT/RISK_LIMIT_EXCEEDED/VALIDATION_REQUIRED/DEPLOY (scripts/evaluate_backtest.py:411-456) feed strategy-pivot-designer"
+
+  - id: "edge-candidate-agent"
+    purpose: "Scan a daily OHLCV parquet for rule-based anomalies (breakout, gap, panic reversal, correlation lead-lag, calendar, news, futures) and emit ranked research tickets plus exportable strategy.yaml candidates for an external trade-strategy-pipeline."
+    entrypoints:
+      - "scripts/auto_detect_candidates.py --ohlcv <parquet> --output-dir [--as-of] [--top-n 10] [--min-price 5] [--min-avg-volume 1000000] [--hints] [--llm-ideas-cmd] [--news-reactions] [--futures-ohlcv --futures-map] [--export-strategies-dir] [--pipeline-root]"
+      - "scripts/export_candidate.py --ticket --strategies-dir [--candidate-id] [--force] [--dry-run]"
+      - "scripts/validate_candidate.py --strategy --candidate-id [--stage] [--pipeline-root] [--strict-pipeline]"
+    engine: "mixed"
+    data_needs: ["eod_prices", "news_search", "upstream_artifacts"]
+    network: []
+    env_vars: ["UV_CACHE_DIR"]
+    side_effects:
+      - "writes market_summary.json, anomalies.json, watchlist.csv, daily_report.md, run_manifest.json, tickets/*.yaml"
+      - "--llm-ideas-cmd runs an arbitrary shell-split command (scripts/auto_detect_candidates.py:594)"
+      - "validate_candidate.py runs 'uv run python -c' inside the external pipeline repo (scripts/validate_candidate.py:55-61, :85)"
+      - "export writes strategies/<id>/strategy.yaml and metadata.json, overwrite with --force"
+    outputs: ["A2 market_summary.json", "A3 anomalies.json", "A4 ticket YAML", "A10 strategy.yaml + metadata.json", "watchlist.csv", "daily_report.md"]
+    depends_on: ["edge-hint-extractor"]
+    us_assumptions:
+      - "Regime keyed on literal 'SPY' and fields spy_above_ma200/spy_return_1d (scripts/auto_detect_candidates.py:753, :830-831)"
+      - "Timestamps converted to UTC then .dt.date (scripts/auto_detect_candidates.py:650, :653; news :1371-1372; futures :1437-1438) - IST-midnight bars land on the previous date"
+      - "Liquidity floors price>=5 and avg volume >=1,000,000 shares (scripts/auto_detect_candidates.py:1667-1673); export universe us_equities/sp500, price>10, avg_volume>500000 (scripts/export_candidate.py:22-26)"
+      - "Cost model commission_per_share 0, slippage 5 bps (scripts/export_candidate.py:42-45; scripts/auto_detect_candidates.py:439-444)"
+      - "Annualisation 252 (scripts/auto_detect_candidates.py:779-792)"
+    india_method: "Keep the detector logic and ticket contract shape but add market, exchange, instrument_id (ISIN+segment), currency and schema_version to every artifact. Replace SPY with NIFTY 50 TRI and breadth with a point-in-time NIFTY 500 universe. Fix date handling to Asia/Kolkata session dates. Replace share-count liquidity with INR turnover and impact-cost floors. Treat circuit-locked bars (high==low at band) as censored: exclude from signal and from fills. Recalibrate gap (4%/6%), panic (-7%) and relative-volume thresholds on NSE history; for 5%/10% band stocks a -7% day is impossible. Replace cost model with versioned India cost table; mark panic/short ideas as not executable overnight in cash (no naked shorts, SLB/F&O only)."
+    india_status: "adaptable"
+    india_data: "Adjusted NSE EOD OHLCV parquet with ISIN, series (EQ/BE), daily price band, turnover; NIFTY 50/500 TRI and point-in-time constituents; corporate-action adjustments; optional exchange announcements with disclosure timestamps for news reactions."
+    india_tests:
+      - "Parquet with IST-midnight timestamps for 2026-03-02 -> tickets dated 2026-03-02, not 2026-03-01"
+      - "Stock on 5% band closing -5% at lower circuit (high==low) -> no panic_reversal ticket and censoring counter incremented"
+      - "Universe with RELIANCE on NSE and BSE -> single instrument_id, no duplicate ticket"
+      - "Exported strategy.yaml -> universe 'nse_equities', cost_model references India cost table version, not commission_per_share 0"
+    policy_class: "commentary"
+    surface: "workflow_step"
+    integration: "wrap_with_adapter"
+    difficulty: 4
+    blockers:
+      - reason: "External trade-strategy-pipeline repo required by validate_candidate.py is not in the checkout."
+        unblock: "Replace with Finbuzz Quant Lab validation or obtain and pin that repo after licence review."
+      - reason: "Licensed adjusted NSE EOD history with price bands and point-in-time constituents not selected."
+        unblock: "Phase 0 data-vendor decision and rights review."
+    notes:
+      - "Contract A1 (consumed, ohlcv.parquet): symbol, timestamp, open, high, low, close, volume (scripts/auto_detect_candidates.py:20-28); no exchange, currency, adjustment flag or price band"
+      - "Contract A2 (produced, market_summary.json): as_of, universe_count, pct_above_ma50, pct_above_ma200, avg_pair_corr_20, rv20, rv60, vol_trend, spy_above_ma200, spy_return_1d, risk_on_score, risk_off_score, regime_label RiskOn|Neutral|RiskOff (scripts/auto_detect_candidates.py:821-835)"
+      - "Contract A3 (produced, anomalies.json): list of {scope, symbol, metric, value, z, abs_z, comment} (scripts/auto_detect_candidates.py:867-879, market combos :896-926); no score field"
+      - "Contract A4 (produced, ticket YAML under tickets/exportable or tickets/research_only): id, date, rank, name, description, regime, hypothesis_type, mechanism_tag, priority_score 0-100, holding_horizon, observation{symbol, priority_score, close, rel_volume, gap_pct, close_pos, rs_rank_pct, matched_hints, abs_reaction_1d?, reaction_direction?}, hypothesis, rationale[], signal_definition{entry_family|research_only, conditions[], trend_filter[]}, test_spec, rejection_criteria, market_context, then entry_family + entry + validation{method: full_sample} or research_only: true (scripts/auto_detect_candidates.py:404-470); no direction field"
+      - "Contract A10 (produced by export): strategy.yaml with required keys id, name, universe, signals, risk, cost_model, validation, promotion_gates plus a detection block chosen by family, and metadata.json {interface_version 'edge-finder-candidate/v1', candidate_id, generated_at_utc, generator, research_context} (scripts/candidate_contract.py:11; scripts/export_candidate.py:22-128)"
+      - "Conditions in A4 and A10 are free-text strings such as 'close > high20_prev', not a typed DSL; Finbuzz needs a condition grammar before strategies are executable"
+      - "gap >=4% rel_vol>=2 is labelled hypothesis 'earnings_drift' with no earnings evidence (scripts/auto_detect_candidates.py:949-954, :986)"
+      - "Circuit-locked bars give close_pos NaN (high==low) and silently drop out of breakout/gap filters (scripts/auto_detect_candidates.py:685-687)"
+      - "SKILL.md:107-109 documents two exportable families; scripts/candidate_contract.py:13-27 supports pivot_breakout, gap_up_continuation, panic_reversal; news_reaction is listed but dispatch is None so export is rejected (scripts/candidate_contract.py:186-192)"
+      - "Validation is full_sample only, no OOS (scripts/candidate_contract.py:175-179); promotion gates min_trades 200, maxDD 0.15, Sharpe 1.0, PF 1.2 (scripts/export_candidate.py:47-52)"
+      - "News scan does not enforce its own >=6% reaction rule (scripts/auto_detect_candidates.py:1388-1404); index lists FMP optional but code makes no network call"
+      - "--llm-ideas-cmd is a command-injection surface if exposed to users; Finbuzz must replace with a sandboxed inference call"
+
+  - id: "edge-concept-synthesizer"
+    purpose: "Cluster edge tickets and hints by (hypothesis, mechanism, regime) into templated edge concepts with thesis, invalidation signals and playbooks."
+    entrypoints:
+      - "scripts/synthesize_edge_concepts.py --tickets-dir --hints --output [--min-ticket-support 1] [--promote-hints] [--synthetic-priority 30] [--max-synthetic-ratio] [--overlap-threshold 0.75] [--no-dedup] [--exportable-families]"
+    engine: "deterministic"
+    data_needs: ["upstream_artifacts"]
+    network: []
+    env_vars: []
+    side_effects: ["writes edge_concepts.yaml"]
+    outputs: ["A7 edge_concepts.yaml"]
+    depends_on: ["edge-candidate-agent", "edge-hint-extractor"]
+    us_assumptions:
+      - "Keyword lists include US-flavoured events such as buyback and earnings blackout (scripts/synthesize_edge_concepts.py:137)"
+      - "Thesis/invalidation/playbook text is fixed English templates referencing US setups (scripts/synthesize_edge_concepts.py:35-115)"
+    india_method: "Logic is market-neutral and can stay. Add market/instrument fields so concepts never mix NSE and US tickets, take as_of from the run not max(ticket date), raise min support above 1, and add India keywords (promoter pledge, bulk/block deal, QIP, SEBI order, F&O ban entry, results date). Remove news_reaction from exportable families until an exporter exists."
+    india_status: "market_neutral"
+    india_data: "A4 tickets and A5 hints that carry market and instrument_id; India event keyword list."
+    india_tests:
+      - "One ticket only with --min-ticket-support 1 -> Finbuzz wrapper refuses to call it a concept (support <3 flagged insufficient)"
+      - "Tickets from 2026-03-02 and 2026-03-09 -> concept as_of equals run as_of, and mixed dates are flagged"
+      - "Ticket family news_reaction -> export_ready_v1 false"
+    policy_class: "commentary"
+    surface: "internal"
+    integration: "wrap_with_adapter"
+    difficulty: 2
+    blockers: []
+    notes:
+      - "Contract A7 (produced, edge_concepts.yaml): generated_at_utc, as_of, source{tickets_dir, hints_path, counts, dedup}, concept_count, concepts[{id, title, hypothesis_type, mechanism_tag, regime, support{ticket_count, avg_priority_score, symbols, entry_family_distribution, representative_conditions, real/synthetic counts?}, abstraction{thesis, invalidation_signals}, strategy_design{playbooks, recommended_entry_family, export_ready_v1}, evidence{ticket_ids, matched_hint_titles, synthetic_ticket_ids?}, merged_from?}]; consumes A4 and A5"
+      - "news_reaction is in DEFAULT_EXPORTABLE (scripts/synthesize_edge_concepts.py:15-21) so export_ready_v1 is true for a family the exporter rejects"
+      - "Default min support 1 (scripts/synthesize_edge_concepts.py:697) makes every single ticket a concept"
+      - "as_of = max ticket date (scripts/synthesize_edge_concepts.py:817-818) mixes evidence dates"
+      - "Merged mechanism tags joined with '+' (scripts/synthesize_edge_concepts.py:551) break enum typing downstream"
+      - "Cluster key (hypothesis, mechanism, regime) (scripts/synthesize_edge_concepts.py:330-335)"
+
+  - id: "edge-hint-extractor"
+    purpose: "Turn market_summary, anomalies, news reactions and optional LLM ideas into a capped list of structured edge hints."
+    entrypoints:
+      - "scripts/build_hints.py [--market-summary] [--anomalies] [--news-reactions] [--as-of] [--llm-ideas-cmd | --llm-ideas-file] [--max-anomaly-hints 8] [--news-threshold 0.06] [--max-total-hints 25] [--output-dir | --output]"
+    engine: "mixed"
+    data_needs: ["upstream_artifacts", "news_search"]
+    network: []
+    env_vars: []
+    side_effects: ["writes hints.yaml", "--llm-ideas-cmd runs an arbitrary command via subprocess (scripts/build_hints.py:360)"]
+    outputs: ["A5 hints.yaml"]
+    depends_on: ["edge-candidate-agent"]
+    us_assumptions:
+      - "Consumes SPY-keyed market_summary fields produced upstream (scripts/build_hints.py:185-197)"
+      - "News threshold 6% one-day reaction (CLI default) assumes no price bands"
+    india_method: "Keep rule hints. Fix the low-volume bug, drop undated news, and use exchange disclosure timestamps (NSE/BSE announcement time) with a 15:30 IST session cutoff so after-close news maps to the next session. Recalibrate news threshold for 5/10/20% band stocks. Replace --llm-ideas-cmd with a governed Finbuzz inference call that logs prompt and model."
+    india_status: "adaptable"
+    india_data: "A2/A3 artifacts from the India detector; corporate announcement feed with timestamps (licensed or exchange-permitted source)."
+    india_tests:
+      - "anomaly rel_volume z=-3.0 -> no 'Participation spike' hint (upstream emits one)"
+      - "news row with missing timestamp and --as-of 2026-03-02 -> row rejected, not used"
+      - "announcement at 16:10 IST on 2026-03-02 -> attributed to session 2026-03-03"
+    policy_class: "commentary"
+    surface: "workflow_step"
+    integration: "wrap_with_adapter"
+    difficulty: 2
+    blockers:
+      - reason: "Rights to process exchange corporate announcements in an AI product unconfirmed."
+        unblock: "verify NSE/BSE announcement terms or licensed vendor rights (Q-1)."
+    notes:
+      - "Contract A5 (produced, hints.yaml): generated_at_utc, as_of, hints[{title, observation, symbols[], regime_bias, mechanism_tag, preferred_entry_family?, hypothesis_type?}], meta{rule_hints, llm_hints, total_hints, regime} (scripts/build_hints.py:185-197, :514-524); consumes A2 and A3 plus news_reactions rows {symbol, timestamp, reaction_1d, headline?}"
+      - "rel_volume uses abs(z)>=2.5, so abnormally LOW volume becomes a 'Participation spike' breakout hint (scripts/build_hints.py:283-287)"
+      - "News rows with unparseable or missing timestamps bypass the as-of filter, a look-ahead path (scripts/build_hints.py:138-140)"
+      - "Positive gap hint typed 'breakout' with family gap_up_continuation (scripts/build_hints.py:261-262) while the detector labels gaps earnings_drift"
+      - "Schema doc lists two entry families vs four in code (scripts/build_hints.py:18-23)"
+
+  - id: "edge-pipeline-orchestrator"
+    purpose: "Run the edge chain auto_detect -> hints -> concepts -> drafts -> review/revise loop -> export as subprocesses and write a pipeline run manifest."
+    entrypoints:
+      - "scripts/orchestrate_edge_pipeline.py [--tickets-dir | --from-ohlcv] [--market-summary --anomalies] [--resume-from drafts] [--review-only --drafts-dir] --output-dir [--risk-profile] [--dry-run] [--max-review-iterations 2] [--llm-ideas-file] [--as-of] [--strict-export] [--exportable-families]"
+    engine: "deterministic"
+    data_needs: ["eod_prices", "upstream_artifacts"]
+    network: []
+    env_vars: []
+    side_effects:
+      - "spawns the other edge-* scripts with repo-relative paths (scripts/orchestrate_edge_pipeline.py:28-45, :87)"
+      - "writes all stage outputs plus pipeline_run_manifest.json; export uses --force overwrite (:221)"
+    outputs: ["pipeline_run_manifest.json {run_id, started_at_utc, status, input, stages{auto_detect, hints, concepts, drafts, review_loop, export}, error?}", "A4/A5/A7/A8/A9/A10 artifacts"]
+    depends_on: ["edge-candidate-agent", "edge-hint-extractor", "edge-concept-synthesizer", "edge-strategy-designer", "edge-strategy-reviewer"]
+    us_assumptions:
+      - "Inherits SPY regime, 5 bps cost and US universe defaults from the stages it calls (edge-candidate-agent scripts/export_candidate.py:22-45)"
+    india_method: "Do not wrap the subprocess chain. Reimplement as a typed Finbuzz workflow (durable steps, artifact store, market-tagged A1-A10 contracts) that keeps the stage order and review loop, forwards as_of to every stage, applies the bias checklist, exports the revised draft, and never overwrites without a version bump."
+    india_status: "market_neutral"
+    india_data: "Same as the stages; every artifact tagged market=IN, exchange, instrument_id, as_of IST."
+    india_tests:
+      - "Draft revised in review loop then exported -> exported strategy equals the revised draft hash, not the design-stage ticket"
+      - "Condition 'ret_1d <= -0.07' after revision -> threshold unchanged (upstream rounds to '<= -0')"
+      - "--as-of 2026-03-02 -> every stage artifact records as_of 2026-03-02"
+    policy_class: "commentary"
+    surface: "workflow_step"
+    integration: "reimplement"
+    difficulty: 3
+    blockers: []
+    notes:
+      - "Export prefers the pre-generated design-stage ticket over the revised draft, so review revisions are silently lost (scripts/orchestrate_edge_pipeline.py:199-204 vs :363)"
+      - "'Round precise thresholds' uses round(float()) so 0.07 -> 0 and 0.85 -> 1 (scripts/orchestrate_edge_pipeline.py:248-258)"
+      - "--from-ohlcv documented as CSV (:405, SKILL.md) but the detector reads parquet (edge-candidate-agent scripts/auto_detect_candidates.py:641)"
+      - "--as-of forwarded only to hints, not auto_detect (scripts/orchestrate_edge_pipeline.py:534-540, :570); bias checklist never passed (:311-320)"
+      - "Remaining REVISE drafts downgraded to research_probe (scripts/orchestrate_edge_pipeline.py:266-271, :368-372)"
+      - "Not used by workflows/strategy-research-pipeline.yaml, which runs stages manually and forbids export"
+
+  - id: "edge-signal-aggregator"
+    purpose: "Merge signals from edge tickets, concepts, hints, themes, sectors and institutional flow into deduplicated, weighted conviction rankings with contradiction flags."
+    entrypoints:
+      - "scripts/aggregate_signals.py [--edge-candidates glob] [--edge-concepts glob] [--themes] [--sectors] [--institutional] [--hints] [--weights-config] [--min-conviction] [--output-dir] [--output-prefix]"
+    engine: "deterministic"
+    data_needs: ["upstream_artifacts"]
+    network: []
+    env_vars: []
+    side_effects: ["writes aggregated signals JSON and Markdown to --output-dir"]
+    outputs: ["aggregated_signals JSON schema_version 1.1 (ranked signals, contradictions, dedup log)", "Markdown summary"]
+    depends_on: ["edge-candidate-agent", "edge-concept-synthesizer", "edge-hint-extractor", "theme-detector", "sector-analyst", "institutional-flow-tracker"]
+    us_assumptions:
+      - "Institutional source is 13F-based flow from institutional-flow-tracker (weights scripts/aggregate_signals.py:33-40)"
+      - "Dedup keyed on ticker string, assuming one listing per symbol (scripts/aggregate_signals.py:829)"
+    india_method: "Keep weighting, dedup and contradiction logic. Key dedup on instrument_id (ISIN+segment) so NSE and BSE listings merge. Replace 13F flow with quarterly shareholding pattern plus FPI/DII aggregate flows, labelled as a lagged proxy. Require every input to carry direction, as_of and source schema; compute recency from run as_of, not wall clock."
+    india_status: "adaptable"
+    india_data: "Market-tagged edge artifacts; theme and sector outputs on NSE sector taxonomy; shareholding pattern and FPI/DII flow data with disclosure dates."
+    india_tests:
+      - "Same company signal from NSE and BSE tickers -> one merged signal keyed by ISIN"
+      - "Replaying the same inputs a week later with the same as_of -> identical scores (upstream changes with wall clock)"
+      - "LONG theme signal and edge ticket with direction SHORT on the same instrument -> contradiction flagged"
+    policy_class: "security_opinion"
+    surface: "agent_skill"
+    integration: "wrap_with_adapter"
+    difficulty: 3
+    blockers: []
+    notes:
+      - "--edge-candidates loaded with a JSON loader (scripts/aggregate_signals.py:1598) but the detector writes ticket YAML (edge-candidate-agent scripts/auto_detect_candidates.py:1567-1571)"
+      - "anomalies.json items have no score and parse as a valid 0.0 (scripts/aggregate_signals.py:211-212)"
+      - "Tickets, concepts and hints never carry direction, so they are NEUTRAL (:465) and can neither merge (:829) nor contradict LONG/SHORT signals (:1054-1055)"
+      - "Hint recency reads generated_at (:793) but the producer writes generated_at_utc, so recency is always 0.85; recency uses the wall clock (:400), not as_of"
+      - "Near-duplicate similarity_score hard-coded 0.90 (:1030); SKILL.md dedup threshold 0.8 vs 0.60 in code (:45); hints default score 0.3 (:763)"
+
+  - id: "edge-strategy-designer"
+    purpose: "Convert edge concepts into strategy draft variants (core, conservative, research_probe) under a risk profile, and emit export tickets for exportable families."
+    entrypoints:
+      - "scripts/design_strategy_drafts.py --concepts --output-dir [--risk-profile conservative|balanced|aggressive] [--variants-per-concept 2] [--exportable-tickets-dir] [--exportable-families]"
+    engine: "deterministic"
+    data_needs: ["upstream_artifacts"]
+    network: []
+    env_vars: []
+    side_effects: ["writes drafts/*.yaml and exportable ticket YAML"]
+    outputs: ["A8 strategy draft YAML", "A4-compatible exportable tickets"]
+    depends_on: ["edge-concept-synthesizer"]
+    us_assumptions:
+      - "Cost 0 commission and 5 bps slippage in tickets (scripts/design_strategy_drafts.py:379-382)"
+      - "Validation period '2016-01-01 to latest' (scripts/design_strategy_drafts.py:336)"
+      - "Stop and R-multiple exits assume continuous fills without price bands (scripts/design_strategy_drafts.py:92-141)"
+    india_method: "Keep profiles and variant logic. Add instrument/product type (CNC delivery vs MIS intraday), lot or tick size where relevant, India cost table version, and a stop feasibility check against the instrument price band (a 7% stop on a 5% band stock can gap through several sessions). Carry time_stop_days and invalidation into tickets. Mark short-side drafts as F&O/SLB only."
+    india_status: "adaptable"
+    india_data: "A7 concepts with market tags; instrument master with price band, tick size, F&O eligibility and lot size; India cost table."
+    india_tests:
+      - "panic_reversal concept with 5-day time stop -> ticket holding_horizon '5D' (upstream always '20D')"
+      - "Draft stop_loss_pct 0.07 on a 5% band stock -> feasibility warning recorded"
+      - "Short-side draft on a non-F&O stock -> marked not executable"
+    policy_class: "commentary"
+    surface: "internal"
+    integration: "wrap_with_adapter"
+    difficulty: 2
+    blockers: []
+    notes:
+      - "Contract A8 (produced, strategy draft YAML): id, as_of, concept_id, variant, risk_profile, name, hypothesis_type, mechanism_tag, regime, export_ready_v1, entry_family, entry{conditions, trend_filter, note}, exit{stop_loss_pct, take_profit_rr, time_stop_days, trailing_stop_hint?}, risk{position_sizing, risk_per_trade, max_positions, max_sector_exposure, sector_group_by}, validation_plan, thesis, invalidation_signals (scripts/design_strategy_drafts.py:302-347); consumes A7"
+      - "Ticket drops time_stop_days, trailing hint, validation_plan and invalidation; holding_horizon always '20D' (scripts/design_strategy_drafts.py:369)"
+      - "RISK_PROFILES (scripts/design_strategy_drafts.py:71-90); RR floor 1.5 and variants (:145-158)"
+
+  - id: "edge-strategy-reviewer"
+    purpose: "Score strategy drafts against eight text and structure criteria (C1-C8) to PASS/REVISE/REJECT with revision instructions and an optional self-declared bias checklist."
+    entrypoints:
+      - "scripts/review_strategy_drafts.py --drafts-dir|--draft --output-dir [--format yaml|json] [--markdown-summary] [--strict-export] [--exportable-families] [--bias-checklist [path]]"
+    engine: "deterministic"
+    data_needs: ["upstream_artifacts"]
+    network: []
+    env_vars: []
+    side_effects: ["writes review.yaml or review.json and optional Markdown summary"]
+    outputs: ["A9 review artifact"]
+    depends_on: ["edge-strategy-designer"]
+    us_assumptions:
+      - "C7 suggests avg_volume > 500000 shares liquidity filter (scripts/review_strategy_drafts.py:402)"
+      - "C3 sample estimate 252 * 0.8^conditions * 0.85^filters assumes a US trading year and ignores universe size (scripts/review_strategy_drafts.py:219-236)"
+    india_method: "Keep it as a lint pass only, renamed so it is not mistaken for validation. Replace C3 with an actual signal count from India data, C7 with an INR turnover/impact-cost check, and make the bias checklist mandatory with India items (circuit censoring, T+1, STT/stamp-duty costs, SLB borrow, F&O ban periods, survivorship incl. delisted and suspended stocks)."
+    india_status: "market_neutral"
+    india_data: "A8 drafts; signal counts from Finbuzz backtester; India bias checklist."
+    india_tests:
+      - "Draft with conditions containing only 'rel_volume >= 1.5' -> C7 does not pass on the substring 'volume' alone"
+      - "Draft over 50 NIFTY stocks with 3 conditions -> C3 uses computed trade count, not 252*0.8^3"
+      - "Bias checklist omitted -> Finbuzz wrapper returns REVISE, never PASS"
+    policy_class: "commentary"
+    surface: "internal"
+    integration: "overlay_needed"
+    difficulty: 2
+    blockers: []
+    notes:
+      - "Contract A9 (produced, review.yaml or .json): generated_at_utc, source, summary{total, PASS, REVISE, REJECT, export_eligible}, reviews[{draft_id, verdict, confidence_score, export_eligible, findings[{criterion, score, severity, reason, revision_instruction}], revision_instructions[], bias_review?}]; consumes A8"
+      - "Weights C1-C8 20/20/15/10/10/10/10/5 (scripts/review_strategy_drafts.py:32-41); PASS >=70 with no fail, REJECT <35 or C1/C2 fail (:469-480)"
+      - "C1 counts keywords (:123-161) in templated theses, so designer output scores itself"
+      - "C4 always passes for designer drafts because boilerplate contains 'regimes' (:291-300); C7 passes on substring 'volume' so rel_volume counts (:382)"
+      - "13-item bias checklist in assets/bias_checklist.yaml is off by default and self-declared (scripts/review_strategy_drafts.py:557-617)"
+      - "Different component from agents/strategy-reviewer.md (LLM scenario reviewer)"
+
+  - id: "manifoldbt-backtester"
+    purpose: "Run a single-symbol, long-only rules backtest through the third-party manifoldbt engine from a small JSON spec and bridge the result into backtest-expert inputs."
+    entrypoints:
+      - "scripts/run_backtest.py --spec --data --symbol [--interval 1m|1h|1d] [--capital 100000] [--json-out]"
+    engine: "deterministic"
+    data_needs: ["eod_prices", "intraday"]
+    network: []
+    env_vars: []
+    side_effects: ["creates a temp dir with mkdtemp that is never cleaned (scripts/run_backtest.py:130)", "writes JSON result"]
+    outputs: ["backtest result JSON with metrics and bridged backtest-expert arguments"]
+    depends_on: []
+    us_assumptions:
+      - "Fractional FractionOfEquity sizing, one flat fee bps both sides, fixed slippage bps (scripts/run_backtest.py:165-169)"
+      - "Long only, allow_short=False (scripts/run_backtest.py:158); execution AtClose, signal_delay 1"
+      - "Default interval 1m and range end + 1 day regardless of interval (scripts/run_backtest.py:142, :151)"
+    india_method: "Use only after licence review. Feed NSE bars via an adapter; add whole-share or lot sizing, side-dependent India costs (STT on sell for delivery, stamp duty on buy, exchange and SEBI fees, GST, DP charge) by post-processing fills against the versioned cost table, and reject or delay fills on circuit-locked bars. Keep long-only for cash equities."
+    india_status: "adaptable"
+    india_data: "NSE OHLCV per symbol in engine format; price band history; lot and tick size; India cost table."
+    india_tests:
+      - "Buy-and-hold 1 year in a NSE stock with 100000 INR -> whole shares only and net P&L lower than gross by the cost table amounts"
+      - "Entry signal on an upper-circuit-locked bar -> no fill that day"
+      - "4.99-year test -> years_tested passed to backtest-expert is 4.99 or rounded explicitly, not truncated to 4"
+    policy_class: "calculation"
+    surface: "tool"
+    integration: "wrap_with_adapter"
+    difficulty: 3
+    blockers:
+      - reason: "pip package manifoldbt is unpinned and the engine is under a 'Manifold-BT Engine License' that may forbid commercial resale or hosting."
+        unblock: "Counsel review of the engine licence and a pinned, hashed version; else use a Finbuzz-owned engine."
+    notes:
+      - "Feeds backtest-expert: bridges engine metrics into evaluate_backtest.py arguments (scripts/run_backtest.py:97, :189)"
+      - "slippage_tested = fees OR slippage (scripts/run_backtest.py:189), so fees-only counts as slippage tested"
+      - "Bridge truncates years to int (scripts/run_backtest.py:97) so 4.99 years becomes 4 and scores 0 for years"
+      - "Bridge refuses scratches, missing drawdown and zero round trips (correct fail-closed behaviour)"
+      - "Spec supports sma/ema/rsi, one condition, size (0,1], SL/TP, fees, slippage, delay only"
+
+  - id: "mt5-robot-tester"
+    purpose: "Batch-run MetaTrader 5 Strategy Tester over Expert Advisor candidates on Windows, parse reports and optimisations, gate finalists, keep cross-run learnings and serve a local dashboard."
+    entrypoints:
+      - "scripts/mt5_batch_tester.py --config --candidates-dir --output-dir [--terminal-path] [--allow-auto-detect] [--timeout] [--portable] [--resume] [--dry-run]"
+      - "scripts/dashboard.py --config --output-dir [--port 8765] [--no-browser]"
+      - "scripts/parse_mt5_report.py, scripts/parse_mt5_optimization.py, scripts/mt5_learnings.py"
+    engine: "deterministic"
+    data_needs: ["intraday", "user_input"]
+    network: ["127.0.0.1"]
+    env_vars: ["MT5_TERMINAL_PATH", "ProgramFiles", "ProgramFiles(x86)"]
+    side_effects:
+      - "launches terminal64.exe (scripts/mt5_batch_tester.py:470) and kills it via taskkill from the dashboard (scripts/dashboard.py:228-256)"
+      - "moves, copies and deletes EA binaries between MT5 folders (scripts/mt5_batch_tester.py:998-1055); lock and .blocked files"
+      - "local HTTP server with CSRF token and browser launch (scripts/dashboard.py)"
+    outputs: ["parsed report JSON", "optimisation results", "learnings store", "dashboard HTML"]
+    depends_on: []
+    us_assumptions:
+      - "Defaults USD 10000 deposit, leverage 1:100, H1, model 4 (scripts/mt5_batch_tester.py:54-65); templates use FX, US500 and US stock CFD symbols"
+    india_method: "Keep as an isolated, global-only Windows worker with no broker login. Do not offer for Indian residents' FX/CFD trading. If NSE data is ever loaded into MT5 custom symbols, run only offline backtests with forward/OOS split enabled and India costs, never live."
+    india_status: "not_applicable"
+    india_data: "None for core product; optional custom-symbol NSE bars if licensed for this use."
+    india_tests:
+      - "Config pointing to a terminal logged into a live account -> worker refuses to start"
+      - "Optimisation with ForwardMode=0 -> Finbuzz labels results in-sample only and blocks promotion"
+    policy_class: "calculation"
+    surface: "tool"
+    integration: "wrap_as_is"
+    difficulty: 4
+    blockers:
+      - reason: "Retail FX/CFD trading by Indian residents on offshore platforms is restricted under RBI/FEMA rules."
+        unblock: "verify with counsel; restrict to non-India users or offline research."
+      - reason: "No evidence of a licensed NSE feed inside MT5."
+        unblock: "verify vendor support and rights before any India use."
+    notes:
+      - "Selects the best of N symbols and optimises on the same full period (ForwardMode=0, scripts/mt5_batch_tester.py:271); finalist gate profit >= 4x deposit and DD <= 12% (scripts/mt5_batch_tester.py:69-70), no OOS"
+      - "Cross-run learnings re-use winners, compounding selection bias"
+      - "Could launch a terminal attached to a live trading account; needs an isolated VM"
+      - "Windows only; cannot run in the Finbuzz Linux sandbox"
+
+  - id: "quant-method-selector"
+    purpose: "LLM advisory skill that picks statistical or ML methods for a research question and writes a quant-research-plan/v1 JSON plan (consult, plan, review, handoff modes); it has no production code."
+    entrypoints:
+      - "none (instructions only; assets/research-plan-template.json is the plan template)"
+    engine: "llm"
+    data_needs: ["user_input", "upstream_artifacts"]
+    network: []
+    env_vars: []
+    side_effects: ["the model writes a research plan JSON or Markdown when asked"]
+    outputs: ["quant-research-plan/v1 JSON (question, data, target, clock, methods, validation, uncertainty, search_control, evaluation, handoff, recommendation, results, sources)"]
+    depends_on: []
+    us_assumptions:
+      - "Handoff guidance maps plans onto the US edge-candidate families pivot_breakout and gap_up_continuation (references/integration.md:52-57)"
+      - "Plan clock.timezone defaults to null (assets/research-plan-template.json:42-49), leaving session timezone implicit"
+    india_method: "Method cards and validation protocol are market-neutral and stay. Make clock.timezone 'Asia/Kolkata', require exchange calendar id, cost table version, price-band censoring treatment and point-in-time universe id in the plan, and validate plans against a Finbuzz JSON Schema (none is bundled)."
+    india_status: "market_neutral"
+    india_data: "None beyond plan metadata; references to India calendar, cost table and universe snapshots."
+    india_tests:
+      - "Plan for NSE daily momentum with timezone null -> Finbuzz schema validation fails"
+      - "Plan proposing random K-fold CV on daily returns -> reviewer flags leakage and requires purged/embargoed or walk-forward splits"
+    policy_class: "commentary"
+    surface: "agent_skill"
+    integration: "overlay_needed"
+    difficulty: 2
+    blockers: []
+    notes:
+      - "Hands plans off to edge-candidate-agent, residual-edge-analyzer and backtest-expert (references/integration.md) rather than consuming their outputs"
+      - "skills-index status experimental; scripts/tests/test_skill_contract.py asserts the advisory scope has no production Python"
+      - "references/integration.md claims the edge contract permits only two families, stale versus edge-candidate-agent scripts/candidate_contract.py:13-27 (it does warn to re-read)"
+      - "No validator for the plan JSON; Finbuzz should own the schema"
+
+  - id: "residual-edge-analyzer"
+    purpose: "Regress strategy returns on declared baselines and factors with OLS and Newey-West errors, rolling stability and cost checks, and classify the residual edge without authorising trades."
+    entrypoints:
+      - "scripts/analyze_residual_edge.py --input <returns+factors> --config <declarations> --output-json --output-markdown"
+    engine: "deterministic"
+    data_needs: ["upstream_artifacts", "eod_prices"]
+    network: []
+    env_vars: []
+    side_effects: ["writes JSON and Markdown reports"]
+    outputs: ["residual edge report JSON (status RESIDUAL_EDGE|BASELINE_EXPLAINED|RESIDUAL_FRAGILE|INSUFFICIENT_EVIDENCE, trade_authorization NOT_AUTHORIZED)", "Markdown"]
+    depends_on: []
+    us_assumptions:
+      - "Annualisation 252/52/12 (scripts/analyze_residual_edge.py:26), overridable"
+      - "No risk-free or excess-return handling anywhere in the script, harmless near zero US rates but not in India"
+    india_method: "Wrap as is with India baselines: NIFTY 50 TRI or NIFTY 500 TRI, sector indices, size/value/momentum factors built on NSE, and returns net of the India cost table. Convert both sides to excess returns over a T-bill or overnight rate series before regression. Keep HAC, rolling windows and the NOT_AUTHORIZED output."
+    india_status: "adaptable"
+    india_data: "Strategy daily returns (net), NIFTY TRI series, NSE sector indices, Finbuzz-built India factor returns, 91-day T-bill or overnight rate series."
+    india_tests:
+      - "Synthetic strategy = 1.0 x NIFTY TRI + noise, rf 6.5% -> BASELINE_EXPLAINED and alpha near zero only after excess-return conversion"
+      - "Returns with 30 daily observations -> INSUFFICIENT_EVIDENCE"
+      - "Same input twice -> identical output and an input hash recorded by the Finbuzz wrapper"
+    policy_class: "calculation"
+    surface: "tool"
+    integration: "wrap_with_adapter"
+    difficulty: 2
+    blockers:
+      - reason: "No licensed India factor library or TRI series selected."
+        unblock: "verify NSE Indices TRI data rights or build factors from licensed EOD data."
+    notes:
+      - "Consumes a strategy return series and declared factor series supplied by the caller, not backtest-expert scores"
+      - "Thresholds and declarations at scripts/analyze_residual_edge.py:27-33, :58-69; trade_authorization NOT_AUTHORIZED (:1127)"
+      - "Pure-Python OLS and Newey-West, no numpy dependency"
+      - "Report has no hash of its input, so provenance must be added by the wrapper"
+
+  - id: "scenario-analyzer"
+    purpose: "LLM orchestration that turns a news headline into 18-month base/bull/bear scenarios, first-to-third-order sector impacts and 3-5 US stock picks each way, with a mandatory second-opinion agent."
+    entrypoints:
+      - "SKILL.md workflow invoking agents scenario-analyst and strategy-reviewer through the Agent tool"
+      - "commands/scenario-analyzer.md '/scenario-analyzer <headline>' (repo root)"
+    engine: "llm"
+    data_needs: ["news_search", "user_input"]
+    network: ["WebSearch and WebFetch tools (arbitrary hosts)"]
+    env_vars: []
+    side_effects: ["writes reports/scenario_analysis_<topic>_YYYYMMDD.md", "spawns two sub-agents"]
+    outputs: ["Markdown scenario report with stock tables and review section"]
+    depends_on: []
+    us_assumptions:
+      - "Stock selection US-listed equities only (SKILL.md:137, :306; agents/scenario-analyst.md:118, :199 at repo root)"
+      - "Sector sensitivity examples use US tickers JPM, BAC, AAPL, NVDA (references/sector_sensitivity_matrix.md:31, :46, :49, :69, :124, :186)"
+      - "Event patterns start from the Federal Reserve and FOMC (references/headline_event_patterns.md:9)"
+      - "Priority sources WSJ, FT, Bloomberg, Reuters (agents/scenario-analyst.md:40-44 at repo root)"
+    india_method: "Keep the three-scenario structure and reviewer pass. Replace references with India event patterns (RBI MPC, Union Budget, GST council, monsoon, SEBI orders, crude and INR) and an NSE sector sensitivity matrix; restrict web sources to licensed or permitted news. Because it names stocks to buy or avoid, gate output behind the research-analyst policy class or reduce it to sector-level commentary."
+    india_status: "equivalent_needed"
+    india_data: "Licensed India news search; NSE sector taxonomy; RBI and MoSPI macro releases; India sector sensitivity matrix authored by Finbuzz."
+    india_tests:
+      - "Headline 'RBI cuts repo rate 25 bp' -> scenarios reference India banks/NBFCs/real estate, probabilities sum to 100"
+      - "Any output containing named buy/avoid stocks without a policy approval -> blocked by the security_opinion gate"
+      - "No search results available -> report states evidence gap instead of inventing news"
+    policy_class: "security_opinion"
+    surface: "agent_skill"
+    integration: "overlay_needed"
+    difficulty: 3
+    blockers:
+      - reason: "Named stock recommendations may be research-analyst activity under SEBI rules."
+        unblock: "Counsel answer to Q-2; until then output sector-level only."
+      - reason: "Rights to process licensed news text with an LLM unconfirmed."
+        unblock: "verify news vendor AI-processing rights (Q-1)."
+    notes:
+      - "Test scripts/tests/test_skill_contract.py only asserts SKILL.md text; no behavioural test exists"
+      - "Relies on repo-root agents/ files; plugin bundles that copy only skills/ would lack the agents"
+      - "skills-index lists outputs scenario_report, stock_picks, review_yaml and knowledge_only true, but SKILL.md writes only Markdown and requires WebSearch"
+      - "Forces English-only output (SKILL.md Important Notes)"
+
+  - id: "stanley-druckenmiller-investment"
+    purpose: "Load the latest JSON reports of eight upstream regime and screener skills, compute a seven-component weighted conviction score, classify one of four Druckenmiller patterns and output an equity/bonds/alternatives/cash allocation and sizing limits."
+    entrypoints:
+      - "scripts/strategy_synthesizer.py [--reports-dir reports/] [--output-dir reports/] [--max-age 72]"
+    engine: "deterministic"
+    data_needs: ["upstream_artifacts"]
+    network: []
+    env_vars: []
+    side_effects: ["writes druckenmiller_strategy_<ts>.json and .md (scripts/strategy_synthesizer.py:199-204)"]
+    outputs: ["strategy JSON {metadata, conviction{score, zone, exposure_range, component_scores}, pattern, allocation{target}, position_sizing, input_summary}", "Markdown report"]
+    depends_on: ["market-breadth-analyzer", "uptrend-analyzer", "market-top-detector", "macro-regime-detector", "ftd-detector", "vcp-screener", "theme-detector", "canslim-screener"]
+    us_assumptions:
+      - "Exact eight inputs by filename prefix (scripts/report_loader.py:22-37): required market_breadth_ (market-breadth-analyzer), uptrend_analysis_ (uptrend-analyzer), market_top_ (market-top-detector), macro_regime_ (macro-regime-detector), ftd_detector_ (ftd-detector); optional vcp_screener_ (vcp-screener), theme_detector_ (theme-detector), canslim_screener_ (canslim-screener)"
+      - "All eight inputs are US-calibrated (S&P breadth, IBD follow-through day, US macro regime, US CANSLIM)"
+      - "Allocation classes bonds and alternatives (gold/commodities) with 'Treasuries / Gold' guidance (scripts/allocation_engine.py:8-71; scripts/scorer.py:425)"
+      - "Policy-pivot pattern assumes a Fed-style central bank turn (scripts/scorer.py:436-440)"
+    india_method: "Keep the scorer, pattern classifier and allocation engine code. Rebuild all eight inputs on India data (NIFTY 500 breadth, NSE sector uptrend, India top detector, India macro regime from RBI/G-sec/INR/crude, FTD on NIFTY 50, India VCP/CANSLIM/theme screeners) and revalidate the weights (18/18/12/18/12/10/12) and zone cut-offs on India history before use. Map bonds to G-sec or gilt funds and alternatives to gold ETFs/SGBs; cash to liquid funds. Remove 'use leverage' guidance."
+    india_status: "equivalent_needed"
+    india_data: "Eight India upstream JSON reports in the same schemas with as_of and market tags; historical series of each to backtest the composite."
+    india_tests:
+      - "Fixture with 5 required India reports, no optional -> weights redistribute over 5 components and output records 5/7 available"
+      - "market_top report with composite_score null -> run exits 1 (fail closed, as upstream)"
+      - "ftd report data_gap true -> bottom_confirmation 10 and state DATA_GAP"
+      - "Required report older than 72 h by as_of (not file mtime) -> refused"
+    policy_class: "commentary"
+    surface: "workflow_step"
+    integration: "wrap_with_adapter"
+    difficulty: 4
+    blockers:
+      - reason: "Four of the five required inputs have no India implementation yet."
+        unblock: "Complete India versions of market-breadth-analyzer, uptrend-analyzer, market-top-detector, macro-regime-detector and ftd-detector."
+    notes:
+      - "Staleness uses file mtime and picks latest by filename sort (scripts/report_loader.py:59-70); copying files defeats the 72 h check; no as_of"
+      - "Missing composite keys silently become 0 or 50 (scripts/report_loader.py:144; scripts/scorer.py:59-60), so a malformed breadth report scores as extreme"
+      - "Theme score divides total heat by summary.bullish_count, not the counted bullish themes (scripts/report_loader.py:295, :317)"
+      - "skills-index lists an exposure_decision input that the code never reads"
+      - "Zone actions include 'Use leverage selectively' (scripts/scorer.py:372); not suitable as retail advice"
+      - "Allocation is an asset-allocation recommendation; treat as security-level advice only if mapped to named products"
+
+  - id: "stockbee-20pct-study"
+    purpose: "Build a durable model book of US stocks that moved +/-20% over a lookback window, classify catalyst and chart context, update 1-20 day forward outcomes and mine cohorts into edge hints."
+    entrypoints:
+      - "scripts/run_20pct_study.py scan (--fmp-universe [--max-symbols] | --prices-json | --symbols) [--as-of] [--lookback-days 5] [--min-abs-return-pct 20] [--min-price 5] [--min-dollar-volume 20000000] [--include-down-movers] [--state-file] [--output-dir]"
+      - "scripts/run_20pct_study.py enrich --events-json [--news-json] [--market-regime]; update-outcomes --prices-json [--horizons 1,3,5,10,20]; summarize [--group-by] [--min-sample 10] [--horizon 5]; backfill --from --to --prices-json [--survivorship-complete]"
+    engine: "deterministic"
+    data_needs: ["eod_prices", "news_search", "upstream_artifacts"]
+    network: ["financialmodelingprep.com"]
+    env_vars: ["FMP_API_KEY"]
+    side_effects:
+      - "appends/upserts state/stockbee/20pct_study_events.jsonl"
+      - "writes events, enriched, outcome update, cohort summary JSON/MD and edge-hints file under reports/"
+      - "FMP calls with an API-call budget and one 60 s 429 retry (scripts/fmp_client.py)"
+    outputs: ["stockbee_20pct_events JSON", "daily report MD", "enriched JSON", "outcome update JSON/MD", "cohort summary JSON/MD", "stockbee_20pct_edge_hints file (JSON text with .yaml name)", "JSONL model book"]
+    depends_on: []
+    us_assumptions:
+      - "Universe NASDAQ/NYSE/AMEX via FMP screener (scripts/run_20pct_study.py:134-156)"
+      - "USD floors price 5 and dollar volume 20,000,000 (scripts/run_20pct_study.py:1835-1836); quality flag below 5,000,000 (:879)"
+      - "252-bar 52-week window (scripts/run_20pct_study.py:604); catalyst keywords FDA, PDUFA, short squeeze (:1038-1068)"
+    india_method: "Keep the event model, episode logic, forward outcomes and cohort rules. Replace universe with NSE EQ/BE series from licensed EOD, floors with INR turnover. Price bands censor moves: record band and lock status per event, compute outcomes from the first non-locked tradable bar, and group cohorts by band (5/10/20%) since a 20% one-day move is impossible on 5%/10% band stocks. Catalysts from exchange announcements (results, orders, QIP, promoter buying, SEBI action). Down-mover fades are research only (no overnight cash short)."
+    india_status: "adaptable"
+    india_data: "Adjusted NSE EOD OHLCV with ISIN, series, daily price band and turnover; delisted/suspended history for backfill; exchange corporate announcements with timestamps; India market regime artifact."
+    india_tests:
+      - "Stock on 5% band rising 5% at upper circuit for 4 straight days (+21.6% in 5 days) -> UP event flagged circuit_locked and 1d outcome entry deferred to first unlocked bar"
+      - "--max-symbols 300 on a 2000-symbol universe -> top 300 by turnover, not the first 300 alphabetically"
+      - "News row 'Board said record date fixed for dividend' -> no THEME_SYMPATHY label (upstream matches the substring 'ai' in 'said')"
+      - "Backfill without delisted symbols -> every record carries CURRENT_UNIVERSE_BACKFILL_SURVIVORSHIP_BIAS"
+    policy_class: "commentary"
+    surface: "workflow_step"
+    integration: "wrap_with_adapter"
+    difficulty: 3
+    blockers:
+      - reason: "Licensed NSE EOD with price-band history and delisted securities not selected."
+        unblock: "Phase 0 data-vendor decision."
+    notes:
+      - "Feeds edge research via its edge-hints file; --market-regime is accepted but unused, 'Reserved for future market-regime enrichment' (scripts/run_20pct_study.py:1848-1851)"
+      - "--max-symbols truncates an alphabetically sorted list (scripts/run_20pct_study.py:161-163), so 300 symbols means roughly A-names only"
+      - "Catalyst keyword match is substring based: 'ai' matches 'said', 'eps' matches 'steps' (scripts/run_20pct_study.py:1038-1068)"
+      - "News within 0-3 days before the event date is attached with no intraday timestamp check (scripts/run_20pct_study.py:1070-1094)"
+      - "Forward outcomes enter at the event-day close (scripts/run_20pct_study.py:1173), unfillable on a locked limit bar"
+      - "Edge hints file is JSON written with a .yaml name (scripts/run_20pct_study.py:1706-1716); hint schema differs from edge-hint-extractor A5 (edge_hints[] of rule candidates)"
+      - "Rule candidates need win rate >=0.58 and median >=2% at min sample 10 (scripts/run_20pct_study.py:1366-1380); small for promotion"
+
+  - id: "strategy-pivot-designer"
+    purpose: "Track backtest-expert evaluations per strategy, detect stagnation (plateau, overfitting proxy, cost defeat, tail risk) and propose structurally different pivot drafts by inversion, archetype switch or objective reframe."
+    entrypoints:
+      - "scripts/detect_stagnation.py --history [--append-eval <eval.json> --strategy-id --changes] [--output-dir]"
+      - "scripts/generate_pivots.py --diagnosis --strategy <draft.yaml> [--max-pivots 3] [--output-dir]"
+    engine: "deterministic"
+    data_needs: ["upstream_artifacts"]
+    network: []
+    env_vars: []
+    side_effects: ["rewrites iteration_history.json (scripts/detect_stagnation.py:342-385)", "writes pivot_diagnosis, pivot_drafts/research_only|exportable/*.yaml, pivot_report, pivot_manifest"]
+    outputs: ["pivot_diagnosis JSON (triggers, recommendation continue|pivot|abandon|review_required)", "A8-compatible pivot drafts", "export tickets", "Markdown report", "manifest JSON"]
+    depends_on: ["backtest-expert", "edge-strategy-designer"]
+    us_assumptions:
+      - "Pivot tickets use commission 0 and 5 bps slippage (scripts/generate_pivots.py:682-726)"
+      - "Archetypes include statistical_pairs and market_neutral inversions that need cheap shorting (scripts/generate_pivots.py:176, :196-237)"
+      - "Validation period '2016-01-01 to latest' (scripts/generate_pivots.py:609-610)"
+    india_method: "Keep trigger logic and archetype catalogue. Make cost_defeat use computed India net costs instead of the self-declared slippage flag, tag short/market-neutral archetypes as F&O or SLB only, and stamp drafts with run as_of and market. Pivot drafts must re-enter the full India validation, not just backtest-expert."
+    india_status: "market_neutral"
+    india_data: "A11 eval history from India backtests; A8 source drafts; instrument F&O/SLB eligibility."
+    india_tests:
+      - "Three evals with scores 52, 53, 52 -> improvement_plateau trigger and recommendation pivot"
+      - "Eval with profit_factor null and status not NO_LOSSES -> review_required, no pivots generated"
+      - "statistical_pairs pivot on two non-F&O stocks -> marked not executable in India cash market"
+    policy_class: "commentary"
+    surface: "agent_skill"
+    integration: "wrap_with_adapter"
+    difficulty: 2
+    blockers: []
+    notes:
+      - "Feeds edge-candidate-agent with exportable pivot tickets (pivot_drafts/exportable) and backtest-expert with the next iteration"
+      - "cost_defeat fires only if slippage_tested is true (scripts/detect_stagnation.py:155-194), which is self-declared upstream"
+      - "Draft as_of uses wall-clock UTC date (scripts/generate_pivots.py:577)"
+      - "news_reaction listed exportable (scripts/generate_pivots.py:17-22) though the exporter rejects it"
+      - "earnings_drift_pead archetype maps to gap_up_continuation (scripts/generate_pivots.py:66-69) with no earnings data"

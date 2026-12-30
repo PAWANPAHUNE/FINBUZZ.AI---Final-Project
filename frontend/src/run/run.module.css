@@ -1,0 +1,80 @@
+/* What only runs, questions and approvals need. The steps and the approval are in styles/parts.css. */
+
+/* ---------- A run brings its own sections, also into a section that is there already ---------- */
+.live { min-width: 0; }
+.live + :global(.block), :global(.block) + .live { border-top: 1px solid var(--c-line); }
+.live > :global(.block) + div > :global(.block:first-child), .live > div + :global(.block) { border-top: 1px solid var(--c-line); }
+:global(.main) > .live > :global(.block), :global(.main) > .live :global(.block.block) { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); padding: var(--s-4) 0; }
+:global(.main) > .live > :global(.block:first-child) { padding-top: 0; }
+:global(.main) > .live > :global(.block:last-child) { padding-bottom: 0; }
+:global(.main) > .live > :global(.block) > :global(.margin) { padding: var(--s-3) var(--s-4); background: var(--c-sheet-2); border-radius: var(--r-sheet); }
+
+/* What the run does and the way to stop it stay in sight, and never move what is read. */
+.bar { position: sticky; top: 3.75rem; z-index: 3; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); align-items: center; justify-content: space-between; min-height: calc(var(--h-control) + 2 * var(--s-2)); padding: var(--s-2) 0; background: var(--c-sheet); border-bottom: 1px solid var(--c-line); }
+.bar p { min-width: 0; flex: 1 1 8rem; }
+@media (max-width: 47.99rem) { .bar { top: 3.5rem; } }
+
+/* ---------- Steps ---------- */
+.steps > li { scroll-margin-top: 8rem; }
+.steps > li:focus-visible { outline-offset: 4px; }
+.steps > li > div { min-width: 0; overflow-wrap: anywhere; }
+.steps > .quiet > :global(.icon) { color: var(--c-ink-2); }
+.steps :global(.fold) { font-weight: var(--w-normal); }
+.steps :global(.fold > summary) { font-size: var(--t-table); }
+.steps :global(.took) { white-space: nowrap; }
+.steps .steps :global(.icon) { width: 1rem; height: 1rem; }
+/* What a step holds has the whole width, on a phone also the room under the sign. */
+.more { grid-column: 2 / -1; min-width: 0; }
+.steps summary :global(.icon), .steps :global(.button .icon) { color: inherit; }
+.steps :global(ul.plain) { list-style: disc; }
+.back { margin: var(--s-2) 0; }
+@media (max-width: 47.99rem) {
+  .more[open] > .inside { margin-left: -2rem; }
+  .steps > li:has(> .more[open])::before { display: none; }
+}
+.quiet { color: var(--c-ink-2); }
+.thought { display: block; max-width: var(--measure); font: var(--w-normal) var(--t-body)/var(--lh-body) var(--f-written); }
+.inside { display: grid; gap: var(--s-4); padding: var(--s-3) 0 var(--s-4); }
+.inside > * { min-width: 0; }
+.code { margin: 0; padding: var(--s-3); max-height: 24rem; overflow: auto; border: 1px solid var(--c-line); border-radius: var(--r-sheet); background: var(--c-sheet-2); font: var(--w-normal) var(--t-table)/1.5 var(--f-code); }
+.draft { margin-top: var(--s-3); padding: var(--s-3) var(--s-4); border: 1px dashed var(--c-line-2); border-radius: var(--r-sheet); font-weight: var(--w-normal); }
+.draft > div { max-height: 18rem; overflow-y: auto; }
+
+/* ---------- Approval ---------- */
+.asks { overflow-wrap: anywhere; flex: 1 1 20rem; }
+.waiting { display: grid; gap: var(--s-4); }
+.answered { font-size: 1.1875rem; }
+.answered:focus { outline: none; }
+
+/* ---------- Forms of a question and of a task ---------- */
+.choices { display: grid; gap: var(--s-1); }
+.choice { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--s-2); align-items: start; padding: var(--s-1) 0; }
+.choice input { width: 1.125rem; height: 1.125rem; margin: .2rem 0 0; }
+.choice small { display: block; font-size: var(--t-table); line-height: var(--lh-table); color: var(--c-ink-2); }
+.title { max-width: 60ch; font-size: var(--t-h2); overflow-wrap: anywhere; white-space: pre-line; }
+.read { padding-left: 1.1em; overflow-wrap: anywhere; }
+.place { scroll-margin-top: 3.75rem; }
+.place:focus { outline: none; }
+.place:not(:empty) { border-top: 1px solid var(--c-line); }
+.place + :global(.block) { border-top: 1px solid var(--c-line); }
+.sample { font-family: var(--f-written); }
+.result { scroll-margin-top: 4.5rem; }
+.result:focus { outline: none; }
+.runLine small { display: block; font-size: var(--t-table); line-height: var(--lh-table); color: var(--c-ink-2); }
+.runLine :global(.when) { text-align: right; }
+.runLine :global(.when > span) { display: block; }
+.name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+@media (max-width: 47.99rem) {
+  .runLine { grid-template-columns: auto minmax(0, 1fr); }
+  .runLine :global(.when) { grid-column: 2; text-align: left; }
+  .runLine :global(.when > span) { display: inline; margin-left: var(--s-3); }
+}
+
+/* A value that holds others: its name above, and a line at its side for what belongs to it. */
+.wide.wide { display: block; }
+.wide.wide > dt { font-weight: var(--w-strong); color: var(--c-ink); }
+.wide > dd { margin-top: var(--s-1); white-space: normal; }
+.wide > dd > dl { padding-left: var(--s-4); border-left: 1px solid var(--c-line); }
+.long { min-width: 22rem; }
+.kinds { width: fit-content; }
+@media (max-width: 47.99rem) { .kinds { flex-wrap: nowrap; width: 100%; justify-content: space-between; } .kinds > button { padding: 0 var(--s-2); white-space: nowrap; } }

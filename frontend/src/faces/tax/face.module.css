@@ -1,0 +1,82 @@
+.face { composes: face from "../portfolio/frame.module.css"; }
+.verdict { composes: verdict from "../portfolio/frame.module.css"; margin-bottom: 8px !important; }
+.big { composes: big from "../portfolio/frame.module.css"; color: var(--c-ink); }
+.sub { composes: sub from "../portfolio/frame.module.css"; }
+.quiet { composes: quiet from "../portfolio/frame.module.css"; }
+.more { composes: more from "../portfolio/frame.module.css"; }
+.warn { composes: quiet from "../portfolio/frame.module.css"; margin-top: 6px !important; }
+
+.water, .towers { position: relative; min-height: 0; margin-top: 10px; }
+.apart { container-type: inline-size; }
+.apart ol { margin: 0; padding: 0; }
+.bill { padding-right: var(--corner, 0px) !important; position: relative; height: 100%; list-style: none; display: grid; grid-auto-rows: minmax(34px, 76px); }
+.bill li { display: grid; grid-template-columns: 180px minmax(0, 1fr) 130px; align-items: center; gap: 16px; }
+.what { font-size: 17px; }
+.sum { text-align: right; font-size: 24px; font-weight: var(--w-light, 300); white-space: nowrap; }
+.run { position: relative; height: 70%; max-height: 48px; }
+.run i { position: absolute; top: 0; bottom: 0; border-radius: 8px; transform-origin: left; animation: lay 0.5s var(--ease) calc(var(--at) * 70ms) backwards; }
+/* A line that is nothing still stands where it stands: a thin upright mark. */
+.run i[data-none] { min-width: 4px; border-radius: 2px; background: var(--c-line-2); }
+.run i[data-tone="gain"]:not([data-none]), .run i[data-tone="left"] { background: var(--metal); }
+.water[data-forged] i[data-metal] { background: none; }
+.run i[data-tone="loss"]:not([data-none]) { background: repeating-linear-gradient(135deg, var(--c-loss) 0 5px, color-mix(in srgb, var(--c-loss) 45%, var(--c-land)) 5px 10px); }
+.run i[data-tone="free"]:not([data-none]) { background: color-mix(in srgb, var(--c-ink) 14%, transparent); box-shadow: inset 0 0 0 1.5px var(--c-ink-2); }
+.run i[data-tone="tax"]:not([data-none]) { background: var(--c-loss); }
+.bill li.total { border-top: 1px solid var(--c-line-2); }
+.total .what, .total .sum { font-weight: var(--w-strong, 700); }
+
+.meter { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px 20px; margin-top: 8px; padding-right: var(--corner, 0px); }
+.meter p { font-size: 16px; }
+.meter b { color: var(--c-yours); }
+.meter span { display: block; height: 12px; border-radius: 99px; background: var(--c-sheet-3); box-shadow: inset 0 1px 3px var(--c-land); }
+.meter i { display: block; height: 100%; min-width: 12px; border-radius: 99px; background: var(--metal); }
+
+.key { display: flex; align-items: center; gap: 10px; margin: 0 0 12px !important; font-size: 16px; color: var(--c-ink-2); }
+.key i { width: 3px; height: 20px; background: var(--c-ink); box-shadow: 0 0 8px var(--c-ink); }
+.lots { list-style: none; margin-top: 12px !important; display: grid; gap: 18px; }
+.lots p { font-size: 16px; display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; margin-bottom: 8px !important; }
+.lots em { font-style: normal; margin-left: auto; color: var(--c-ink-2); }
+.lots em[data-long] { color: var(--c-ink); font-weight: var(--w-strong, 700); }
+.life { display: block; position: relative; height: 24px; border-radius: 99px; background: var(--c-sheet-3); }
+.life i { position: absolute; top: 0; bottom: 0; border-radius: 99px; animation: lay 0.6s var(--ease) calc(var(--at) * 80ms) backwards; transform-origin: left; }
+.held { background: color-mix(in srgb, var(--c-metal-shade) 70%, var(--c-land)); }
+.after { background: var(--metal); }
+.life i.mark { top: -5px; bottom: -5px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--c-ink); box-shadow: 0 0 8px var(--c-ink); animation: none; }
+
+.wait { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; margin-top: 12px; }
+.wait p { font-size: 15px; color: var(--c-ink-2); }
+.wait b { display: block; font-size: 24px; font-weight: var(--w-light, 300); color: var(--c-ink); }
+.wait em { display: block; font-style: normal; color: var(--c-gain); }
+.wait span { height: 6px; border-radius: 99px; background: var(--metal); }
+.from { text-align: right; }
+
+.ways { position: relative; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 4cqi, 56px); height: 100%; text-align: center; }
+.ways li { display: flex; flex-direction: column; align-items: center; min-height: 0; line-height: 1.3; }
+.tower { position: relative; flex: 1 1 0; min-height: 80px; width: min(100%, 150px); margin-bottom: 10px; }
+.tower i { position: absolute; left: 0; right: 0; bottom: 0; transform-origin: bottom; animation: rise 0.6s var(--ease) calc(var(--at) * 90ms) backwards; }
+.tax { border-radius: 14px 14px 0 0; border: 1px dashed var(--c-loss); background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--c-loss) 30%, transparent) 0 6px, transparent 6px 13px); }
+.kept { border-radius: 20px; background: var(--metal); }
+.towers[data-forged] .kept { background: none; }
+.ways b { font-size: 17px; }
+.after_ { font-size: 28px; font-weight: var(--w-light, 300); }
+.after_ small { font-size: 15px; color: var(--c-ink-2); }
+.before { font-size: 15px; color: var(--c-ink-2); }
+
+@container (max-width: 640px) {
+  .bill li { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; }
+  .bill .run { grid-column: 1 / -1; grid-row: 2; height: 18px; }
+  .bill .sum { grid-column: 2; grid-row: 1; font-size: 20px; }
+  .lots em { margin-left: 0; width: 100%; }
+  .tower { flex: none; height: 220px; }
+  .bill { grid-auto-rows: auto; gap: 14px; }
+  .run { height: 24px; }
+  .meter { grid-template-columns: minmax(0, 1fr); padding-right: 0; }
+  .after_ { font-size: 22px; }
+  .after_ small { display: block; }
+  .wait { grid-template-columns: 1fr 1fr; }
+  .wait span { display: none; }
+}
+@keyframes lay { from { transform: scaleX(0); } }
+@keyframes rise { from { transform: scaleY(0.05); } }
+.part { font-size: 16px; margin-top: 10px !important; padding-left: 12px !important; border-left: 3px solid var(--c-doubt); }
+.tower .unsure { border: 2px dashed var(--c-ink-2); border-radius: 8px; }

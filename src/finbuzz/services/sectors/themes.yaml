@@ -1,0 +1,32 @@
+# Themes of the Indian market. Made by Finbuzz from general knowledge, not from an index provider:
+# check a list before you rely on it. Change it here, or give your own list in the form.
+defence:
+  name: Defence
+  shares: [HAL, BEL, BDL, MAZDOCK, COCHINSHIP, GRSE, SOLARINDS, DATAPATTNS]
+railways:
+  name: Railways
+  shares: [IRFC, RVNL, IRCON, RAILTEL, RITES, TITAGARH, JWL, TEXRAIL]
+electronics:
+  name: Electronics makers
+  shares: [DIXON, KAYNES, SYRMA, AMBER, PGEL, AVALON, CYIENTDLM]
+clean_energy:
+  name: Clean energy
+  shares: [SUZLON, INOXWIND, TATAPOWER, ADANIGREEN, NHPC, SJVN, KPIGREEN]
+power_grid:
+  name: Power equipment
+  shares: [SIEMENS, ABB, CGPOWER, BHEL, POWERINDIA, TRITURBINE, GVT&D]
+capital_markets:
+  name: Exchanges and brokers
+  shares: [BSE, MCX, CDSL, CAMS, KFINTECH, ANGELONE, MOTILALOFS]
+hospitals:
+  name: Hospitals
+  shares: [APOLLOHOSP, MAXHEALTH, FORTIS, NH, KIMS, RAINBOW, ASTERDM]
+travel:
+  name: Travel and hotels
+  shares: [INDIGO, INDHOTEL, EIHOTEL, LEMONTREE, CHALET, IRCTC, THOMASCOOK]
+state_banks:
+  name: State-owned banks
+  shares: [SBIN, BANKBARODA, PNB, CANBK, UNIONBANK, INDIANB, BANKINDIA]
+specialty_chemicals:
+  name: Specialty chemicals
+  shares: [SRF, PIIND, DEEPAKNTR, NAVINFLUOR, AARTIIND, ATUL, VINATIORGA]

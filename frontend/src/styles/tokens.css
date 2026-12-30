@@ -1,0 +1,203 @@
+/* Finbuzz design tokens. The room is graphite: grey and black, lit from the upper left, with a low
+   amber glow in the far corner. Amber (yellow into orange) is YOU: everything you can press or pull,
+   and what you own. Silver is the agents. Every other colour is money: a gain, a loss, a line of a
+   chart, a kind of holding, and the faint light by which one knows the place. Never on a button.
+   What each one is for: frontend/README.md. Dark is the only look for now. */
+
+/* A subset of Manrope (SIL Open Font License, fonts/finbuzz-sans-OFL.txt), chosen by the lead for its open letters, clear figures and a good rupee sign. */
+@font-face { font-family: "Finbuzz Sans"; font-weight: 200 800; font-style: normal; font-display: swap; src: url("fonts/finbuzz-sans.woff2") format("woff2"); }
+/* Figures of an instrument: digits, ₹, %, + and − of Archivo at 93% width (design/figures.py; SIL Open Font License,
+   fonts/finbuzz-figures-OFL.txt). The same family name, so every figure of the app has them. The width and
+   104% keep `0` near that of Manrope: every `ch` is measured by it. */
+@font-face { font-family: "Finbuzz Sans"; font-weight: 200 800; font-style: normal; font-display: swap; src: url("fonts/finbuzz-figures.woff2") format("woff2"); size-adjust: 104%; unicode-range: U+25, U+2B, U+30-39, U+20B9, U+2212; }
+
+:root {
+  color-scheme: dark;
+
+  /* Ground: the room, and slabs of dark glass that stand in it, each nearer to the eye */
+  --c-land: #0b0c0e;
+  --c-land-hover: #ffffff14;
+  --c-sheet: #141619;
+  --c-sheet-2: #1c1f23;
+  --c-sheet-3: #282c31;
+
+  /* Ink and line */
+  --c-ink: #f8f6f2;
+  --c-ink-2: #cfcecb;
+  --c-ink-3: #a3a4a5;
+  --c-line: #2e3237;
+  --c-line-2: #777c82;
+
+  /* Amber: whatever you can press or pull */
+  --c-press: #ffad1f;
+  --c-press-hover: #ffc65c;
+  --c-press-tint: #ffad1f24;
+  --c-on-press: #1d0f00;
+  --c-focus: #ffffff;
+
+  /* The yellower amber: whatever is yours (your money, limits, trades, notes, your yes) */
+  --c-yours: #ffc247;
+  --c-yours-tint: #3a2a0d;
+
+  /* Mist: age and doubt (partial, old, about to break). A mirror that is breathed on */
+  --c-doubt: #b7c4d3;
+  --c-doubt-tint: #28303a;
+
+  /* Loss and gain. Loss is also what failed */
+  --c-gain: #52e29a;
+  --c-gain-tint: #103c28;
+  --c-loss: #ff727b;
+  --c-loss-tint: #4b1a22;
+
+  /* The agents. On a line, a bead, a stream; never on a button */
+  --c-silver: #dfe3e7;
+
+  /* The hatch of a figure that was kept back */
+  --c-hatch: #7d8288;
+
+  /* The light of the room, for what stands in it */
+  --c-light: #8b9199;
+  --c-warm: #ff8a1f;
+
+  --c-glow: #ffffff;        /* what falls on glass: every tint of a hover or an edge is mixed from it */
+
+  /* Metal without a canvas: a button, a bead, the thumb of a slider */
+  --c-metal-shade: #c2560a;
+  --metal: linear-gradient(#ffd166, #ffad1f 48%, #ff8a1f);
+  --metal-bead: radial-gradient(circle at 34% 26%, #fff3cf, #ffc247 34%, #ff8a1f 72%, #b84e06);
+  --silver-bead: radial-gradient(circle at 34% 24%, #ffffff, #c6ccd3 36%, #737a82 76%, #363a3f);
+  --silver-line: linear-gradient(#e9edf1, #71787f);
+  --gold: linear-gradient(#ffe6ae, #ffb63d 58%, #d58d1f);
+  --gold-bead: radial-gradient(circle at 34% 18%, #fff0cc, #ffb63d 52%, #cc8a22);
+
+  /* Charts */
+  --chart-ground: var(--c-sheet);
+  --chart-grid: #24272b;
+  --chart-axis: #777c82;
+  --chart-text: #cfcecb;
+  --chart-price: #f8f6f2;
+  --chart-up: #52e29a;
+  --chart-up-fill: #141619;
+  --chart-down: #ff727b;
+  --chart-down-fill: #ff727b;
+  --chart-volume: #5f7088;
+  --chart-yours: #ffc247;
+  --chart-event: #b7c4d3;
+  --chart-cross: #f8f6f2;
+  /* Lines and parts, in this fixed order: saffron, sapphire, lagoon, vermilion, ruby, amethyst, orchid,
+     old gold. Neighbours stay apart for people who do not see red or green. Plain hex: a canvas reads it */
+  --chart-1: #e1911b;
+  --chart-2: #038efd;
+  --chart-3: #21c0c9;
+  --chart-4: #d44708;
+  --chart-5: #c83d90;
+  --chart-6: #8e58de;
+  --chart-7: #d983e0;
+  --chart-8: #847e0c;
+  /* Heat: loss to gain through the ground. Five steps, the figure is always printed in the cell */
+  --chart-heat-loss-2: #a83340;
+  --chart-heat-loss-1: #5c2530;
+  --chart-heat-0: #242930;
+  --chart-heat-gain-1: #17523a;
+  --chart-heat-gain-2: #1a7c50;
+
+  /* What kind of holding it is. The same colour on every page, always beside its word (class `asset`) */
+  --asset-equity: #2f97ff;
+  --asset-etf: #21c0c9;
+  --asset-fund: #b07cf5;
+  --asset-gold: #c99a1e;
+  --asset-government: #b4c4f2;
+  --asset-bond: #6a63da;
+  --asset-trust: #d2551f;
+  --asset-derivative: #e052a8;
+  --asset-cash: #d5e6da;
+  --asset-other: #7f868e;
+
+  /* The grade of a room: a faint light from the upper right says which place this is (shell.css) */
+  --grade-today: #ff9a2e;
+  --grade-agents: #a9c0dc;
+  --grade-research: #2f7fe0;
+  --grade-portfolio: #14a06a;
+  --grade-lab: #8250d8;
+  --grade-harness: #18a3b0;
+  --grade: var(--grade-today);
+  --grade-most: 26%;
+
+  /* Depth: what stands higher throws a longer shadow and takes more light at its upper edge */
+  --shadow-low: inset 0 1px 0 #ffffff1c, 0 1px 2px #0006, 0 14px 34px -12px #000b;
+  --shadow-over: inset 0 1px 0 #ffffff2b, 0 2px 6px #0008, 0 34px 80px -18px #000e;
+  /* A slab of dark glass: the light falls on its upper left */
+  --slab: linear-gradient(152deg, #ffffff1c 0%, #ffffff0b 30%, #ffffff05 62%, #ffffff03 100%), linear-gradient(#1a1d21d9, #111316b3);
+  --slab-over: linear-gradient(152deg, #ffffff26 0%, #ffffff10 34%, #ffffff09 100%), linear-gradient(#24282df5, #181b1ff5);
+
+  /* Type: one family. Its size and weight say what a word is */
+  --f-sans: "Finbuzz Sans", "Kohinoor Devanagari", "Noto Sans Devanagari", system-ui, sans-serif;
+  --f-written: var(--f-sans);
+  --f-code: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --t-table: .9375rem;   /* 15: tables, notes, axis. Nothing is smaller */
+  --t-body: 1.0625rem;   /* 17: everything else */
+  --t-written: 1.1875rem;/* 19: written words */
+  --t-h3: 1.125rem;      /* 18 */
+  --t-h2: 1.625rem;      /* 26 */
+  --t-h1: clamp(2.125rem, 1.2rem + 2.7vw, 3.5rem); /* 34 to 56: the question of the page */
+  --t-says: clamp(1.375rem, 1rem + 1.15vw, 2rem);  /* 22 to 32: the answer in one sentence */
+  --t-figure: 2.75rem;   /* 44: the one figure the answer is about */
+  --w-figure: 540;
+  --ls-figure: -.022em;  /* closer than words, but every digit stands free */
+  --w-normal: 400;
+  --w-strong: 600;
+  --w-light: 500;
+  --lh-tight: 1.14;
+  --lh-table: 1.4;
+  --lh-body: 1.5;
+  --lh-written: 1.55;
+  --measure: 66ch;
+
+  /* Space: steps of 4 */
+  --s-1: .25rem;
+  --s-2: .5rem;
+  --s-3: .75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 5rem;
+
+  /* Radius: what is pressed is a drop, what is filled in is softly rounded, a slab has a large corner */
+  --r-drop: 99px;
+  --r-control: .75rem;
+  --r-sheet: 1.375rem;
+
+  /* Lines */
+  --l-hair: 1px;
+  --l-strong: 2px;
+  --l-focus: 2px;
+  --l-chart: 2px;
+  --l-chart-grid: 1px;
+  --chart-text-size: 15px;
+
+  /* Sizes */
+  --h-control: 2.75rem;  /* 44 */
+  --h-row: 2.5rem;       /* 40 */
+  --h-top: 4.5rem;
+  --h-ask: 4rem;
+  --w-margin: 15rem;
+  --w-sheet: 77.5rem;    /* 1240 */
+  --w-text: 47.5rem;     /* 760: what is read or filled in stands in the middle */
+
+  /* Motion: one curve. What you press answers at once, what arrives takes its time once */
+  --m-fast: 140ms;
+  --m-open: 260ms;
+  --m-arrive: 620ms;
+  --m-curve: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* On a phone the light would lie under every word, and red on the glow of a drop is a shade lighter to be read. */
+@media (max-width: 47.99rem) { :root { --grade-most: 0%; --c-loss: #ff7f87; } }
+@media (prefers-reduced-motion: reduce) {
+  :root { --m-fast: 0ms; --m-open: 0ms; --m-arrive: 0ms; }
+}
+@media (prefers-contrast: more) {
+  :root { --c-line: var(--c-line-2); --c-ink-2: var(--c-ink); --c-ink-3: var(--c-ink); --grade-most: 0%; --slab: linear-gradient(var(--c-sheet), var(--c-sheet)); }
+}

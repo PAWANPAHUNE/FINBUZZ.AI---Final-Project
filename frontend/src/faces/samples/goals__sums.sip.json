@@ -1,0 +1,92 @@
+{
+ "capability": "sums.sip",
+ "run_id": "6627ec22-9072-4825-9567-21d5263ee17c",
+ "made": "2026-12-26 01:44:53.725383+05:30",
+ "given": {
+  "slow": false,
+  "asked": "",
+  "given": {
+   "when": "start",
+   "months": 120,
+   "monthly": 10000.0,
+   "rate_kind": "effective",
+   "yearly_return": 12.0,
+   "yearly_step_up": 0.0
+  },
+  "explain": false,
+  "user_class": "founder"
+ },
+ "result": {
+  "as_of": "2026-12-25T20:15:01.633280Z",
+  "market": "IN",
+  "run_id": "6627ec22-9072-4825-9567-21d5263ee17c",
+  "status": "ok",
+  "payload": {
+   "data": {},
+   "facts": [
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Value at the end",
+     "value": 2240358.9
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Money put in",
+     "value": 1200000.0
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Growth",
+     "value": 1040358.9
+    },
+    {
+     "how": "(1 + yearly)^(1/12) - 1",
+     "unit": "%",
+     "label": "Monthly rate used",
+     "value": 0.948879
+    }
+   ],
+   "files": [],
+   "notes": [
+    "Paid at the start of each month. 12% is what one year gives in all, not 1% each month. You can choose both differently.",
+    "The return is your assumption. Real returns change every month and can be negative.",
+    "Tax, exit load and fund cost are not taken off."
+   ],
+   "charts": [],
+   "market": "IN",
+   "tables": [],
+   "headline": "₹12,00,000 put in could become ₹22,40,359, if the return holds.",
+   "reason_code": "",
+   "output_class": "calculation"
+  },
+  "sources": [
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": false,
+     "display_others": false
+    },
+    "dataset": "the values you entered",
+    "provider": "you",
+    "licence_id": "own",
+    "retrieved_at": "2026-12-25T20:15:01.633132Z"
+   }
+  ],
+  "capability": "sums.sip@1",
+  "reason_code": "",
+  "output_class": "calculation",
+  "schema_version": 1,
+  "provenance_kind": "byok"
+ }
+}

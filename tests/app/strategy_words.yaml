@@ -1,0 +1,204 @@
+# Ten descriptions as a person types them, and what each must become. Written before the code.
+#
+# strategy: the exact rules, without `id` and `title`, which code makes from the words.
+# assumed: words that must stand in the list of what the person did not say.
+# refused: what the reason must say. No model is asked, or its "cannot" is told.
+# reply: what a good model fills in. The tests play it back; a real model is judged by `strategy`.
+
+- id: average-and-rsi
+  market: IN
+  words: >-
+    Buy Nifty 50 shares that close above their 200-day average with RSI under 30, sell after 20 days
+    or 8% down, at most 10 shares, 1% risk each
+  strategy:
+    market: IN
+    universe: {index: NIFTY50}
+    enter: close > sma(close, 200) and rsi(close, 14) < 30
+    exit: {stop_percent: 8, after_days: 20}
+    size: {risk_percent: 1}
+    limits: {positions: 10, most_in_one_percent: 100}
+  assumed: [RSI, one share, alphabet, broker, 5 basis points, 5% of a day's volume]
+  reply:
+    index: {name: NIFTY50, words: Nifty 50}
+    buy: {rule: "close > sma(close, 200) and rsi(close, 14) < 30",
+          words: [close above their 200-day average with RSI under 30]}
+    after_days: {value: 20, words: sell after 20 days}
+    stop_percent: {value: 8, words: 8% down}
+    positions: {value: 10, words: at most 10 shares}
+    risk_percent: {value: 1, words: 1% risk each}
+
+- id: crossing-the-50-day-average
+  market: IN
+  words: >-
+    Buy Infosys, TCS and Reliance when the close crosses above the 50-day average, sell when it falls
+    below that average again. Put 20% in each.
+  strategy:
+    market: IN
+    universe: {symbols: [INFY, RELIANCE, TCS]}
+    enter: close > sma(close, 50) and lag(close, 1) <= lag(sma(close, 50), 1)
+    exit: {when: "close < sma(close, 50)"}
+    size: {weight_percent: 20}
+    limits: {positions: 3, most_in_one_percent: 100}
+  assumed: [INFY, 3 shares, broker]
+  reply:
+    shares:
+    - {symbol: INFY, words: Infosys}
+    - {symbol: TCS, words: TCS}
+    - {symbol: RELIANCE, words: Reliance}
+    buy: {rule: "close > sma(close, 50) and lag(close, 1) <= lag(sma(close, 50), 1)",
+          words: [close crosses above the 50-day average]}
+    sell_when: {rule: "close < sma(close, 50)",
+                words: [falls below that average again, 50-day average]}
+    weight_percent: {value: 20, words: Put 20% in each}
+
+- id: new-high-on-volume
+  market: IN
+  words: >-
+    In the Nifty 500, buy when the close is at a 52-week high and the volume is at least double its
+    20-day average. Stop 2 ATR, target 25%, risk 0.5% a trade, not more than 8 positions and never
+    more than 15% in one share. Best 6 month gainers first.
+  strategy:
+    market: IN
+    universe: {index: NIFTY500}
+    enter: close >= highest(close, 252) and volume_ratio(20) >= 2
+    rank_by: change(close, 126)
+    exit: {stop_atr: 2, target_percent: 25}
+    size: {risk_percent: 0.5}
+    limits: {positions: 8, most_in_one_percent: 15}
+  assumed: [52 weeks, 252 trading days, 126 trading days]
+  reply:
+    index: {name: NIFTY500, words: Nifty 500}
+    buy: {rule: "close >= highest(close, 252) and volume_ratio(20) >= 2",
+          words: [close is at a 52-week high, volume is at least double its 20-day average]}
+    stop_atr: {value: 2, words: Stop 2 ATR}
+    target_percent: {value: 25, words: target 25%}
+    risk_percent: {value: 0.5, words: risk 0.5% a trade}
+    positions: {value: 8, words: not more than 8 positions}
+    most_in_one_percent: {value: 15, words: never more than 15% in one share}
+    first: {rule: "change(close, 126)", words: [Best 6 month gainers first]}
+
+- id: strongest-of-the-month
+  market: IN
+  words: >-
+    On the first trading day of each month buy the 5 Nifty Next 50 shares that rose most over the
+    last 6 months, 20% in each. Sell a share when it is no longer among the top 10.
+  strategy:
+    market: IN
+    universe: {index: NIFTYNEXT50}
+    enter: rank(change(close, 126)) <= 5
+    exit: {when: "rank(change(close, 126)) > 10"}
+    size: {weight_percent: 20}
+    limits: {positions: 5, most_in_one_percent: 100}
+    rebalance: month
+  assumed: [6 months, 126 trading days]
+  reply:
+    index: {name: NIFTYNEXT50, words: Nifty Next 50}
+    buy: {rule: "rank(change(close, 126)) <= 5",
+          words: [buy the 5 Nifty Next 50 shares that rose most over the last 6 months]}
+    sell_when: {rule: "rank(change(close, 126)) > 10",
+                words: [no longer among the top 10, rose most over the last 6 months]}
+    weight_percent: {value: 20, words: 20% in each}
+    positions: {value: 5, words: buy the 5 Nifty Next 50 shares}
+    choose: {every: month, words: first trading day of each month}
+
+- id: hinglish
+  market: IN
+  words: >-
+    Nifty 50 ke share kharido jab RSI 30 se neeche ho aur close 200 din ke average se upar ho. 15 din
+    baad becho ya 5% girne par. Har trade mein 10% paisa, ek saath 5 share se zyada nahi.
+  strategy:
+    market: IN
+    universe: {index: NIFTY50}
+    enter: rsi(close, 14) < 30 and close > sma(close, 200)
+    exit: {stop_percent: 5, after_days: 15}
+    size: {weight_percent: 10}
+    limits: {positions: 5, most_in_one_percent: 100}
+  assumed: [RSI, broker]
+  reply:
+    index: {name: NIFTY50, words: Nifty 50}
+    buy: {rule: "rsi(close, 14) < 30 and close > sma(close, 200)",
+          words: [RSI 30 se neeche ho aur close 200 din ke average se upar ho]}
+    after_days: {value: 15, words: 15 din baad becho}
+    stop_percent: {value: 5, words: 5% girne par}
+    weight_percent: {value: 10, words: Har trade mein 10% paisa}
+    positions: {value: 5, words: ek saath 5 share se zyada nahi}
+
+- id: us-fall-in-a-rise
+  market: US
+  words: >-
+    Buy S&P 500 stocks that fell more than 5% in 3 days while still above their 100-day average. Get
+    out after 10 days, at a 6% profit or at a 4% loss. 10% of the account in each.
+  strategy:
+    market: US
+    universe: {index: SP500}
+    enter: change(close, 3) < -5 and close > sma(close, 100)
+    exit: {stop_percent: 4, target_percent: 6, after_days: 10}
+    size: {weight_percent: 10}
+    limits: {positions: 10, most_in_one_percent: 100}
+  assumed: [10 shares, alphabet, broker]
+  reply:
+    index: {name: SP500, words: S&P 500}
+    buy: {rule: "change(close, 3) < -5 and close > sma(close, 100)",
+          words: [fell more than 5% in 3 days while still above their 100-day average]}
+    after_days: {value: 10, words: out after 10 days}
+    target_percent: {value: 6, words: at a 6% profit}
+    stop_percent: {value: 4, words: at a 4% loss}
+    weight_percent: {value: 10, words: 10% of the account in each}
+
+- id: risk-without-a-stop
+  market: IN
+  words: >-
+    Bank Nifty shares: buy when the 2-day RSI is below 10 and sell when it is above 70. Risk 1% on
+    each, at most four shares at a time.
+  strategy:
+    market: IN
+    universe: {index: NIFTYBANK}
+    enter: rsi(close, 2) < 10
+    exit: {when: "rsi(close, 2) > 70", stop_percent: 10}
+    size: {risk_percent: 1}
+    limits: {positions: 4, most_in_one_percent: 100}
+  assumed: [no stop, 10% below]
+  reply:
+    index: {name: NIFTYBANK, words: Bank Nifty}
+    buy: {rule: "rsi(close, 2) < 10", words: [2-day RSI is below 10]}
+    sell_when: {rule: "rsi(close, 2) > 70", words: [it is above 70, 2-day RSI]}
+    risk_percent: {value: 1, words: Risk 1% on each}
+    positions: {value: 4, words: at most four shares at a time}
+
+- id: with-its-costs
+  market: IN
+  words: >-
+    HDFCBANK and ICICIBANK: buy when the 20-day EMA is above the 50-day EMA, sell when it is below.
+    25% each. My broker takes ₹20 an order, count 0.1% slippage, and trade at most 2% of the volume
+    of a day.
+  strategy:
+    market: IN
+    universe: {symbols: [HDFCBANK, ICICIBANK]}
+    enter: ema(close, 20) > ema(close, 50)
+    exit: {when: "ema(close, 20) < ema(close, 50)"}
+    size: {weight_percent: 25}
+    limits: {positions: 2, most_in_one_percent: 100}
+    costs: {broker: {flat: 20}, slippage_bps: 10, most_of_volume_percent: 2}
+  assumed: [2 shares]
+  reply:
+    shares:
+    - {symbol: HDFCBANK, words: HDFCBANK}
+    - {symbol: ICICIBANK, words: ICICIBANK}
+    buy: {rule: "ema(close, 20) > ema(close, 50)",
+          words: [the 20-day EMA is above the 50-day EMA]}
+    sell_when: {rule: "ema(close, 20) < ema(close, 50)",
+                words: [sell when it is below, the 20-day EMA is above the 50-day EMA]}
+    weight_percent: {value: 25, words: 25% each}
+    fee_per_order: {value: 20, words: ₹20 an order}
+    slippage_percent: {value: 0.1, words: 0.1% slippage}
+    most_of_volume_percent: {value: 2, words: at most 2% of the volume of a day}
+
+- id: a-time-of-day
+  market: IN
+  words: Buy Nifty 50 shares at 9:20 when the first candle is green, sell at 3:15
+  refused: [daily prices only, "9:20"]
+
+- id: the-news
+  market: IN
+  words: Buy Nifty 50 shares that close above their 50-day average, sell when the news is bad
+  refused: [daily prices only, news]

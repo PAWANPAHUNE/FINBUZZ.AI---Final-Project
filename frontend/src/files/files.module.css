@@ -1,0 +1,37 @@
+/* Two sides of one fence. At the left a file lies still; at the right a model may take it. */
+.sides { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 calc(2 * var(--s-7)); min-height: clamp(14rem, 42vh, 24rem); }
+.sides::before { content: ""; position: absolute; inset: 0 auto 0 50%; width: 5px; translate: -50% 0; border-radius: 5px; background: linear-gradient(90deg, var(--c-line-2), var(--c-ink) 38%, var(--c-ink-2) 55%, var(--c-line)); box-shadow: 0 10px 24px -4px #000c; }
+.sides[data-over] > section[data-side="local"] { background: var(--c-press-tint); box-shadow: 0 0 0 var(--s-4) var(--c-press-tint); border-radius: var(--r-control); }
+.sides > section { display: grid; align-content: start; gap: var(--s-4); min-width: 0; }
+.sides h2, .add h2 { display: flex; align-items: center; gap: var(--s-3); font-size: 1.375rem; font-weight: var(--w-light); overflow-wrap: anywhere; }
+.sides h2 :global(.icon), .add h2 :global(.icon) { width: 1.5rem; height: 1.5rem; color: var(--c-ink-2); }
+
+/* The empty half says what to do with it. */
+.drop { display: grid; justify-items: center; align-content: center; gap: var(--s-1); min-height: 15rem; padding: var(--s-5); border: 1.5px dashed color-mix(in srgb, var(--c-yours) 60%, transparent); border-radius: var(--r-sheet); background: color-mix(in srgb, var(--c-land) 35%, transparent); color: var(--c-ink-2); font: inherit; cursor: pointer; transition: border-color var(--m-fast), background-color var(--m-fast), color var(--m-fast); }
+.drop:hover, .sides[data-over] .drop { border-color: var(--c-press); background: var(--c-press-tint); color: var(--c-ink); }
+.drop :global(.icon) { width: 2.25rem; height: 2.25rem; margin-bottom: var(--s-2); color: var(--c-yours); }
+.drop b { font-size: var(--t-h3); font-weight: var(--w-strong); color: var(--c-ink); }
+
+.files { display: grid; list-style: none; }
+.files > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--s-3); padding: var(--s-3) 0; border-top: 1px solid var(--c-line); }
+.files > li > a { align-self: end; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--w-strong); color: var(--c-ink); text-decoration: none; }
+.files > li > a:hover { text-decoration: underline; }
+.about { grid-column: 1; font-size: var(--t-table); color: var(--c-ink-2); }
+.does { grid-column: 2; grid-row: 1 / span 2; display: flex; align-items: center; }
+.does button { color: var(--c-ink-2); }
+.does button:hover { color: var(--c-ink); }
+.remove { grid-column: 1 / -1; display: grid; gap: var(--s-3); margin-top: var(--s-3); padding: var(--s-4); border-radius: var(--r-control); background: color-mix(in srgb, var(--c-glow) 5%, transparent); }
+
+.add { display: grid; gap: var(--s-4); width: min(100%, 36rem); padding: var(--s-5) var(--s-6); }
+
+@media (max-width: 63.99rem) {
+  .sides { grid-template-columns: minmax(0, 1fr); gap: calc(2 * var(--s-6)); min-height: 0; }
+  .sides::before { display: none; }
+  .sides > section + section { position: relative; }
+  .sides > section + section::before { content: ""; position: absolute; inset: calc(-1 * var(--s-6)) 0 auto; height: 5px; border-radius: 5px; background: linear-gradient(var(--c-ink-2), var(--c-line-2)); }
+}
+@media (max-width: 47.99rem) {
+  .files > li { grid-template-columns: minmax(0, 1fr); }
+  .does { grid-column: 1; grid-row: auto; margin-left: calc(-1 * var(--s-3)); }
+  .add { padding: var(--s-5) var(--s-4); }
+}

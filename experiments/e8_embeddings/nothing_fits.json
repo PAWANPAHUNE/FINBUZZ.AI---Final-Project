@@ -1,0 +1,27 @@
+{
+ "about": "Questions that none of the 60 made-up notes in cases/search.json answers. Written on 2026-12-24 and committed before the search was changed to say when nothing is close. 'far' has nothing to do with investing. 'near' is about money, so it looks like the notes.",
+ "far": [
+  "What time does the post office close?",
+  "How do I remove a coffee stain from a shirt?",
+  "Which film won the best picture award?",
+  "क्या कल बारिश होगी?",
+  "चाय कैसे बनाते हैं?",
+  "mobile ka password bhool gaya kya karun",
+  "Where did I park my bicycle?",
+  "How many bones are in the human body?",
+  "Suggest a name for my cat",
+  "bachche ke school ki chhutti kab hai"
+ ],
+ "near": [
+  "What is the interest rate on a post office deposit?",
+  "How do I open a demat account?",
+  "Which day does the Tokyo exchange close for holidays?",
+  "What did Tata Steel earn last quarter?",
+  "सोने का आज का भाव क्या है?",
+  "आयकर रिटर्न की आखिरी तारीख क्या है?",
+  "PAN card kaise banta hai?",
+  "What is the price of silver in London?",
+  "How much stamp duty is there on a flat in Pune?",
+  "Who is the finance minister of Japan?"
+ ]
+}

@@ -1,0 +1,78 @@
+/* What only the workspaces need. The parts themselves are in styles/parts.css. */
+
+.columns > * { min-width: 0; }
+.panel { display: grid; gap: var(--s-3); align-content: start; min-width: 0; }
+.panel + .panel { padding-top: var(--s-4); }
+.name { flex-wrap: nowrap; min-height: var(--h-row); }
+.panel h2 { margin: 0; }
+.name > a { flex: none; }
+.headline { font-weight: var(--w-strong); max-width: var(--measure); }
+.sign { vertical-align: -.3em; }
+.nothing { display: grid; gap: var(--s-2); max-width: 70ch; }
+.nothing :global(.fold) p { overflow-wrap: anywhere; }
+
+/* ---------- Table for a look ---------- */
+.glance { display: grid; gap: var(--s-1); min-width: 0; }
+.day { white-space: nowrap; }
+.text { min-width: 8.5rem; }
+.long { min-width: 14rem; font-weight: var(--w-normal) !important; }
+
+/* What only a screen reader hears must not make the page wider than a phone. */
+.panel :global(.t-wrap) { position: relative; }
+
+/* ---------- Margin ---------- */
+/* Nothing was worked out yet, so there is nothing to say about it. */
+:global(.margin):empty { display: none; }
+.from { display: grid; gap: var(--s-1); }
+.from + .from { margin-top: var(--s-3); }
+.again { all: unset; display: inline-flex; align-items: center; min-height: 1.5rem; min-width: 1.5rem; color: var(--c-press); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.again:hover { color: var(--c-press-hover); }
+.again:focus-visible { outline: var(--l-focus) solid var(--c-focus); outline-offset: 2px; }
+.again:disabled { color: var(--c-ink-3); text-decoration: none; cursor: progress; }
+
+/* ---------- The day at a glance ---------- */
+.glanceName { font-size: var(--t-body); line-height: var(--lh-tight); color: var(--c-ink); }
+.atAGlance { list-style: none; border-top: 1px solid var(--c-line-2); }
+.atAGlance > li { border-bottom: 1px solid var(--c-line); }
+.atAGlance a { display: grid; padding: var(--s-2) 0; color: inherit; text-decoration: none; }
+.atAGlance b { font-size: var(--t-h3); line-height: var(--lh-table); overflow-wrap: anywhere; }
+.atAGlance a:hover b { text-decoration: underline; text-decoration-color: var(--c-press); text-underline-offset: .2em; }
+
+/* ---------- Limits ---------- */
+.limits > li { grid-template-columns: minmax(0, 1fr) auto; }
+.limits > li > :nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+/* A usual mark is nobody's own, so it is not magenta. */
+.usual :global(.limit) { stroke: var(--c-ink-2); }
+.usual :global(.over) { fill: var(--c-doubt); }
+
+/* ---------- A share ---------- */
+.idea { display: grid; gap: var(--s-3); }
+.idea + .idea { padding-top: var(--s-4); border-top: 1px solid var(--c-line); }
+.search { display: grid; grid-template-columns: minmax(0, 26rem) auto auto; gap: var(--s-3); align-items: end; justify-content: start; }
+.search :global(.why) { margin: 0; }
+.symbols { list-style: none; display: flex; flex-wrap: wrap; gap: 0 var(--s-5); }
+.symbols a { display: inline-flex; align-items: center; min-height: var(--h-control); font-weight: var(--w-strong); }
+.pick { width: 100%; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.pick:hover { background: var(--c-sheet-3); }
+.pick[aria-pressed="true"] { background: var(--c-press-tint); }
+
+/* ---------- Settings, improve ---------- */
+.said:focus { outline: none; }
+.question { display: grid; gap: var(--s-3); justify-items: start; max-width: var(--measure); }
+.question :global(.field) { width: 100%; max-width: 30rem; }
+.models { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-1); }
+.models li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-3); }
+.job { align-items: center; }
+.time { width: 9.75rem; }
+.wide { max-width: 80ch; }
+.exact { white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--t-table); line-height: var(--lh-table); }
+
+@media (max-width: 74.99rem) {
+  .atAGlance { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0 var(--s-5); }
+}
+@media (max-width: 47.99rem) {
+  .atAGlance { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 var(--s-4); }
+  .search { grid-template-columns: minmax(0, 1fr); }
+  .job { grid-template-columns: auto minmax(0, 1fr); gap: var(--s-3); }
+  .job > :last-child { grid-column: 2; }
+}

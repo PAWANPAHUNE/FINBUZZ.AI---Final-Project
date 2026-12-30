@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Ask{% endblock %}
+{% block main %}
+<h1>Ask</h1>
+{% for p in problems %}<p class="error" role="alert">{{ p }}</p>{% endfor %}
+<form class="note" method="post" action="/ask" enctype="multipart/form-data">{{ form_key() }}
+  <label>Your question <textarea name="question" rows="4" required maxlength="{{ longest }}">{{ typed.question or "" }}</textarea></label>
+  <label class="tick"><input type="checkbox" name="deep"{% if typed.deep %} checked{% endif %}> Think hard. Uses Claude, takes a few minutes</label>
+  <label class="tick"><input type="checkbox" name="plain"{% if typed.plain %} checked{% endif %}> Only explain or calculate, look nothing up. Faster. Has no effect with a file</label>
+  {% include "attach.html" %}
+  <button>Ask</button>
+</form>
+<p class="quiet">Finbuzz looks things up for your question with its own services: prices, market rules, sums, your notes and your files. It says what it used, and what it could not find. This takes a minute or so. Your question goes to Groq, and to Claude when it asks for a judgement or you tick “Think hard”.</p>
+<h2>Recent</h2>
+{% if runs %}
+<div class="scroll"><table>
+<thead><tr><th scope="col">When</th><th scope="col">What</th><th scope="col">Model</th><th scope="col">Time</th><th scope="col">Status</th></tr></thead>
+<tbody>{% for r in runs %}<tr><td class="nowrap">{{ r.created_at | when }}</td><td><a href="/{{ "gym" if r.kind == "gym" else "runs" }}/{{ r.id }}">{{ r.title | truncate(110) }}</a></td><td>{{ r.models or "" }}</td><td class="nowrap">{% if r.seconds is not none %}{{ "%.0f" | format(r.seconds) }} s{% endif %}</td><td>{{ state(r) }}</td></tr>
+{% endfor %}</tbody></table></div>
+{% else %}<p>Nothing yet.</p>{% endif %}
+{% endblock %}

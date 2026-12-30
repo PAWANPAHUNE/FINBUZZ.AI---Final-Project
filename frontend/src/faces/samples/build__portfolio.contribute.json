@@ -1,0 +1,5125 @@
+{
+ "capability": "portfolio.contribute",
+ "run_id": "fb29b32b-ce9e-4bf6-a1ae-1eba20f3c625",
+ "made": "2026-12-26 01:44:53.720092+05:30",
+ "given": {
+  "slow": false,
+  "asked": "",
+  "given": {
+   "every": "month",
+   "first": null,
+   "rates": null,
+   "times": 12,
+   "amount": "25000",
+   "broker": null,
+   "shares": [],
+   "targets": [],
+   "portfolio": "Example"
+  },
+  "explain": false,
+  "user_class": "founder"
+ },
+ "result": {
+  "as_of": "2026-12-24T00:00:00Z",
+  "market": "IN",
+  "run_id": "fb29b32b-ce9e-4bf6-a1ae-1eba20f3c625",
+  "status": "partial",
+  "payload": {
+   "data": {
+    "clash": [],
+    "draft": {
+     "cash": "13.84",
+     "plan": true,
+     "rows": [
+      {
+       "why": "",
+       "isin": "",
+       "kind": "share",
+       "name": "Infosys Limited",
+       "price": null,
+       "sector": "",
+       "symbol": "INFY",
+       "account": "",
+       "quantity": "42",
+       "price_day": null,
+       "average_cost": "1196.833333333333333333333333"
+      },
+      {
+       "why": "",
+       "isin": "",
+       "kind": "share",
+       "name": "HDFC Bank Limited",
+       "price": null,
+       "sector": "",
+       "symbol": "HDFCBANK",
+       "account": "",
+       "quantity": "60",
+       "price_day": null,
+       "average_cost": "742.7"
+      },
+      {
+       "why": "",
+       "isin": "",
+       "kind": "share",
+       "name": "ICICI Bank Limited",
+       "price": null,
+       "sector": "",
+       "symbol": "ICICIBANK",
+       "account": "",
+       "quantity": "35",
+       "price_day": null,
+       "average_cost": "1239.7"
+      },
+      {
+       "why": "",
+       "isin": "",
+       "kind": "share",
+       "name": "Reliance Industries Limited",
+       "price": null,
+       "sector": "",
+       "symbol": "RELIANCE",
+       "account": "",
+       "quantity": "30",
+       "price_day": null,
+       "average_cost": "1320"
+      },
+      {
+       "why": "",
+       "isin": "",
+       "kind": "share",
+       "name": "ITC Limited",
+       "price": null,
+       "sector": "",
+       "symbol": "ITC",
+       "account": "",
+       "quantity": "159",
+       "price_day": null,
+       "average_cost": "280.6037735849056603773584906"
+      },
+      {
+       "why": "",
+       "isin": "",
+       "kind": "share",
+       "name": "Sun Pharmaceutical Industries Limited",
+       "price": null,
+       "sector": "",
+       "symbol": "SUNPHARMA",
+       "account": "",
+       "quantity": "22",
+       "price_day": null,
+       "average_cost": "1826.863636363636363636363636"
+      },
+      {
+       "why": "",
+       "isin": "",
+       "kind": "share",
+       "name": "Larsen & Toubro Limited",
+       "price": null,
+       "sector": "",
+       "symbol": "LT",
+       "account": "",
+       "quantity": "11",
+       "price_day": null,
+       "average_cost": "4029.818181818181818181818182"
+      },
+      {
+       "why": "",
+       "isin": "",
+       "kind": "share",
+       "name": "Bharti Airtel Limited",
+       "price": null,
+       "sector": "",
+       "symbol": "BHARTIARTL",
+       "account": "",
+       "quantity": "24",
+       "price_day": null,
+       "average_cost": "1842.95"
+      }
+     ],
+     "as_of": "2026-12-24",
+     "doubt": "",
+     "holes": "",
+     "notes": [
+      "A plan to spread the money evenly. It is not what you own, and nothing was ordered."
+     ],
+     "income": [],
+     "limits": [],
+     "market": "IN",
+     "trades": [],
+     "unused": [],
+     "sources": [
+      {
+       "hash": "",
+       "rights": {
+        "store": true,
+        "derive": true,
+        "delay_min": 0,
+        "ai_process": true,
+        "external_ai": false,
+        "mcp_deliver": false,
+        "redistribute": false,
+        "display_owner": true,
+        "paper_trading": false,
+        "display_others": false
+       },
+       "dataset": "the holdings you entered",
+       "provider": "you",
+       "licence_id": "own",
+       "retrieved_at": "2026-12-25T20:08:01.664717Z"
+      },
+      {
+       "hash": "",
+       "rights": {
+        "store": true,
+        "derive": true,
+        "delay_min": 0,
+        "ai_process": true,
+        "external_ai": false,
+        "mcp_deliver": false,
+        "redistribute": false,
+        "display_owner": true,
+        "paper_trading": false,
+        "display_others": false
+       },
+       "dataset": "your saved portfolios",
+       "provider": "you",
+       "licence_id": "own",
+       "retrieved_at": "2026-12-25T20:15:01.638931Z"
+      },
+      {
+       "hash": "",
+       "rights": {
+        "store": true,
+        "derive": true,
+        "delay_min": 0,
+        "ai_process": false,
+        "external_ai": false,
+        "mcp_deliver": false,
+        "redistribute": false,
+        "display_owner": true,
+        "paper_trading": true,
+        "display_others": false
+       },
+       "dataset": "instrument:BHARTIARTL",
+       "provider": "yahoo",
+       "licence_id": "yahoo:2026-12-19",
+       "retrieved_at": "2026-12-26T01:38:01.662517+05:30"
+      },
+      {
+       "hash": "",
+       "rights": {
+        "store": true,
+        "derive": true,
+        "delay_min": 0,
+        "ai_process": false,
+        "external_ai": false,
+        "mcp_deliver": false,
+        "redistribute": false,
+        "display_owner": true,
+        "paper_trading": true,
+        "display_others": false
+       },
+       "dataset": "instrument:HDFCBANK",
+       "provider": "yahoo",
+       "licence_id": "yahoo:2026-12-19",
+       "retrieved_at": "2026-12-26T01:37:56.683092+05:30"
+      },
+      {
+       "hash": "",
+       "rights": {
+        "store": true,
+        "derive": true,
+        "delay_min": 0,
+        "ai_process": false,
+        "external_ai": false,
+        "mcp_deliver": false,
+        "redistribute": false,
+        "display_owner": true,
+        "paper_trading": true,
+        "display_others": false
+       },
+       "dataset": "instrument:ICICIBANK",
+       "provider": "yahoo",
+       "licence_id": "yahoo:2026-12-19",
+       "retrieved_at": "2026-12-26T01:37:57.514469+05:30"
+      },
+      {
+       "hash": "",
+       "rights": {
+        "store": true,
+        "derive": true,
+        "delay_min": 0,
+        "ai_process": false,
+        "external_ai": false,
+        "mcp_deliver": false,
+        "redistribute": false,
+        "display_owner": true,
+        "paper_trading": true,
+        "display_others": false
+       },
+       "dataset": "instrument:INFY",
+       "provider": "yahoo",
+       "licence_id": "yahoo:2026-12-19",
+       "retrieved_at": "2026-12-26T01:37:55.852525+05:30"
+      },
+      {
+       "hash": "",
+       "rights": {
+        "store": true,
+        "derive": true,
+        "delay_min": 0,
+        "ai_process": false,
+        "external_ai": false,
+        "mcp_deliver": false,
+        "redistribute": false,
+        "display_owner": true,
+        "paper_trading": true,
+        "display_others": false
+       },
+       "dataset": "instrument:ITC",
+       "provider": "yahoo",
+       "licence_id": "yahoo:2026-12-19",
+       "retrieved_at": "2026-12-26T01:37:59.172827+05:30"
+      },
+      {
+       "hash": "",
+       "rights": {
+        "store": true,
+        "derive": true,
+        "delay_min": 0,
+        "ai_process": false,
+        "external_ai": false,
+        "mcp_deliver": false,
+        "redistribute": false,
+        "display_owner": true,
+        "paper_trading": true,
+        "display_others": false
+       },
+       "dataset": "instrument:LT",
+       "provider": "yahoo",
+       "licence_id": "yahoo:2026-12-19",
+       "retrieved_at": "2026-12-26T01:38:00.843996+05:30"
+      },
+      {
+       "hash": "",
+       "rights": {
+        "store": true,
+        "derive": true,
+        "delay_min": 0,
+        "ai_process": false,
+        "external_ai": false,
+        "mcp_deliver": false,
+        "redistribute": false,
+        "display_owner": true,
+        "paper_trading": true,
+        "display_others": false
+       },
+       "dataset": "instrument:RELIANCE",
+       "provider": "yahoo",
+       "licence_id": "yahoo:2026-12-19",
+       "retrieved_at": "2026-12-26T01:37:58.342919+05:30"
+      },
+      {
+       "hash": "",
+       "rights": {
+        "store": true,
+        "derive": true,
+        "delay_min": 0,
+        "ai_process": false,
+        "external_ai": false,
+        "mcp_deliver": false,
+        "redistribute": false,
+        "display_owner": true,
+        "paper_trading": true,
+        "display_others": false
+       },
+       "dataset": "instrument:SUNPHARMA",
+       "provider": "yahoo",
+       "licence_id": "yahoo:2026-12-19",
+       "retrieved_at": "2026-12-26T01:37:59.996802+05:30"
+      },
+      {
+       "hash": "4aaece4f3ba88ca2",
+       "rights": {
+        "store": true,
+        "derive": true,
+        "delay_min": 0,
+        "ai_process": false,
+        "external_ai": false,
+        "mcp_deliver": false,
+        "redistribute": false,
+        "display_owner": true,
+        "paper_trading": true,
+        "display_others": false
+       },
+       "dataset": "prices:BHARTIARTL",
+       "provider": "yahoo",
+       "licence_id": "yahoo:2026-12-19",
+       "retrieved_at": "2026-12-26T01:44:29.107289+05:30"
+      },
+      {
+       "hash": "37c9372c90ee1a04",
+       "rights": {
+        "store": true,
+        "derive": true,
+        "delay_min": 0,
+        "ai_process": false,
+        "external_ai": false,
+        "mcp_deliver": false,
+        "redistribute": false,
+        "display_owner": true,
+        "paper_trading": true,
+        "display_others": false
+       },
+       "dataset": "prices:HDFCBANK",
+       "provider": "yahoo",
+       "licence_id": "yahoo:2026-12-19",
+       "retrieved_at": "2026-12-26T01:38:29.029270+05:30"
+      },
+      {
+       "hash": "4b81feae47685a85",
+       "rights": {
+        "store": true,
+        "derive": true,
+        "delay_min": 0,
+        "ai_process": false,
+        "external_ai": false,
+        "mcp_deliver": false,
+        "redistribute": false,
+        "display_owner": true,
+        "paper_trading": true,
+        "display_others": false
+       },
+       "dataset": "prices:ICICIBANK",
+       "provider": "yahoo",
+       "licence_id": "yahoo:2026-12-19",
+       "retrieved_at": "2026-12-26T01:44:32.442536+05:30"
+      },
+      {
+       "hash": "611b850a3f07ae55",
+       "rights": {
+        "store": true,
+        "derive": true,
+        "delay_min": 0,
+        "ai_process": false,
+        "external_ai": false,
+        "mcp_deliver": false,
+        "redistribute": false,
+        "display_owner": true,
+        "paper_trading": true,
+        "display_others": false
+       },
+       "dataset": "prices:INFY",
+       "provider": "yahoo",
+       "licence_id": "yahoo:2026-12-19",
+       "retrieved_at": "2026-12-26T01:38:20.006353+05:30"
+      },
+      {
+       "hash": "a4dce28cb45b542b",
+       "rights": {
+        "store": true,
+        "derive": true,
+        "delay_min": 0,
+        "ai_process": false,
+        "external_ai": false,
+        "mcp_deliver": false,
+        "redistribute": false,
+        "display_owner": true,
+        "paper_trading": true,
+        "display_others": false
+       },
+       "dataset": "prices:ITC",
+       "provider": "yahoo",
+       "licence_id": "yahoo:2026-12-19",
+       "retrieved_at": "2026-12-26T01:44:31.315447+05:30"
+      },
+      {
+       "hash": "28bb3d73eb5792ce",
+       "rights": {
+        "store": true,
+        "derive": true,
+        "delay_min": 0,
+        "ai_process": false,
+        "external_ai": false,
+        "mcp_deliver": false,
+        "redistribute": false,
+        "display_owner": true,
+        "paper_trading": true,
+        "display_others": false
+       },
+       "dataset": "prices:LT",
+       "provider": "yahoo",
+       "licence_id": "yahoo:2026-12-19",
+       "retrieved_at": "2026-12-26T01:44:30.186758+05:30"
+      },
+      {
+       "hash": "c527d33934ae6479",
+       "rights": {
+        "store": true,
+        "derive": true,
+        "delay_min": 0,
+        "ai_process": false,
+        "external_ai": false,
+        "mcp_deliver": false,
+        "redistribute": false,
+        "display_owner": true,
+        "paper_trading": true,
+        "display_others": false
+       },
+       "dataset": "prices:RELIANCE",
+       "provider": "yahoo",
+       "licence_id": "yahoo:2026-12-19",
+       "retrieved_at": "2026-12-26T01:38:34.340415+05:30"
+      },
+      {
+       "hash": "8897c9ac7b1b3ffd",
+       "rights": {
+        "store": true,
+        "derive": true,
+        "delay_min": 0,
+        "ai_process": false,
+        "external_ai": false,
+        "mcp_deliver": false,
+        "redistribute": false,
+        "display_owner": true,
+        "paper_trading": true,
+        "display_others": false
+       },
+       "dataset": "prices:SUNPHARMA",
+       "provider": "yahoo",
+       "licence_id": "yahoo:2026-12-19",
+       "retrieved_at": "2026-12-26T01:44:27.941989+05:30"
+      },
+      {
+       "hash": "",
+       "rights": {
+        "store": true,
+        "derive": true,
+        "delay_min": 0,
+        "ai_process": true,
+        "external_ai": true,
+        "mcp_deliver": true,
+        "redistribute": true,
+        "display_owner": true,
+        "paper_trading": true,
+        "display_others": true
+       },
+       "dataset": "members:NIFTYAUTO",
+       "provider": "index_history",
+       "licence_id": "index_history:2026-12-24",
+       "retrieved_at": "2026-12-26T01:40:09.479699+05:30"
+      },
+      {
+       "hash": "",
+       "rights": {
+        "store": true,
+        "derive": true,
+        "delay_min": 0,
+        "ai_process": true,
+        "external_ai": true,
+        "mcp_deliver": true,
+        "redistribute": true,
+        "display_owner": true,
+        "paper_trading": true,
+        "display_others": true
+       },
+       "dataset": "members:NIFTYBANK",
+       "provider": "index_history",
+       "licence_id": "index_history:2026-12-24",
+       "retrieved_at": "2026-12-26T01:40:10.889225+05:30"
+      },
+      {
+       "hash": "",
+       "rights": {
+        "store": true,
+        "derive": true,
+        "delay_min": 0,
+        "ai_process": false,
+        "external_ai": false,
+        "mcp_deliver": false,
+        "redistribute": false,
+        "display_owner": true,
+        "paper_trading": true,
+        "display_others": false
+       },
+       "dataset": "members:NIFTYBANK (with yahoo)",
+       "provider": "index_history",
+       "licence_id": "index_history:2026-12-24",
+       "retrieved_at": "2026-12-26T01:40:10.889225+05:30"
+      },
+      {
+       "hash": "",
+       "rights": {
+        "store": true,
+        "derive": true,
+        "delay_min": 0,
+        "ai_process": true,
+        "external_ai": true,
+        "mcp_deliver": true,
+        "redistribute": true,
+        "display_owner": true,
+        "paper_trading": true,
+        "display_others": true
+       },
+       "dataset": "members:NIFTYFMCG",
+       "provider": "index_history",
+       "licence_id": "index_history:2026-12-24",
+       "retrieved_at": "2026-12-26T01:40:16.834953+05:30"
+      },
+      {
+       "hash": "",
+       "rights": {
+        "store": true,
+        "derive": true,
+        "delay_min": 0,
+        "ai_process": false,
+        "external_ai": false,
+        "mcp_deliver": false,
+        "redistribute": false,
+        "display_owner": true,
+        "paper_trading": true,
+        "display_others": false
+       },
+       "dataset": "members:NIFTYFMCG (with yahoo)",
+       "provider": "index_history",
+       "licence_id": "index_history:2026-12-24",
+       "retrieved_at": "2026-12-26T01:40:16.834953+05:30"
+      },
+      {
+       "hash": "",
+       "rights": {
+        "store": true,
+        "derive": true,
+        "delay_min": 0,
+        "ai_process": true,
+        "external_ai": true,
+        "mcp_deliver": true,
+        "redistribute": true,
+        "display_owner": true,
+        "paper_trading": true,
+        "display_others": true
+       },
+       "dataset": "members:NIFTYIT",
+       "provider": "index_history",
+       "licence_id": "index_history:2026-12-24",
+       "retrieved_at": "2026-12-26T01:40:07.369417+05:30"
+      },
+      {
+       "hash": "",
+       "rights": {
+        "store": true,
+        "derive": true,
+        "delay_min": 0,
+        "ai_process": false,
+        "external_ai": false,
+        "mcp_deliver": false,
+        "redistribute": false,
+        "display_owner": true,
+        "paper_trading": true,
+        "display_others": false
+       },
+       "dataset": "members:NIFTYIT (with yahoo)",
+       "provider": "index_history",
+       "licence_id": "index_history:2026-12-24",
+       "retrieved_at": "2026-12-26T01:40:07.369417+05:30"
+      },
+      {
+       "hash": "",
+       "rights": {
+        "store": true,
+        "derive": true,
+        "delay_min": 0,
+        "ai_process": true,
+        "external_ai": true,
+        "mcp_deliver": true,
+        "redistribute": true,
+        "display_owner": true,
+        "paper_trading": true,
+        "display_others": true
+       },
+       "dataset": "members:NIFTYMEDIA",
+       "provider": "index_history",
+       "licence_id": "index_history:2026-12-24",
+       "retrieved_at": "2026-12-26T01:40:14.898481+05:30"
+      },
+      {
+       "hash": "",
+       "rights": {
+        "store": true,
+        "derive": true,
+        "delay_min": 0,
+        "ai_process": true,
+        "external_ai": true,
+        "mcp_deliver": true,
+        "redistribute": true,
+        "display_owner": true,
+        "paper_trading": true,
+        "display_others": true
+       },
+       "dataset": "members:NIFTYMETAL",
+       "provider": "index_history",
+       "licence_id": "index_history:2026-12-24",
+       "retrieved_at": "2026-12-26T01:40:20.106271+05:30"
+      },
+      {
+       "hash": "",
+       "rights": {
+        "store": true,
+        "derive": true,
+        "delay_min": 0,
+        "ai_process": true,
+        "external_ai": true,
+        "mcp_deliver": true,
+        "redistribute": true,
+        "display_owner": true,
+        "paper_trading": true,
+        "display_others": true
+       },
+       "dataset": "members:NIFTYPHARMA",
+       "provider": "index_history",
+       "licence_id": "index_history:2026-12-24",
+       "retrieved_at": "2026-12-26T01:40:18.202713+05:30"
+      },
+      {
+       "hash": "",
+       "rights": {
+        "store": true,
+        "derive": true,
+        "delay_min": 0,
+        "ai_process": false,
+        "external_ai": false,
+        "mcp_deliver": false,
+        "redistribute": false,
+        "display_owner": true,
+        "paper_trading": true,
+        "display_others": false
+       },
+       "dataset": "members:NIFTYPHARMA (with yahoo)",
+       "provider": "index_history",
+       "licence_id": "index_history:2026-12-24",
+       "retrieved_at": "2026-12-26T01:40:18.202713+05:30"
+      },
+      {
+       "hash": "",
+       "rights": {
+        "store": true,
+        "derive": true,
+        "delay_min": 0,
+        "ai_process": true,
+        "external_ai": true,
+        "mcp_deliver": true,
+        "redistribute": true,
+        "display_owner": true,
+        "paper_trading": true,
+        "display_others": true
+       },
+       "dataset": "members:NIFTYPSUBANK",
+       "provider": "index_history",
+       "licence_id": "index_history:2026-12-24",
+       "retrieved_at": "2026-12-26T01:40:12.236717+05:30"
+      },
+      {
+       "hash": "becf3283978adc2c2a9ef08161115d5b523beb314896fbee411ca2ccbd48fefc",
+       "rights": {
+        "store": true,
+        "derive": true,
+        "delay_min": 0,
+        "ai_process": true,
+        "external_ai": true,
+        "mcp_deliver": true,
+        "redistribute": true,
+        "display_owner": true,
+        "paper_trading": true,
+        "display_others": true
+       },
+       "dataset": "sebi.turnover_fee",
+       "provider": "rulebook",
+       "licence_id": "finbuzz-notes",
+       "retrieved_at": "2026-12-24T00:00:00Z"
+      },
+      {
+       "hash": "2eb5f1f6e76aea5d0d7af7006d65d1400d64a12bd78f0840d7280794bae7e8e7",
+       "rights": {
+        "store": true,
+        "derive": true,
+        "delay_min": 0,
+        "ai_process": true,
+        "external_ai": true,
+        "mcp_deliver": true,
+        "redistribute": true,
+        "display_owner": true,
+        "paper_trading": true,
+        "display_others": true
+       },
+       "dataset": "gst.broker_services",
+       "provider": "rulebook",
+       "licence_id": "finbuzz-notes",
+       "retrieved_at": "2026-12-24T00:00:00Z"
+      },
+      {
+       "hash": "55e4efb15b13c14d763bd26bfb6496eb7af9476182e74e3ee24df6b79acfc538",
+       "rights": {
+        "store": true,
+        "derive": true,
+        "delay_min": 0,
+        "ai_process": true,
+        "external_ai": true,
+        "mcp_deliver": true,
+        "redistribute": true,
+        "display_owner": true,
+        "paper_trading": true,
+        "display_others": true
+       },
+       "dataset": "stt.delivery.buy",
+       "provider": "rulebook",
+       "licence_id": "finbuzz-notes",
+       "retrieved_at": "2026-12-24T00:00:00Z"
+      },
+      {
+       "hash": "734c8c8de6ebc8c3ebee122e4e7ffe3c552c4a9c5144fab802ac9469f154cff4",
+       "rights": {
+        "store": true,
+        "derive": true,
+        "delay_min": 0,
+        "ai_process": true,
+        "external_ai": true,
+        "mcp_deliver": true,
+        "redistribute": true,
+        "display_owner": true,
+        "paper_trading": true,
+        "display_others": true
+       },
+       "dataset": "stt.delivery.sell",
+       "provider": "rulebook",
+       "licence_id": "finbuzz-notes",
+       "retrieved_at": "2026-12-24T00:00:00Z"
+      },
+      {
+       "hash": "25515f37284ad81c4c2895a620897fdaec2dd8e651a7fbe697de2ecc927f5dbd",
+       "rights": {
+        "store": true,
+        "derive": true,
+        "delay_min": 0,
+        "ai_process": true,
+        "external_ai": true,
+        "mcp_deliver": true,
+        "redistribute": true,
+        "display_owner": true,
+        "paper_trading": true,
+        "display_others": true
+       },
+       "dataset": "stamp_duty.delivery.buy",
+       "provider": "rulebook",
+       "licence_id": "finbuzz-notes",
+       "retrieved_at": "2026-12-24T00:00:00Z"
+      },
+      {
+       "hash": "02263c8b9031e3781673b5b89a30aa9513af08bfe9b759bbf11eee8fceaad5d9",
+       "rights": {
+        "store": true,
+        "derive": true,
+        "delay_min": 0,
+        "ai_process": true,
+        "external_ai": true,
+        "mcp_deliver": true,
+        "redistribute": true,
+        "display_owner": true,
+        "paper_trading": true,
+        "display_others": true
+       },
+       "dataset": "exchange_charge.nse.delivery",
+       "provider": "rulebook",
+       "licence_id": "finbuzz-notes",
+       "retrieved_at": "2026-12-24T00:00:00Z"
+      },
+      {
+       "hash": "b4d1a36dd20f1670e829ef9647ad7c925ca11a363df16f586debf2c3c092d0ca",
+       "rights": {
+        "store": true,
+        "derive": true,
+        "delay_min": 0,
+        "ai_process": true,
+        "external_ai": true,
+        "mcp_deliver": true,
+        "redistribute": true,
+        "display_owner": true,
+        "paper_trading": true,
+        "display_others": true
+       },
+       "dataset": "depository.cdsl.sell",
+       "provider": "rulebook",
+       "licence_id": "finbuzz-notes",
+       "retrieved_at": "2026-12-24T00:00:00Z"
+      }
+     ],
+     "targets": [],
+     "look_again": []
+    },
+    "names": [
+     "Plan",
+     "First alternative",
+     "Second alternative"
+    ],
+    "plans": [
+     {
+      "gap": 21.6,
+      "goal": "even",
+      "said": "spread the money evenly",
+      "draft": {
+       "cash": "13.84",
+       "plan": true,
+       "rows": [
+        {
+         "why": "",
+         "isin": "",
+         "kind": "share",
+         "name": "Infosys Limited",
+         "price": null,
+         "sector": "",
+         "symbol": "INFY",
+         "account": "",
+         "quantity": "42",
+         "price_day": null,
+         "average_cost": "1196.833333333333333333333333"
+        },
+        {
+         "why": "",
+         "isin": "",
+         "kind": "share",
+         "name": "HDFC Bank Limited",
+         "price": null,
+         "sector": "",
+         "symbol": "HDFCBANK",
+         "account": "",
+         "quantity": "60",
+         "price_day": null,
+         "average_cost": "742.7"
+        },
+        {
+         "why": "",
+         "isin": "",
+         "kind": "share",
+         "name": "ICICI Bank Limited",
+         "price": null,
+         "sector": "",
+         "symbol": "ICICIBANK",
+         "account": "",
+         "quantity": "35",
+         "price_day": null,
+         "average_cost": "1239.7"
+        },
+        {
+         "why": "",
+         "isin": "",
+         "kind": "share",
+         "name": "Reliance Industries Limited",
+         "price": null,
+         "sector": "",
+         "symbol": "RELIANCE",
+         "account": "",
+         "quantity": "30",
+         "price_day": null,
+         "average_cost": "1320"
+        },
+        {
+         "why": "",
+         "isin": "",
+         "kind": "share",
+         "name": "ITC Limited",
+         "price": null,
+         "sector": "",
+         "symbol": "ITC",
+         "account": "",
+         "quantity": "159",
+         "price_day": null,
+         "average_cost": "280.6037735849056603773584906"
+        },
+        {
+         "why": "",
+         "isin": "",
+         "kind": "share",
+         "name": "Sun Pharmaceutical Industries Limited",
+         "price": null,
+         "sector": "",
+         "symbol": "SUNPHARMA",
+         "account": "",
+         "quantity": "22",
+         "price_day": null,
+         "average_cost": "1826.863636363636363636363636"
+        },
+        {
+         "why": "",
+         "isin": "",
+         "kind": "share",
+         "name": "Larsen & Toubro Limited",
+         "price": null,
+         "sector": "",
+         "symbol": "LT",
+         "account": "",
+         "quantity": "11",
+         "price_day": null,
+         "average_cost": "4029.818181818181818181818182"
+        },
+        {
+         "why": "",
+         "isin": "",
+         "kind": "share",
+         "name": "Bharti Airtel Limited",
+         "price": null,
+         "sector": "",
+         "symbol": "BHARTIARTL",
+         "account": "",
+         "quantity": "24",
+         "price_day": null,
+         "average_cost": "1842.95"
+        }
+       ],
+       "as_of": "2026-12-24",
+       "doubt": "",
+       "holes": "",
+       "notes": [
+        "A plan to spread the money evenly. It is not what you own, and nothing was ordered."
+       ],
+       "income": [],
+       "limits": [],
+       "market": "IN",
+       "trades": [],
+       "unused": [],
+       "sources": [
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": false,
+          "display_others": false
+         },
+         "dataset": "the holdings you entered",
+         "provider": "you",
+         "licence_id": "own",
+         "retrieved_at": "2026-12-25T20:08:01.664717Z"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": false,
+          "display_others": false
+         },
+         "dataset": "your saved portfolios",
+         "provider": "you",
+         "licence_id": "own",
+         "retrieved_at": "2026-12-25T20:15:01.638931Z"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "instrument:BHARTIARTL",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:38:01.662517+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "instrument:HDFCBANK",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:37:56.683092+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "instrument:ICICIBANK",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:37:57.514469+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "instrument:INFY",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:37:55.852525+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "instrument:ITC",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:37:59.172827+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "instrument:LT",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:38:00.843996+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "instrument:RELIANCE",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:37:58.342919+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "instrument:SUNPHARMA",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:37:59.996802+05:30"
+        },
+        {
+         "hash": "4aaece4f3ba88ca2",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "prices:BHARTIARTL",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:44:29.107289+05:30"
+        },
+        {
+         "hash": "37c9372c90ee1a04",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "prices:HDFCBANK",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:38:29.029270+05:30"
+        },
+        {
+         "hash": "4b81feae47685a85",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "prices:ICICIBANK",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:44:32.442536+05:30"
+        },
+        {
+         "hash": "611b850a3f07ae55",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "prices:INFY",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:38:20.006353+05:30"
+        },
+        {
+         "hash": "a4dce28cb45b542b",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "prices:ITC",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:44:31.315447+05:30"
+        },
+        {
+         "hash": "28bb3d73eb5792ce",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "prices:LT",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:44:30.186758+05:30"
+        },
+        {
+         "hash": "c527d33934ae6479",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "prices:RELIANCE",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:38:34.340415+05:30"
+        },
+        {
+         "hash": "8897c9ac7b1b3ffd",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "prices:SUNPHARMA",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:44:27.941989+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "members:NIFTYAUTO",
+         "provider": "index_history",
+         "licence_id": "index_history:2026-12-24",
+         "retrieved_at": "2026-12-26T01:40:09.479699+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "members:NIFTYBANK",
+         "provider": "index_history",
+         "licence_id": "index_history:2026-12-24",
+         "retrieved_at": "2026-12-26T01:40:10.889225+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "members:NIFTYBANK (with yahoo)",
+         "provider": "index_history",
+         "licence_id": "index_history:2026-12-24",
+         "retrieved_at": "2026-12-26T01:40:10.889225+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "members:NIFTYFMCG",
+         "provider": "index_history",
+         "licence_id": "index_history:2026-12-24",
+         "retrieved_at": "2026-12-26T01:40:16.834953+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "members:NIFTYFMCG (with yahoo)",
+         "provider": "index_history",
+         "licence_id": "index_history:2026-12-24",
+         "retrieved_at": "2026-12-26T01:40:16.834953+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "members:NIFTYIT",
+         "provider": "index_history",
+         "licence_id": "index_history:2026-12-24",
+         "retrieved_at": "2026-12-26T01:40:07.369417+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "members:NIFTYIT (with yahoo)",
+         "provider": "index_history",
+         "licence_id": "index_history:2026-12-24",
+         "retrieved_at": "2026-12-26T01:40:07.369417+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "members:NIFTYMEDIA",
+         "provider": "index_history",
+         "licence_id": "index_history:2026-12-24",
+         "retrieved_at": "2026-12-26T01:40:14.898481+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "members:NIFTYMETAL",
+         "provider": "index_history",
+         "licence_id": "index_history:2026-12-24",
+         "retrieved_at": "2026-12-26T01:40:20.106271+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "members:NIFTYPHARMA",
+         "provider": "index_history",
+         "licence_id": "index_history:2026-12-24",
+         "retrieved_at": "2026-12-26T01:40:18.202713+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "members:NIFTYPHARMA (with yahoo)",
+         "provider": "index_history",
+         "licence_id": "index_history:2026-12-24",
+         "retrieved_at": "2026-12-26T01:40:18.202713+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "members:NIFTYPSUBANK",
+         "provider": "index_history",
+         "licence_id": "index_history:2026-12-24",
+         "retrieved_at": "2026-12-26T01:40:12.236717+05:30"
+        },
+        {
+         "hash": "becf3283978adc2c2a9ef08161115d5b523beb314896fbee411ca2ccbd48fefc",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "sebi.turnover_fee",
+         "provider": "rulebook",
+         "licence_id": "finbuzz-notes",
+         "retrieved_at": "2026-12-24T00:00:00Z"
+        },
+        {
+         "hash": "2eb5f1f6e76aea5d0d7af7006d65d1400d64a12bd78f0840d7280794bae7e8e7",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "gst.broker_services",
+         "provider": "rulebook",
+         "licence_id": "finbuzz-notes",
+         "retrieved_at": "2026-12-24T00:00:00Z"
+        },
+        {
+         "hash": "55e4efb15b13c14d763bd26bfb6496eb7af9476182e74e3ee24df6b79acfc538",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "stt.delivery.buy",
+         "provider": "rulebook",
+         "licence_id": "finbuzz-notes",
+         "retrieved_at": "2026-12-24T00:00:00Z"
+        },
+        {
+         "hash": "734c8c8de6ebc8c3ebee122e4e7ffe3c552c4a9c5144fab802ac9469f154cff4",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "stt.delivery.sell",
+         "provider": "rulebook",
+         "licence_id": "finbuzz-notes",
+         "retrieved_at": "2026-12-24T00:00:00Z"
+        },
+        {
+         "hash": "25515f37284ad81c4c2895a620897fdaec2dd8e651a7fbe697de2ecc927f5dbd",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "stamp_duty.delivery.buy",
+         "provider": "rulebook",
+         "licence_id": "finbuzz-notes",
+         "retrieved_at": "2026-12-24T00:00:00Z"
+        },
+        {
+         "hash": "02263c8b9031e3781673b5b89a30aa9513af08bfe9b759bbf11eee8fceaad5d9",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "exchange_charge.nse.delivery",
+         "provider": "rulebook",
+         "licence_id": "finbuzz-notes",
+         "retrieved_at": "2026-12-24T00:00:00Z"
+        },
+        {
+         "hash": "b4d1a36dd20f1670e829ef9647ad7c925ca11a363df16f586debf2c3c092d0ca",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "depository.cdsl.sell",
+         "provider": "rulebook",
+         "licence_id": "finbuzz-notes",
+         "retrieved_at": "2026-12-24T00:00:00Z"
+        }
+       ],
+       "targets": [],
+       "look_again": []
+      },
+      "value": 28296.0,
+      "limits": [],
+      "orders": [
+       {
+        "side": "buy",
+        "price": "1940.0",
+        "value": "11640.0",
+        "symbol": "BHARTIARTL",
+        "charges": "14.19",
+        "quantity": 6
+       },
+       {
+        "side": "buy",
+        "price": "1083.5",
+        "value": "2167.0",
+        "symbol": "INFY",
+        "charges": "2.41",
+        "quantity": 2
+       },
+       {
+        "side": "buy",
+        "price": "296.5",
+        "value": "2668.5",
+        "symbol": "ITC",
+        "charges": "3.49",
+        "quantity": 9
+       },
+       {
+        "side": "buy",
+        "price": "4220.0",
+        "value": "4220.0",
+        "symbol": "LT",
+        "charges": "4.78",
+        "quantity": 1
+       },
+       {
+        "side": "buy",
+        "price": "2130.5",
+        "value": "4261.0",
+        "symbol": "SUNPHARMA",
+        "charges": "4.79",
+        "quantity": 2
+       }
+      ],
+      "proven": false,
+      "shares": {
+       "LT": "12.27985996621213196198883363",
+       "ITC": "12.47125330282467994722146873",
+       "INFY": "12.03833665408047154662270255",
+       "cash": "0.003661207710736232364367200722",
+       "HDFCBANK": "13.64699301889167306452132593",
+       "RELIANCE": "9.751933601776045511563040997",
+       "ICICIBANK": "15.09190028161142025918705211",
+       "SUNPHARMA": "12.39916666256632566114559718",
+       "BHARTIARTL": "12.31689530432651581538561168"
+      },
+      "charges": "29.66",
+      "turnover": "24956.5"
+     },
+     {
+      "gap": 23.3,
+      "goal": "least_change",
+      "said": "change as little as possible",
+      "draft": {
+       "cash": "3816.25",
+       "plan": true,
+       "rows": [
+        {
+         "why": "",
+         "isin": "",
+         "kind": "share",
+         "name": "Infosys Limited",
+         "price": null,
+         "sector": "",
+         "symbol": "INFY",
+         "account": "",
+         "quantity": "40",
+         "price_day": null,
+         "average_cost": "1202.5"
+        },
+        {
+         "why": "",
+         "isin": "",
+         "kind": "share",
+         "name": "HDFC Bank Limited",
+         "price": null,
+         "sector": "",
+         "symbol": "HDFCBANK",
+         "account": "",
+         "quantity": "65",
+         "price_day": null,
+         "average_cost": "751.7076923076923076923076923"
+        },
+        {
+         "why": "",
+         "isin": "",
+         "kind": "share",
+         "name": "ICICI Bank Limited",
+         "price": null,
+         "sector": "",
+         "symbol": "ICICIBANK",
+         "account": "",
+         "quantity": "35",
+         "price_day": null,
+         "average_cost": "1239.7"
+        },
+        {
+         "why": "",
+         "isin": "",
+         "kind": "share",
+         "name": "Reliance Industries Limited",
+         "price": null,
+         "sector": "",
+         "symbol": "RELIANCE",
+         "account": "",
+         "quantity": "36",
+         "price_day": null,
+         "average_cost": "1304.8"
+        },
+        {
+         "why": "",
+         "isin": "",
+         "kind": "share",
+         "name": "ITC Limited",
+         "price": null,
+         "sector": "",
+         "symbol": "ITC",
+         "account": "",
+         "quantity": "182",
+         "price_day": null,
+         "average_cost": "282.6126373626373626373626374"
+        },
+        {
+         "why": "",
+         "isin": "",
+         "kind": "share",
+         "name": "Sun Pharmaceutical Industries Limited",
+         "price": null,
+         "sector": "",
+         "symbol": "SUNPHARMA",
+         "account": "",
+         "quantity": "20",
+         "price_day": null,
+         "average_cost": "1796.5"
+        },
+        {
+         "why": "",
+         "isin": "",
+         "kind": "share",
+         "name": "Larsen & Toubro Limited",
+         "price": null,
+         "sector": "",
+         "symbol": "LT",
+         "account": "",
+         "quantity": "10",
+         "price_day": null,
+         "average_cost": "4010.8"
+        },
+        {
+         "why": "",
+         "isin": "",
+         "kind": "share",
+         "name": "Bharti Airtel Limited",
+         "price": null,
+         "sector": "",
+         "symbol": "BHARTIARTL",
+         "account": "",
+         "quantity": "18",
+         "price_day": null,
+         "average_cost": "1810.6"
+        }
+       ],
+       "as_of": "2026-12-24",
+       "doubt": "",
+       "holes": "",
+       "notes": [
+        "A plan to change as little as possible. It is not what you own, and nothing was ordered."
+       ],
+       "income": [],
+       "limits": [],
+       "market": "IN",
+       "trades": [],
+       "unused": [],
+       "sources": [
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": false,
+          "display_others": false
+         },
+         "dataset": "the holdings you entered",
+         "provider": "you",
+         "licence_id": "own",
+         "retrieved_at": "2026-12-25T20:08:01.664717Z"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": false,
+          "display_others": false
+         },
+         "dataset": "your saved portfolios",
+         "provider": "you",
+         "licence_id": "own",
+         "retrieved_at": "2026-12-25T20:15:01.638931Z"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "instrument:BHARTIARTL",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:38:01.662517+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "instrument:HDFCBANK",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:37:56.683092+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "instrument:ICICIBANK",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:37:57.514469+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "instrument:INFY",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:37:55.852525+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "instrument:ITC",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:37:59.172827+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "instrument:LT",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:38:00.843996+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "instrument:RELIANCE",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:37:58.342919+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "instrument:SUNPHARMA",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:37:59.996802+05:30"
+        },
+        {
+         "hash": "4aaece4f3ba88ca2",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "prices:BHARTIARTL",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:44:29.107289+05:30"
+        },
+        {
+         "hash": "37c9372c90ee1a04",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "prices:HDFCBANK",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:38:29.029270+05:30"
+        },
+        {
+         "hash": "4b81feae47685a85",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "prices:ICICIBANK",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:44:32.442536+05:30"
+        },
+        {
+         "hash": "611b850a3f07ae55",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "prices:INFY",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:38:20.006353+05:30"
+        },
+        {
+         "hash": "a4dce28cb45b542b",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "prices:ITC",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:44:31.315447+05:30"
+        },
+        {
+         "hash": "28bb3d73eb5792ce",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "prices:LT",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:44:30.186758+05:30"
+        },
+        {
+         "hash": "c527d33934ae6479",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "prices:RELIANCE",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:38:34.340415+05:30"
+        },
+        {
+         "hash": "8897c9ac7b1b3ffd",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "prices:SUNPHARMA",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:44:27.941989+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "members:NIFTYAUTO",
+         "provider": "index_history",
+         "licence_id": "index_history:2026-12-24",
+         "retrieved_at": "2026-12-26T01:40:09.479699+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "members:NIFTYBANK",
+         "provider": "index_history",
+         "licence_id": "index_history:2026-12-24",
+         "retrieved_at": "2026-12-26T01:40:10.889225+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "members:NIFTYBANK (with yahoo)",
+         "provider": "index_history",
+         "licence_id": "index_history:2026-12-24",
+         "retrieved_at": "2026-12-26T01:40:10.889225+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "members:NIFTYFMCG",
+         "provider": "index_history",
+         "licence_id": "index_history:2026-12-24",
+         "retrieved_at": "2026-12-26T01:40:16.834953+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "members:NIFTYFMCG (with yahoo)",
+         "provider": "index_history",
+         "licence_id": "index_history:2026-12-24",
+         "retrieved_at": "2026-12-26T01:40:16.834953+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "members:NIFTYIT",
+         "provider": "index_history",
+         "licence_id": "index_history:2026-12-24",
+         "retrieved_at": "2026-12-26T01:40:07.369417+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "members:NIFTYIT (with yahoo)",
+         "provider": "index_history",
+         "licence_id": "index_history:2026-12-24",
+         "retrieved_at": "2026-12-26T01:40:07.369417+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "members:NIFTYMEDIA",
+         "provider": "index_history",
+         "licence_id": "index_history:2026-12-24",
+         "retrieved_at": "2026-12-26T01:40:14.898481+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "members:NIFTYMETAL",
+         "provider": "index_history",
+         "licence_id": "index_history:2026-12-24",
+         "retrieved_at": "2026-12-26T01:40:20.106271+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "members:NIFTYPHARMA",
+         "provider": "index_history",
+         "licence_id": "index_history:2026-12-24",
+         "retrieved_at": "2026-12-26T01:40:18.202713+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "members:NIFTYPHARMA (with yahoo)",
+         "provider": "index_history",
+         "licence_id": "index_history:2026-12-24",
+         "retrieved_at": "2026-12-26T01:40:18.202713+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "members:NIFTYPSUBANK",
+         "provider": "index_history",
+         "licence_id": "index_history:2026-12-24",
+         "retrieved_at": "2026-12-26T01:40:12.236717+05:30"
+        },
+        {
+         "hash": "becf3283978adc2c2a9ef08161115d5b523beb314896fbee411ca2ccbd48fefc",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "sebi.turnover_fee",
+         "provider": "rulebook",
+         "licence_id": "finbuzz-notes",
+         "retrieved_at": "2026-12-24T00:00:00Z"
+        },
+        {
+         "hash": "2eb5f1f6e76aea5d0d7af7006d65d1400d64a12bd78f0840d7280794bae7e8e7",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "gst.broker_services",
+         "provider": "rulebook",
+         "licence_id": "finbuzz-notes",
+         "retrieved_at": "2026-12-24T00:00:00Z"
+        },
+        {
+         "hash": "55e4efb15b13c14d763bd26bfb6496eb7af9476182e74e3ee24df6b79acfc538",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "stt.delivery.buy",
+         "provider": "rulebook",
+         "licence_id": "finbuzz-notes",
+         "retrieved_at": "2026-12-24T00:00:00Z"
+        },
+        {
+         "hash": "734c8c8de6ebc8c3ebee122e4e7ffe3c552c4a9c5144fab802ac9469f154cff4",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "stt.delivery.sell",
+         "provider": "rulebook",
+         "licence_id": "finbuzz-notes",
+         "retrieved_at": "2026-12-24T00:00:00Z"
+        },
+        {
+         "hash": "25515f37284ad81c4c2895a620897fdaec2dd8e651a7fbe697de2ecc927f5dbd",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "stamp_duty.delivery.buy",
+         "provider": "rulebook",
+         "licence_id": "finbuzz-notes",
+         "retrieved_at": "2026-12-24T00:00:00Z"
+        },
+        {
+         "hash": "02263c8b9031e3781673b5b89a30aa9513af08bfe9b759bbf11eee8fceaad5d9",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "exchange_charge.nse.delivery",
+         "provider": "rulebook",
+         "licence_id": "finbuzz-notes",
+         "retrieved_at": "2026-12-24T00:00:00Z"
+        },
+        {
+         "hash": "b4d1a36dd20f1670e829ef9647ad7c925ca11a363df16f586debf2c3c092d0ca",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "depository.cdsl.sell",
+         "provider": "rulebook",
+         "licence_id": "finbuzz-notes",
+         "retrieved_at": "2026-12-24T00:00:00Z"
+        }
+       ],
+       "targets": [],
+       "look_again": []
+      },
+      "value": 21159.8,
+      "limits": [],
+      "orders": [
+       {
+        "side": "buy",
+        "price": "859.8",
+        "value": "4299.0",
+        "symbol": "HDFCBANK",
+        "charges": "4.79",
+        "quantity": 5
+       },
+       {
+        "side": "buy",
+        "price": "296.5",
+        "value": "9488.0",
+        "symbol": "ITC",
+        "charges": "10.77",
+        "quantity": 32
+       },
+       {
+        "side": "buy",
+        "price": "1228.8",
+        "value": "7372.8",
+        "symbol": "RELIANCE",
+        "charges": "8.39",
+        "quantity": 6
+       }
+      ],
+      "proven": false,
+      "shares": {
+       "LT": "11.16334043651570982245659359",
+       "ITC": "14.27505544966107225472097535",
+       "INFY": "11.46490934878177402145186649",
+       "cash": "1.009528387224006578434833537",
+       "HDFCBANK": "14.78401912264344727127089208",
+       "RELIANCE": "11.70214355976441119132814785",
+       "ICICIBANK": "15.09167231998154609884238540",
+       "SUNPHARMA": "11.27179943127806624490226191",
+       "BHARTIARTL": "9.237531944149966516592043792"
+      },
+      "charges": "23.95",
+      "turnover": "21159.8"
+     },
+     {
+      "gap": 0.0,
+      "goal": "lowest_risk",
+      "said": "smallest loss in the worst weeks of the past",
+      "draft": {
+       "cash": "3670.01",
+       "plan": true,
+       "rows": [
+        {
+         "why": "",
+         "isin": "",
+         "kind": "share",
+         "name": "Infosys Limited",
+         "price": null,
+         "sector": "",
+         "symbol": "INFY",
+         "account": "",
+         "quantity": "40",
+         "price_day": null,
+         "average_cost": "1202.5"
+        },
+        {
+         "why": "",
+         "isin": "",
+         "kind": "share",
+         "name": "HDFC Bank Limited",
+         "price": null,
+         "sector": "",
+         "symbol": "HDFCBANK",
+         "account": "",
+         "quantity": "60",
+         "price_day": null,
+         "average_cost": "742.7"
+        },
+        {
+         "why": "",
+         "isin": "",
+         "kind": "share",
+         "name": "ICICI Bank Limited",
+         "price": null,
+         "sector": "",
+         "symbol": "ICICIBANK",
+         "account": "",
+         "quantity": "35",
+         "price_day": null,
+         "average_cost": "1239.7"
+        },
+        {
+         "why": "",
+         "isin": "",
+         "kind": "share",
+         "name": "Reliance Industries Limited",
+         "price": null,
+         "sector": "",
+         "symbol": "RELIANCE",
+         "account": "",
+         "quantity": "30",
+         "price_day": null,
+         "average_cost": "1320"
+        },
+        {
+         "why": "",
+         "isin": "",
+         "kind": "share",
+         "name": "ITC Limited",
+         "price": null,
+         "sector": "",
+         "symbol": "ITC",
+         "account": "",
+         "quantity": "150",
+         "price_day": null,
+         "average_cost": "279.65"
+        },
+        {
+         "why": "",
+         "isin": "",
+         "kind": "share",
+         "name": "Sun Pharmaceutical Industries Limited",
+         "price": null,
+         "sector": "",
+         "symbol": "SUNPHARMA",
+         "account": "",
+         "quantity": "30",
+         "price_day": null,
+         "average_cost": "1907.833333333333333333333333"
+        },
+        {
+         "why": "",
+         "isin": "",
+         "kind": "share",
+         "name": "Larsen & Toubro Limited",
+         "price": null,
+         "sector": "",
+         "symbol": "LT",
+         "account": "",
+         "quantity": "10",
+         "price_day": null,
+         "average_cost": "4010.8"
+        },
+        {
+         "why": "",
+         "isin": "",
+         "kind": "share",
+         "name": "Bharti Airtel Limited",
+         "price": null,
+         "sector": "",
+         "symbol": "BHARTIARTL",
+         "account": "",
+         "quantity": "18",
+         "price_day": null,
+         "average_cost": "1810.6"
+        }
+       ],
+       "as_of": "2026-12-24",
+       "doubt": "",
+       "holes": "",
+       "notes": [
+        "A plan to smallest loss in the worst weeks of the past. It is not what you own, and nothing was ordered."
+       ],
+       "income": [],
+       "limits": [],
+       "market": "IN",
+       "trades": [],
+       "unused": [],
+       "sources": [
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": false,
+          "display_others": false
+         },
+         "dataset": "the holdings you entered",
+         "provider": "you",
+         "licence_id": "own",
+         "retrieved_at": "2026-12-25T20:08:01.664717Z"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": false,
+          "display_others": false
+         },
+         "dataset": "your saved portfolios",
+         "provider": "you",
+         "licence_id": "own",
+         "retrieved_at": "2026-12-25T20:15:01.638931Z"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "instrument:BHARTIARTL",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:38:01.662517+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "instrument:HDFCBANK",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:37:56.683092+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "instrument:ICICIBANK",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:37:57.514469+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "instrument:INFY",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:37:55.852525+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "instrument:ITC",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:37:59.172827+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "instrument:LT",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:38:00.843996+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "instrument:RELIANCE",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:37:58.342919+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "instrument:SUNPHARMA",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:37:59.996802+05:30"
+        },
+        {
+         "hash": "4aaece4f3ba88ca2",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "prices:BHARTIARTL",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:44:29.107289+05:30"
+        },
+        {
+         "hash": "37c9372c90ee1a04",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "prices:HDFCBANK",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:38:29.029270+05:30"
+        },
+        {
+         "hash": "4b81feae47685a85",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "prices:ICICIBANK",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:44:32.442536+05:30"
+        },
+        {
+         "hash": "611b850a3f07ae55",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "prices:INFY",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:38:20.006353+05:30"
+        },
+        {
+         "hash": "a4dce28cb45b542b",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "prices:ITC",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:44:31.315447+05:30"
+        },
+        {
+         "hash": "28bb3d73eb5792ce",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "prices:LT",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:44:30.186758+05:30"
+        },
+        {
+         "hash": "c527d33934ae6479",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "prices:RELIANCE",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:38:34.340415+05:30"
+        },
+        {
+         "hash": "8897c9ac7b1b3ffd",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "prices:SUNPHARMA",
+         "provider": "yahoo",
+         "licence_id": "yahoo:2026-12-19",
+         "retrieved_at": "2026-12-26T01:44:27.941989+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "members:NIFTYAUTO",
+         "provider": "index_history",
+         "licence_id": "index_history:2026-12-24",
+         "retrieved_at": "2026-12-26T01:40:09.479699+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "members:NIFTYBANK",
+         "provider": "index_history",
+         "licence_id": "index_history:2026-12-24",
+         "retrieved_at": "2026-12-26T01:40:10.889225+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "members:NIFTYBANK (with yahoo)",
+         "provider": "index_history",
+         "licence_id": "index_history:2026-12-24",
+         "retrieved_at": "2026-12-26T01:40:10.889225+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "members:NIFTYFMCG",
+         "provider": "index_history",
+         "licence_id": "index_history:2026-12-24",
+         "retrieved_at": "2026-12-26T01:40:16.834953+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "members:NIFTYFMCG (with yahoo)",
+         "provider": "index_history",
+         "licence_id": "index_history:2026-12-24",
+         "retrieved_at": "2026-12-26T01:40:16.834953+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "members:NIFTYIT",
+         "provider": "index_history",
+         "licence_id": "index_history:2026-12-24",
+         "retrieved_at": "2026-12-26T01:40:07.369417+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "members:NIFTYIT (with yahoo)",
+         "provider": "index_history",
+         "licence_id": "index_history:2026-12-24",
+         "retrieved_at": "2026-12-26T01:40:07.369417+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "members:NIFTYMEDIA",
+         "provider": "index_history",
+         "licence_id": "index_history:2026-12-24",
+         "retrieved_at": "2026-12-26T01:40:14.898481+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "members:NIFTYMETAL",
+         "provider": "index_history",
+         "licence_id": "index_history:2026-12-24",
+         "retrieved_at": "2026-12-26T01:40:20.106271+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "members:NIFTYPHARMA",
+         "provider": "index_history",
+         "licence_id": "index_history:2026-12-24",
+         "retrieved_at": "2026-12-26T01:40:18.202713+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": false,
+          "external_ai": false,
+          "mcp_deliver": false,
+          "redistribute": false,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": false
+         },
+         "dataset": "members:NIFTYPHARMA (with yahoo)",
+         "provider": "index_history",
+         "licence_id": "index_history:2026-12-24",
+         "retrieved_at": "2026-12-26T01:40:18.202713+05:30"
+        },
+        {
+         "hash": "",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "members:NIFTYPSUBANK",
+         "provider": "index_history",
+         "licence_id": "index_history:2026-12-24",
+         "retrieved_at": "2026-12-26T01:40:12.236717+05:30"
+        },
+        {
+         "hash": "becf3283978adc2c2a9ef08161115d5b523beb314896fbee411ca2ccbd48fefc",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "sebi.turnover_fee",
+         "provider": "rulebook",
+         "licence_id": "finbuzz-notes",
+         "retrieved_at": "2026-12-24T00:00:00Z"
+        },
+        {
+         "hash": "2eb5f1f6e76aea5d0d7af7006d65d1400d64a12bd78f0840d7280794bae7e8e7",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "gst.broker_services",
+         "provider": "rulebook",
+         "licence_id": "finbuzz-notes",
+         "retrieved_at": "2026-12-24T00:00:00Z"
+        },
+        {
+         "hash": "55e4efb15b13c14d763bd26bfb6496eb7af9476182e74e3ee24df6b79acfc538",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "stt.delivery.buy",
+         "provider": "rulebook",
+         "licence_id": "finbuzz-notes",
+         "retrieved_at": "2026-12-24T00:00:00Z"
+        },
+        {
+         "hash": "734c8c8de6ebc8c3ebee122e4e7ffe3c552c4a9c5144fab802ac9469f154cff4",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "stt.delivery.sell",
+         "provider": "rulebook",
+         "licence_id": "finbuzz-notes",
+         "retrieved_at": "2026-12-24T00:00:00Z"
+        },
+        {
+         "hash": "25515f37284ad81c4c2895a620897fdaec2dd8e651a7fbe697de2ecc927f5dbd",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "stamp_duty.delivery.buy",
+         "provider": "rulebook",
+         "licence_id": "finbuzz-notes",
+         "retrieved_at": "2026-12-24T00:00:00Z"
+        },
+        {
+         "hash": "02263c8b9031e3781673b5b89a30aa9513af08bfe9b759bbf11eee8fceaad5d9",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "exchange_charge.nse.delivery",
+         "provider": "rulebook",
+         "licence_id": "finbuzz-notes",
+         "retrieved_at": "2026-12-24T00:00:00Z"
+        },
+        {
+         "hash": "b4d1a36dd20f1670e829ef9647ad7c925ca11a363df16f586debf2c3c092d0ca",
+         "rights": {
+          "store": true,
+          "derive": true,
+          "delay_min": 0,
+          "ai_process": true,
+          "external_ai": true,
+          "mcp_deliver": true,
+          "redistribute": true,
+          "display_owner": true,
+          "paper_trading": true,
+          "display_others": true
+         },
+         "dataset": "depository.cdsl.sell",
+         "provider": "rulebook",
+         "licence_id": "finbuzz-notes",
+         "retrieved_at": "2026-12-24T00:00:00Z"
+        }
+       ],
+       "targets": [],
+       "look_again": []
+      },
+      "value": 10229.86,
+      "limits": [],
+      "orders": [
+       {
+        "side": "buy",
+        "price": "2130.5",
+        "value": "21305.0",
+        "symbol": "SUNPHARMA",
+        "charges": "24.99",
+        "quantity": 10
+       }
+      ],
+      "proven": true,
+      "shares": {
+       "LT": "11.16337114867994062038874403",
+       "ITC": "11.76518795823555353298079125",
+       "INFY": "11.46494089061110489307223143",
+       "cash": "0.9708455864778878880623908645",
+       "HDFCBANK": "13.64682442696921271859276131",
+       "RELIANCE": "9.751813128553017322986034596",
+       "ICICIBANK": "15.09171383962536996192364566",
+       "SUNPHARMA": "16.90774566274593376189920793",
+       "BHARTIARTL": "9.237557358101979300094192928"
+      },
+      "charges": "24.99",
+      "turnover": "21305.0"
+     }
+    ],
+    "tested": [
+     {
+      "gaps": [],
+      "moves": {
+       "var": 5873.183018413454,
+       "beta": 0.921,
+       "pairs": [
+        [
+         "HDFCBANK",
+         "ICICIBANK",
+         0.54
+        ],
+        [
+         "HDFCBANK",
+         "LT",
+         0.53
+        ],
+        [
+         "ICICIBANK",
+         "LT",
+         0.462
+        ],
+        [
+         "ITC",
+         "BHARTIARTL",
+         0.399
+        ],
+        [
+         "HDFCBANK",
+         "RELIANCE",
+         0.365
+        ],
+        [
+         "RELIANCE",
+         "LT",
+         0.365
+        ],
+        [
+         "HDFCBANK",
+         "BHARTIARTL",
+         0.346
+        ],
+        [
+         "ICICIBANK",
+         "BHARTIARTL",
+         0.299
+        ],
+        [
+         "HDFCBANK",
+         "ITC",
+         0.293
+        ],
+        [
+         "ITC",
+         "LT",
+         0.285
+        ]
+       ],
+       "covered": 1.0,
+       "missing": {},
+       "drawdown": -0.18870216776613447,
+       "shortfall": 7161.33203554227,
+       "var_normal": 5836.127339899164,
+       "volatility": 0.14695651942182242,
+       "risk_shares": {
+        "LT": 0.15264596334315403,
+        "ITC": 0.1156701090234918,
+        "INFY": 0.12760871698162382,
+        "HDFCBANK": 0.1707228583024871,
+        "RELIANCE": 0.08855431035010382,
+        "ICICIBANK": 0.15252914812417678,
+        "SUNPHARMA": 0.08279123919447799,
+        "BHARTIARTL": 0.10947765468048454
+       }
+      },
+      "crisis": {
+       "gaps": {},
+       "total": 378003.5,
+       "replays": [
+        {
+         "end": "2020-03-23",
+         "loss": -135041.8082249979,
+         "name": "Pandemic 2020",
+         "start": "2020-01-14",
+         "lowest": -0.36370842125649183,
+         "changes": {
+          "LT": [
+           -0.454000452454566,
+           "its own prices"
+          ],
+          "ITC": [
+           -0.3656731806594483,
+           "its own prices"
+          ],
+          "INFY": [
+           -0.32127892735125374,
+           "its own prices"
+          ],
+          "HDFCBANK": [
+           -0.40166731291198143,
+           "its own prices"
+          ],
+          "RELIANCE": [
+           -0.4219628348650456,
+           "its own prices"
+          ],
+          "ICICIBANK": [
+           -0.47172619047619047,
+           "its own prices"
+          ],
+          "SUNPHARMA": [
+           -0.2724215246636771,
+           "its own prices"
+          ],
+          "BHARTIARTL": [
+           -0.13209737436680635,
+           "its own prices"
+          ]
+         },
+         "covered": 1.0,
+         "unknown": [],
+         "with_stand_in": -135041.8082249979
+        }
+       ]
+      }
+     },
+     {
+      "gaps": [],
+      "moves": {
+       "var": 5776.661656421987,
+       "beta": 0.93,
+       "pairs": [
+        [
+         "HDFCBANK",
+         "ICICIBANK",
+         0.54
+        ],
+        [
+         "HDFCBANK",
+         "LT",
+         0.53
+        ],
+        [
+         "ICICIBANK",
+         "LT",
+         0.462
+        ],
+        [
+         "ITC",
+         "BHARTIARTL",
+         0.399
+        ],
+        [
+         "HDFCBANK",
+         "RELIANCE",
+         0.365
+        ],
+        [
+         "RELIANCE",
+         "LT",
+         0.365
+        ],
+        [
+         "HDFCBANK",
+         "BHARTIARTL",
+         0.346
+        ],
+        [
+         "ICICIBANK",
+         "BHARTIARTL",
+         0.299
+        ],
+        [
+         "HDFCBANK",
+         "ITC",
+         0.293
+        ],
+        [
+         "ITC",
+         "LT",
+         0.285
+        ]
+       ],
+       "covered": 1.0,
+       "missing": {},
+       "drawdown": -0.19816292650426304,
+       "shortfall": 7100.802464167456,
+       "var_normal": 5825.844362950408,
+       "volatility": 0.1477831130303377,
+       "risk_shares": {
+        "LT": 0.13853666161587197,
+        "ITC": 0.13740921800253045,
+        "INFY": 0.11953650331700573,
+        "HDFCBANK": 0.18826818586754102,
+        "RELIANCE": 0.11210222371608417,
+        "ICICIBANK": 0.1528863274238542,
+        "SUNPHARMA": 0.07261309812225983,
+        "BHARTIARTL": 0.07864778193485268
+       }
+      },
+      "crisis": {
+       "gaps": {},
+       "total": 374206.8,
+       "replays": [
+        {
+         "end": "2020-03-23",
+         "loss": -137062.83694845662,
+         "name": "Pandemic 2020",
+         "start": "2020-01-14",
+         "lowest": -0.36964819262804127,
+         "changes": {
+          "LT": [
+           -0.454000452454566,
+           "its own prices"
+          ],
+          "ITC": [
+           -0.3656731806594483,
+           "its own prices"
+          ],
+          "INFY": [
+           -0.32127892735125374,
+           "its own prices"
+          ],
+          "HDFCBANK": [
+           -0.40166731291198143,
+           "its own prices"
+          ],
+          "RELIANCE": [
+           -0.4219628348650456,
+           "its own prices"
+          ],
+          "ICICIBANK": [
+           -0.47172619047619047,
+           "its own prices"
+          ],
+          "SUNPHARMA": [
+           -0.2724215246636771,
+           "its own prices"
+          ],
+          "BHARTIARTL": [
+           -0.13209737436680635,
+           "its own prices"
+          ]
+         },
+         "covered": 1.0,
+         "unknown": [],
+         "with_stand_in": -137062.83694845662
+        }
+       ]
+      }
+     },
+     {
+      "gaps": [],
+      "moves": {
+       "var": 5784.159356333389,
+       "beta": 0.905,
+       "pairs": [
+        [
+         "HDFCBANK",
+         "ICICIBANK",
+         0.54
+        ],
+        [
+         "HDFCBANK",
+         "LT",
+         0.53
+        ],
+        [
+         "ICICIBANK",
+         "LT",
+         0.462
+        ],
+        [
+         "ITC",
+         "BHARTIARTL",
+         0.399
+        ],
+        [
+         "HDFCBANK",
+         "RELIANCE",
+         0.365
+        ],
+        [
+         "RELIANCE",
+         "LT",
+         0.365
+        ],
+        [
+         "HDFCBANK",
+         "BHARTIARTL",
+         0.346
+        ],
+        [
+         "ICICIBANK",
+         "BHARTIARTL",
+         0.299
+        ],
+        [
+         "HDFCBANK",
+         "ITC",
+         0.293
+        ],
+        [
+         "ITC",
+         "LT",
+         0.285
+        ]
+       ],
+       "covered": 1.0,
+       "missing": {},
+       "drawdown": -0.17971248991522992,
+       "shortfall": 7026.368408705098,
+       "var_normal": 5691.651225382342,
+       "volatility": 0.1452901588708004,
+       "risk_shares": {
+        "LT": 0.14046575372341188,
+        "ITC": 0.10788274739329831,
+        "INFY": 0.12315709705159285,
+        "HDFCBANK": 0.1732427568170557,
+        "RELIANCE": 0.08995775283365741,
+        "ICICIBANK": 0.15614909627831033,
+        "SUNPHARMA": 0.13009311698992665,
+        "BHARTIARTL": 0.07905167891274689
+       }
+      },
+      "crisis": {
+       "gaps": {},
+       "total": 374352.0,
+       "replays": [
+        {
+         "end": "2020-03-23",
+         "loss": -134559.4550262178,
+         "name": "Pandemic 2020",
+         "start": "2020-01-14",
+         "lowest": -0.36365300664488265,
+         "changes": {
+          "LT": [
+           -0.454000452454566,
+           "its own prices"
+          ],
+          "ITC": [
+           -0.3656731806594483,
+           "its own prices"
+          ],
+          "INFY": [
+           -0.32127892735125374,
+           "its own prices"
+          ],
+          "HDFCBANK": [
+           -0.40166731291198143,
+           "its own prices"
+          ],
+          "RELIANCE": [
+           -0.4219628348650456,
+           "its own prices"
+          ],
+          "ICICIBANK": [
+           -0.47172619047619047,
+           "its own prices"
+          ],
+          "SUNPHARMA": [
+           -0.2724215246636771,
+           "its own prices"
+          ],
+          "BHARTIARTL": [
+           -0.13209737436680635,
+           "its own prices"
+          ]
+         },
+         "covered": 1.0,
+         "unknown": [],
+         "with_stand_in": -134559.4550262178
+        }
+       ]
+      }
+     }
+    ],
+    "wobble": {
+     "low": {
+      "LT": 12.243684208458324,
+      "ITC": 11.65548683035459,
+      "INFY": 11.497900105312942,
+      "HDFCBANK": 13.44125253684846,
+      "RELIANCE": 9.90860558181139,
+      "ICICIBANK": 14.872401111608943,
+      "SUNPHARMA": 11.496199253337043,
+      "BHARTIARTL": 9.54350017168186
+     },
+     "high": {
+      "LT": 12.500000000000002,
+      "ITC": 12.5,
+      "INFY": 12.5,
+      "HDFCBANK": 13.874984090042473,
+      "RELIANCE": 12.5,
+      "ICICIBANK": 15.361482504978257,
+      "SUNPHARMA": 12.5,
+      "BHARTIARTL": 12.500000000000002
+     },
+     "runs": 12
+    },
+    "missing": [
+     "brokerage"
+    ],
+    "left_out": [],
+    "unproven": "",
+    "cash_rule": "cash: at most 1.01%, set by Finbuzz so that the money stays invested",
+    "built_from": {
+     "Example": 1
+    }
+   },
+   "facts": [
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Value today",
+     "value": "378047.00"
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Orders in the plan",
+     "value": 5
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Bought and sold",
+     "value": "24956.50"
+    },
+    {
+     "how": "every order at the last price, by the dated rule book",
+     "unit": "INR",
+     "label": "Charges of the plan",
+     "value": "29.66"
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Cash after it",
+     "value": "13.84"
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Limits not verified",
+     "value": 0
+    },
+    {
+     "how": "proved by the solver for the goal of this plan",
+     "unit": "",
+     "label": "Nothing better exists",
+     "value": false
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "At most this much better",
+     "value": 21.6
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Real alternatives",
+     "value": 2
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Saved portfolio used",
+     "value": "Example, version 1, counted on 26 Dec 2026"
+    }
+   ],
+   "files": [],
+   "notes": [
+    "Only the first purchase is worked out. Run this again on each date: prices will differ.",
+    "A date on a holiday moves to the next trading day.",
+    "This is a proposal by your own rules. Nothing was ordered or saved.",
+    "Extra limit used: cash: at most 1.01%, set by Finbuzz so that the money stays invested.",
+    "Income tax on sales is not counted.",
+    "Brokerage is counted as zero. Enter your broker's plan.",
+    "Rates come from the dated rule book.",
+    "Not yet checked at the official page: Exchange charge, NSE, delivery; GST on brokerage and charges; SEBI turnover fee; Stamp duty, delivery, when you buy.",
+    "The depository charge on a sale is CDSL's own ₹3.5 (not yet checked at the official page). Most brokers take more, so enter what yours takes.",
+    "The other view is written by a model that saw only labels. It is an opinion.",
+    "Prices are as traded, not corrected for splits."
+   ],
+   "charts": [],
+   "market": "IN",
+   "tables": [
+    {
+     "rows": [
+      [
+       "BHARTIARTL",
+       "buy",
+       6,
+       "1940.00",
+       "11640.00",
+       "14.19"
+      ],
+      [
+       "INFY",
+       "buy",
+       2,
+       "1083.50",
+       "2167.00",
+       "2.41"
+      ],
+      [
+       "ITC",
+       "buy",
+       9,
+       "296.50",
+       "2668.50",
+       "3.49"
+      ],
+      [
+       "LT",
+       "buy",
+       1,
+       "4220.00",
+       "4220.00",
+       "4.78"
+      ],
+      [
+       "SUNPHARMA",
+       "buy",
+       2,
+       "2130.50",
+       "4261.00",
+       "4.79"
+      ]
+     ],
+     "told": false,
+     "title": "Plan: what it would buy and sell",
+     "units": [
+      "",
+      "",
+      "shares",
+      "INR",
+      "INR",
+      "INR"
+     ],
+     "columns": [
+      "Symbol",
+      "Side",
+      "Shares",
+      "Price",
+      "Value",
+      "Charges"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "Plan",
+       "spread the money evenly",
+       5,
+       "24956.50",
+       "29.66",
+       14.7,
+       5873.18,
+       -135041.81,
+       false
+      ],
+      [
+       "First alternative",
+       "change as little as possible",
+       3,
+       "21159.80",
+       "23.95",
+       14.78,
+       5776.66,
+       -137062.84,
+       false
+      ],
+      [
+       "Second alternative",
+       "smallest loss in the worst weeks of the past",
+       1,
+       "21305.00",
+       "24.99",
+       14.53,
+       5784.16,
+       -134559.46,
+       true
+      ]
+     ],
+     "told": false,
+     "title": "Side by side",
+     "units": [
+      "",
+      "",
+      "",
+      "INR",
+      "INR",
+      "%",
+      "INR",
+      "INR",
+      ""
+     ],
+     "columns": [
+      "Plan",
+      "Goal",
+      "Orders",
+      "Bought and sold",
+      "Charges",
+      "Volatility in a year",
+      "Loss on a bad day",
+      "Loss in a fall as in 2020",
+      "Nothing better exists"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "ICICIBANK",
+       "15.09",
+       "15.09",
+       "15.09",
+       "15.09",
+       14.9,
+       15.4
+      ],
+      [
+       "HDFCBANK",
+       "13.65",
+       "13.65",
+       "14.78",
+       "13.65",
+       13.4,
+       13.9
+      ],
+      [
+       "ITC",
+       "11.76",
+       "12.47",
+       "14.28",
+       "11.77",
+       11.7,
+       12.5
+      ],
+      [
+       "INFY",
+       "11.46",
+       "12.04",
+       "11.46",
+       "11.46",
+       11.5,
+       12.5
+      ],
+      [
+       "SUNPHARMA",
+       "11.27",
+       "12.40",
+       "11.27",
+       "16.91",
+       11.5,
+       12.5
+      ],
+      [
+       "LT",
+       "11.16",
+       "12.28",
+       "11.16",
+       "11.16",
+       12.2,
+       12.5
+      ],
+      [
+       "RELIANCE",
+       "9.75",
+       "9.75",
+       "11.70",
+       "9.75",
+       9.9,
+       12.5
+      ],
+      [
+       "BHARTIARTL",
+       "9.24",
+       "12.32",
+       "9.24",
+       "9.24",
+       9.5,
+       12.5
+      ],
+      [
+       "cash",
+       "6.61",
+       "0.00",
+       "1.01",
+       "0.97",
+       null,
+       null
+      ]
+     ],
+     "told": false,
+     "title": "Shares of the money",
+     "units": [
+      "",
+      "%",
+      "%",
+      "%",
+      "%",
+      "%",
+      "%"
+     ],
+     "columns": [
+      "Holding",
+      "Now",
+      "Plan",
+      "First alternative",
+      "Second alternative",
+      "Lowest in other pasts",
+      "Highest in other pasts"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "HDFCBANK",
+       "buy",
+       5,
+       "859.80",
+       "4299.00",
+       "4.79"
+      ],
+      [
+       "ITC",
+       "buy",
+       32,
+       "296.50",
+       "9488.00",
+       "10.77"
+      ],
+      [
+       "RELIANCE",
+       "buy",
+       6,
+       "1228.80",
+       "7372.80",
+       "8.39"
+      ]
+     ],
+     "told": false,
+     "title": "First alternative: what it would buy and sell",
+     "units": [
+      "",
+      "",
+      "shares",
+      "INR",
+      "INR",
+      "INR"
+     ],
+     "columns": [
+      "Symbol",
+      "Side",
+      "Shares",
+      "Price",
+      "Value",
+      "Charges"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "SUNPHARMA",
+       "buy",
+       10,
+       "2130.50",
+       "21305.00",
+       "24.99"
+      ]
+     ],
+     "told": false,
+     "title": "Second alternative: what it would buy and sell",
+     "units": [
+      "",
+      "",
+      "shares",
+      "INR",
+      "INR",
+      "INR"
+     ],
+     "columns": [
+      "Symbol",
+      "Side",
+      "Shares",
+      "Price",
+      "Value",
+      "Charges"
+     ]
+    },
+    {
+     "rows": [
+      [
+       1,
+       "2026-12-26",
+       "25000"
+      ],
+      [
+       2,
+       "2027-01-26",
+       "25000"
+      ],
+      [
+       3,
+       "2027-02-26",
+       "25000"
+      ],
+      [
+       4,
+       "2027-03-26",
+       "25000"
+      ],
+      [
+       5,
+       "2027-04-26",
+       "25000"
+      ],
+      [
+       6,
+       "2027-05-26",
+       "25000"
+      ],
+      [
+       7,
+       "2027-06-26",
+       "25000"
+      ],
+      [
+       8,
+       "2027-07-26",
+       "25000"
+      ],
+      [
+       9,
+       "2027-08-26",
+       "25000"
+      ],
+      [
+       10,
+       "2027-09-26",
+       "25000"
+      ],
+      [
+       11,
+       "2027-10-26",
+       "25000"
+      ],
+      [
+       12,
+       "2027-11-26",
+       "25000"
+      ]
+     ],
+     "told": false,
+     "title": "Dates",
+     "units": [
+      "",
+      "",
+      "INR"
+     ],
+     "columns": [
+      "Number",
+      "Day",
+      "Money"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "F1: Goal: spread the money evenly; F6: Volatility and a bad day",
+       "Spreading money evenly is not the same as spreading risk evenly. Equal amounts in holdings that swing hard or move together still leave the outcome driven by a few of them. The goal also says nothing about when the money is needed or how much loss the owner can bear, so the plan cannot be judged against that need."
+      ],
+      [
+       "F5: Funds whose contents are not known; F1: Goal: spread the money evenly",
+       "The contents of some funds are not known. They may hold the same companies as each other or as the directly held shares, so the even spread may exist only in name. Any concentration by company, sector or country inside them stays unseen until their holdings are looked up."
+      ],
+      [
+       "F3: Risk: price changes of the past two years at most; F6: Volatility and a bad day",
+       "Risk is learned from a short recent window, and some holdings may have even less history. If that period was calm, volatility and the bad day are understated, and holdings that seemed independent may fall together under stress. A bad day also says little about a slow decline lasting months or years."
+      ],
+      [
+       "F7: A replay of the great fall of the pandemic; F3: Risk: price changes of the past two years at most",
+       "The replay tests only one kind of crisis: a sudden fall. It does not show a long slump, rising interest rates or trouble in a single sector. The risk window does not reach back to that fall, so holdings without prices from then would need a stand-in or be left out; if this is not stated, the result may look milder than it should."
+      ],
+      [
+       "F4: Rows that could not be matched; F2: Prices: the last closing price of one day; F8: How much the answer moves with other prices; F9: Income tax on sales",
+       "The trades rest on incomplete and momentary inputs. Unmatched rows may be missing from the total, so the weights and the proposed sales could be wrong. The closing price of one day may be stale or unusual by the time of trading. If the answer moves much with other prices, small differences could trigger needless sales, and income tax on those is a certain cost set against an uncertain benefit."
+      ]
+     ],
+     "told": false,
+     "title": "The other view",
+     "units": [],
+     "columns": [
+      "About",
+      "Objection"
+     ]
+    }
+   ],
+   "headline": "A plan is ready. Orders: 5. Alternatives: 2. You have set no limits.",
+   "reason_code": "charges_missing",
+   "output_class": "security_opinion"
+  },
+  "sources": [
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": false,
+     "display_others": false
+    },
+    "dataset": "the holdings you entered",
+    "provider": "you",
+    "licence_id": "own",
+    "retrieved_at": "2026-12-25T20:08:01.664717Z"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": false,
+     "display_others": false
+    },
+    "dataset": "your saved portfolios",
+    "provider": "you",
+    "licence_id": "own",
+    "retrieved_at": "2026-12-25T20:15:01.638931Z"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:BHARTIARTL",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:38:01.662517+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:HDFCBANK",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:37:56.683092+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:ICICIBANK",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:37:57.514469+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:INFY",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:37:55.852525+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:ITC",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:37:59.172827+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:LT",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:38:00.843996+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:RELIANCE",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:37:58.342919+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:SUNPHARMA",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:37:59.996802+05:30"
+   },
+   {
+    "hash": "4aaece4f3ba88ca2",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:BHARTIARTL",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:44:29.107289+05:30"
+   },
+   {
+    "hash": "37c9372c90ee1a04",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:HDFCBANK",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:38:29.029270+05:30"
+   },
+   {
+    "hash": "4b81feae47685a85",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:ICICIBANK",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:44:32.442536+05:30"
+   },
+   {
+    "hash": "611b850a3f07ae55",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:INFY",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:38:20.006353+05:30"
+   },
+   {
+    "hash": "a4dce28cb45b542b",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:ITC",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:44:31.315447+05:30"
+   },
+   {
+    "hash": "28bb3d73eb5792ce",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:LT",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:44:30.186758+05:30"
+   },
+   {
+    "hash": "c527d33934ae6479",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:RELIANCE",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:38:34.340415+05:30"
+   },
+   {
+    "hash": "8897c9ac7b1b3ffd",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:SUNPHARMA",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:44:27.941989+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "members:NIFTYAUTO",
+    "provider": "index_history",
+    "licence_id": "index_history:2026-12-24",
+    "retrieved_at": "2026-12-26T01:40:09.479699+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "members:NIFTYBANK",
+    "provider": "index_history",
+    "licence_id": "index_history:2026-12-24",
+    "retrieved_at": "2026-12-26T01:40:10.889225+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "members:NIFTYBANK (with yahoo)",
+    "provider": "index_history",
+    "licence_id": "index_history:2026-12-24",
+    "retrieved_at": "2026-12-26T01:40:10.889225+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "members:NIFTYFMCG",
+    "provider": "index_history",
+    "licence_id": "index_history:2026-12-24",
+    "retrieved_at": "2026-12-26T01:40:16.834953+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "members:NIFTYFMCG (with yahoo)",
+    "provider": "index_history",
+    "licence_id": "index_history:2026-12-24",
+    "retrieved_at": "2026-12-26T01:40:16.834953+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "members:NIFTYIT",
+    "provider": "index_history",
+    "licence_id": "index_history:2026-12-24",
+    "retrieved_at": "2026-12-26T01:40:07.369417+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "members:NIFTYIT (with yahoo)",
+    "provider": "index_history",
+    "licence_id": "index_history:2026-12-24",
+    "retrieved_at": "2026-12-26T01:40:07.369417+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "members:NIFTYMEDIA",
+    "provider": "index_history",
+    "licence_id": "index_history:2026-12-24",
+    "retrieved_at": "2026-12-26T01:40:14.898481+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "members:NIFTYMETAL",
+    "provider": "index_history",
+    "licence_id": "index_history:2026-12-24",
+    "retrieved_at": "2026-12-26T01:40:20.106271+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "members:NIFTYPHARMA",
+    "provider": "index_history",
+    "licence_id": "index_history:2026-12-24",
+    "retrieved_at": "2026-12-26T01:40:18.202713+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "members:NIFTYPHARMA (with yahoo)",
+    "provider": "index_history",
+    "licence_id": "index_history:2026-12-24",
+    "retrieved_at": "2026-12-26T01:40:18.202713+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "members:NIFTYPSUBANK",
+    "provider": "index_history",
+    "licence_id": "index_history:2026-12-24",
+    "retrieved_at": "2026-12-26T01:40:12.236717+05:30"
+   },
+   {
+    "hash": "becf3283978adc2c2a9ef08161115d5b523beb314896fbee411ca2ccbd48fefc",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "sebi.turnover_fee",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "2eb5f1f6e76aea5d0d7af7006d65d1400d64a12bd78f0840d7280794bae7e8e7",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "gst.broker_services",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "55e4efb15b13c14d763bd26bfb6496eb7af9476182e74e3ee24df6b79acfc538",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "stt.delivery.buy",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "734c8c8de6ebc8c3ebee122e4e7ffe3c552c4a9c5144fab802ac9469f154cff4",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "stt.delivery.sell",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "25515f37284ad81c4c2895a620897fdaec2dd8e651a7fbe697de2ecc927f5dbd",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "stamp_duty.delivery.buy",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "02263c8b9031e3781673b5b89a30aa9513af08bfe9b759bbf11eee8fceaad5d9",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "exchange_charge.nse.delivery",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "b4d1a36dd20f1670e829ef9647ad7c925ca11a363df16f586debf2c3c092d0ca",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "depository.cdsl.sell",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "8d67ee1af11c922d",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:NIFTY50",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:44:22.140836+05:30"
+   }
+  ],
+  "capability": "portfolio.contribute@1",
+  "reason_code": "charges_missing",
+  "output_class": "security_opinion",
+  "schema_version": 1,
+  "provenance_kind": "byok"
+ }
+}

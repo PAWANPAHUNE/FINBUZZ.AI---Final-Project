@@ -1,0 +1,32 @@
+id: portfolio-weekly
+title: Weekly look at your portfolio
+does: Keeps a snapshot, compares holdings with trades, tests health and drift, and notes your decision
+items: ["workflow:core-portfolio-weekly", "maintainer:weekly-core-collect"]
+inputs:
+  portfolio: {type: string, widget: portfolio, all: true, default: Main, description: Saved portfolio}
+  decision: {type: string, description: "What you decide to do, in your own words"}
+required: [decision]
+example: {portfolio: Main, decision: No change this week}
+steps:
+  - {id: collect, uses: portfolio.collect, given: {portfolio: $input.portfolio}}
+  - {id: reconcile, uses: portfolio.reconcile, given: {portfolio: $input.portfolio}, after: [collect]}
+  - id: gate
+    uses: approve
+    when: {value: $reconcile.can_go_on, is: "==", than: false}
+    given: {differences: $reconcile.differences}
+    says: "Holdings and trades are not proved to agree ({differences} differences). Go on anyway?"
+  - {id: health, uses: portfolio.health, given: {portfolio: $input.portfolio}, after: [gate]}
+  - {id: ideas, uses: portfolio.ideas, given: {portfolio: $input.portfolio}, after: [gate]}
+  - {id: momentum, uses: portfolio.momentum, given: {portfolio: $input.portfolio}, after: [gate],
+     if_missing: skip}
+  - {id: returns, uses: portfolio.returns, given: {portfolio: $input.portfolio}, after: [gate],
+     if_missing: skip}
+  - {id: drift, uses: portfolio.rebalance, given: {portfolio: $input.portfolio}, after: [health],
+     if_missing: skip}
+  - id: note
+    uses: memory.save
+    given: {title: Weekly portfolio review, text: $input.decision, kind: event, privacy: holdings}
+    after: [drift, ideas, momentum, returns]
+    says: "Keep this decision in your notes: {text}?"
+shows: [collect, reconcile, health, ideas, momentum, returns, drift, note]
+headline: health

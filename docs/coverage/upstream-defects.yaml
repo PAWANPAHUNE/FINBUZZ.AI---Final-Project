@@ -1,0 +1,442 @@
+# Upstream defects at the pinned commit (addendum R08). Each needs a regression test, an overlay or a documented exclusion.
+# disposition: test | overlay | exclusion. status: planned (open) | covered (needs `test: path::name`) | excluded (needs `reason`).
+# A skill cannot be marked built in build-status.yaml while one of its defects is planned; scripts/check_extensions.py fails.
+# Pinned source is never edited. Severity is Claude Code's triage and is open to Codex review.
+upstream_commit: 314ee8b3d4a604d0440cb7c068f694ed18471706
+defects:
+- id: UD-01
+  skill: backtest-expert
+  defect: No OOS, survivorship, look-ahead or cost-table check; red flags are heuristics only (scripts/evaluate_backtest.py:222-299)
+  locations:
+  - scripts/evaluate_backtest.py:222-299
+  affected_workflows:
+  - monthly-performance-review
+  - stockbee-20pct-study-daily
+  - stockbee-fluency-loop
+  - strategy-research-pipeline
+  - trade-memory-loop
+  severity: high
+  kind: method-gap
+  disposition: overlay
+  finbuzz_action: 'overlay: Finbuzz engine adds out-of-sample, survivorship, look-ahead and cost checks; test: biased-test
+    mutants must fail (B-104)'
+  verification: location confirmed at the pinned commit on 2026-12-17 (the first line cited matches the description, or the
+    quoted doc text); behaviour not yet reproduced by a test
+  backlog: B-103
+  status: planned
+- id: UD-02
+  skill: cot-contrarian-detector
+  defect: '--as-of filters on report (position) date, not Friday release date: look-ahead of up to 3 days (scripts/screen_cot_crowding.py:342-344)'
+  locations:
+  - scripts/screen_cot_crowding.py:342-344
+  affected_workflows:
+  - shapiro-contrarian
+  severity: high
+  kind: look-ahead
+  disposition: overlay
+  finbuzz_action: 'overlay: filter on release date; regression test with a position date inside the 3-day gap'
+  verification: location confirmed at the pinned commit on 2026-12-17 (the first line cited matches the description, or the
+    quoted doc text); behaviour covered by a test since 2026-12-26
+  backlog: B-103
+  status: covered
+  test: tests/app/test_positioning.py::test_upstream_defect_ud_02_a_report_counts_only_once_it_is_public
+- id: UD-03
+  skill: crypto-regime-analyzer
+  defect: Series keyed by symbol, so duplicate symbols collide (scripts/data_client.py:334)
+  locations:
+  - scripts/data_client.py:334
+  affected_workflows: []
+  severity: medium
+  kind: data-integrity
+  disposition: overlay
+  finbuzz_action: 'regression test: two symbols that collide; overlay keys series by instrument id'
+  verification: location confirmed at the pinned commit on 2026-12-17 (the first line cited matches the description, or the
+    quoted doc text); behaviour not yet reproduced by a test
+  backlog: B-103
+  status: planned
+- id: UD-04
+  skill: edge-hint-extractor
+  defect: News rows with unparseable or missing timestamps bypass the as-of filter, a look-ahead path (scripts/build_hints.py:138-140)
+  locations:
+  - scripts/build_hints.py:138-140
+  affected_workflows:
+  - stockbee-20pct-study-daily
+  - strategy-research-pipeline
+  severity: high
+  kind: look-ahead
+  disposition: overlay
+  finbuzz_action: 'overlay: reject rows without a parseable timestamp; regression test with a missing timestamp row'
+  verification: location confirmed at the pinned commit on 2026-12-17 (the first line cited matches the description, or the
+    quoted doc text); behaviour not yet reproduced by a test
+  backlog: B-103
+  status: planned
+- id: UD-05
+  skill: exposure-coach
+  defect: 'Zero inputs give composite 50 with no haircut -> 50% ceiling, REDUCE_ONLY (scripts/calculate_exposure.py:394-395,
+    413): fail-open'
+  locations:
+  - scripts/calculate_exposure.py:394-395, 413
+  affected_workflows:
+  - market-regime-daily
+  severity: high
+  kind: fail-open
+  disposition: overlay
+  finbuzz_action: 'overlay: zero inputs must fail closed (no exposure ceiling); regression test'
+  verification: location confirmed at the pinned commit on 2026-12-17 (the first line cited matches the description, or the
+    quoted doc text); behaviour not yet reproduced by a test
+  backlog: B-103
+  status: planned
+- id: UD-06
+  skill: ftd-detector
+  defect: market-top-detector has its own FTD rule (gain >= 1.5%, days 4-7; market-top-detector/scripts/scorer.py:472-478)
+    that disagrees with this skill's 1.25%, days 4-10
+  locations:
+  - market-top-detector/scripts/scorer.py:472-478
+  affected_workflows: []
+  severity: medium
+  kind: inconsistency
+  disposition: exclusion
+  finbuzz_action: 'documented exclusion: two FTD rules kept separate; Finbuzz output states which rule produced a signal'
+  verification: location confirmed at the pinned commit on 2026-12-17 (the first line cited matches the description, or the
+    quoted doc text); behaviour not yet reproduced by a test
+  backlog: B-103
+  status: planned
+- id: UD-07
+  skill: ibd-distribution-day-monitor
+  defect: Field market_below_21ema_or_50ma actually requires below both (scripts/ibd_monitor.py:211-212) vs SKILL.md:60 'or'
+  locations:
+  - scripts/ibd_monitor.py:211-212
+  affected_workflows: []
+  severity: low
+  kind: naming
+  disposition: overlay
+  finbuzz_action: regression test pins the real meaning; overlay renames the field
+  verification: location confirmed at the pinned commit on 2026-12-17 (the first line cited matches the description, or the
+    quoted doc text); behaviour not yet reproduced by a test
+  backlog: B-103
+  status: planned
+- id: UD-08
+  skill: kanchi-dividend-review-monitor
+  defect: bool('false') is truthy, so string flags misfire (kanchi-dividend-review-monitor/scripts/build_review_queue.py:71,
+    267, 325).
+  locations:
+  - kanchi-dividend-review-monitor/scripts/build_review_queue.py:71, 267, 325
+  affected_workflows:
+  - core-portfolio-weekly
+  - kanchi-dividend-weekly
+  severity: medium
+  kind: type-error
+  disposition: overlay
+  finbuzz_action: 'overlay: parse flags strictly; regression test with the string ''false'''
+  verification: location confirmed at the pinned commit on 2026-12-17 (the first line cited matches the description, or the
+    quoted doc text); behaviour covered by a test since 2026-12-26
+  backlog: B-103
+  status: covered
+  test: tests/app/test_income_review.py::test_upstream_defect_ud_08_the_word_false_means_no
+- id: UD-09
+  skill: market-news-analyst
+  defect: Formula says Impact = Price x Breadth + Forward modifier (SKILL.md:142) but worked examples multiply by 1.25 (references/impact_assessment_framework.md,
+    Example Calculations)
+  locations:
+  - skills/market-news-analyst/SKILL.md:142
+  - skills/market-news-analyst/references/impact_assessment_framework.md:98,104
+  affected_workflows:
+  - multi-asset-opportunity-daily
+  severity: low
+  kind: doc-error
+  disposition: exclusion
+  finbuzz_action: 'documented exclusion: worked examples corrected in the Finbuzz copy of the reference'
+  verification: location confirmed at the pinned commit on 2026-12-17 (the first line cited matches the description, or the
+    quoted doc text); behaviour not yet reproduced by a test
+  backlog: B-103
+  status: planned
+- id: UD-10
+  skill: news-reaction-failure-analyzer
+  defect: Default --window-days 10 calendar days holds at most 9 weekday sessions; 3 non-overlapping 3-day clusters with complete
+    windows fit only on holiday-free Thursday/Friday as-of dates, so the default often cannot reach --min-events 3 (scripts/analyze_news_reaction.py:84,
+    637; scripts/reaction_math.py:61, 82)
+  locations:
+  - scripts/analyze_news_reaction.py:84
+  - scripts/analyze_news_reaction.py:637
+  - scripts/reaction_math.py:61
+  - scripts/reaction_math.py:82
+  affected_workflows:
+  - shapiro-contrarian
+  severity: medium
+  kind: method-gap
+  disposition: overlay
+  finbuzz_action: 'overlay: default window sized for the minimum event count; regression test on a Thursday and a Friday'
+  verification: location confirmed at the pinned commit on 2026-12-17 (the first line cited matches the description, or the
+    quoted doc text); behaviour covered by a test since 2026-12-26
+  backlog: B-103
+  status: covered
+  test: tests/app/test_positioning.py::test_upstream_defect_ud_10_the_usual_window_holds_three_separate_news
+- id: UD-11
+  skill: sector-analyst
+  defect: top_half [:n//2+1] and bottom_half [n//2:] overlap, so the middle sector is both leader and laggard (scripts/analyze_sector_rotation.py:377-378)
+  locations:
+  - scripts/analyze_sector_rotation.py:377-378
+  affected_workflows:
+  - multi-asset-opportunity-daily
+  severity: medium
+  kind: logic
+  disposition: overlay
+  finbuzz_action: 'overlay: halves must not overlap; regression test with an odd sector count'
+  verification: location confirmed at the pinned commit on 2026-12-17 (the first line cited matches the description, or the
+    quoted doc text); behaviour not yet reproduced by a test
+  backlog: B-103
+  status: planned
+- id: UD-12
+  skill: sector-analyst
+  defect: 'Freshness fail-open: fetch failure returns None and run continues (scripts/analyze_sector_rotation.py:198-199,
+    733-734); age uses local date.today() calendar days (:212-213)'
+  locations:
+  - scripts/analyze_sector_rotation.py:198-199, 733
+  affected_workflows:
+  - multi-asset-opportunity-daily
+  severity: high
+  kind: fail-open
+  disposition: overlay
+  finbuzz_action: 'overlay: stale or missing data fails closed with a typed status; regression test'
+  verification: location confirmed at the pinned commit on 2026-12-17 (the first line cited matches the description, or the
+    quoted doc text); behaviour not yet reproduced by a test
+  backlog: B-103
+  status: planned
+- id: UD-13
+  skill: signal-postmortem
+  defect: CLI never supplies regime_at_exit so it is always UNKNOWN and REGIME_MISMATCH is unreachable (signal-postmortem/scripts/postmortem_recorder.py:105,
+    134, 234-241, 325).
+  locations:
+  - signal-postmortem/scripts/postmortem_recorder.py:105, 134, 234
+  affected_workflows:
+  - monthly-performance-review
+  - stockbee-fluency-loop
+  - trade-memory-loop
+  severity: medium
+  kind: unreachable
+  disposition: overlay
+  finbuzz_action: 'overlay: supply regime at exit; regression test reaches REGIME_MISMATCH'
+  verification: location confirmed at the pinned commit on 2026-12-17 (the first line cited matches the description, or the
+    quoted doc text); behaviour not yet reproduced by a test
+  backlog: B-103
+  status: planned
+- id: UD-14
+  skill: signal-postmortem
+  defect: batch signal_id not sanitized (path/overwrite risk); missing id becomes pm_unknown (signal-postmortem/scripts/postmortem_recorder.py:142,
+    501) while manual mode validates (signal-postmortem/scripts/postmortem_recorder.py:203).
+  locations:
+  - signal-postmortem/scripts/postmortem_recorder.py:142, 501
+  - signal-postmortem/scripts/postmortem_recorder.py:203
+  affected_workflows:
+  - monthly-performance-review
+  - stockbee-fluency-loop
+  - trade-memory-loop
+  severity: high
+  kind: security
+  disposition: overlay
+  finbuzz_action: 'overlay: validate batch ids like manual mode; regression test with a path-like id'
+  verification: location confirmed at the pinned commit on 2026-12-17 (the first line cited matches the description, or the
+    quoted doc text); behaviour not yet reproduced by a test
+  backlog: B-103
+  status: planned
+- id: UD-15
+  skill: skill-integration-tester
+  defect: Contracts are hard-coded dicts (SKILL_CONTRACTS, HANDOFF_CONTRACTS) compared with each other, not with real skill
+    outputs (skill-integration-tester/scripts/validate_workflows.py:68, 174, 324-341); drift goes undetected.
+  locations:
+  - skill-integration-tester/scripts/validate_workflows.py:68, 174, 324
+  affected_workflows: []
+  severity: medium
+  kind: test-gap
+  disposition: test
+  finbuzz_action: Finbuzz integration tests compare contracts with real skill outputs (B-71); regression test with a drifted
+    output
+  verification: location confirmed at the pinned commit on 2026-12-17 (the first line cited matches the description, or the
+    quoted doc text); behaviour not yet reproduced by a test
+  backlog: B-103
+  status: planned
+- id: UD-16
+  skill: stockbee-setup-fluency-trainer
+  defect: model book rewritten non-atomically and unlocked (stockbee-setup-fluency-trainer/scripts/build_model_book.py:289-298).
+  locations:
+  - stockbee-setup-fluency-trainer/scripts/build_model_book.py:289-298
+  affected_workflows:
+  - stockbee-fluency-loop
+  severity: medium
+  kind: data-integrity
+  disposition: overlay
+  finbuzz_action: 'overlay: atomic write with lock; regression test with two writers'
+  verification: location confirmed at the pinned commit on 2026-12-17 (the first line cited matches the description, or the
+    quoted doc text); behaviour not yet reproduced by a test
+  backlog: B-103
+  status: planned
+- id: UD-17
+  skill: stockbee-setup-fluency-trainer
+  defect: summary hard-codes 5-day horizon even when other horizons set (stockbee-setup-fluency-trainer/scripts/build_model_book.py:664-669
+    vs 603).
+  locations:
+  - stockbee-setup-fluency-trainer/scripts/build_model_book.py:664-669
+  affected_workflows:
+  - stockbee-fluency-loop
+  severity: low
+  kind: logic
+  disposition: overlay
+  finbuzz_action: 'overlay: use the configured horizon; regression test with a non-5-day horizon'
+  verification: location confirmed at the pinned commit on 2026-12-17 (the first line cited matches the description, or the
+    quoted doc text); behaviour not yet reproduced by a test
+  backlog: B-103
+  status: planned
+- id: UD-18
+  skill: trade-performance-coach
+  defect: regex after.*loss matches 'after stop loss' -> revenge_trade false positive (trade-performance-coach/scripts/review_trade_performance.py:431).
+  locations:
+  - trade-performance-coach/scripts/review_trade_performance.py:431
+  affected_workflows:
+  - monthly-performance-review
+  - trade-memory-loop
+  severity: low
+  kind: false-positive
+  disposition: overlay
+  finbuzz_action: 'overlay: tighten the pattern; regression test with ''after stop loss'''
+  verification: location confirmed at the pinned commit on 2026-12-17 (the first line cited matches the description, or the
+    quoted doc text); behaviour not yet reproduced by a test
+  backlog: B-103
+  status: planned
+- id: UD-19
+  skill: trader-memory-core
+  defect: 4-hex ID suffix with no existence check before save; same ticker/type/day collision can overwrite (trader-memory-core/scripts/thesis_store_parts/persistence.py:75-88;
+    trader-memory-core/scripts/thesis_store_parts/lifecycle.py:180).
+  locations:
+  - trader-memory-core/scripts/thesis_store_parts/persistence.py:75-88
+  - trader-memory-core/scripts/thesis_store_parts/lifecycle.py:180
+  affected_workflows:
+  - core-portfolio-weekly
+  - earnings-weekly
+  - kanchi-dividend-weekly
+  - monthly-performance-review
+  - multi-asset-opportunity-daily
+  - shapiro-contrarian
+  - stockbee-20pct-study-daily
+  - stockbee-ep-daily
+  - stockbee-fluency-loop
+  - swing-opportunity-daily
+  - trade-memory-loop
+  severity: high
+  kind: data-integrity
+  disposition: overlay
+  finbuzz_action: 'overlay: check existence before save; regression test with a same-day collision'
+  verification: location confirmed at the pinned commit on 2026-12-17 (the first line cited matches the description, or the
+    quoted doc text); behaviour not yet reproduced by a test
+  backlog: B-103
+  status: planned
+- id: UD-20
+  skill: trader-memory-core
+  defect: CLI postmortem passes no price adapter (trader-memory-core/scripts/thesis_review.py:552) and writes mae/mfe None
+    back, erasing earlier price-backed values (trader-memory-core/scripts/thesis_review.py:113-122).
+  locations:
+  - trader-memory-core/scripts/thesis_review.py:552
+  - trader-memory-core/scripts/thesis_review.py:113-122
+  affected_workflows:
+  - core-portfolio-weekly
+  - earnings-weekly
+  - kanchi-dividend-weekly
+  - monthly-performance-review
+  - multi-asset-opportunity-daily
+  - shapiro-contrarian
+  - stockbee-20pct-study-daily
+  - stockbee-ep-daily
+  - stockbee-fluency-loop
+  - swing-opportunity-daily
+  - trade-memory-loop
+  severity: high
+  kind: data-integrity
+  disposition: overlay
+  finbuzz_action: 'overlay: never overwrite earlier price-backed values with None; regression test'
+  verification: location confirmed at the pinned commit on 2026-12-17 (the first line cited matches the description, or the
+    quoted doc text); behaviour not yet reproduced by a test
+  backlog: B-103
+  status: planned
+- id: UD-21
+  skill: trader-memory-core
+  defect: MAE/MFE uses closes not high/low, prefers adjClose against an unadjusted entry, no sign flip for short futures,
+    source label hard-coded fmp_eod (trader-memory-core/scripts/thesis_review.py:66-75; trader-memory-core/scripts/fmp_price_adapter.py:95).
+  locations:
+  - trader-memory-core/scripts/thesis_review.py:66-75
+  - trader-memory-core/scripts/fmp_price_adapter.py:95
+  affected_workflows:
+  - core-portfolio-weekly
+  - earnings-weekly
+  - kanchi-dividend-weekly
+  - monthly-performance-review
+  - multi-asset-opportunity-daily
+  - shapiro-contrarian
+  - stockbee-20pct-study-daily
+  - stockbee-ep-daily
+  - stockbee-fluency-loop
+  - swing-opportunity-daily
+  - trade-memory-loop
+  severity: high
+  kind: calculation
+  disposition: overlay
+  finbuzz_action: 'overlay: use high and low, unadjusted prices, correct sign for shorts, real source label; hand-calculated
+    test'
+  verification: location confirmed at the pinned commit on 2026-12-17 (the first line cited matches the description, or the
+    quoted doc text); behaviour not yet reproduced by a test
+  backlog: B-103
+  status: planned
+- id: UD-22
+  skill: trader-memory-core
+  defect: summary counts pnl>=0 as win and includes INVALIDATED (trader-memory-core/scripts/thesis_review.py:252-254, 279),
+    unlike weekly-performance-digest (pnl>0, CLOSED only).
+  locations:
+  - trader-memory-core/scripts/thesis_review.py:252-254, 279
+  affected_workflows:
+  - core-portfolio-weekly
+  - earnings-weekly
+  - kanchi-dividend-weekly
+  - monthly-performance-review
+  - multi-asset-opportunity-daily
+  - shapiro-contrarian
+  - stockbee-20pct-study-daily
+  - stockbee-ep-daily
+  - stockbee-fluency-loop
+  - swing-opportunity-daily
+  - trade-memory-loop
+  severity: medium
+  kind: definition
+  disposition: overlay
+  finbuzz_action: 'overlay: one win definition across skills; regression test'
+  verification: location confirmed at the pinned commit on 2026-12-17 (the first line cited matches the description, or the
+    quoted doc text); behaviour not yet reproduced by a test
+  backlog: B-103
+  status: planned
+- id: UD-23
+  skill: weekly-performance-digest
+  defect: win_rate denominator includes CLOSED trades with no P&L (weekly-performance-digest/scripts/generate_weekly_digest.py:244-245
+    vs 275-276).
+  locations:
+  - weekly-performance-digest/scripts/generate_weekly_digest.py:244-245
+  affected_workflows: []
+  severity: medium
+  kind: calculation
+  disposition: overlay
+  finbuzz_action: 'overlay: denominator counts only trades with P&L; regression test'
+  verification: location confirmed at the pinned commit on 2026-12-17 (the first line cited matches the description, or the
+    quoted doc text); behaviour not yet reproduced by a test
+  backlog: B-103
+  status: planned
+- id: UD-24
+  skill: weekly-performance-digest
+  defect: falls back to pnl_pct and mixes it into dollar winner/loser lists while expectancy adds 0.0 (weekly-performance-digest/scripts/generate_weekly_digest.py:243-253,
+    279).
+  locations:
+  - weekly-performance-digest/scripts/generate_weekly_digest.py:243-253, 279
+  affected_workflows: []
+  severity: medium
+  kind: calculation
+  disposition: overlay
+  finbuzz_action: 'overlay: keep percent and dollar series separate; regression test'
+  verification: location confirmed at the pinned commit on 2026-12-17 (the first line cited matches the description, or the
+    quoted doc text); behaviour not yet reproduced by a test
+  backlog: B-103
+  status: planned

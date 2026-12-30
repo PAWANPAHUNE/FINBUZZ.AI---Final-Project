@@ -1,0 +1,139 @@
+# Third inventory: new features proposed on 2026-12-20, built by combining what exists or adding a free tool.
+# PROPOSALS. They join the backlog only when the founder approves the full plan.
+# verdict, sources and note mean the same as in india-tracker.yaml. builds_on names real items.
+checked: 2026-12-20
+ideas:
+  - {id: N-01, name: "Daily market archive", does: "Saves option chains, index members, fund flows and company figures every day, with the date seen.", builds_on: [data-quality-checker, X-AF-2], verdict: full, sources: [upstox, nse_list], note: "Build this first. Minute-level option chains and company figures as first seen cannot be recovered free later.", first: true}
+  - {id: N-02, name: "Forensic accounts check", does: "Looks for warning signs: profit without cash, rising receivables, odd margins, with standard scores (Piotroski, Altman, Beneish).", builds_on: [us-stock-analysis, X-CV-1], verdict: full, sources: [upstox, yahoo], note: "Banks and finance companies need different tests."}
+  - {id: N-03, name: "Promoter and ownership watch", does: "Tracks quarterly changes in promoter, foreign fund and mutual fund holding.", builds_on: [institutional-flow-tracker], verdict: part, sources: [upstox, nse_rss], note: "Shareholding is free. Pledge notices come from an NSE feed that holds only recent items, so that history starts when we begin."}
+  - {id: N-04, name: "Fair value range", does: "Cash-flow value, what growth today's price assumes, and comparison with similar companies. Gives a range, never one number.", builds_on: [us-stock-analysis], verdict: full, sources: [upstox, yahoo], note: ""}
+  - {id: N-05, name: "Small company safety filter", does: "Flags thin trading, repeated circuit hits, high debt and surveillance lists before you look further.", builds_on: [finviz-screener, stockbee-exhaustion-hammer-screener], verdict: part, sources: [upstox, you], note: "The exchange surveillance list has to be saved by hand."}
+  - {id: N-06, name: "Factor scores for Indian shares", does: "Scores each share on value, quality, momentum, low risk and size, and shows which are working now.", builds_on: [relative-strength-ranker, residual-edge-analyzer], verdict: full, sources: [upstox, iima], note: ""}
+  - {id: N-07, name: "Foreign and domestic fund flow board", does: "Shows what foreign and Indian institutions bought and sold, in shares and in futures.", builds_on: [edge-signal-aggregator, X-DIV-03], verdict: full, sources: [upstox, nse_files], note: "Automatic from 1 April 2026. Futures positions back to 2012 are in NSE files you save."}
+  - {id: N-08, name: "Before-the-bell board", does: "GIFT Nifty, US and Asian indices, crude, the rupee and overnight news for your holdings on one screen.", builds_on: [market-environment-analysis, X-AT-028], verdict: full, sources: [upstox, search], note: ""}
+  - {id: N-09, name: "Report and call-transcript reader", does: "Answers questions from annual reports and call transcripts, with the page number for each fact.", builds_on: [X-CV-1, X-AF-1], verdict: full, sources: [documents], note: "You upload the files."}
+  - {id: N-10, name: "Management promise tracker", does: "Lists what management said it would do and checks it against later results.", builds_on: [X-AF-1, trader-memory-core], verdict: full, sources: [documents, upstox], note: "You upload the transcripts."}
+  - {id: N-11, name: "Bull, bear and judge debate", does: "One agent argues for, one against, and a third scores them. Every claim must cite a source.", builds_on: [scenario-analyst, strategy-reviewer], verdict: full, sources: [finbuzz], note: "Uses more of the free AI allowance than a normal answer."}
+  - {id: N-12, name: "Holdings sentiment", does: "Reads news on your holdings and marks tone, with links to the stories.", builds_on: [market-news-analyst], verdict: full, sources: [upstox, search], note: ""}
+  - {id: N-13, name: "India economy board", does: "Inflation, growth, factory output, repo rate and bond yields with their trend and what usually follows.", builds_on: [macro-regime-detector, X-DIV-02], verdict: full, sources: [mospi, rbi], note: "RBI files are saved by hand."}
+  - {id: N-14, name: "Budget and RBI policy day brief", does: "Compares the announcement with the last one and lists the sectors it touches.", builds_on: [scenario-analyzer, X-AT-038], verdict: full, sources: [search, documents], note: ""}
+  - {id: N-15, name: "True cost calculator", does: "Works out brokerage, taxes and charges before a trade and shows the price you need just to break even.", builds_on: [position-sizer, breakout-trade-planner], verdict: full, sources: [upstox], note: ""}
+  - {id: N-16, name: "Circuit-aware fill simulator", does: "Refuses pretend fills when a share is locked at its limit or too thinly traded.", builds_on: [X-EM-3, backtest-expert], verdict: full, sources: [upstox], note: "Makes virtual trading results believable."}
+  - {id: N-17, name: "Forward-test board", does: "Runs several strategies side by side on virtual money from today and ranks them.", builds_on: [X-WF-07, X-EM-3], verdict: full, sources: [upstox], note: ""}
+  - {id: N-18, name: "Three-round strategy contest", does: "Screens many strategies, tests the best, tunes one setting at a time, then checks on unseen data. Indian replacement for the MetaTrader tester.", builds_on: [mt5-robot-tester, X-AT-051], verdict: full, sources: [upstox], note: ""}
+  - {id: N-19, name: "Luck detector", does: "Counts how many ideas were tried and lowers the score of any winner that could be chance.", builds_on: [backtest-expert, X-AF-3], verdict: full, sources: [finbuzz], note: ""}
+  - {id: N-20, name: "Volatility forecast", does: "Forecasts how much a share or index may move, as a range, and is dropped if it cannot beat a simple average.", builds_on: [volatility-target-sizer], verdict: full, sources: [upstox], note: "Forecasts size of movement, not direction."}
+  - {id: N-21, name: "Calendar effect tester", does: "Tests claims such as expiry week or Budget day moves, with a proper significance check.", builds_on: [edge-hint-extractor, backtest-expert], verdict: full, sources: [upstox], note: ""}
+  - {id: N-22, name: "Regime-based allocation test", does: "Tests rules that move money between share, gold and cash ETFs as conditions change.", builds_on: [macro-regime-detector, exposure-coach], verdict: full, sources: [upstox], note: ""}
+  - {id: N-23, name: "Options position board", does: "Open interest, put-call ratio, max pain and how they changed today.", builds_on: [options-strategy-advisor], verdict: full, sources: [upstox], note: ""}
+  - {id: N-24, name: "Is volatility cheap or dear", does: "Compares today's option volatility with its own past.", builds_on: [options-strategy-advisor], verdict: part, sources: [upstox, yahoo], note: "India VIX history is free from 2008. History for single shares starts when we begin saving."}
+  - {id: N-25, name: "Expiry-day risk check", does: "Warns about fast losses near expiry and share options that end in delivery of actual shares.", builds_on: [futures-position-sizer, X-DIV-12], verdict: full, sources: [upstox], note: ""}
+  - {id: N-26, name: "Protect-my-shares planner", does: "Compares covered calls, protective puts and collars on shares you own, with cost and worst case.", builds_on: [options-strategy-advisor, portfolio-manager], verdict: full, sources: [upstox, you], note: ""}
+  - {id: N-27, name: "Portfolio hedge calculator", does: "Works out how many Nifty futures or puts would offset your holdings, and what that costs.", builds_on: [futures-position-sizer, portfolio-manager], verdict: full, sources: [upstox, you], note: ""}
+  - {id: N-28, name: "Futures premium and rollover monitor", does: "Compares futures with share prices and shows the cost of moving to next month.", builds_on: [X-DIV-12], verdict: full, sources: [upstox], note: ""}
+  - {id: N-29, name: "Options backtest on real past prices", does: "Tests option strategies on prices that actually traded in expired contracts.", builds_on: [options-strategy-advisor, X-DIV-16], verdict: part, sources: [fyers, nse_files, icici], note: "Two years of daily prices are free with a FYERS account. Older daily prices are in NSE files, but NSE's website terms bar using them for simulation, so they stay off until the founder has permission."}
+  - {id: N-30, name: "Survivorship-free share backtest", does: "Tests on the shares that were really in the index each year, including ones that failed.", builds_on: [backtest-expert, X-DIV-16], verdict: part, sources: [index_history, upstox, nse_files], note: "Past members are free from 2015. Prices of many delisted members are only in NSE files, whose terms bar use in simulation, so those shares are listed as missing until there is permission."}
+  - {id: N-31, name: "Company announcement alert", does: "Alerts you when a company files a notice with the exchange.", builds_on: [X-AT-041], verdict: part, sources: [nse_rss], note: "About five minutes after filing, from NSE's free feed. Alerts within seconds need a paid feed."}
+  - {id: N-32, name: "Mutual fund return explorer", does: "Rolling returns, worst periods, and monthly investing against a lump sum.", builds_on: [X-AF-9], verdict: full, sources: [amfi], note: ""}
+  - {id: N-33, name: "Direct against regular plan cost", does: "Shows in rupees what a fund's commission plan has cost you.", builds_on: [X-AF-9], verdict: full, sources: [amfi, you], note: ""}
+  - {id: N-34, name: "ETF fair price check", does: "Compares an ETF's price with the value of what it holds, and how closely it follows its index.", builds_on: [X-AF-11], verdict: full, sources: [upstox, amfi], note: "End of day."}
+  - {id: N-35, name: "Gold comparison", does: "Compares gold ETFs and listed gold bonds on price, cost and time to maturity.", builds_on: [X-AF-11], verdict: full, sources: [upstox, you], note: ""}
+  - {id: N-36, name: "Deposit, bond and fund comparison", does: "Compares fixed deposits, government bonds and debt funds after tax.", builds_on: [X-AF-10], verdict: part, sources: [rbi, amfi, you], note: "Deposit and corporate bond rates are typed in."}
+  - {id: N-37, name: "IPO scorecard", does: "Subscription, price against similar companies, use of money, and how past issues of that size performed.", builds_on: [X-AF-12], verdict: full, sources: [upstox, documents], note: ""}
+  - {id: N-38, name: "Company event calendar", does: "Dividends, bonus shares, splits and rights issues for everything you own or watch.", builds_on: [kanchi-dividend-review-monitor], verdict: part, sources: [upstox, nse_rss], note: "Buybacks and mergers come from NSE feeds, which hold only recent items."}
+  - {id: N-39, name: "All accounts in one view", does: "Joins several brokers, fund folios and family accounts into one portfolio from uploaded statements.", builds_on: [X-AF-4, X-AT-027], verdict: full, sources: [you], note: "Files are read on your computer."}
+  - {id: N-40, name: "Return explained", does: "Splits your return into market, sector and your own choices, against a Nifty ETF.", builds_on: [portfolio-manager, residual-edge-analyzer], verdict: full, sources: [upstox, iima, you], note: ""}
+  - {id: N-41, name: "Portfolio optimiser with Indian limits", does: "Suggests weights within your rules, whole shares only, and shows how unstable the answer is.", builds_on: [X-WF-01, X-DIV-07], verdict: full, sources: [upstox], note: "Uses skfolio, a free library."}
+  - {id: N-42, name: "Crisis replay", does: "Shows what 2008, 2020 and other falls would have done to today's holdings.", builds_on: [scenario-analyzer, X-CV-2], verdict: full, sources: [upstox, yahoo], note: "Shares listed later use their sector's fall."}
+  - {id: N-43, name: "Hidden concentration finder", does: "Finds holdings that move together or belong to the same business group.", builds_on: [portfolio-manager, X-AT-056], verdict: full, sources: [upstox], note: "The business group list is written by us."}
+  - {id: N-44, name: "Days-to-exit check", does: "Estimates how long it would take to sell each holding without moving its price.", builds_on: [position-sizer, X-AT-059], verdict: full, sources: [upstox], note: ""}
+  - {id: N-45, name: "India tax view", does: "Short and long-term gains, loss set-off, dividends and a year-end checklist. Indian replacement for the US tax skill.", builds_on: [kanchi-dividend-us-tax-accounting, X-AF-4], verdict: part, sources: [you, documents], note: "Free to run, but rules must be copied from official sources and checked by a tax professional before you rely on them."}
+  - {id: N-46, name: "Goal planner", does: "Works out the monthly amount for a house, education or retirement, with a range of outcomes.", builds_on: [X-DIV-07], verdict: full, sources: [you, amfi], note: ""}
+  - {id: N-47, name: "Net worth and cash flow", does: "Reads bank statements you upload, sorts spending and shows what is left to invest.", builds_on: [X-AF-15], verdict: full, sources: [you], note: "Sorted by code on your computer; statements are not sent to an AI."}
+  - {id: N-48, name: "Financial health check", does: "Checks emergency money, insurance gap, loan burden and savings rate.", builds_on: [X-AF-15, X-CV-2], verdict: full, sources: [you], note: ""}
+  - {id: N-49, name: "Retirement schemes projector", does: "Projects PPF, EPF and NPS balances at rates you enter.", builds_on: [X-AF-15], verdict: full, sources: [you], note: ""}
+  - {id: N-50, name: "Alerts in plain words", does: "You type 'tell me if HDFC Bank falls 5% on high volume' and it becomes a checked rule.", builds_on: [X-AT-014, X-CV-5], verdict: full, sources: [upstox], note: ""}
+  - {id: N-51, name: "Alerts on your phone", does: "Sends reports and alerts through a Telegram bot.", builds_on: [X-AT-070], verdict: full, sources: [finbuzz], note: "The bot is free. Holdings are left out of messages unless you allow it."}
+  - {id: N-52, name: "Conditional order ticket", does: "Prepares an order when your condition is met and waits for you. Runs on virtual money.", builds_on: [X-EM-3, X-EM-4], verdict: full, sources: [upstox], note: "Real orders stay switched off until the legal, broker and security checks pass.", locked: true}
+  - {id: N-53, name: "Voice notes to journal", does: "You speak after a trade and it becomes a journal entry.", builds_on: [trader-memory-core], verdict: part, sources: [you], note: "Groq has a speech model. Whether the free plan includes it still has to be checked in your console."}
+  - {id: N-54, name: "Ask your portfolio", does: "Chat about your own holdings. Code finds the numbers and the AI explains them.", builds_on: [portfolio-manager, X-PF-10], verdict: full, sources: [you, upstox], note: "Goes only to Groq or Claude, as you chose."}
+  - {id: N-55, name: "Model switchboard", does: "Moves to the next allowed AI service when one is full, and never sends private data to a service that learns from it.", builds_on: [X-PF-13, X-AF-6], verdict: full, sources: [finbuzz], note: "Uses LiteLLM, a free tool."}
+  - {id: N-56, name: "Indian market rule book", does: "A searchable set of SEBI, RBI and exchange rules with dates and page numbers.", builds_on: [X-PF-11], verdict: full, sources: [documents], note: "Official PDFs saved by hand."}
+  - {id: N-57, name: "Exam paper for the agents", does: "Indian finance questions with known answers, run after every change.", builds_on: [skill-integration-tester, dual-axis-skill-reviewer], verdict: full, sources: [finbuzz], note: ""}
+  - {id: N-58, name: "Answers in Indian languages", does: "Explains results in Hindi, Marathi and others, with numbers kept exactly as calculated.", builds_on: [X-DIV-19], verdict: part, sources: [finbuzz], note: "The free models' quality in these languages is not tested yet."}
+areas:
+  - name: "Equity investing"
+    topics:
+      - {name: "Long-term and value", ids: [us-stock-analysis, value-dividend-screener, N-04]}
+      - {name: "Growth", ids: [canslim-screener, us-undervalued-growth-screener]}
+      - {name: "Dividend", ids: [dividend-growth-ranker, kanchi-dividend-sop, X-DIV-09]}
+      - {name: "Momentum", ids: [relative-strength-ranker, N-06]}
+      - {name: "Small companies", ids: [N-05, finviz-screener]}
+      - {name: "Sector-based", ids: [sector-analyst, theme-detector]}
+  - name: "Trading"
+    topics:
+      - {name: "Swing and positional", ids: [vcp-screener, swing-opportunity-daily, X-DIV-10]}
+      - {name: "Intraday", ids: [vcp-intraday-entry, X-AT-014]}
+      - {name: "Quantitative and systematic", ids: [edge-pipeline-orchestrator, X-DIV-15]}
+      - {name: "Algorithmic", ids: [X-CV-6, X-EM-3, X-EM-5]}
+  - name: "Derivatives"
+    topics:
+      - {name: "Futures", ids: [futures-position-sizer, N-28]}
+      - {name: "Options and strategy analysis", ids: [options-strategy-advisor, N-23, N-29]}
+      - {name: "Greeks and volatility", ids: [options-strategy-advisor, N-24, N-20]}
+      - {name: "Hedging", ids: [N-26, N-27]}
+  - name: "Investment instruments"
+    topics:
+      - {name: "Mutual funds and SIPs", ids: [X-AF-9, N-32, N-33]}
+      - {name: "ETFs and index funds", ids: [N-34]}
+      - {name: "Bonds and government securities", ids: [X-AF-10, N-36]}
+      - {name: "REITs and InvITs", ids: [X-AF-13]}
+      - {name: "Commodities and gold", ids: [X-AF-11, N-35, cot-contrarian-detector]}
+      - {name: "Currencies", ids: [X-AF-14]}
+      - {name: "IPOs", ids: [X-AF-12, N-37]}
+  - name: "Portfolio management"
+    topics:
+      - {name: "Construction and optimisation", ids: [X-WF-01, N-41]}
+      - {name: "Monitoring", ids: [portfolio-manager, X-DIV-08]}
+      - {name: "Rebalancing", ids: [X-WF-03, X-AT-018]}
+      - {name: "Benchmarking and attribution", ids: [N-40]}
+      - {name: "Several accounts", ids: [N-39, X-AT-027]}
+  - name: "Quantitative research"
+    topics:
+      - {name: "Strategy discovery", ids: [edge-candidate-agent, trade-hypothesis-ideator, X-WF-08]}
+      - {name: "Backtesting", ids: [backtest-expert, X-DIV-16, N-30]}
+      - {name: "Forward testing and paper trading", ids: [N-17, X-EM-3, N-16]}
+      - {name: "Factor analysis", ids: [residual-edge-analyzer, N-06]}
+      - {name: "Forecasting", ids: [N-20]}
+      - {name: "Strategy optimisation", ids: [N-18, N-19, X-AT-046]}
+  - name: "Financial research"
+    topics:
+      - {name: "Fundamental and valuation", ids: [us-stock-analysis, N-04, X-WF-04]}
+      - {name: "Technical", ids: [technical-analyst, X-DIV-06]}
+      - {name: "Macroeconomic", ids: [macro-regime-detector, N-13, N-14]}
+      - {name: "Sector", ids: [sector-analyst]}
+      - {name: "Sentiment", ids: [market-news-analyst, N-12]}
+      - {name: "Earnings", ids: [earnings-calendar, pead-screener, X-DIV-11]}
+      - {name: "Forensic", ids: [N-02, N-03]}
+  - name: "Risk management"
+    topics:
+      - {name: "Position sizing", ids: [position-sizer, volatility-target-sizer]}
+      - {name: "Drawdown", ids: [drawdown-circuit-breaker, X-AT-053]}
+      - {name: "Stress tests and scenarios", ids: [N-42, scenario-analyzer]}
+      - {name: "Exposure", ids: [exposure-coach, N-43]}
+      - {name: "Trading discipline", ids: [pre-trade-discipline-gate, X-CV-4]}
+  - name: "Financial automation"
+    topics:
+      - {name: "Scheduled research", ids: [X-AT-028, X-AT-029, X-CV-5]}
+      - {name: "Alerts", ids: [N-50, N-51]}
+      - {name: "Opportunity discovery", ids: [X-WF-05, X-AT-041]}
+      - {name: "Portfolio automation", ids: [X-AT-018, X-AT-024]}
+      - {name: "Strategy monitoring", ids: [X-AT-048]}
+      - {name: "Conditional trade execution", ids: [N-52, X-EM-4]}
+  - name: "Personal finance"
+    topics:
+      - {name: "Goals", ids: [N-46]}
+      - {name: "Asset allocation", ids: [X-DIV-07, N-22]}
+      - {name: "Cash flow", ids: [N-47]}
+      - {name: "Financial health", ids: [N-48, N-49]}
+      - {name: "Tax-aware analysis", ids: [N-45]}

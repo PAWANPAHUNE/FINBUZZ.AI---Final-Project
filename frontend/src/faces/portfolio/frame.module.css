@@ -1,0 +1,23 @@
+/* The room these faces stand in, and the few words they say: a verdict, one figure, the rest a press away. */
+.face { container-type: inline-size; position: relative; overflow: hidden; border-radius: 28px; padding: clamp(18px, 3.4cqi, 40px); color: var(--c-ink);
+  background:
+    radial-gradient(70% 55% at 8% 0%, color-mix(in srgb, var(--c-light) 34%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--c-sheet-2), var(--c-land) 78%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--c-ink) 12%, transparent), 0 30px 70px -30px var(--c-land); }
+.face p, .face h2, .face dl, .face dd, .face ul, .face ol { margin: 0; padding: 0; }
+.face li { list-style: none; }
+.face button, .face input, .face summary { font: inherit; color: inherit; }
+.face button, .face summary { cursor: pointer; }
+.face button:focus-visible, .face input:focus-visible, .face summary:focus-visible, .face [tabindex]:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 3px; }
+.face[data-still] *, .face[data-still] *::before, .face[data-still] *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .face *, .face *::before, .face *::after { animation: none !important; transition: none !important; } }
+.verdict { font-size: clamp(23px, 3.2cqi, 36px); font-weight: var(--w-light, 300); line-height: 1.2; max-width: 24em; text-wrap: balance; }
+.big { font-size: clamp(46px, 8cqi, 88px); font-weight: var(--w-light, 300); line-height: 1.08; letter-spacing: -0.02em; }
+.sub { font-size: 16px; color: var(--c-ink-2); }
+.quiet { font-size: 15px; color: var(--c-ink-2); }
+.more { margin-top: 14px; }
+.more > summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 99px; border: 1px solid var(--c-line-2); font-size: 15px; list-style: none; }
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary::after { content: "+"; color: var(--c-ink-2); }
+.more[open] > summary::after { content: "\2212"; }
+.more > div { display: grid; gap: 8px; padding-top: 14px; }

@@ -1,0 +1,294 @@
+{
+ "capability": "options.expiry",
+ "run_id": "1631fa7d-06c5-4c57-a912-3f3a42dce9cb",
+ "made": "2026-12-26 01:54:42.537632+05:30",
+ "given": {
+  "slow": false,
+  "asked": "",
+  "given": {
+   "lot": 65,
+   "cash": null,
+   "spot": "24480",
+   "expiry": "2026-12-29",
+   "shares": 0,
+   "symbol": "NIFTY50",
+   "old_file": false,
+   "positions": [
+    {
+     "kind": "call",
+     "lots": 2,
+     "side": "sell",
+     "price": "12.5",
+     "strike": "24500"
+    }
+   ]
+  },
+  "explain": false,
+  "user_class": "founder"
+ },
+ "result": {
+  "as_of": "2026-12-26T00:00:00Z",
+  "market": "IN",
+  "run_id": "1631fa7d-06c5-4c57-a912-3f3a42dce9cb",
+  "status": "ok",
+  "payload": {
+   "data": {
+    "best": 1625.0,
+    "days": 3,
+    "worst": -154895.0,
+    "shares": null
+   },
+   "facts": [
+    {
+     "how": "",
+     "unit": "days",
+     "label": "Days to the end",
+     "value": 3
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Price of the share or index",
+     "value": 24480.0
+    },
+    {
+     "how": "worth at the end - worth now",
+     "unit": "INR",
+     "label": "If the price ends where it is",
+     "value": 1625.0
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Worst within a move of 5%",
+     "value": -154895.0
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Best within a move of 5%",
+     "value": 1625.0
+    },
+    {
+     "how": "spread of the last 60 daily changes",
+     "unit": "%",
+     "label": "A usual day moves it by",
+     "value": 0.98
+    }
+   ],
+   "files": [],
+   "notes": [
+    "Near the end an option close to the price turns from nothing to full worth within minutes. A stop order may be filled far beyond its price.",
+    "Index options end in money, at the average price of the index over the last half hour and not at its last price.",
+    "Whoever sells an option or trades a future must leave margin with the broker. Its sum is not in here: the exchange's risk file is not read by Finbuzz. Your broker's margin calculator shows it."
+   ],
+   "charts": [
+    {
+     "x": [
+      23256.0,
+      23745.6,
+      23990.4,
+      24235.2,
+      24480.0,
+      24724.8,
+      24969.6,
+      25214.4,
+      25704.0
+     ],
+     "kind": "line",
+     "unit": "INR",
+     "marks": [],
+     "title": "Result by price at the end",
+     "series": {
+      "Against now": [
+       1625.0,
+       1625.0,
+       1625.0,
+       1625.0,
+       1625.0,
+       -27599.0,
+       -59423.0,
+       -91247.0,
+       -154895.0
+      ]
+     }
+    }
+   ],
+   "market": "IN",
+   "tables": [
+    {
+     "rows": [
+      [
+       -5.0,
+       23256.0,
+       1625.0
+      ],
+      [
+       -3.0,
+       23745.6,
+       1625.0
+      ],
+      [
+       -2.0,
+       23990.4,
+       1625.0
+      ],
+      [
+       -1.0,
+       24235.2,
+       1625.0
+      ],
+      [
+       0.0,
+       24480.0,
+       1625.0
+      ],
+      [
+       1.0,
+       24724.8,
+       -27599.0
+      ],
+      [
+       2.0,
+       24969.6,
+       -59423.0
+      ],
+      [
+       3.0,
+       25214.4,
+       -91247.0
+      ],
+      [
+       5.0,
+       25704.0,
+       -154895.0
+      ]
+     ],
+     "told": false,
+     "title": "If it ends after this move",
+     "units": [
+      "%",
+      "INR",
+      "INR"
+     ],
+     "columns": [
+      "Move",
+      "Price",
+      "Against now"
+     ]
+    },
+    {
+     "rows": [],
+     "told": false,
+     "title": "Shares and money, if it ends there",
+     "units": [
+      "%",
+      "INR",
+      "shares",
+      "INR"
+     ],
+     "columns": [
+      "Move",
+      "Price",
+      "Shares in or out",
+      "Money you pay"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "Call 24,500",
+       -130,
+       0.0,
+       1625.0,
+       29224.0
+      ]
+     ],
+     "told": false,
+     "title": "One by one",
+     "units": [
+      "",
+      "",
+      "INR",
+      "INR",
+      "INR"
+     ],
+     "columns": [
+      "What",
+      "Units",
+      "In the money by",
+      "Can still bring",
+      "A move of 1% against it costs"
+     ]
+    }
+   ],
+   "headline": "The contracts end in 3 days. Within a move of 5% the result lies between -₹1,54,895 and ₹1,625.",
+   "reason_code": "",
+   "output_class": "calculation"
+  },
+  "sources": [
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": false,
+     "display_others": false
+    },
+    "dataset": "the contracts you entered",
+    "provider": "you",
+    "licence_id": "own",
+    "retrieved_at": "2026-12-25T20:25:19.470105Z"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": false,
+     "display_others": false
+    },
+    "dataset": "the price you entered",
+    "provider": "you",
+    "licence_id": "own",
+    "retrieved_at": "2026-12-25T20:25:19.472732Z"
+   },
+   {
+    "hash": "8d67ee1af11c922d",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:NIFTY50",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:44:22.140836+05:30"
+   }
+  ],
+  "capability": "options.expiry@1",
+  "reason_code": "",
+  "output_class": "calculation",
+  "schema_version": 1,
+  "provenance_kind": "byok"
+ }
+}

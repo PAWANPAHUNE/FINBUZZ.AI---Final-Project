@@ -1,0 +1,676 @@
+# What people ask every day and other files do not hold. Not tax advice. See README.md for the format.
+# Section numbers are those of the Income-tax Act, 2025, in force since April 2026.
+
+# Trading as a business: intraday, futures and options
+
+- name: tax.intraday
+  value: "slab"
+  unit: "how the profit is taxed"
+  from: 2026-04-01
+  to: null
+  source: https://prsindia.org/files/bills_acts/bills_parliament/2025/Bill_as_passed_by_LS_Income_Tax_(No.2)_Bill.pdf
+  verified: false
+  checked: 2026-12-26
+  note: "Shares bought and sold on the same day without delivery are a speculative business of their own. Read in the Income-tax Bill, 2025 as the Lok Sabha passed it, section 66(31) and 113, in the copy of PRS. The site of the tax department refused a program, so the Act itself was not read."
+  not_used: "Told only. No service calculates with it."
+
+- name: tax.intraday.loss_against
+  value: "only profit from other intraday trades"
+  unit: "what a loss may lower"
+  from: 2026-04-01
+  to: null
+  source: https://prsindia.org/files/bills_acts/bills_parliament/2025/Bill_as_passed_by_LS_Income_Tax_(No.2)_Bill.pdf
+  verified: false
+  checked: 2026-12-26
+  note: "Read in the Income-tax Bill, 2025 as the Lok Sabha passed it, section 113(1), in the copy of PRS. The site of the tax department refused a program, so the Act itself was not read."
+  not_used: "Told only. No service calculates with it."
+
+- name: tax.intraday.loss_carried
+  value: 4
+  unit: "years after the year of the loss"
+  from: 2026-04-01
+  to: null
+  source: https://prsindia.org/files/bills_acts/bills_parliament/2025/Bill_as_passed_by_LS_Income_Tax_(No.2)_Bill.pdf
+  verified: false
+  checked: 2026-12-26
+  note: "Only when the return was filed in time. Read in the Income-tax Bill, 2025 as the Lok Sabha passed it, section 113(3), in the copy of PRS. The site of the tax department refused a program, so the Act itself was not read."
+  not_used: "Told only. No service calculates with it."
+
+- name: tax.fo
+  value: "slab"
+  unit: "how the profit is taxed"
+  from: 2026-04-01
+  to: null
+  source: https://prsindia.org/files/bills_acts/bills_parliament/2025/Bill_as_passed_by_LS_Income_Tax_(No.2)_Bill.pdf
+  verified: false
+  checked: 2026-12-26
+  note: "Futures and options on a recognised exchange are an ordinary business and not a speculative one. Brokerage and other costs lower the profit. Read in the Income-tax Bill, 2025 as the Lok Sabha passed it, section 66(31) and 66(33), in the copy of PRS. The site of the tax department refused a program, so the Act itself was not read."
+  not_used: "Told only. No service calculates with it."
+
+- name: tax.fo.loss_against
+  value: "any other income of the same year except salary"
+  unit: "what a loss may lower"
+  from: 2026-04-01
+  to: null
+  source: https://prsindia.org/files/bills_acts/bills_parliament/2025/Bill_as_passed_by_LS_Income_Tax_(No.2)_Bill.pdf
+  verified: false
+  checked: 2026-12-26
+  note: "Also gains on shares, rent and interest. Read in the Income-tax Bill, 2025 as the Lok Sabha passed it, section 109(1), in the copy of PRS. The site of the tax department refused a program, so the Act itself was not read."
+  not_used: "Told only. No service calculates with it."
+
+- name: tax.fo.loss_carried
+  value: 8
+  unit: "years after the year of the loss, then only against business profit"
+  from: 2026-04-01
+  to: null
+  source: https://prsindia.org/files/bills_acts/bills_parliament/2025/Bill_as_passed_by_LS_Income_Tax_(No.2)_Bill.pdf
+  verified: false
+  checked: 2026-12-26
+  note: "Only when the return was filed in time. Read in the Income-tax Bill, 2025 as the Lok Sabha passed it, section 112, in the copy of PRS. The site of the tax department refused a program, so the Act itself was not read."
+  not_used: "Told only. No service calculates with it."
+
+- name: tax.fo.turnover
+  value: "all profits and all losses added up, both counted as plus"
+  unit: "how turnover is counted for an audit"
+  from: null
+  to: null
+  source: https://publication.icai.org/publication/900
+  verified: false
+  checked: 2026-12-26
+  note: "The law does not say how. This is the way of the guidance note of the Institute of Chartered Accountants, known here only from extracts of a search engine. Ask your accountant how the premium of sold options counts."
+  not_used: "Told only. No service calculates with it."
+
+- name: tax.audit_above
+  value: 100000000
+  unit: "INR of turnover a year, when at most 5% of it is in cash"
+  from: 2026-04-01
+  to: null
+  source: https://prsindia.org/files/bills_acts/bills_parliament/2025/Bill_as_passed_by_LS_Income_Tax_(No.2)_Bill.pdf
+  verified: false
+  checked: 2026-12-26
+  note: "Trades through a broker are not in cash. An audit is also needed by who once chose the simple way of the 6 percent and then shows less profit, with an income above the tax-free amount. Read in the Income-tax Bill, 2025 as the Lok Sabha passed it, section 63, in the copy of PRS. The site of the tax department refused a program, so the Act itself was not read."
+  not_used: "Told only. No service calculates with it."
+
+- name: tax.audit_above_cash
+  value: 10000000
+  unit: "INR of turnover a year, when more than 5% of it is in cash"
+  from: 2026-04-01
+  to: null
+  source: https://prsindia.org/files/bills_acts/bills_parliament/2025/Bill_as_passed_by_LS_Income_Tax_(No.2)_Bill.pdf
+  verified: false
+  checked: 2026-12-26
+  note: "Read in the Income-tax Bill, 2025 as the Lok Sabha passed it, section 63, in the copy of PRS. The site of the tax department refused a program, so the Act itself was not read."
+  not_used: "Told only. No service calculates with it."
+
+- name: tax.presumptive_profit
+  value: 6
+  unit: "percent of turnover counts as profit, if you choose the simple way"
+  from: 2026-04-01
+  to: null
+  source: https://prsindia.org/files/bills_acts/bills_parliament/2025/Bill_as_passed_by_LS_Income_Tax_(No.2)_Bill.pdf
+  verified: false
+  checked: 2026-12-26
+  note: "For a turnover up to 3 crore rupees when at most 5 percent of it is in cash, up to 2 crore otherwise. A higher real profit counts instead. Read in the Income-tax Bill, 2025 as the Lok Sabha passed it, section 58, in the copy of PRS. The site of the tax department refused a program, so the Act itself was not read."
+  not_used: "Told only. No service calculates with it."
+
+# Losses on shares and funds
+
+- name: tax.set_off.short_loss
+  value: "any short-term or long-term gain of the year"
+  unit: "what a short-term loss may lower"
+  from: 2026-04-01
+  to: null
+  source: https://prsindia.org/files/bills_acts/bills_parliament/2025/Bill_as_passed_by_LS_Income_Tax_(No.2)_Bill.pdf
+  verified: false
+  checked: 2026-12-26
+  note: "Read in the Income-tax Bill, 2025 as the Lok Sabha passed it, section 108(2), in the copy of PRS. The site of the tax department refused a program, so the Act itself was not read."
+  not_used: "Told only. No service calculates with it."
+
+- name: tax.set_off.long_loss
+  value: "only long-term gains"
+  unit: "what a long-term loss may lower"
+  from: 2026-04-01
+  to: null
+  source: https://prsindia.org/files/bills_acts/bills_parliament/2025/Bill_as_passed_by_LS_Income_Tax_(No.2)_Bill.pdf
+  verified: false
+  checked: 2026-12-26
+  note: "Read in the Income-tax Bill, 2025 as the Lok Sabha passed it, section 108(2), in the copy of PRS. The site of the tax department refused a program, so the Act itself was not read."
+  not_used: "Told only. No service calculates with it."
+
+- name: tax.set_off.other_income
+  value: "never"
+  unit: "whether a loss on shares may lower salary, interest or rent"
+  from: 2026-04-01
+  to: null
+  source: https://prsindia.org/files/bills_acts/bills_parliament/2025/Bill_as_passed_by_LS_Income_Tax_(No.2)_Bill.pdf
+  verified: false
+  checked: 2026-12-26
+  note: "Read in the Income-tax Bill, 2025 as the Lok Sabha passed it, section 109(2), in the copy of PRS. The site of the tax department refused a program, so the Act itself was not read."
+  not_used: "Told only. No service calculates with it."
+
+# Rebate, surcharge and the old regime
+
+- name: tax.new_regime.rebate_most
+  value: 60000
+  unit: "INR of tax"
+  from: 2025-04-01
+  to: null
+  source: https://www.indiabudget.gov.in/budget2025-26/doc/memo.pdf
+  verified: true
+  checked: 2026-12-26
+  note: "For people living in India with an income up to 12 lakh rupees. A little above it, the tax is at most what the income is above 12 lakh."
+  not_used: "Told only. No service calculates with it."
+
+- name: tax.new_regime.rebate_on_gains
+  value: "no"
+  unit: "whether the rebate covers the tax on gains at a fixed rate"
+  from: 2025-04-01
+  to: null
+  source: https://www.indiabudget.gov.in/budget2025-26/doc/memo.pdf
+  verified: true
+  checked: 2026-12-26
+  note: "The memorandum names gains on shares and other income with rates of its own. So tax on such gains is due even when the income is below 12 lakh rupees. What is left of the tax-free first 4 lakh does lower the gain."
+  not_used: "Told only. No service calculates with it."
+
+- name: tax.old_regime.slabs
+  value: [[250000, 0], [500000, 5], [1000000, 20], [null, 30]]
+  unit: "[yearly income up to INR, percent]"
+  from: 2025-04-01
+  to: 2027-03-31
+  source: https://www.indiabudget.gov.in/doc/memo.pdf
+  verified: true
+  checked: 2026-12-26
+  note: "Only for who chooses the old regime. From 60 years on the first 3 lakh are free, from 80 years on the first 5 lakh. Read for the years 2025-26 and 2026-27."
+  not_used: "Told only. No service calculates with it."
+
+- name: tax.old_regime.rebate_up_to
+  value: 500000
+  unit: "INR of yearly income"
+  from: 2026-04-01
+  to: null
+  source: https://prsindia.org/files/bills_acts/bills_parliament/2025/Bill_as_passed_by_LS_Income_Tax_(No.2)_Bill.pdf
+  verified: false
+  checked: 2026-12-26
+  note: "The rebate is at most 12,500 rupees. It may lower the tax on short-term gains on shares and not that on long-term ones. Read in the Income-tax Bill, 2025 as the Lok Sabha passed it, section 156(1) and 198(7), in the copy of PRS. The site of the tax department refused a program, so the Act itself was not read."
+  not_used: "Told only. No service calculates with it."
+
+- name: tax.section_80c
+  value: 150000
+  unit: "INR a year taken off the income, only in the old regime"
+  from: 2026-04-01
+  to: null
+  source: https://prsindia.org/files/bills_acts/bills_parliament/2025/Bill_as_passed_by_LS_Income_Tax_(No.2)_Bill.pdf
+  verified: false
+  checked: 2026-12-26
+  note: "EPF, PPF, ELSS funds, life insurance, NSC, Sukanya Samriddhi, the tax-saving deposit and repaid home loans share this one amount. It is section 123 now. In the new regime it does not count. Read in the Income-tax Bill, 2025 as the Lok Sabha passed it, section 123, with 202(2), in the copy of PRS. The site of the tax department refused a program, so the Act itself was not read."
+  not_used: "Told only. No service calculates with it."
+
+- name: tax.nps_more
+  value: 50000
+  unit: "INR a year taken off the income for your own NPS payments, only in the old regime"
+  from: 2026-04-01
+  to: null
+  source: https://prsindia.org/files/bills_acts/bills_parliament/2025/Bill_as_passed_by_LS_Income_Tax_(No.2)_Bill.pdf
+  verified: false
+  checked: 2026-12-26
+  note: "It was section 80CCD(1B). It comes on top of the 1.5 lakh of 80C. What the employer pays into NPS counts in both regimes, up to 14 percent of the salary in the new one. Read in the Income-tax Bill, 2025 as the Lok Sabha passed it, section 124(3), with 202(2), in the copy of PRS. The site of the tax department refused a program, so the Act itself was not read."
+  not_used: "Told only. No service calculates with it."
+
+- name: tax.section_80d
+  value: 25000
+  unit: "INR a year taken off the income for health insurance, only in the old regime"
+  from: 2026-04-01
+  to: null
+  source: https://prsindia.org/files/bills_acts/bills_parliament/2025/Bill_as_passed_by_LS_Income_Tax_(No.2)_Bill.pdf
+  verified: false
+  checked: 2026-12-26
+  note: "50,000 when the insured is 60 or older. Insurance for parents has a second amount of the same size. Read in the Income-tax Bill, 2025 as the Lok Sabha passed it, section 126, with 202(2), in the copy of PRS. The site of the tax department refused a program, so the Act itself was not read."
+  not_used: "Told only. No service calculates with it."
+
+- name: tax.standard_deduction
+  value: 75000
+  unit: "INR a year taken off a salary in the new regime"
+  from: 2026-04-01
+  to: null
+  source: https://prsindia.org/files/bills_acts/bills_parliament/2025/Bill_as_passed_by_LS_Income_Tax_(No.2)_Bill.pdf
+  verified: false
+  checked: 2026-12-26
+  note: "In the old regime it is 50,000. Only for salary and pension, never for gains. Read in the Income-tax Bill, 2025 as the Lok Sabha passed it, section 19(1), in the copy of PRS. The site of the tax department refused a program, so the Act itself was not read."
+  not_used: "Told only. No service calculates with it."
+
+- name: tax.surcharge_on_gains_most
+  value: 15
+  unit: "percent of the tax, on gains from shares and funds and on dividends"
+  from: 2025-04-01
+  to: 2027-03-31
+  source: https://www.indiabudget.gov.in/doc/memo.pdf
+  verified: true
+  checked: 2026-12-26
+  note: "10 percent from 50 lakh of yearly income on, 15 percent from 1 crore on, and for these gains never more."
+  not_used: "Told only. No service calculates with it."
+
+# Other income and payments an investor meets
+
+- name: tax.dividend_interest_cost
+  value: 0
+  unit: "percent of the dividend that interest on borrowed money may lower"
+  from: 2026-04-01
+  to: null
+  source: https://www.indiabudget.gov.in/doc/memo.pdf
+  verified: true
+  checked: 2026-12-26
+  note: "Until March 2026 it was up to 20 percent of the dividend."
+  not_used: "Told only. No service calculates with it."
+
+- name: tax.interest
+  value: "slab"
+  unit: "how interest on deposits and bonds is taxed"
+  from: 2026-04-01
+  to: null
+  source: https://prsindia.org/files/bills_acts/bills_parliament/2025/Bill_as_passed_by_LS_Income_Tax_(No.2)_Bill.pdf
+  verified: false
+  checked: 2026-12-26
+  note: "Interest is other income. Read in the Income-tax Bill, 2025 as the Lok Sabha passed it, section 92, in the copy of PRS. The site of the tax department refused a program, so the Act itself was not read."
+  not_used: "Told only. No service calculates with it."
+
+- name: tax.interest_deducted_above
+  value: 50000
+  unit: "INR a year from one bank; the bank takes 10% off above it"
+  from: 2025-04-01
+  to: null
+  source: https://www.indiabudget.gov.in/budget2025-26/doc/memo.pdf
+  verified: true
+  checked: 2026-12-26
+  note: "100,000 rupees for people of 60 or older. It is a payment in advance and not a tax of its own."
+  not_used: "Told only. No service calculates with it."
+
+- name: tax.gift_free_up_to
+  value: 50000
+  unit: "INR a year, all gifts together from people who are not relatives"
+  from: 2026-04-01
+  to: null
+  source: https://prsindia.org/files/bills_acts/bills_parliament/2025/Bill_as_passed_by_LS_Income_Tax_(No.2)_Bill.pdf
+  verified: false
+  checked: 2026-12-26
+  note: "Above it, the whole amount is income. It counts for money, shares, gold and coins. Gifts from relatives, at your wedding or by a will are free without a limit. Read in the Income-tax Bill, 2025 as the Lok Sabha passed it, section 92(2)(m) and 92(3), in the copy of PRS. The site of the tax department refused a program, so the Act itself was not read."
+  not_used: "Told only. No service calculates with it."
+
+- name: tax.gift_cost
+  value: "what the giver paid, and from the day the giver bought"
+  unit: "cost and holding time when you sell shares you were given"
+  from: 2026-04-01
+  to: null
+  source: https://prsindia.org/files/bills_acts/bills_parliament/2025/Bill_as_passed_by_LS_Income_Tax_(No.2)_Bill.pdf
+  verified: false
+  checked: 2026-12-26
+  note: "The same holds for shares you inherit. Read in the Income-tax Bill, 2025 as the Lok Sabha passed it, section 2(101) and 73(1), in the copy of PRS. The site of the tax department refused a program, so the Act itself was not read."
+  not_used: "Told only. No service calculates with it."
+
+- name: tax.gift_relatives
+  value: "husband or wife; brothers and sisters, also those of the husband or wife and of either parent; parents, grandparents, children and grandchildren, also those of the husband or wife; and the husbands and wives of all of these"
+  unit: ""
+  from: 2026-04-01
+  to: null
+  source: https://prsindia.org/files/bills_acts/bills_parliament/2025/Bill_as_passed_by_LS_Income_Tax_(No.2)_Bill.pdf
+  verified: false
+  checked: 2026-12-26
+  note: "Friends and cousins are not among them. Read in the Income-tax Bill, 2025 as the Lok Sabha passed it, section 92(5)(g), in the copy of PRS. The site of the tax department refused a program, so the Act itself was not read."
+  not_used: "Told only. No service calculates with it."
+
+- name: tax.gain_year
+  value: "as income of the year in which the sale takes place"
+  unit: ""
+  from: 2026-04-01
+  to: null
+  source: https://prsindia.org/files/bills_acts/bills_parliament/2025/Bill_as_passed_by_LS_Income_Tax_(No.2)_Bill.pdf
+  verified: false
+  checked: 2026-12-26
+  note: "A gain arises from the transfer of what you own, and other sections name a few other cases, such as a buyback. Read in the Income-tax Bill, 2025 as the Lok Sabha passed it, section 67(1), in the copy of PRS. The site of the tax department refused a program, so the Act itself was not read."
+  not_used: "Told only. No service calculates with it."
+
+- name: tax.ppf
+  value: "the interest and what is paid out are free of tax"
+  unit: ""
+  from: 2026-04-01
+  to: null
+  source: https://prsindia.org/files/bills_acts/bills_parliament/2025/Bill_as_passed_by_LS_Income_Tax_(No.2)_Bill.pdf
+  verified: false
+  checked: 2026-12-26
+  note: "The law frees every payment from a provident fund of the Central Government. Interest on own payments above 5 lakh rupees a year is not free, and PPF takes less than that in a year. Read in the Income-tax Bill, 2025 as the Lok Sabha passed it, Schedule II, table, serial number 3, in the copy of PRS. The site of the tax department refused a program, so the Act itself was not read."
+  not_used: "Told only. No service calculates with it."
+
+- name: tax.ssy
+  value: "the interest and what is paid out are free of tax"
+  unit: ""
+  from: 2026-04-01
+  to: null
+  source: https://prsindia.org/files/bills_acts/bills_parliament/2025/Bill_as_passed_by_LS_Income_Tax_(No.2)_Bill.pdf
+  verified: false
+  checked: 2026-12-26
+  note: "Every payment from an account of the Sukanya Samriddhi Account Scheme, 2019. Read in the Income-tax Bill, 2025 as the Lok Sabha passed it, Schedule II, table, serial number 5, in the copy of PRS. The site of the tax department refused a program, so the Act itself was not read."
+  not_used: "Told only. No service calculates with it."
+
+- name: tax.nps_paid_out_free
+  value: 60
+  unit: "percent of the balance"
+  from: 2026-04-01
+  to: null
+  source: https://prsindia.org/files/bills_acts/bills_parliament/2025/Bill_as_passed_by_LS_Income_Tax_(No.2)_Bill.pdf
+  verified: false
+  checked: 2026-12-26
+  note: "When the account is closed or you leave the scheme. The new exit rules let you take up to 80% at once; whether the part above 60% is taxed was not found in what we read. Read in the Income-tax Bill, 2025 as the Lok Sabha passed it, Schedule II, table, serial number 6, in the copy of PRS. The site of the tax department refused a program, so the Act itself was not read."
+  not_used: "Told only. No service calculates with it."
+
+- name: tax.crypto
+  value: 30
+  unit: "percent of the gain"
+  from: 2026-04-01
+  to: null
+  source: https://prsindia.org/files/bills_acts/bills_parliament/2025/Bill_as_passed_by_LS_Income_Tax_(No.2)_Bill.pdf
+  verified: false
+  checked: 2026-12-26
+  note: "Only the price paid lowers the gain. A loss lowers nothing, not even the gain on another coin, and is not carried forward. Read in the Income-tax Bill, 2025 as the Lok Sabha passed it, section 194, in the copy of PRS. The site of the tax department refused a program, so the Act itself was not read."
+  not_used: "Told only. No service calculates with it."
+
+- name: tax.crypto_deducted
+  value: 1
+  unit: "percent of the sale taken off by the exchange"
+  from: 2026-04-01
+  to: null
+  source: https://prsindia.org/files/bills_acts/bills_parliament/2025/Bill_as_passed_by_LS_Income_Tax_(No.2)_Bill.pdf
+  verified: false
+  checked: 2026-12-26
+  note: "It counts towards your tax. Small sums a year are free of it: 50,000 rupees for most people without a business, 10,000 for others. Read in the Income-tax Bill, 2025 as the Lok Sabha passed it, section 393(1), in the copy of PRS. The site of the tax department refused a program, so the Act itself was not read."
+  not_used: "Told only. No service calculates with it."
+
+- name: tax.lrs_collected
+  value: 20
+  unit: "percent collected by the bank on money sent abroad for investing, above 10,00,000 rupees a year"
+  from: 2026-04-01
+  to: null
+  source: https://www.indiabudget.gov.in/doc/memo.pdf
+  verified: true
+  checked: 2026-12-26
+  note: "It is a payment in advance that you get back or set off with your return. Below 10 lakh rupees a year nothing is collected. For study and medical treatment 2 percent."
+  not_used: "Told only. No service calculates with it."
+
+- name: lrs.most
+  value: 250000
+  unit: "USD a financial year for one person"
+  from: null
+  to: null
+  source: https://www.rbi.org.in/commonman/English/scripts/FAQs.aspx?Id=1834
+  verified: true
+  checked: 2026-12-26
+  note: "All purposes together: shares abroad, travel, study, gifts."
+  not_used: "Told only. No service calculates with it."
+
+# Days for the tax return
+
+- name: tax.return_due.gains
+  value: "31 July"
+  unit: "last day for the return of who has salary, gains, interest or dividends (ITR-1, ITR-2)"
+  from: 2026-04-01
+  to: null
+  source: https://www.indiabudget.gov.in/doc/memo.pdf
+  verified: true
+  checked: 2026-12-26
+  note: "After the year has ended in March."
+  not_used: "Told only. No service calculates with it."
+
+- name: tax.return_due.trading
+  value: "31 August"
+  unit: "last day for the return of who trades futures, options or intraday, without an audit (ITR-3, ITR-4)"
+  from: 2026-04-01
+  to: null
+  source: https://www.indiabudget.gov.in/doc/memo.pdf
+  verified: true
+  checked: 2026-12-26
+  note: "New since the budget of 2026; it was 31 July. With an audit it is 31 October."
+  not_used: "Told only. No service calculates with it."
+
+- name: tax.return_due.audit
+  value: "31 October"
+  unit: "last day for the return when the accounts must be audited"
+  from: 2026-04-01
+  to: null
+  source: https://www.indiabudget.gov.in/doc/memo.pdf
+  verified: true
+  checked: 2026-12-26
+  note: "The audit report is due one month before."
+  not_used: "Told only. No service calculates with it."
+
+- name: tax.advance_above
+  value: 10000
+  unit: "INR of tax in a year, above which it is paid in parts before the year ends"
+  from: 2026-04-01
+  to: null
+  source: https://prsindia.org/files/bills_acts/bills_parliament/2025/Bill_as_passed_by_LS_Income_Tax_(No.2)_Bill.pdf
+  verified: false
+  checked: 2026-12-26
+  note: "People of 60 or older without a business pay none in advance. What was already taken off counts first. Read in the Income-tax Bill, 2025 as the Lok Sabha passed it, section 403 and 404, in the copy of PRS. The site of the tax department refused a program, so the Act itself was not read."
+  not_used: "Told only. No service calculates with it."
+
+- name: tax.advance_parts
+  value: [["by 15 June", "15% of the tax"], ["by 15 September", "45%"], ["by 15 December", "75%"], ["by 15 March", "all of it"]]
+  unit: ""
+  from: 2026-04-01
+  to: null
+  source: https://prsindia.org/files/bills_acts/bills_parliament/2025/Bill_as_passed_by_LS_Income_Tax_(No.2)_Bill.pdf
+  verified: false
+  checked: 2026-12-26
+  note: "Read in the Income-tax Bill, 2025 as the Lok Sabha passed it, section 408, in the copy of PRS. The site of the tax department refused a program, so the Act itself was not read."
+  not_used: "Told only. No service calculates with it."
+
+# Funds on which transaction tax is paid when they are sold
+
+- name: stt.fund.buy
+  value: 0
+  unit: "percent of value"
+  from: null
+  to: null
+  source: https://www.nseindia.com/invest/first-time-investor-sebi-turnover-fees-stt-other-levies
+  verified: true
+  checked: 2026-12-26
+  note: "Units of funds with mostly Indian shares, ETFs too."
+
+- name: stt.fund.sell
+  value: 0.001
+  unit: "percent of value"
+  from: null
+  to: null
+  source: https://www.nseindia.com/invest/first-time-investor-sebi-turnover-fees-stt-other-levies
+  verified: true
+  checked: 2026-12-26
+  note: "Units of funds with mostly Indian shares, ETFs too, also when you give them back to the fund house. No other fund pays it."
+
+# What brokers take when shares leave your account
+
+- name: depository.brokers
+  value: [["Zerodha", 13], ["Angel One", 20], ["Groww", 20], ["Upstox", 20]]
+  unit: "INR before 18% GST, for each share name and day you sell"
+  from: null
+  to: null
+  source: https://zerodha.com/charges/
+  verified: true
+  checked: 2026-12-26
+  note: "With the 3.50 rupees of CDSL in it. Read on 26 December 2026 on the pages of these four brokers: zerodha.com/charges, angelone.in/exchange-transaction-charges, groww.in/pricing, upstox.com/brokerage-charges. Groww takes nothing below 100 rupees. Yours may differ: look at your contract note."
+
+# Trading hours
+
+- name: hours.shares
+  value: "09:15 to 15:30"
+  unit: "Indian time, Monday to Friday except trading holidays"
+  from: 2026-12-07
+  to: null
+  source: https://www.nseindia.com/static/products-services/closing-auction-session
+  verified: true
+  checked: 2026-12-26
+  note: "BSE and NSE. The hours for shares with futures and options changed on 3 August 2026 and again on 7 December 2026."
+
+- name: hours.pre_open
+  value: "09:00 to 09:15"
+  unit: "Indian time; orders are collected for the opening price"
+  from: 2026-09-07
+  to: null
+  source: https://www.nseindia.com/products-services/equity-market-pre-open
+  verified: true
+  checked: 2026-12-26
+  note: "Orders until about 09:10, then the opening price is found."
+  not_used: "Only told; Finbuzz places no orders."
+
+- name: hours.closing_auction
+  value: "15:30 to 15:40"
+  unit: "Indian time; finds the closing price of shares that have futures and options"
+  from: 2026-12-07
+  to: null
+  source: https://www.nseindia.com/static/products-services/closing-auction-session
+  verified: true
+  checked: 2026-12-26
+  note: "Orders from 15:31. It ends by chance in the last two minutes."
+  not_used: "Only told; Finbuzz places no orders."
+
+- name: hours.after_close
+  value: "15:50 to 16:00"
+  unit: "Indian time; trades at the closing price"
+  from: 2026-12-07
+  to: null
+  source: https://www.nseindia.com/static/products-services/closing-auction-session
+  verified: true
+  checked: 2026-12-26
+  note: ""
+  not_used: "Only told; Finbuzz places no orders."
+
+- name: hours.fo
+  value: "09:15 to 15:45"
+  unit: "Indian time"
+  from: 2026-12-07
+  to: null
+  source: https://www.nseindia.com/static/products-services/closing-auction-session
+  verified: true
+  checked: 2026-12-26
+  note: "On its last day an index contract ends at 15:30."
+  not_used: "Only told; Finbuzz places no orders."
+
+- name: hours.currency
+  value: "09:00 to 17:00"
+  unit: "Indian time"
+  from: null
+  to: null
+  source: https://www.nseindia.com/market-data/market-timings
+  verified: true
+  checked: 2026-12-26
+  note: "Pairs with the rupee."
+  not_used: "Only told; Finbuzz places no orders."
+
+- name: hours.commodity
+  value: "09:00 to 23:30"
+  unit: "Indian time, until 23:55 while America has winter time"
+  from: null
+  to: null
+  source: https://www.nseindia.com/market-data/market-timings
+  verified: true
+  checked: 2026-12-26
+  note: "Metals and energy on NSE. Farm goods end at 21:00."
+  not_used: "Only told; Finbuzz places no orders."
+
+- name: hours.muhurat
+  value: "14:20 to 15:30"
+  unit: "Indian time, Sunday 8 November 2026"
+  from: 2026-01-01
+  to: 2026-11-08
+  source: https://nsearchives.nseindia.com/content/circulars/CMTR76941.pdf
+  verified: true
+  checked: 2026-12-26
+  note: "The hour of trading on Diwali."
+
+- name: hours.muhurat
+  value: "Friday, 29 October 2027"
+  unit: "the exchange names the hour later"
+  from: 2026-11-09
+  to: 2027-10-29
+  source: https://nsearchives.nseindia.com/content/circulars/FAOP78112.pdf
+  verified: true
+  checked: 2026-12-26
+  note: "The hour of trading on Diwali."
+
+- name: circuit.market_halts
+  value: [["10% before 13:00", "45 minutes"], ["10% from 13:00 to 14:30", "15 minutes"], ["10% after 14:30", "no stop"], ["15% before 13:00", "1 hour 45 minutes"], ["15% from 13:00 to 14:00", "45 minutes"], ["15% after 14:00", "rest of the day"], ["20% at any time", "rest of the day"]]
+  unit: ""
+  from: 2013-10-11
+  to: null
+  source: https://www.nseindia.com/products-services/equity-market-circuit-breakers
+  verified: true
+  checked: 2026-12-26
+  note: "A move of the Nifty 50 or the Sensex, whichever comes first, up or down. After a stop there are 15 minutes to collect orders."
+  not_used: "Told only. Orders are checked against the band of a share and not against a stop of the whole market."
+
+# New issues and buybacks
+
+- name: ipo.retail_up_to
+  value: 200000
+  unit: "INR for one application as a small investor"
+  from: null
+  to: null
+  source: https://www.sebi.gov.in/sebi_data/meetingfiles/jan-2025/1735725342588_1.pdf
+  verified: false
+  checked: 2026-12-26
+  note: "One application for each PAN. Only a search engine's extract of SEBI's paper was read."
+  not_used: "Told only. No service calculates with it."
+
+- name: ipo.upi_up_to
+  value: 500000
+  unit: "INR for one application paid with UPI"
+  from: 2022-05-01
+  to: null
+  source: https://www.sebi.gov.in/sebi_data/meetingfiles/jul-2023/1688530983272_1.pdf
+  verified: true
+  checked: 2026-12-26
+  note: "The money stays blocked in your bank account until the shares are given out."
+  not_used: "Told only. No service calculates with it."
+
+- name: ipo.listing_after
+  value: 3
+  unit: "working days from the last day of the issue to the first trading day"
+  from: 2023-12-01
+  to: null
+  source: https://www.sebi.gov.in/legal/circulars/aug-2023/reduction-of-timeline-for-listing-of-shares-in-public-issue-from-existing-t-6-days-to-t-3-days_75122.html
+  verified: false
+  checked: 2026-12-26
+  note: "The title of the circular was read; the first day on which it was a must is from a bank's page."
+  not_used: "Told only. No service calculates with it."
+
+- name: buyback.small_share
+  value: 15
+  unit: "percent of a buyback by tender kept for small holders"
+  from: null
+  to: null
+  source: https://www.sebi.gov.in/sebi_data/attachdocs/jul-2026/1784895062551.pdf
+  verified: true
+  checked: 2026-12-26
+  note: "Or their share of the company, if that is more."
+  not_used: "Told only. No service calculates with it."
+
+- name: buyback.small_up_to
+  value: 200000
+  unit: "INR of the shares held on the record date, to count as a small holder"
+  from: null
+  to: null
+  source: https://www.sebi.gov.in/sebi_data/attachdocs/jul-2026/1784895062551.pdf
+  verified: true
+  checked: 2026-12-26
+  note: "At the closing price of that day."
+  not_used: "Told only. No service calculates with it."
+
+# Dividends from the United States
+
+- name: tax.us_dividend_withheld
+  value: 25
+  unit: percent of the dividend, taken off in the United States from a person who lives in India
+  from: null
+  to: null
+  source: https://www.irs.gov/pub/irs-lbi/tax-treaty-table-1.pdf
+  verified: true
+  checked: 2026-12-26
+  note: "The tax service of the United States, table 1 (revised May 2023), India, dividends paid by US corporations, general; the treaty with India, article 10(2)(b), says the same: 25 per cent of the gross amount. Article 25(2)(a): India takes the tax paid there off its own tax on that income."
+  not_used: "Told only. No service calculates with it."

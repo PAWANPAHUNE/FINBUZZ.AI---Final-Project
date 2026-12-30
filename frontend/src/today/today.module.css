@@ -1,0 +1,67 @@
+.today { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+.looks + section { margin-top: calc(-1 * var(--s-3)); }
+.today > :global(.fold), .today > section { min-width: 0; }
+
+.head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--s-6); }
+.head > div { display: grid; justify-items: start; gap: var(--s-3); }
+.says { min-height: 1.28em; font-size: var(--t-says); font-weight: var(--w-light); line-height: 1.28; letter-spacing: -.014em; color: var(--c-ink-2); text-wrap: balance; }
+.figure { display: grid; justify-items: end; gap: var(--s-2); text-align: right; }
+.figure b { font-size: clamp(2.75rem, 1.4rem + 3.2vw, 4.25rem); font-weight: var(--w-light); line-height: 1; letter-spacing: -.045em; white-space: nowrap; }
+.figure span { font-size: 1.1875rem; line-height: 1.4; color: var(--c-ink-2); }
+
+/* Who worked it out, close under the sentence and the figure. */
+.work { margin-block: calc(-1 * var(--s-3)); }
+
+/* The picture. The drops are drawn, the words stand beside them. */
+.drops { position: relative; }
+.drops canvas { position: absolute; pointer-events: none; }
+.drops canvas[data-plain] { display: none; }
+.drops ul { list-style: none; }
+.drops li { position: absolute; }
+.drops li > a, .drops li > span { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; color: inherit; text-decoration: none; border-radius: var(--r-control); }
+.drops li[data-up] > a, .drops li[data-up] > span { justify-content: flex-start; }
+.drops li > a:focus-visible { outline-offset: 2px; }
+.words { display: grid; align-content: start; justify-items: center; height: calc(var(--words) - 6px); text-align: center; line-height: 1.25; transition: opacity var(--m-open); }
+.drops li[data-up] .words { align-content: end; padding-bottom: var(--s-2); }
+.words b { font-weight: var(--w-strong); }
+.words span { font-size: 1.1875rem; }
+.words small { font-size: var(--t-table); color: var(--c-ink-2); opacity: 0; transition: opacity var(--m-open); }
+.drops[data-near] .words { opacity: .62; }
+.drops li[data-near] .words, .drops li[data-near] .words small { opacity: 1; }
+.bar { position: absolute; font-size: var(--t-table); line-height: 1.25rem; color: var(--c-ink-2); pointer-events: none; }
+.blank { display: grid; place-items: center; min-height: 22rem; }
+
+/* What wants a look: the first one stands nearer to the eye, the others behind it. */
+.looks { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s-4) var(--s-6); align-items: stretch; }
+.first { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); padding: var(--s-5) var(--s-6); transition: border-color var(--m-fast); }
+.first[data-near] { border-color: var(--c-line-2); }
+.first h2 { font-size: 1.5rem; }
+.first p { margin-top: var(--s-1); color: var(--c-ink-2); }
+.others { display: grid; gap: var(--s-2); align-content: center; list-style: none; }
+.others a { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-4); align-items: center; padding: var(--s-2) var(--s-4); border-radius: var(--r-control); color: inherit; text-decoration: none; transition: background-color var(--m-fast), scale var(--m-fast) var(--m-curve); }
+.others a:hover, .others a[data-near] { background: color-mix(in srgb, var(--c-glow) 10%, transparent); }
+.others a:active { scale: .99; }
+.others b { grid-column: 1; font-weight: var(--w-strong); }
+.others span { grid-column: 1; font-size: var(--t-table); line-height: 1.35; color: var(--c-ink-2); }
+.others em { grid-column: 2; grid-row: 1 / span 2; display: inline-flex; align-items: center; gap: var(--s-1); font-style: normal; color: var(--c-press); white-space: nowrap; }
+.others em :global(.icon) { width: 1.125rem; height: 1.125rem; transition: translate var(--m-fast) var(--m-curve); }
+.others a:hover em :global(.icon) { translate: 3px 0; }
+.looks > .aside { grid-column: 1 / -1; }
+.aside { color: var(--c-ink-2); }
+
+
+@media (max-width: 63.99rem) {
+  .looks { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 47.99rem) {
+  .head { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+  .figure { justify-items: start; margin-bottom: var(--s-2); text-align: left; }
+  .words { line-height: 1.2; }
+  .words b { font-size: var(--t-table); }
+  .words span { font-size: var(--t-body); }
+  .words small { display: none; }
+  .first { display: grid; padding: var(--s-5); }
+  .others a { padding-inline: 0; }
+  .others em { font-size: 0; gap: 0; }
+  .others em :global(.icon) { width: 1.375rem; height: 1.375rem; }
+}

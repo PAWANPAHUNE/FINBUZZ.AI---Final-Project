@@ -1,0 +1,302 @@
+# Rates set by the Reserve Bank of India.
+
+- name: rates.repo
+  value: 6.25
+  unit: percent a year
+  from: 2019-02-07
+  to: 2019-04-03
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23865
+  verified: true
+  checked: 2026-12-24
+  note: "From table 40 of the RBI's handbook of July 2026."
+
+- name: rates.repo
+  value: 6.0
+  unit: percent a year
+  from: 2019-04-04
+  to: 2019-06-05
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23865
+  verified: true
+  checked: 2026-12-24
+  note: "From table 40 of the RBI's handbook of July 2026."
+
+- name: rates.repo
+  value: 5.75
+  unit: percent a year
+  from: 2019-06-06
+  to: 2019-08-06
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23865
+  verified: true
+  checked: 2026-12-24
+  note: "From table 40 of the RBI's handbook of July 2026."
+
+- name: rates.repo
+  value: 5.4
+  unit: percent a year
+  from: 2019-08-07
+  to: 2019-10-03
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23865
+  verified: true
+  checked: 2026-12-24
+  note: "From table 40 of the RBI's handbook of July 2026."
+
+- name: rates.repo
+  value: 5.15
+  unit: percent a year
+  from: 2019-10-04
+  to: 2020-03-26
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23865
+  verified: true
+  checked: 2026-12-24
+  note: "From table 40 of the RBI's handbook of July 2026."
+
+- name: rates.repo
+  value: 4.4
+  unit: percent a year
+  from: 2020-03-27
+  to: 2020-05-21
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23865
+  verified: true
+  checked: 2026-12-24
+  note: "From table 40 of the RBI's handbook of July 2026."
+
+- name: rates.repo
+  value: 4.0
+  unit: percent a year
+  from: 2020-05-22
+  to: 2022-05-03
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23865
+  verified: true
+  checked: 2026-12-24
+  note: "From table 40 of the RBI's handbook of July 2026."
+
+- name: rates.repo
+  value: 4.4
+  unit: percent a year
+  from: 2022-05-04
+  to: 2022-06-07
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23865
+  verified: true
+  checked: 2026-12-24
+  note: "From table 40 of the RBI's handbook of July 2026."
+
+- name: rates.repo
+  value: 4.9
+  unit: percent a year
+  from: 2022-06-08
+  to: 2022-08-04
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23865
+  verified: true
+  checked: 2026-12-24
+  note: "From table 40 of the RBI's handbook of July 2026."
+
+- name: rates.repo
+  value: 5.4
+  unit: percent a year
+  from: 2022-08-05
+  to: 2022-09-29
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23865
+  verified: true
+  checked: 2026-12-24
+  note: "From table 40 of the RBI's handbook of July 2026."
+
+- name: rates.repo
+  value: 5.9
+  unit: percent a year
+  from: 2022-09-30
+  to: 2022-12-06
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23865
+  verified: true
+  checked: 2026-12-24
+  note: "From table 40 of the RBI's handbook of July 2026."
+
+- name: rates.repo
+  value: 6.25
+  unit: percent a year
+  from: 2022-12-07
+  to: 2023-02-07
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23865
+  verified: true
+  checked: 2026-12-24
+  note: "From table 40 of the RBI's handbook of July 2026."
+
+- name: rates.repo
+  value: 6.5
+  unit: percent a year
+  from: 2023-02-08
+  to: 2025-02-06
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23865
+  verified: true
+  checked: 2026-12-24
+  note: "From table 40 of the RBI's handbook of July 2026."
+
+- name: rates.repo
+  value: 6.25
+  unit: percent a year
+  from: 2025-02-07
+  to: 2025-04-08
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23865
+  verified: true
+  checked: 2026-12-24
+  note: "From table 40 of the RBI's handbook of July 2026."
+
+- name: rates.repo
+  value: 6.0
+  unit: percent a year
+  from: 2025-04-09
+  to: 2025-06-05
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23865
+  verified: true
+  checked: 2026-12-24
+  note: "From table 40 of the RBI's handbook of July 2026."
+
+- name: rates.repo
+  value: 5.5
+  unit: percent a year
+  from: 2025-06-06
+  to: 2025-12-04
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23865
+  verified: true
+  checked: 2026-12-24
+  note: "From table 40 of the RBI's handbook of July 2026."
+
+- name: rates.repo
+  value: 5.25
+  unit: percent a year
+  from: 2025-12-05
+  to: 2026-10-06
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23865
+  verified: true
+  checked: 2026-12-24
+  note: "From table 40 of the RBI's handbook of July 2026."
+
+- name: rates.repo
+  value: 5.5
+  unit: percent a year
+  from: 2026-10-07
+  to: 2026-12-03
+  source: https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63742
+  verified: true
+  checked: 2026-12-24
+  note: "Raised by 0.25 at the meeting of October 2026."
+
+- name: rates.repo
+  value: 6.0
+  unit: percent a year
+  from: 2026-12-04
+  to: null
+  source: https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64220
+  verified: true
+  checked: 2026-12-24
+  note: "Raised by 0.5 at the meeting of 2 to 4 December 2026."
+
+- name: rates.crr
+  value: 3.0
+  unit: percent of deposits
+  from: 2020-03-28
+  to: 2021-03-26
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23865
+  verified: true
+  checked: 2026-12-24
+  note: "From table 40 of the RBI's handbook of July 2026."
+
+- name: rates.crr
+  value: 3.5
+  unit: percent of deposits
+  from: 2021-03-27
+  to: 2021-05-21
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23865
+  verified: true
+  checked: 2026-12-24
+  note: "From table 40 of the RBI's handbook of July 2026."
+
+- name: rates.crr
+  value: 4.0
+  unit: percent of deposits
+  from: 2021-05-22
+  to: 2022-05-20
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23865
+  verified: true
+  checked: 2026-12-24
+  note: "From table 40 of the RBI's handbook of July 2026."
+
+- name: rates.crr
+  value: 4.5
+  unit: percent of deposits
+  from: 2022-05-21
+  to: 2024-12-13
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23865
+  verified: true
+  checked: 2026-12-24
+  note: "From table 40 of the RBI's handbook of July 2026."
+
+- name: rates.crr
+  value: 4.25
+  unit: percent of deposits
+  from: 2024-12-14
+  to: 2024-12-27
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23865
+  verified: true
+  checked: 2026-12-24
+  note: "From table 40 of the RBI's handbook of July 2026."
+
+- name: rates.crr
+  value: 4.0
+  unit: percent of deposits
+  from: 2024-12-28
+  to: 2025-09-05
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23865
+  verified: true
+  checked: 2026-12-24
+  note: "From table 40 of the RBI's handbook of July 2026."
+
+- name: rates.crr
+  value: 3.75
+  unit: percent of deposits
+  from: 2025-09-06
+  to: 2025-10-03
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23865
+  verified: true
+  checked: 2026-12-24
+  note: "From table 40 of the RBI's handbook of July 2026."
+
+- name: rates.crr
+  value: 3.5
+  unit: percent of deposits
+  from: 2025-10-04
+  to: 2025-10-31
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23865
+  verified: true
+  checked: 2026-12-24
+  note: "From table 40 of the RBI's handbook of July 2026."
+
+- name: rates.crr
+  value: 3.25
+  unit: percent of deposits
+  from: 2025-11-01
+  to: 2025-11-28
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23865
+  verified: true
+  checked: 2026-12-24
+  note: "From table 40 of the RBI's handbook of July 2026."
+
+- name: rates.crr
+  value: 3.0
+  unit: percent of deposits
+  from: 2025-11-29
+  to: 2026-07-31
+  source: https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23865
+  verified: true
+  checked: 2026-12-24
+  note: "From table 40 of the RBI's handbook of July 2026."
+
+- name: rates.crr
+  value: 3
+  unit: percent of deposits
+  from: 2026-08-01
+  to: null
+  source: https://www.rbi.org.in/
+  verified: true
+  checked: 2026-12-24
+  note: "The value stands on the first page of the RBI. Its handbook of July 2026 has it from 29 November 2025."
+  not_used: "Only told when somebody asks for it; no service of Finbuzz calculates with it."

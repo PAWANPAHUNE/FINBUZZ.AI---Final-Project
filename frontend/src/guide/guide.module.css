@@ -1,0 +1,50 @@
+/* The map of the guide. The parts themselves are in styles/parts.css. */
+.trail { display: grid; gap: var(--s-3); min-width: 0; }
+.stages { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--s-5); border-bottom: 1px solid var(--c-line); }
+.stages button { all: unset; min-height: var(--h-control); display: inline-flex; align-items: center; cursor: pointer; color: var(--c-press); border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.stages button:hover { text-decoration: underline; text-underline-offset: .25em; }
+.stages button:focus-visible { outline: var(--l-focus) solid var(--c-focus); outline-offset: 2px; }
+.stages button[aria-current] { color: var(--c-ink); font-weight: var(--w-strong); border-bottom-color: var(--c-ink); }
+.stage { position: relative; min-width: 0; outline-offset: 4px; }
+/* The map gives way to the window, so that the button under it stands on the first screen. */
+.box { position: relative; height: clamp(20rem, 100vh - 22.5rem, 42rem); }
+.canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
+.box[data-turning] .canvas { cursor: grabbing; }
+.over { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--s-3) var(--s-4); }
+.foot p { font-size: 1.25rem; color: var(--c-ink-2); }
+.waits { position: absolute; inset: 0; display: grid; place-items: center; }
+
+.over text, .flat text { font: var(--w-normal) .9375rem/1 var(--f-sans); fill: var(--c-ink); }
+.over text { paint-order: stroke; stroke: var(--c-sheet); stroke-width: 3px; stroke-linejoin: round; }
+.over :global(.pin) { font-size: var(--t-h3); font-weight: var(--w-strong); stroke-width: 5px; }
+.over :global(.stem) { stroke: var(--c-ink); stroke-width: 1.5; fill: none; }
+.over :global(.dot) { fill: var(--c-press); stroke: var(--c-sheet); stroke-width: 3; }
+.over :global(.stop) { fill: var(--c-sheet); stroke: var(--c-press); stroke-width: 2; }
+.over :global(.stop.lit), .over :global(.stop.been) { fill: var(--c-press); stroke: var(--c-sheet); }
+.over :global(.stop.behind) { opacity: .45; }
+
+.flat { display: block; width: 100%; height: auto; border: 1px solid var(--c-line-2); background: var(--c-sheet-2); touch-action: pan-y; }
+.hill[data-tone="1"] { fill: color-mix(in srgb, var(--c-ink-3) 14%, var(--c-sheet-2)); }
+.hill[data-tone="2"] { fill: color-mix(in srgb, var(--c-ink-3) 28%, var(--c-sheet-2)); }
+.hill[data-tone="3"] { fill: color-mix(in srgb, var(--c-ink-3) 42%, var(--c-sheet-2)); }
+.hill[data-tone="4"] { fill: color-mix(in srgb, var(--c-ink-3) 56%, var(--c-sheet-2)); }
+.contour { fill: none; stroke: var(--c-ink-2); stroke-width: 1; opacity: .4; }
+.ahead { fill: none; stroke: var(--c-press); stroke-width: 2.5; stroke-dasharray: 9 7; opacity: .75; }
+.walked { fill: none; stroke: var(--c-press); stroke-width: 5; }
+.spot { cursor: pointer; }
+.reach { fill: transparent; }
+.stop { fill: var(--c-sheet); stroke: var(--c-press); stroke-width: 2.5; }
+.lit, .been { fill: var(--c-press); }
+.flat text { font-size: 17px; text-anchor: middle; paint-order: stroke; stroke: var(--c-sheet-2); stroke-width: 4px; }
+.flat .here { font-weight: var(--w-strong); }
+
+@media (max-width: 63.99rem) { .box { height: 27rem; } }
+@media (max-width: 47.99rem) {
+  .box { height: 19rem; }
+  .stages { gap: 0 var(--s-4); }
+  .foot { justify-content: start; }
+  .foot p { flex: 1 1 100%; min-height: 3.4rem; }
+  .flat text { display: none; }
+  .flat .here { display: inline; font-size: 40px; }
+}

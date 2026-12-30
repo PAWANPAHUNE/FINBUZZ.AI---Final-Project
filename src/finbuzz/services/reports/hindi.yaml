@@ -1,0 +1,634 @@
+# The fixed words of Finbuzz in Hindi. A test makes sure that no label is missing and that every
+# digit and every place {} is the same on both sides. A text that is not here is translated by a
+# model, or stays in English and the report says so.
+units:
+  shares: शेयर
+  days: दिन
+  holdings: होल्डिंग
+  trades: सौदे
+  months: महीने
+  years: साल
+  x: गुना
+  files: फ़ाइलें
+
+labels:
+  "yes": हाँ
+  "no": नहीं
+  not known: पता नहीं
+  not stated: बताया नहीं गया
+  not verified: जाँचा नहीं जा सका
+  ok: ठीक
+  kept: सीमा में
+  broken: सीमा टूटी
+  measured: मापा गया
+  not counted: गिना नहीं गया
+  proven: सिद्ध
+  some: कुछ
+  none: कोई नहीं
+  maybe: शायद
+  nobody: किसी ने नहीं
+  market data: बाज़ार का डेटा
+  you or the statement: आप या स्टेटमेंट
+  Finbuzz: Finbuzz
+  share: शेयर
+  etf: ईटीएफ़
+  fund: फ़ंड
+  bond: बॉन्ड
+  gold_bond: गोल्ड बॉन्ड
+  buy: ख़रीद
+  sell: बिक्री
+  calm: शांत
+  careful: सावधान
+  saved: सहेजा गया
+  deleted: हटाया गया
+  same: बराबर
+  # Health
+  Holdings: होल्डिंग
+  Holding: होल्डिंग
+  Symbol: चिह्न
+  Name: नाम
+  Kind: प्रकार
+  Quantity: मात्रा
+  Price: भाव
+  Price of: भाव का दिन
+  Price from: भाव का स्रोत
+  Value: मूल्य
+  Value today: आज का मूल्य
+  Value now: अभी का मूल्य
+  Value then: उस दिन का मूल्य
+  Value of what has a price: जिनका भाव पता है उनका मूल्य
+  Gain on paper: काग़ज़ी लाभ
+  Gain: लाभ
+  Share: हिस्सा
+  Shares: शेयर
+  Sectors: क्षेत्र
+  Sector: क्षेत्र
+  Cash: नकद
+  Cash now: अभी नकद
+  Cash after it: इसके बाद नकद
+  Not matched: मिलान नहीं हुआ
+  Oldest price: सबसे पुराना भाव
+  Prices: भाव
+  Largest holding: सबसे बड़ी होल्डिंग
+  Largest five: सबसे बड़ी पाँच
+  Evenly spread it would be: बराबर बँटी हो तो इतनी
+  Limits kept: सीमाएँ जो क़ायम हैं
+  Limits broken: सीमाएँ जो टूटीं
+  Limits not verified: सीमाएँ जो जाँची नहीं जा सकीं
+  "Limit for one share, all portfolios together": "एक शेयर की सीमा, सभी पोर्टफ़ोलियो मिलाकर"
+  Shares above the limit under Risk limits: जोखिम की सीमाओं में सहेजी सीमा से ऊपर के शेयर
+  Limits no longer kept: सीमाएँ जो अब क़ायम नहीं रहेंगी
+  Your limits: आपकी सीमाएँ
+  Usual marks: आम निशान
+  Limit: सीमा
+  "Limit on {}": "सीमा: {}"
+  State: स्थिति
+  Known part: पक्का हिस्सा
+  Largest possible part: ज़्यादा से ज़्यादा संभव हिस्सा
+  Known part now: अभी पक्का हिस्सा
+  Known part after: बाद में पक्का हिस्सा
+  Largest possible part after: बाद में ज़्यादा से ज़्यादा संभव हिस्सा
+  After: बाद में
+  Why: क्यों
+  "What counts as {}": "किसे गिना जाता है: {}"
+  Counts: गिना जाता है
+  Because: कारण
+  Source and day: स्रोत और दिन
+  Not measured: मापा नहीं गया
+  Volatility and bad days: उतार-चढ़ाव और बुरे दिन
+  Volatility and a bad day: उतार-चढ़ाव और एक बुरा दिन
+  Volatility: उतार-चढ़ाव
+  Volatility now: अभी उतार-चढ़ाव
+  Volatility with the plan: योजना के साथ उतार-चढ़ाव
+  Loss on a bad day now: अभी एक बुरे दिन का नुक़सान
+  Loss on a bad day with the plan: योजना के साथ एक बुरे दिन का नुक़सान
+  The fall: गिरावट
+  Fall: गिरावट
+  Belongs: इसमें आता है
+  Loss: नुक़सान
+  Loss in this fall: इस गिरावट में नुक़सान
+  Largest possible loss in it: इसमें ज़्यादा से ज़्यादा संभव नुक़सान
+  Interest that belongs to no share: ब्याज जो किसी शेयर का नहीं है
+  from your trades and the fees you entered; where a trade has none, by the rule book, and zero where that has no rate: आपके सौदों और डाली गई फ़ीस से; जहाँ सौदे में नहीं है वहाँ नियम-पुस्तिका से, और जहाँ उसमें दर नहीं है वहाँ शून्य
+  only when every row was matched, every share agrees and nothing about the statement is in doubt, such as its day: सिर्फ़ तब जब हर पंक्ति पहचानी गई हो, हर शेयर मेल खाए और विवरण के बारे में कोई शंका न हो, जैसे उसका दिन
+  reached or passed on the worst days of the past year: पिछले साल के सबसे बुरे दिनों में इतना या इससे ज़्यादा
+  sales after charges, dividends and interest: शुल्क के बाद की बिक्री, लाभांश और ब्याज
+  quantity x last price, plus cash: मात्रा x आख़िरी भाव, और नकद
+  something unknown counts toward them: इनमें कुछ ऐसा गिना जाता है जो पता नहीं
+  value after your changes x fall, for what surely belongs: आपके बदलाव के बाद का मूल्य x गिरावट, जो पक्का इसमें आता है उसका
+  if everything unknown fell as well: अगर जो पता नहीं वह सब भी गिरे
+  "value less money paid, for the {} holdings with a known cost": "मूल्य में से चुकाया गया पैसा घटाकर, {} होल्डिंग के लिए जिनकी लागत पता है"
+  1 / sum of squared shares: 1 / हिस्सों के वर्गों का जोड़
+  as traded, not corrected for splits: जैसा सौदा हुआ, शेयर-विभाजन के लिए सुधारा नहीं गया
+  cash: नकद
+  funds, contents not known: फ़ंड, अंदर क्या है पता नहीं
+  no company: कोई कंपनी नहीं
+  The rule: नियम
+  your portfolio: आपका पोर्टफ़ोलियो
+  Volatility in a year: एक साल में उतार-चढ़ाव
+  Loss on a bad day: एक बुरे दिन का नुक़सान
+  "historical VaR: reached or passed on the worst days of the period": "ऐतिहासिक VaR: अवधि के सबसे बुरे दिनों में इतना या इससे ज़्यादा"
+  Average loss on those days: उन दिनों का औसत नुक़सान
+  expected shortfall: अपेक्षित कमी (expected shortfall)
+  Loss on a bad day by the bell curve: सामान्य वितरण से एक बुरे दिन का नुक़सान
+  parametric VaR: पैरामीट्रिक VaR
+  Beta: बीटा
+  move for each 1% move of the index: सूचकांक के हर 1% बदलाव पर बदलाव
+  Worst fall of this mix: इस मिश्रण की सबसे बुरी गिरावट
+  from a high to the low after it, in this period: इस अवधि में एक ऊँचाई से उसके बाद के निचले स्तर तक
+  Days used: कितने दिन लिए गए
+  Where the risk comes from: जोखिम कहाँ से आता है
+  Share of the value: मूल्य में हिस्सा
+  Share of the risk: जोखिम में हिस्सा
+  Pairs that move together most: जोड़े जो सबसे ज़्यादा साथ चलते हैं
+  First: पहला
+  Second: दूसरा
+  Correlation: सहसंबंध
+  The whole market: पूरा बाज़ार
+  Together: कुल
+  First alternative: पहला विकल्प
+  spread the money evenly: पैसा बराबर बाँटना
+  smallest loss in the worst weeks of the past: बीते सबसे बुरे हफ़्तों में सबसे कम नुक़सान
+  as few orders as possible: जितने कम हो सकें उतने सौदे
+  Second alternative: दूसरा विकल्प
+  Lowest in other pasts: दूसरे अतीत में सबसे कम
+  Highest in other pasts: दूसरे अतीत में सबसे ज़्यादा
+  The sectors: क्षेत्र
+  Your choice of shares: आपके चुने शेयर
+  Holdings against trades: होल्डिंग और सौदों का मिलान
+  Holdings against the journal: होल्डिंग और डायरी का मिलान
+  In the journal: डायरी में
+  # Sectors, as NSE names them
+  Financial Services: वित्तीय सेवाएँ
+  Information Technology: सूचना प्रौद्योगिकी
+  Healthcare: स्वास्थ्य सेवा
+  Fast Moving Consumer Goods: रोज़मर्रा का उपभोक्ता सामान
+  Automobile and Auto Components: वाहन और उनके पुर्ज़े
+  Oil Gas & Consumable Fuels: तेल, गैस और ईंधन
+  Metals & Mining: धातु और खनन
+  Construction: निर्माण
+  Construction Materials: निर्माण सामग्री
+  Capital Goods: पूँजीगत सामान
+  Chemicals: रसायन
+  Consumer Durables: टिकाऊ उपभोक्ता सामान
+  Consumer Services: उपभोक्ता सेवाएँ
+  Power: बिजली
+  Realty: रियल एस्टेट
+  Services: सेवाएँ
+  Telecommunication: दूरसंचार
+  Textiles: कपड़ा
+  # Titles of the services
+  All accounts in one view: सभी खाते एक साथ
+  Allocation by a rule: नियम से बँटवारा
+  Ask your portfolio: अपने पोर्टफ़ोलियो से पूछें
+  Build a portfolio to your limits: अपनी सीमाओं में पोर्टफ़ोलियो बनाएँ
+  Dated snapshot: तारीख़ वाली झलक
+  Delete a portfolio: पोर्टफ़ोलियो हटाएँ
+  Drift and rebalancing: खिसकाव और फिर से संतुलन
+  From words to limits: शब्दों से सीमाएँ
+  Hidden concentration: छिपा हुआ जमाव
+  Ideas behind your holdings: आपकी होल्डिंग के पीछे के विचार
+  Momentum of your holdings: आपकी होल्डिंग की रफ़्तार
+  Preview of a plan: योजना की झलक
+  Read holdings without saving: बिना सहेजे होल्डिंग पढ़ें
+  Reconcile holdings: होल्डिंग का मिलान
+  Monthly investment: मासिक निवेश
+  Return explained: प्रतिफल का कारण
+  Mix with less risk: कम जोखिम वाला मिश्रण
+  Save a built plan: बनी योजना सहेजें
+  Save a portfolio: पोर्टफ़ोलियो सहेजें
+  Show a saved portfolio: सहेजा पोर्टफ़ोलियो दिखाएँ
+  What if: अगर ऐसा हो
+  Return of a portfolio: पोर्टफ़ोलियो का प्रतिफल
+  Portfolio report: पोर्टफ़ोलियो की रिपोर्ट
+  Daily summary as a report: दिन का सार, रिपोर्ट के रूप में
+  Build a portfolio to your limits and save the plan: अपनी सीमाओं में पोर्टफ़ोलियो बनाएँ और योजना सहेजें
+  Weekly look at your portfolio: आपके पोर्टफ़ोलियो पर साप्ताहिक नज़र
+  3 months: 3 महीने
+  6 months: 6 महीने
+  12 months: 12 महीने
+  every single holding: हर एक होल्डिंग
+  every single sector: हर एक क्षेत्र
+  everything but cash: नकद छोड़कर सब कुछ
+  number of holdings: होल्डिंग की संख्या
+  banks: बैंक
+  mixed: मिला-जुला
+  nothing to do: कुछ करना नहीं है
+  held without a written idea: बिना लिखे विचार के रखी
+  out of date: पुराना हो गया
+  # Reports
+  Make a report: रिपोर्ट बनाएँ
+  Check a report: रिपोर्ट जाँचें
+  Figures: अंक
+  each links to its source: हर एक अपने स्रोत से जुड़ा है
+  Files: फ़ाइलें
+  File: फ़ाइल
+  Language: भाषा
+  Size in kB: आकार kB में
+  Address: पता
+  Checks: जाँचें
+  Reason: कारण
+  # Plans
+  "{}: what it would buy and sell": "{}: क्या ख़रीदेगी और क्या बेचेगी"
+  Plan: योजना
+  The plan: योजना
+  Side: ओर
+  Charges: शुल्क
+  Side by side: साथ-साथ
+  What: क्या
+  Shares of the money: पैसे के हिस्से
+  Limits after rounding and charges: पूरे शेयर और शुल्क के बाद सीमाएँ
+  "Goal: {}": "लक्ष्य: {}"
+  Goal: लक्ष्य
+  "Prices: the last closing price of one day": "भाव: एक दिन का आख़िरी बंद भाव"
+  "Risk: price changes of the past two years at most": "जोखिम: ज़्यादा से ज़्यादा पिछले दो साल के भाव के बदलाव"
+  Rows that could not be matched: पंक्तियाँ जिनका मिलान नहीं हुआ
+  Rows that were not matched: पंक्तियाँ जिनका मिलान नहीं हुआ
+  Rows that need a look: पंक्तियाँ जिन्हें देखना है
+  Look again: फिर से देखें
+  Funds whose contents are not known: फ़ंड जिनके अंदर क्या है पता नहीं
+  A replay of the great fall of the pandemic: महामारी की बड़ी गिरावट फिर से
+  How much the answer moves with other prices: दूसरे भाव पर जवाब कितना बदलता है
+  Income tax on sales: बिक्री पर आयकर
+  Limits that clash: सीमाएँ जो आपस में टकराती हैं
+  Orders in the plan: योजना में सौदे
+  Bought and sold: ख़रीदा और बेचा
+  Charges of the plan: योजना के शुल्क
+  "from your trades; where none is entered, by the rule book, and zero where that has no rate": "आपके सौदों से; जहाँ कोई दर दर्ज नहीं है वहाँ नियम-पुस्तिका से, और जहाँ उसमें भी दर नहीं है वहाँ शून्य"
+  every order at the last price, by the dated rule book: हर सौदा आख़िरी भाव पर, उस दिन की नियम-पुस्तिका से
+  Nothing better exists: इससे बेहतर कुछ नहीं
+  proved by the solver for the goal of this plan: इस योजना के लक्ष्य के लिए गणना से सिद्ध
+  Real alternatives: असली विकल्प
+  Not traded in a plan: योजना में जिनका सौदा नहीं होता
+  At most this much better: ज़्यादा से ज़्यादा इतना बेहतर
+  # Changes
+  Drift: खिसकाव
+  Invested part now: अभी निवेश किया हुआ हिस्सा
+  "at most, by your rule": आपके नियम से ज़्यादा से ज़्यादा
+  Where this comes from: यह कहाँ से आया
+  Part: हिस्सा
+  Wished: चाहा गया
+  Now: अभी
+  Dates: तारीख़ें
+  Number: संख्या
+  Day: दिन
+  Money: पैसा
+  Market by this rule: इस नियम से बाज़ार
+  "calm: the index closed at or above its 200-day average": "शांत: सूचकांक अपने 200 दिन के औसत पर या ऊपर बंद हुआ"
+  Index: सूचकांक
+  Its 200-day average: उसका 200 दिन का औसत
+  Wanted invested part: जितना हिस्सा निवेश में चाहिए
+  of the shares alone, without the cash: सिर्फ़ शेयरों का, नकद के बिना
+  Orders: सौदे
+  Before you order: सौदा करने से पहले
+  Check: जाँच
+  Fine: ठीक है
+  Detail: ब्योरा
+  Parts beyond the band: दायरे से बाहर के हिस्से
+  Parts not verified: हिस्से जो जाँचे नहीं जा सके
+  Not part of the orders: सौदों में शामिल नहीं
+  Change: बदलाव
+  # The other view
+  The other view: दूसरा नज़रिया
+  About: किस बारे में
+  Objection: आपत्ति
+  # Reconciling
+  In the portfolio: पोर्टफ़ोलियो में
+  Cost: लागत
+  Stated for one: एक के लिए बताई गई
+  By the trades: सौदों से
+  With charges: शुल्क के साथ
+  Shares that agree: शेयर जो मेल खाते हैं
+  Shares that do not agree: शेयर जो मेल नहीं खाते
+  The review may go on: समीक्षा आगे बढ़ सकती है
+  only when every row was matched and every share agrees: सिर्फ़ तब जब हर पंक्ति का मिलान हो और हर शेयर मेल खाए
+  Fingerprint: फ़िंगरप्रिंट
+  # Returns
+  Each share: हर शेयर
+  Put in: लगाया
+  Received: मिला
+  Yearly return: सालाना प्रतिफल
+  Time-weighted, whole time: समय-भारित, पूरी अवधि
+  Not in the return: प्रतिफल में शामिल नहीं
+  money received + value now - money put in: मिला पैसा + अभी का मूल्य - लगाया पैसा
+  Yearly return on your money: आपके पैसे पर सालाना प्रतिफल
+  "XIRR: the one yearly rate that fits every dated payment": "XIRR: वह एक सालाना दर जो हर तारीख़ के भुगतान पर बैठती है"
+  Time-weighted return: समय-भारित प्रतिफल
+  Below its high now: अभी अपने सबसे ऊँचे स्तर से कितना नीचे
+  Worst fall from a high: ऊँचाई से सबसे बड़ी गिरावट
+  "on the time-weighted line since the first trade, so added money is no gain": पहले सौदे से समय-भारित रेखा पर, इसलिए जोड़ा गया पैसा लाभ नहीं गिना जाता
+  of the whole time, as if nothing had been added or taken out: पूरी अवधि का, जैसे न कुछ जोड़ा गया न निकाला गया
+  Money put in: लगाया गया पैसा
+  purchases and charges: ख़रीद और शुल्क
+  Money received: मिला पैसा
+  sales after charges, and dividends: शुल्क के बाद बिक्री, और लाभांश
+  Dividends: लाभांश
+  First trade: पहला सौदा
+  Part of the value that is covered: मूल्य का हिस्सा जो शामिल है
+  From the market: बाज़ार से
+  the same money on the same days in the ETF, sold in the same parts: वही पैसा उन्हीं दिनों ईटीएफ़ में, उन्हीं हिस्सों में बेचा
+  From the sectors: क्षेत्रों से
+  the same in the index of each sector, less the market: वही हर क्षेत्र के सूचकांक में, बाज़ार घटाकर
+  From your choice of shares: आपके चुने शेयरों से
+  price gain of the shares less that of their sector: शेयरों का भाव-लाभ, उनके क्षेत्र का घटाकर
+  Compared with: किससे तुलना
+  Where the gain came from: लाभ कहाँ से आया
+  Sector index: क्षेत्र का सूचकांक
+  # Saved versions
+  Versions: संस्करण
+  Version: संस्करण
+  Saved at: सहेजने का समय
+  Last version: आख़िरी संस्करण
+  Money paid for them: इनके लिए चुकाया पैसा
+  quantity x average cost, where a cost is known: मात्रा x औसत लागत, जहाँ लागत पता है
+  Holdings without a cost: होल्डिंग जिनकी लागत पता नहीं
+  Trades: सौदे
+  Counted on: गिनने का दिन
+  Average cost: औसत लागत
+  Account: खाता
+  Matched: मिलान हुआ
+  Saved portfolios: सहेजे गए पोर्टफ़ोलियो
+  Saved portfolio used: इस्तेमाल किया गया सहेजा पोर्टफ़ोलियो
+  Market: बाज़ार
+  # All accounts
+  Value of all: सबका मूल्य
+  Portfolios: पोर्टफ़ोलियो
+  Portfolio: पोर्टफ़ोलियो
+  Securities: प्रतिभूतियाँ
+  Security: प्रतिभूति
+  Accounts: खाते
+  Rows: पंक्तियाँ
+  Each security in all accounts: हर प्रतिभूति, सभी खातों में
+  Held in: कहाँ है
+  Sets that move together: समूह जो साथ चलते हैं
+  every daily correlation in the set is at least 0.7 over a year: समूह में हर दैनिक सहसंबंध एक साल में कम से कम 0.7 है
+  Business groups held more than once: कारोबारी घराने जो एक से ज़्यादा बार हैं
+  Move together: साथ चलते हैं
+  Lowest correlation: सबसे कम सहसंबंध
+  Same business group: एक ही कारोबारी घराना
+  Group: समूह
+  Weak holdings: कमज़ोर होल्डिंग
+  under the 200-day average and behind the index over 6 months: 200 दिन के औसत से नीचे और 6 महीने में सूचकांक से पीछे
+  Momentum: रफ़्तार
+  Ahead of the index, 6 months: सूचकांक से आगे, 6 महीने
+  Above its 200-day average: अपने 200 दिन के औसत से ऊपर
+  Need a look: देखने की ज़रूरत
+  Ideas: विचार
+  Held without an idea: बिना लिखे विचार के रखी
+  Ideas and holdings: विचार और होल्डिंग
+  Stop: स्टॉप
+  Target: लक्ष्य भाव
+  Look again on: फिर देखने का दिन
+  Id: पहचान
+  if everything unknown belonged to it: अगर जो पता नहीं वह सब इसी में हो
+  "Index over {}": "सूचकांक, अवधि {}"
+  Rupees for one dollar: एक डॉलर के रुपये
+  "close of {}": "बंद भाव, {}"
+  # Words into limits
+  Your words: आपके शब्द
+  What counts: क्या गिना जाता है
+  Rule: नियम
+  Not used: इस्तेमाल नहीं हुआ
+  Limits found: मिली सीमाएँ
+  Parts that are no limit: हिस्से जो सीमा नहीं हैं
+  # Risk service, shown with a portfolio
+  Health of a portfolio: पोर्टफ़ोलियो की सेहत
+  # Daily summary
+  Daily summary: दिन का सार
+  Your portfolios today: आज आपके पोर्टफ़ोलियो
+  Change since the close before: पिछले बंद भाव से बदलाव
+  quantity x (last close - the close before), for what has both: मात्रा x (आख़िरी बंद भाव - उससे पहले का), जिनके दोनों पता हैं
+  Largest moves: सबसे बड़े बदलाव
+  Move: बदलाव
+  Waits for your yes: आपकी हाँ का इंतज़ार
+  Questions: सवाल
+  Asked at: पूछने का समय
+  Question: सवाल
+  Runs of the last day: पिछले एक दिन के काम
+  Runs: काम
+  Finished: पूरे हुए
+  Failed or stopped: असफल या रुके हुए
+  Portfolios with a broken limit: टूटी सीमा वाले पोर्टफ़ोलियो
+  Last close: आख़िरी बंद भाव
+  # The report itself
+  Report: रिपोर्ट
+  Your question: आपका सवाल
+  Answer: जवाब
+  Made for: किसके लिए
+  Values as of: मूल्य इस दिन के
+  Made at: बनाने का समय
+  Good to know: ध्यान रखें
+  This list is empty.: यह सूची ख़ाली है।
+  Left out: छोड़ा गया
+  Where each figure comes from: हर अंक कहाँ से आया
+  In words: शब्दों में
+  "No.": क्रम
+  Prices of: भाव किस दिन के
+  Figure: अंक
+  How it was worked out: कैसे निकाला गया
+  Sources: स्रोत
+  Source: स्रोत
+  Sources of this part: इस हिस्से के स्रोत
+  Data: डेटा
+  Fetched at: कब लिया गया
+  Terms: शर्तें
+  said in a sentence of the result: नतीजे के एक वाक्य में कहा गया
+  taken from the result as it is: नतीजे से जैसा का तैसा
+  How to check this report: इस रिपोर्ट को कैसे जाँचें
+  When this no longer holds: यह कब मान्य नहीं रहेगा
+  Run: रन
+  Proof file: प्रमाण फ़ाइल
+  page: पृष्ठ
+  Warning: चेतावनी
+
+# Full sentences. {{1}} is a figure or a name that code puts in.
+  "Line": "रेखा"
+  "Which": "कौन-सा"
+  "Lowest": "सबसे कम"
+  "Highest": "सबसे ज़्यादा"
+  "Last": "आख़िरी"
+  "One hundred, time-weighted": "सौ से शुरू, समय-भारित"
+  "Below the highest value so far": "अब तक के सबसे ऊँचे मूल्य से नीचे"
+  "Limits on the number of holdings": "होल्डिंग की संख्या की सीमाएँ"
+  "Known number": "पक्की संख्या"
+  "Largest possible number": "ज़्यादा से ज़्यादा संभव संख्या"
+  "Known number now": "पक्की संख्या अभी"
+  "Known number after": "पक्की संख्या बाद में"
+  "Largest possible number after": "बाद में ज़्यादा से ज़्यादा संभव संख्या"
+  "change as little as possible": "जितना कम हो सके उतना बदलाव"
+  "come nearest to your wished shares": "आपके चाहे हुए हिस्सों के सबसे पास पहुँचना"
+  "Loss in a fall as in 2020": "2020 जैसी गिरावट में नुक़सान"
+  "Saved plan used": "इस्तेमाल की गई सहेजी योजना"
+  # How many shares fit
+  "(entry - stop) x shares + charges without brokerage": "(ख़रीद भाव - स्टॉप) x शेयर + दलाली के बिना शुल्क"
+  "Brokerage": "दलाली"
+  "Charges if stopped out": "स्टॉप पर बिकने का शुल्क"
+  "Depository charge for each share name sold, before {{1}}": "हर बेचे गए शेयर नाम पर डिपॉज़िटरी शुल्क, {{1}} से पहले"
+  "Loss at the stop": "स्टॉप पर नुक़सान"
+  "Loss in percent of the account": "खाते के प्रतिशत में नुक़सान"
+  "Money added": "जोड़ा गया पैसा"
+  "Money needed": "ज़रूरी पैसा"
+  "Position size": "कितने शेयर"
+  "Rates of the taxes and exchange charges": "कर और एक्सचेंज शुल्क की दरें"
+  "Set by": "किससे तय हुआ"
+  "What each rule allows": "हर नियम कितने की छूट देता है"
+  "both orders, without brokerage": "दोनों सौदे, दलाली के बिना"
+  "entry x shares + charges without brokerage": "ख़रीद भाव x शेयर + दलाली के बिना शुल्क"
+  "not entered, so the part of {{1}} alone; most brokers take more": "डाला नहीं गया, इसलिए सिर्फ़ {{1}} का हिस्सा; ज़्यादातर ब्रोकर ज़्यादा लेते हैं"
+  "position limit": "एक शेयर की सीमा"
+  "risk": "जोखिम"
+  "rounded down to whole lots": "पूरे लॉट तक घटाया गया"
+  "saved limit for one trade": "एक सौदे की सहेजी सीमा"
+  "saved position limit": "एक शेयर की सहेजी सीमा"
+
+sentences:
+  "{{1}} is called {{2}} now and counts under that name.": "{{1}} का नाम अब {{2}} है और इसी नाम से गिना जाता है।"
+  "{} had no holdings yet on that day, so it is not in it.": "{} में उस दिन तक कोई होल्डिंग नहीं थी, इसलिए वह इसमें नहीं है।"
+  "{} was deleted before that day, so it is not in it.": "{} को उस दिन से पहले हटा दिया गया था, इसलिए वह इसमें नहीं है।"
+  "Whether these had a split or bonus since the holdings were counted is not known: {}. Their numbers are as you saved them.": "होल्डिंग गिनने के बाद इनमें शेयर-विभाजन या बोनस हुआ या नहीं, यह पता नहीं: {}। इनकी संख्या वही है जो आपने सहेजी थी।"
+  "{{1}}: {{2}} shares count as {{3}} because of the split on {{4}}, after these holdings were counted. Save the holdings again once the shares are in your account.": "{{1}}: {{4}} के शेयर-विभाजन के कारण {{2}} शेयर {{3}} गिने गए, क्योंकि होल्डिंग उससे पहले गिनी गई थी। नए शेयर खाते में आ जाएँ तो होल्डिंग फिर सहेजें।"
+  "{{1}}: {{2}} shares count as {{3}} because of the bonus on {{4}}, after these holdings were counted. Save the holdings again once the shares are in your account.": "{{1}}: {{4}} के बोनस के कारण {{2}} शेयर {{3}} गिने गए, क्योंकि होल्डिंग उससे पहले गिनी गई थी। नए शेयर खाते में आ जाएँ तो होल्डिंग फिर सहेजें।"
+  "This portfolio is worth {{1}} [{{2}}].": "इस पोर्टफ़ोलियो का मूल्य {{1}} [{{2}}] है।"
+  "What has a price in it is worth {{1}} [{{2}}].": "इसमें जिनका भाव पता है उनका मूल्य {{1}} [{{2}}] है।"
+  "Its largest holding is {{1}} [{{2}}] of it.": "इसकी सबसे बड़ी होल्डिंग इसका {{1}} [{{2}}] हिस्सा है।"
+  "All portfolios together are worth {{1}} [{{2}}].": "सभी पोर्टफ़ोलियो का कुल मूल्य {{1}} [{{2}}] है।"
+  "What has a price in them is worth {{1}} [{{2}}].": "उनमें जिनका भाव पता है उनका मूल्य {{1}} [{{2}}] है।"
+  "The largest holding is {{1}} [{{2}}] of everything.": "सबसे बड़ी होल्डिंग कुल का {{1}} [{{2}}] हिस्सा है।"
+  "Each portfolio is tested against its own limits. No limit is saved for all of them together.": "हर पोर्टफ़ोलियो को उसकी अपनी सीमाओं पर जाँचा गया है। सबके लिए मिलाकर कोई सीमा सहेजी नहीं गई है।"
+  "The limits and wished shares of each portfolio belong to it. They are not used for all portfolios together.": "हर पोर्टफ़ोलियो की सीमाएँ और चाहे गए हिस्से उसी के हैं। सभी पोर्टफ़ोलियो के लिए मिलाकर वे इस्तेमाल नहीं होते।"
+  "Rows of your statement were not used, so holdings may be missing. No limit is called kept while that is so.": "आपके स्टेटमेंट की कुछ पंक्तियाँ इस्तेमाल नहीं हुईं, इसलिए कुछ होल्डिंग छूटी हो सकती हैं। जब तक ऐसा है, कोई सीमा पूरी हुई नहीं कही जाती।"
+  rows of your statement may be missing here: आपके स्टेटमेंट की कुछ पंक्तियाँ यहाँ छूटी हो सकती हैं
+  "nothing called {} is in our data": "{} नाम का कुछ भी हमारे डेटा में नहीं है"
+  "Where it is known what was paid, the value less that money is {{1}} [{{2}}].": "जहाँ पता है कि कितना पैसा लगा, वहाँ मूल्य घटा वह पैसा {{1}} [{{2}}] है।"
+  "The money received and the value now, less the {{1}} [{{2}}] put in, come to {{3}} [{{4}}].": "मिला पैसा और अभी का मूल्य, घटा लगाया गया {{1}} [{{2}}], कुल {{3}} [{{4}}] है।"
+  "The yearly return on this money is {{1}} [{{2}}].": "इस पैसे पर सालाना प्रतिफल {{1}} [{{2}}] है।"
+  "The time-weighted return of the whole time is {{1}} [{{2}}].": "पूरी अवधि का समय-भारित प्रतिफल {{1}} [{{2}}] है।"
+  "The change since the close before is {{1}} [{{2}}].": "पिछले बंद भाव से बदलाव {{1}} [{{2}}] है।"
+  "not known for {}": "{} के बारे में पता नहीं"
+  "not known for {}; even if all of it counted, the limit would be kept": "{} के बारे में पता नहीं; अगर वह पूरा गिना जाए तब भी सीमा नहीं टूटेगी"
+  "no sector known for {}": "{} का क्षेत्र पता नहीं"
+  "no sector known for {}; even if all of it counted, the limit would be kept": "{} का क्षेत्र पता नहीं; अगर वह पूरा गिना जाए तब भी सीमा नहीं टूटेगी"
+  rows that were not matched: पंक्तियाँ जिनका मिलान नहीं हुआ
+  it was not matched to a security: इसका किसी प्रतिभूति से मिलान नहीं हुआ
+  there is no list of securities to look it up in: ऐसी कोई प्रतिभूति-सूची नहीं है जिसमें इसे खोजा जाए
+  "Extra limit used: cash: at most {{1}}, set by Finbuzz so that the money stays invested.": "एक और सीमा लगाई गई: नकद ज़्यादा से ज़्यादा {{1}}, Finbuzz ने रखी ताकि पैसा निवेश में रहे।"
+  "Extra limit used: cash: at most {{1}}.": "एक और सीमा लगाई गई: नकद ज़्यादा से ज़्यादा {{1}}।"
+  Income tax on sales is not counted.: बिक्री पर आयकर नहीं गिना गया है।
+  Brokerage is counted as zero. Enter your broker's plan.: दलाली शून्य गिनी गई है। अपने ब्रोकर की दरें डालें।
+  Rates come from the dated rule book.: दरें तारीख़ वाली नियम-पुस्तिका से हैं।
+  Prices are as traded, not corrected for splits.: भाव वैसे हैं जैसे सौदे हुए, शेयर-विभाजन के लिए सुधारे नहीं गए।
+  "Not measured: {}.": "मापा नहीं गया: {}।"
+  "Only {{1}} alternatives really differ from the plan.": "सिर्फ़ {{1}} विकल्प योजना से सचमुच अलग हैं।"
+  "The charges of {{1}} of {{2}} trades were worked out from the rule book, because they are not in your data.": "{{2}} में से {{1}} सौदों के शुल्क नियम-पुस्तिका से निकाले गए, क्योंकि वे आपके डेटा में नहीं हैं।"
+  there are no trades of it: इसका कोई सौदा नहीं है
+  "Charges of the {{1}} and dividends of the indexes are not counted, so the market did a little better than shown.": "{{1}} के शुल्क और सूचकांकों के लाभांश नहीं गिने गए, इसलिए बाज़ार दिखाए गए से थोड़ा बेहतर रहा।"
+  "No sector index for {}. What its sector did is in your own choice.": "{} के लिए क्षेत्र का सूचकांक नहीं है। उसके क्षेत्र का असर आपके अपने चुनाव में गिना गया है।"
+  "{{1}} of {{2}} shares do not agree with the trades.": "{{2}} में से {{1}} शेयर सौदों से मेल नहीं खाते।"
+  "All {{1}} shares agree with the trades, but the statement leaves a doubt: see the notes.": "सभी {{1}} शेयर सौदों से मेल खाते हैं, पर विवरण में एक शंका बाक़ी है: टिप्पणियाँ देखें।"
+  only in the portfolio: सिर्फ़ पोर्टफ़ोलियो में
+  "{{1}} holdings of {{2}} are kept as of {{3}}.": "{{2}} की {{1}} होल्डिंग {{3}} की स्थिति में रखी गईं।"
+  "{{1}} portfolio with {{2}} securities is worth {{3}}.": "{{1}} पोर्टफ़ोलियो, जिसमें {{2}} प्रतिभूतियाँ हैं, का मूल्य {{3}} है।"
+  "{{1}} portfolios with {{2}} securities are worth {{3}} together.": "{{1}} पोर्टफ़ोलियो, जिनमें {{2}} प्रतिभूतियाँ हैं, का कुल मूल्य {{3}} है।"
+  "Whether your holdings move together is not known, and {{1}} business groups are held more than once.": "आपकी होल्डिंग साथ चलती हैं या नहीं, यह पता नहीं, और {{1}} कारोबारी घराने एक से ज़्यादा बार हैं।"
+  "{{1}} sets of holdings move together (not known for {{2}} of them), and {{3}} business groups are held more than once.": "होल्डिंग के {{1}} समूह साथ चलते हैं ({{2}} होल्डिंग के बारे में पता नहीं), और {{3}} कारोबारी घराने एक से ज़्यादा बार हैं।"
+  What your funds hold is not known, so they may hold more of the same shares.: आपके फ़ंड में क्या है यह पता नहीं, इसलिए उनमें यही शेयर और भी हो सकते हैं।
+  "{{1}} sets of holdings move together, and {{2}} business groups are held more than once.": "होल्डिंग के {{1}} समूह साथ चलते हैं, और {{2}} कारोबारी घराने एक से ज़्यादा बार हैं।"
+  "The list of business groups was written down on {{1}} and is not checked against filings. A share that is not in it may still belong to a group.": "कारोबारी घरानों की सूची {{1}} को लिखी गई और कंपनी के दस्तावेज़ों से जाँची नहीं गई है। जो शेयर इसमें नहीं है, वह भी किसी घराने का हो सकता है।"
+  "{{1}} of {{2}} measured holdings are weak by this measure.": "इस माप से मापी गई {{2}} में से {{1}} होल्डिंग कमज़ोर हैं।"
+  "strong: above its average and ahead of the index": "मज़बूत: अपने औसत से ऊपर और सूचकांक से आगे"
+  "weak: under its average and behind the index": "कमज़ोर: अपने औसत से नीचे और सूचकांक से पीछे"
+  "{{1}} of {{2}} ideas and holdings need a look.": "{{2}} में से {{1}} विचारों और होल्डिंग को देखना है।"
+  Only prices and dates are tested. Whether the reasons still hold, you decide in the review.: सिर्फ़ भाव और तारीख़ें जाँची जाती हैं। कारण अब भी सही हैं या नहीं, यह आप समीक्षा में तय करते हैं।
+  "You have {{1}} saved portfolios.": "आपके {{1}} सहेजे गए पोर्टफ़ोलियो हैं।"
+  "{{1}} of {{2}} parts are beyond the band of {{3}}.": "{{2}} में से {{1}} हिस्से {{3}} के दायरे से बाहर हैं।"
+  beyond the band: दायरे से बाहर
+  "up to {{1}} if everything unknown belonged to it": "{{1}} तक, अगर जो पता नहीं वह सब इसी में हो"
+  "Only the first purchase is worked out. Run this again on each date: prices will differ.": "सिर्फ़ पहली ख़रीद निकाली गई है। हर तारीख़ पर इसे फिर चलाएँ: भाव अलग होंगे।"
+  A date on a holiday moves to the next trading day.: छुट्टी वाली तारीख़ अगले कारोबारी दिन पर चली जाती है।
+  Nobody tested here whether this rule would have paid. It only follows what you entered.: यहाँ किसी ने नहीं जाँचा कि इस नियम से फ़ायदा होता या नहीं। यह सिर्फ़ वही करता है जो आपने डाला।
+  A calm past is no promise. The mix that was calmest is chosen with hindsight, so its real risk is usually higher than shown.: शांत अतीत कोई वादा नहीं है। सबसे शांत मिश्रण बीते समय को देखकर चुना गया है, इसलिए असली जोखिम आम तौर पर दिखाए गए से ज़्यादा होता है।
+  "returns: a return needs your dated trades, and none are saved. Save the holdings again with a file of your trades": "प्रतिफल: इसके लिए तारीख़ वाले सौदे चाहिए, और कोई सहेजा नहीं है। सौदों की फ़ाइल के साथ होल्डिंग फिर सहेजें"
+  it has no price: इसका भाव नहीं है
+  "Not shown: {}: it gives nearly the same plan as another goal.": "दिखाया नहीं गया: {}: इससे लगभग वही योजना बनती है जो किसी और लक्ष्य से।"
+  "{{1}} of {{2}} limits would no longer be kept and this fall would take {{3}}.": "{{2}} में से {{1}} सीमाएँ अब नहीं रहेंगी और इस गिरावट में {{3}} जाएगा।"
+  "{{1}} of {{2}} limits would no longer be kept and this fall would take {{3}}. It breaks the limit for one share that you saved under Risk limits.": "{{2}} में से {{1}} सीमाएँ अब नहीं रहेंगी और इस गिरावट में {{3}} जाएगा। इससे एक शेयर की वह सीमा टूटती है जो आपने जोखिम की सीमाओं में सहेजी है।"
+  nothing in our data says what is in it: हमारे डेटा में नहीं है कि इसके अंदर क्या है
+  no sector known: क्षेत्र पता नहीं
+  only your own word, and nothing says that it is a share: सिर्फ़ आपका अपना शब्द, और कहीं नहीं लिखा कि यह शेयर है
+  "industry {}": "उद्योग: {}"
+  "member of {{1}}, industry {}": "{{1}} का सदस्य, उद्योग: {}"
+  "industry or sector has a word that starts with {}": "उद्योग या क्षेत्र में ऐसा शब्द है जो इससे शुरू होता है: {}"
+  "industry or sector has a word that starts with {}; or it is a member of {{1}}": "उद्योग या क्षेत्र में ऐसा शब्द है जो इससे शुरू होता है: {}; या यह {{1}} का सदस्य है"
+  The change compares the last two closing prices, corrected for splits. Dividends are not counted.: बदलाव पिछले दो बंद भावों की तुलना है, शेयर-विभाजन के लिए सुधारे हुए। लाभांश नहीं गिने गए।
+  Some portfolios have no limits of their own, so none of those can break.: कुछ पोर्टफ़ोलियो की अपनी कोई सीमा नहीं है, इसलिए उनमें से कोई टूट नहीं सकती।
+  "Portfolios: {{1}}. With a broken limit: {{2}}. Questions that wait for you: {{3}}. Work that failed: {{4}}.": "पोर्टफ़ोलियो: {{1}}। टूटी सीमा वाले: {{2}}। आपका इंतज़ार करते सवाल: {{3}}। असफल काम: {{4}}।"
+  "Portfolios: {{1}}. With a broken limit: {{2}}. Questions that wait for you: {{3}}. Work that failed: {{4}}. Together they break the limit for one share that you saved under Risk limits.": "पोर्टफ़ोलियो: {{1}}। टूटी सीमा वाले: {{2}}। आपका इंतज़ार करते सवाल: {{3}}। असफल काम: {{4}}। सब मिलाकर एक शेयर की वह सीमा टूटती है जो आपने जोखिम की सीमाओं में सहेजी है।"
+  "{}: at most {{1}}": "{}: ज़्यादा से ज़्यादा {{1}}"
+  "{}: at least {{1}}": "{}: कम से कम {{1}}"
+  "{}: at least {{1}} and at most {{2}}": "{}: कम से कम {{1}} और ज़्यादा से ज़्यादा {{2}}"
+  "{{1}}: at most {{2}}": "{{1}}: ज़्यादा से ज़्यादा {{2}}"
+  "{{1}}: at least {{2}}": "{{1}}: कम से कम {{2}}"
+  "{{1}}: at least {{2}} and at most {{3}}": "{{1}}: कम से कम {{2}} और ज़्यादा से ज़्यादा {{3}}"
+  "{{1}} is worth {{2}}. Your limits: {{3}} kept, {{4}} broken, {{5}} not verified.": "{{1}} का मूल्य {{2}} है। आपकी सीमाएँ: {{3}} क़ायम, {{4}} टूटीं, {{5}} जाँची नहीं जा सकीं।"
+  "{{1}} is worth {{2}}. Your limits: {{3}} kept, {{4}} broken, {{5}} not verified. It breaks the limit for one share that you saved under Risk limits.": "{{1}} का मूल्य {{2}} है। आपकी सीमाएँ: {{3}} क़ायम, {{4}} टूटीं, {{5}} जाँची नहीं जा सकीं। इससे एक शेयर की वह सीमा टूटती है जो आपने जोखिम की सीमाओं में सहेजी है।"
+  "{{1}} is worth {{2}}. Usual marks: {{3}} kept, {{4}} broken, {{5}} not verified.": "{{1}} का मूल्य {{2}} है। आम निशान: {{3}} क़ायम, {{4}} टूटे, {{5}} जाँचे नहीं जा सके।"
+  "{{1}} is worth {{2}}. Usual marks: {{3}} kept, {{4}} broken, {{5}} not verified. It breaks the limit for one share that you saved under Risk limits.": "{{1}} का मूल्य {{2}} है। आम निशान: {{3}} क़ायम, {{4}} टूटे, {{5}} जाँचे नहीं जा सके। इससे एक शेयर की वह सीमा टूटती है जो आपने जोखिम की सीमाओं में सहेजी है।"
+  Some rows were not matched or have no price. No percent limit is called kept while that is so.: कुछ पंक्तियों का मिलान नहीं हुआ या उनका भाव नहीं है। जब तक ऐसा है, किसी प्रतिशत सीमा को क़ायम नहीं कहा जाता।
+  Some prices come from you or from the statement, not from the market.: कुछ भाव आपके या स्टेटमेंट के हैं, बाज़ार के नहीं।
+  Nothing in our data says what the funds hold, so they count as a possible part of every group.: हमारे डेटा में यह नहीं है कि फ़ंड के अंदर क्या है, इसलिए वे हर समूह के संभावित हिस्से में गिने जाते हैं।
+  You have set no limits. The usual marks come from general practice; they were not made for India, and nobody checked that they fit you.: आपने कोई सीमा नहीं रखी है। आम निशान सामान्य चलन से हैं; वे भारत के लिए नहीं बने और किसी ने नहीं जाँचा कि वे आपके लिए ठीक हैं।
+  No limits are saved with this portfolio, so usual marks are shown. They come from general practice; they were not made for India, and nobody checked that they fit you.: इस पोर्टफ़ोलियो के साथ कोई सीमा सहेजी नहीं है, इसलिए आम निशान दिखाए गए हैं। वे सामान्य चलन से हैं; वे भारत के लिए नहीं बने और किसी ने नहीं जाँचा कि वे आपके लिए ठीक हैं।
+  The risk could not be measured; the reason is in the table.: जोखिम मापा नहीं जा सका; कारण तालिका में है।
+  Nothing was changed. Charges and taxes of the trades are not in it.: कुछ भी बदला नहीं गया। सौदों के शुल्क और कर इसमें नहीं हैं।
+  This is a proposal by your own rules. Nothing was ordered or saved.: यह आपके अपने नियमों से बना प्रस्ताव है। न कोई सौदा हुआ, न कुछ सहेजा गया।
+  Limits count what is not known as if all of it were in the group.: जो पता नहीं, उसे सीमाओं में ऐसे गिना जाता है जैसे वह पूरा उसी समूह में हो।
+  ETFs are counted with the taxes of shares, which are higher than their own, so the real charges are not more.: ईटीएफ़ पर शेयरों वाला कर गिना गया है, जो उनके अपने कर से ज़्यादा है, इसलिए असली शुल्क इससे ज़्यादा नहीं होंगे।
+  The other view is written by a model that saw only labels. It is an opinion.: दूसरा नज़रिया एक मॉडल ने लिखा है जिसने सिर्फ़ नाम-पट्टियाँ देखीं। यह एक राय है।
+  The other view had no objection that rests on something that was tested.: दूसरे नज़रिए में ऐसी कोई आपत्ति नहीं थी जो किसी जाँची गई बात पर टिकी हो।
+  Nothing was ordered. You place each order yourself, and the price will be another one.: कोई सौदा नहीं हुआ। हर सौदा आप ख़ुद करते हैं, और भाव अलग होगा।
+  There is not enough money for this plan at today's prices.: आज के भाव पर इस योजना के लिए पैसा काफ़ी नहीं है।
+  Cash that lies idle, and taxes on gains, are not in it.: पड़ा हुआ नकद और लाभ पर कर इसमें नहीं हैं।
+  Something is left out, so this is the return of a part.: कुछ छूट गया है, इसलिए यह एक हिस्से का ही प्रतिफल है।
+  This covers one period. It does not prove skill or its absence.: यह एक ही अवधि की बात है। इससे न हुनर सिद्ध होता है, न उसकी कमी।
+  Dividends without an entry of yours are worked out from the shares held on the ex-day. Whether they reached you is not checked.: जिन लाभांशों को आपने नहीं लिखा, वे एक्स-दिन पर रखे शेयरों से निकाले गए हैं। वे आप तक पहुँचे या नहीं, यह जाँचा नहीं गया।
+  Prices are corrected for splits; dividends are not counted. A weak share is a reason to look, no order to sell.: भाव शेयर-विभाजन के लिए सुधारे गए हैं; लाभांश नहीं गिने गए। कमज़ोर शेयर देखने का कारण है, बेचने का आदेश नहीं।
+  Shares that moved apart in the last year can still fall together.: जो शेयर पिछले साल अलग-अलग चले, वे भी साथ गिर सकते हैं।
+  "A plan is ready. Orders: {{1}}. Alternatives: {{2}}. Limits not verified: {{3}}.": "योजना तैयार है। सौदे: {{1}}। विकल्प: {{2}}। जिन सीमाओं की जाँच नहीं हो सकी: {{3}}।"
+  "A plan is ready. Orders: {{1}}. Alternatives: {{2}}. It keeps every limit.": "योजना तैयार है। सौदे: {{1}}। विकल्प: {{2}}। यह हर सीमा के अंदर है।"
+  "A plan is ready. Orders: {{1}}. Alternatives: {{2}}. It keeps the limits that were checked.": "योजना तैयार है। सौदे: {{1}}। विकल्प: {{2}}। यह उन सीमाओं के अंदर है जिनकी जाँच हुई।"
+  "A plan is ready. Orders: {{1}}. Alternatives: {{2}}. It breaks the limit for one share that you saved under Risk limits.": "योजना तैयार है। सौदे: {{1}}। विकल्प: {{2}}। यह एक शेयर की उस सीमा को तोड़ती है जो आपने जोखिम की सीमाओं में सहेजी है।"
+  "A plan is ready. Orders: {{1}}. Alternatives: {{2}}. You have set no limits.": "योजना तैयार है। सौदे: {{1}}। विकल्प: {{2}}। आपने कोई सीमा तय नहीं की है।"
+  "By your rule the market is careful, so at most {{1}} is invested. A plan is ready. Orders: {{2}}. Alternatives: {{3}}. Limits not verified: {{4}}.": "आपके नियम से बाज़ार में सावधानी का समय है, इसलिए ज़्यादा से ज़्यादा {{1}} निवेश में रहेगा। योजना तैयार है। सौदे: {{2}}। विकल्प: {{3}}। जिन सीमाओं की जाँच नहीं हो सकी: {{4}}।"
+  "By your rule the market is careful, so at most {{1}} is invested. A plan is ready. Orders: {{2}}. Alternatives: {{3}}. It keeps every limit.": "आपके नियम से बाज़ार में सावधानी का समय है, इसलिए ज़्यादा से ज़्यादा {{1}} निवेश में रहेगा। योजना तैयार है। सौदे: {{2}}। विकल्प: {{3}}। यह हर सीमा के अंदर है।"
+  "By your rule the market is careful, so at most {{1}} is invested. A plan is ready. Orders: {{2}}. Alternatives: {{3}}. It keeps the limits that were checked.": "आपके नियम से बाज़ार में सावधानी का समय है, इसलिए ज़्यादा से ज़्यादा {{1}} निवेश में रहेगा। योजना तैयार है। सौदे: {{2}}। विकल्प: {{3}}। यह उन सीमाओं के अंदर है जिनकी जाँच हुई।"
+  "By your rule the market is careful, so at most {{1}} is invested. A plan is ready. Orders: {{2}}. Alternatives: {{3}}. It breaks the limit for one share that you saved under Risk limits.": "आपके नियम से बाज़ार में सावधानी का समय है, इसलिए ज़्यादा से ज़्यादा {{1}} निवेश में रहेगा। योजना तैयार है। सौदे: {{2}}। विकल्प: {{3}}। यह एक शेयर की उस सीमा को तोड़ती है जो आपने जोखिम की सीमाओं में सहेजी है।"
+  "By your rule the market is careful, so at most {{1}} is invested. A plan is ready. Orders: {{2}}. Alternatives: {{3}}. You have set no limits.": "आपके नियम से बाज़ार में सावधानी का समय है, इसलिए ज़्यादा से ज़्यादा {{1}} निवेश में रहेगा। योजना तैयार है। सौदे: {{2}}। विकल्प: {{3}}। आपने कोई सीमा तय नहीं की है।"
+  "By your rule the market is calm, so at most {{1}} is invested. A plan is ready. Orders: {{2}}. Alternatives: {{3}}. Limits not verified: {{4}}.": "आपके नियम से बाज़ार शांत है, इसलिए ज़्यादा से ज़्यादा {{1}} निवेश में रहेगा। योजना तैयार है। सौदे: {{2}}। विकल्प: {{3}}। जिन सीमाओं की जाँच नहीं हो सकी: {{4}}।"
+  "By your rule the market is calm, so at most {{1}} is invested. A plan is ready. Orders: {{2}}. Alternatives: {{3}}. It keeps every limit.": "आपके नियम से बाज़ार शांत है, इसलिए ज़्यादा से ज़्यादा {{1}} निवेश में रहेगा। योजना तैयार है। सौदे: {{2}}। विकल्प: {{3}}। यह हर सीमा के अंदर है।"
+  "By your rule the market is calm, so at most {{1}} is invested. A plan is ready. Orders: {{2}}. Alternatives: {{3}}. It keeps the limits that were checked.": "आपके नियम से बाज़ार शांत है, इसलिए ज़्यादा से ज़्यादा {{1}} निवेश में रहेगा। योजना तैयार है। सौदे: {{2}}। विकल्प: {{3}}। यह उन सीमाओं के अंदर है जिनकी जाँच हुई।"
+  "By your rule the market is calm, so at most {{1}} is invested. A plan is ready. Orders: {{2}}. Alternatives: {{3}}. It breaks the limit for one share that you saved under Risk limits.": "आपके नियम से बाज़ार शांत है, इसलिए ज़्यादा से ज़्यादा {{1}} निवेश में रहेगा। योजना तैयार है। सौदे: {{2}}। विकल्प: {{3}}। यह एक शेयर की उस सीमा को तोड़ती है जो आपने जोखिम की सीमाओं में सहेजी है।"
+  "By your rule the market is calm, so at most {{1}} is invested. A plan is ready. Orders: {{2}}. Alternatives: {{3}}. You have set no limits.": "आपके नियम से बाज़ार शांत है, इसलिए ज़्यादा से ज़्यादा {{1}} निवेश में रहेगा। योजना तैयार है। सौदे: {{2}}। विकल्प: {{3}}। आपने कोई सीमा तय नहीं की है।"
+  "A gain of {{1}}: {{2}} a year on your dated money.": "लाभ {{1}}: तारीख़ के हिसाब से आपके पैसे पर सालाना {{2}}।"
+  "A loss of {{1}}: {{2}} a year on your dated money.": "नुक़सान {{1}}: तारीख़ के हिसाब से आपके पैसे पर सालाना {{2}}।"
+  "Of a gain of {{1}}, {{2}} came from the market, {{3}} from the sectors and {{4}} from your own choice.": "{{1}} के लाभ में से {{2}} बाज़ार से, {{3}} क्षेत्रों से और {{4}} आपके अपने चुनाव से आया।"
+  "All portfolios together are worth {{1}}. Your limits: {{2}} kept, {{3}} broken, {{4}} not verified.": "सभी पोर्टफ़ोलियो का कुल मूल्य {{1}} है। आपकी सीमाएँ: {{2}} क़ायम, {{3}} टूटीं, {{4}} जाँची नहीं जा सकीं।"
+  "All portfolios together are worth {{1}}. Your limits: {{2}} kept, {{3}} broken, {{4}} not verified. It breaks the limit for one share that you saved under Risk limits.": "सभी पोर्टफ़ोलियो का कुल मूल्य {{1}} है। आपकी सीमाएँ: {{2}} क़ायम, {{3}} टूटीं, {{4}} जाँची नहीं जा सकीं। इससे एक शेयर की वह सीमा टूटती है जो आपने जोखिम की सीमाओं में सहेजी है।"
+  "All portfolios together are worth {{1}}. Usual marks: {{2}} kept, {{3}} broken, {{4}} not verified.": "सभी पोर्टफ़ोलियो का कुल मूल्य {{1}} है। आम निशान: {{2}} क़ायम, {{3}} टूटे, {{4}} जाँचे नहीं जा सके।"
+  "All portfolios together are worth {{1}}. Usual marks: {{2}} kept, {{3}} broken, {{4}} not verified. It breaks the limit for one share that you saved under Risk limits.": "सभी पोर्टफ़ोलियो का कुल मूल्य {{1}} है। आम निशान: {{2}} क़ायम, {{3}} टूटे, {{4}} जाँचे नहीं जा सके। इससे एक शेयर की वह सीमा टूटती है जो आपने जोखिम की सीमाओं में सहेजी है।"
+  "{{1}} was worth {{2}} on {{3}}. Your limits: {{4}} kept, {{5}} broken, {{6}} not verified.": "{{3}} को {{1}} का मूल्य {{2}} था। आपकी सीमाएँ: {{4}} क़ायम, {{5}} टूटीं, {{6}} जाँची नहीं जा सकीं।"
+  "{{1}} was worth {{2}} on {{3}}. Usual marks: {{4}} kept, {{5}} broken, {{6}} not verified.": "{{3}} को {{1}} का मूल्य {{2}} था। आम निशान: {{4}} क़ायम, {{5}} टूटे, {{6}} जाँचे नहीं जा सके।"
+  "{{1}}, version {{2}}, saved on {{3}}, does not say of which day it is": "{{1}}, संस्करण {{2}}, {{3}} को सहेजा गया, किस दिन का है यह नहीं लिखा"
+  "{{1}}, version {{2}}, counted on {{3}}": "{{1}}, संस्करण {{2}}, {{3}} की गिनती"
+  "{{1}}, version {{2}}, counted on {{3}}; {{4}}, version {{5}}, counted on {{6}}": "{{1}}, संस्करण {{2}}, {{3}} की गिनती; {{4}}, संस्करण {{5}}, {{6}} की गिनती"
+  "Orders that would lead from {{1}} to {{2}}: {{3}}.": "{{1}} से {{2}} तक पहुँचाने वाले सौदे: {{3}}।"
+  # How many shares fit
+  "A price can jump past a {{1}}, so the loss can be larger.": "भाव {{1}} को लाँघकर आगे जा सकता है, इसलिए नुक़सान इससे ज़्यादा हो सकता है।"
+  "Buy at most {{1}} shares; the limit is your saved limit for one trade.": "ज़्यादा से ज़्यादा {{1}} शेयर ख़रीदें; सीमा एक सौदे की आपकी सहेजी सीमा से बनी है।"
+  "Buy at most {{1}} shares; the limit is your risk.": "ज़्यादा से ज़्यादा {{1}} शेयर ख़रीदें; सीमा आपके जोखिम से बनी है।"
+  "Counted as a share. An {{1}} pays far less {{2}}.": "शेयर मानकर गिना गया है। {{1}} पर {{2}} बहुत कम लगता है।"
+  "Enter the symbol too, or shares of it that you hold already are not counted in the limit for one share.": "शेयर का चिह्न भी डालें, नहीं तो इसके जो शेयर आपके पास पहले से हैं वे एक शेयर की सीमा में गिने नहीं जाते।"
+  "Price bands: on most days an Indian share can trade only within {{1}}, {{2}}, {{3}} or {{4}} percent of the last close. An order outside is refused, and once the band is reached you may find nobody to trade with, so a {{5}} may not get you out. Shares with futures and options have moving bands.": "भाव की पट्टी: ज़्यादातर दिनों में भारतीय शेयर का सौदा पिछले बंद भाव के {{1}}, {{2}}, {{3}} या {{4}} प्रतिशत के अंदर ही हो सकता है। इसके बाहर का ऑर्डर लौटा दिया जाता है, और पट्टी छू लेने पर हो सकता है कि सामने कोई न मिले, इसलिए {{5}} से भी आप शायद न निकल पाएँ। फ़्यूचर और ऑप्शन वाले शेयरों की पट्टी खिसकती रहती है।"
+  "The depository charge on a sale is {{1}}'s own {{2}} (not yet checked at the official page). Most brokers take more, so enter what yours takes.": "बिक्री पर डिपॉज़िटरी शुल्क {{1}} का अपना {{2}} है (सरकारी पन्ने पर अभी जाँचा नहीं गया)। ज़्यादातर ब्रोकर ज़्यादा लेते हैं, इसलिए अपने ब्रोकर का शुल्क डालें।"
+  "The price band is not known. Look at the exchange's page and enter it.": "भाव की पट्टी पता नहीं है। एक्सचेंज के पन्ने पर देखकर डालें।"
+  "The {{1}} is {{2}} from the entry, so it can be beyond the band of {{3}}. On such a day the price may never reach it, and you may not get out there.": "{{1}} ख़रीद भाव से {{2}} दूर है, इसलिए वह {{3}} की पट्टी के बाहर हो सकता है। ऐसे दिन भाव शायद वहाँ तक पहुँचे ही नहीं, और आप वहाँ न निकल पाएँ।"
+  "Your entry was not compared with the market.": "आपका ख़रीद भाव बाज़ार से मिलाया नहीं गया।"

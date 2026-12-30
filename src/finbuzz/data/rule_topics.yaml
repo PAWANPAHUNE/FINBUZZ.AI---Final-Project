@@ -1,0 +1,813 @@
+# How people ask, and which rules answer together. Read by rule_words.py and rule_topics.py.
+# It holds no figure of its own: a test looks up every number of a sentence in the rules it names.
+#
+# words:   our word: the ways people write it, also misspelt often or in Hinglish. Longest first.
+# filler:  words that ask nothing.
+# soft:    words that say what is wanted, never what about. They silence no topic.
+# vague:   of these words alone no single rule is found: "when to sell" asks for something else.
+# topics:  a question belongs to a topic when all words of one `asks` are in it and every other
+#          word is in `with`. The topic with the most fitting words wins, then the first.
+#          With words that are not known, a topic still answers when the question names its subject
+#          (`named`, `about`) and nothing else (`named`, `others`), and the answer says which words
+#          were not used. Not so with `strict: true`.
+#          `says` is one sentence; {name} is the value of that rule on the day.
+#          `late: true`: only when no single rule fits all words of the question.
+#          `never`: with one of these words it does not answer, however much else fits.
+#          `no_days`: said instead when the question is about a day, whose holidays nobody here has.
+#          `now: true`: a year in the question is part of the matter and not the day of the rule.
+# next:    a service that goes further, named under the answer.
+# implies: words that say several things at once.
+# elsewhere: what the rule book does not hold, and where it can be found.
+
+words:
+  tax: [income tax, income-tax, taxes, taxation, taxed, taxable]
+  capital_gain: [capital gains, capital gain, cap gains, cap gain, capital gains tax, capital gain tax]
+  ltcg: [ltcg tax, long term capital gains tax, long term capital gains, long term capital gain, long-term capital gains, long-term capital gain, long term gains, long term gain, long-term gains, long-term gain]
+  stcg: [stcg tax, short term capital gains tax, short term capital gains, short term capital gain, short-term capital gains, short-term capital gain, short term gains, short term gain, short-term gains, short-term gain]
+  gain: [gains, profits, profit, munafa, fayda, kamai, kamaya, earned, earn, booked, profitable, gained, plus me, laabh, labh, munafe, fayde]
+  loss: [losses, nuksan, nuksaan, ghata, ghaata, loses, lost, loose, losing, nuksaan, minus me, ghate]
+  equity: [share market, stock market, equity shares, listed shares, shares, share, stocks, stock, equities, scrips, scrip, demat, equity share, company shares, penny stock, penny stocks, bluechip, blue chip, portfolio, sharebazar, share bazar, share bazaar, tcs shares, tcs share, tcs stock]
+  equity_fund: [equity mutual funds, equity mutual fund, equity funds, equity fund, equity mf, index funds, index fund, nifty etf, equity etf]
+  debt_fund: [debt mutual funds, debt mutual fund, debt funds, debt fund, debt mf, liquid funds, liquid fund, gilt funds, gilt fund, bond funds, bond fund]
+  fund: [mutual funds, mutual fund, mutualfund, mutal fund, mutual fnd, mfs, mf, funds, units, mutual fund units, mutual fund scheme, fund house]
+  etf: [etfs]
+  sip: [sips]
+  fo: [futures and options, futures & options, future and option, future & option, f and o, f & o, f&o, f n o, fno, "f/o", fao, fo, derivatives, derivative, futures, future, options, option, option selling, option buying, option trading, nifty futures, nifty options, nifty option, banknifty options, banknifty option, call option, put option, calls and puts, fut, "f&o trading", fno trading]
+  intraday: [intra day, intra-day, day trading, same day, intraday trading, daytrading, speculative, speculation, sell same day, buy and sell same day, usi din, ek hi din me]
+  short_term: [short-term, short term, shortterm, stcl, within a year, before one year, before 1 year, within 1 year, within one year, within 12 months, in less than a year, less than a year, less than 1 year, less than one year, under a year, under 1 year, under one year, before 12 months, before a year, ek saal se pehle, saal bhar se pehle, ek saal ke andar, ek saal se kam]
+  long_term: [long-term, long term, longterm, ltcl, after one year, after 1 year, more than 1 year, more than one year, one saal baad, ek saal baad, 1 saal baad, after 12 months, more than a year, more than 12 months, over a year, over 1 year, over one year, after a year, ek saal ke baad, ek saal se zyada]
+  free: [tax-free, tax free, taxfree, exemptions, exemption, exempted, exempt, chhoot, chhut, untaxed, without tax, tax nahi, not taxed, not taxable, no tax]
+  limit: [limits, maximum, max, ceiling, threshold, most]
+  rebate: [87a, "87 a", rebates]
+  s80c: ["80c", "80 c", section 123]
+  s80d: ["80d", "80 d"]
+  s80ccd: ["80ccd(1b)", 80ccd1b, "80ccd 1b", 80ccd, "80 ccd"]
+  section: [sec, u/s, under section]
+  deduction: [deductions, deduct, tax saving, tax-saving, save tax, saving, bachat]
+  regime: [regimes, tax regime, system]
+  new: [naya, nayi, naye]
+  old: [purana, purani, purane]
+  slab: [slabs, bracket, brackets]
+  set_off: [set-off, set off, setoff, offset, adjusted, adjusting, adjust, "against", against, kam]
+  carry: [carry forward, carry-forward, carried forward, carryforward, carried, aage]
+  harvest: [tax loss harvesting, tax harvesting, harvesting, tax-loss harvesting]
+  salary: [salaried, tankhwah, income from salary]
+  grandfather: [grandfathering, grandfathered, grand fathering, grandfathering clause, january 2018, jan 2018, before 2018, before feb 2018, before february 2018, 31 jan 2018, 31 january 2018, 31st january 2018, fmv]
+  dp: [dp charges, dp charge, dp fees, dp fee, depository, depositories, cdsl, demat debit]
+  nsdl: []
+  unsold: []
+  gold_fund: [gold funds, gold fund, gold fof, gold fund of funds]
+  friend: [friends, cousin, cousins, dost, yaar, colleague, boss]
+  charge: [charges, fees, fee, brokerage, cost, costs, kharcha, kharche, charged, commission]
+  broker: [brokers, zerodha, groww, upstox, angel one, angelone]
+  delivery: [cnc, delivary]
+  amc: [annual maintenance]
+  sell: [redeemed, selling, sold, sale, sells, redeem, redeeming, redemption, bechne, bechna, beche, bechu, becha, bechte, bech]
+  buy: [buying, bought, buys, purchase, purchasing, kharidne, kharida, kharide, kharidu, kharidna]
+  dividend: [dividends, devidend, divident, dividant, labhansh, tcs dividend]
+  open: [opens, opening, opened, khula, khulta, khulega, khuli, khulegi, khulti, chalu, start, starts, shuru]
+  closed: [close, closes, closing, shut, bandh, band rahega, band hai, band hota, band hoga, band, ends, end, khatam]
+  time: [timings, timing, times, hours, hour, baje, samay, what time, kitne baje, clock, schedule, timming, timmings, kitne bje, bje, at what time]
+  quote_price: [gold rate, gold rates, gold price, gold prices, gold ka rate, gold ka bhav, sone ka bhav, sone ka rate, sona ka bhav, silver rate, silver price, share price, share prices, share rate, stock price, stock prices, dollar rate, share ka bhav]
+  market: [markets, bazaar, bazar, nse, bse, exchange, trading session, trading, session, sessions, share market, stock market, stockmarket, sharemarket, nifty, stock exchange, stock exchanges, dalal street]
+  today: [aaj]
+  tomorrow: [kal, tmrw, tomorow, tommorow, tommorrow, tomorrrow]
+  preopen: [pre-open, pre open, preopening, pre-opening, pre market, premarket, pre-market]
+  auction: [closing auction session, closing auction, cas]
+  aftermarket: [after market, after-market, post market, post close, post-close]
+  muhurat: [muhurat trading, muhrat, muhurt, mahurat, diwali]
+  commodity: [commodities, mcx, crude, crude oil, gold futures]
+  currency: [currencies, usdinr, forex]
+  circuit: [circuit breakers, circuit breaker, circuit filters, circuit filter, circuits, price bands, price band, upper circuit, lower circuit, uc, lc, circuit limits, circuit limit]
+  halt: [halts, halted, stops trading, trading halt, stop trading, trading stop, trading stops, trading ruk, trading rukta, trading rukti, trading rukegi, trading band, trading halted, market stop, market stops, market ruk, market halt, market halts, pause, paused, stopped, stay stopped, remain stopped, ruka, ruk jata]
+  settlement: [settle, settled, settles, t+1, t1, "t + 1", t+2, t2]
+  money: [paisa, paise, paisay, amount, cash, funds in bank]
+  credit: [credited, receive, received, reach, reaches, reflect, arrive, arrives]
+  when: [kab, when will]
+  days: [din, working days, trading days]
+  ipo: [ipos, public issue, new issue, ipo allotment, ipo allotted, ipo alloted, ipo allocation, fpo]
+  retail: [small investor, small investors, rii, hni]
+  apply: [application, applying, applied, applications, invest, investing, investment, bid]
+  upi: [bhim]
+  listing: [listed, listing day, list hone, list hota, gets listed]
+  lakh12: []
+  buyback: [buy back, buy-back, buybacks, buy backs, tender offer, tcs buyback, buybak]
+  small: [small shareholder, small shareholders, retail holder, small holder, small holders]
+  gift: [gifts, gifted, gifting, uphaar, tohfa, gift deed, gifted me, gift kiya, gift mila, gift me]
+  relative: [relatives, parents, parent, father, mother, papa, mummy, wife, husband, spouse, brother, sister, son, daughter, child, children, pita, biwi, beta, beti, patni, pati, uncle, aunt, aunty, bhai, behen, behan, chacha, chachi, mama, mami, nana, nani, dada, dadi, grandmother, grandparents, in-laws, sasur, saas]
+  inherit: [inherited, inheritance, by will, virasat, after death, death]
+  crypto: [cryptocurrency, cryptocurrencies, crypto currency, bitcoin, btc, ethereum, vda, virtual digital assets, virtual digital asset, nft]
+  foreign: [us market, us markets, american market, wall street, nyse, us stocks, us stock, us shares, us share, american stocks, american shares, american stock, foreign stocks, foreign shares, foreign stock, foreign share, abroad, overseas, nasdaq, videsh, us me, in the us, in us, usa, america, american, apple, google, tesla, nvidia, microsoft, amazon, us dividend, us dividends, texas, new york]
+  send: [transfer]
+  lrs: [liberalised remittance scheme, liberalized remittance scheme, remittance, remit, send money]
+  tcs_tax: [tcs, tax collected at source]
+  fd: [fixed deposits, fixed deposit, fds, bank deposit, bank deposits]
+  bond: [bonds, debentures, debenture, ncds, ncd, corporate bonds, corporate bond, g-sec, gsec, government bonds, government bond, govt bonds, govt bond]
+  interest: [byaj, byaaj]
+  gold: [sona, sone, physical gold, digital gold, jewellery]
+  gold_etf: [gold etfs, gold etf, goldbees]
+  sgb: [sovereign gold bonds, sovereign gold bond, gold bonds, gold bond, sgbs, gold bonds of rbi, rbi gold bonds, rbi gold bond, sov gold bond]
+  tax_return: [tax return, tax returns, income tax return, income tax returns, itr filing, file itr, itrs, itr, return filing, file return, file returns]
+  back: [return, returns]
+  owed: [due]
+  due_day: [due date, last date, last day, deadline, akhri tarikh, aakhri tareekh, last tarikh, by when]
+  file: [filing, filed, bharna, bharne, bharni, submit]
+  form: [forms, which itr, which form, konsa form, kaunsa itr, kaun sa itr, konsa itr]
+  advance_tax: [advance tax, advance income tax, tax in advance]
+  parts: [instalments, instalment, installments, installment, instalment dates, quarterly]
+  audit: [audited, tax audit, audits]
+  turnover: [turn over]
+  presumptive: [presumptive taxation, presumptive tax, 44ad]
+  holding: [holding period, kitne mahine]
+  hold: [held, holds, how long]
+  months: [month, mahine, mahina]
+  surcharge: [surcharges, sur charge]
+  cess: [health and education cess, education cess]
+  tds: [tax deducted at source, deducted, withheld, less tax, deduct tax, deducting]
+  nps: [national pension system, national pension scheme, nps account, pension system, tier 1, tier i]
+  stt: [securities transaction tax, transaction tax]
+  stamp_duty: [stamp duty, stamp-duty, stampduty, stamp charges]
+  gst: []
+  lockin: [lock-in, lock in, lockin period, lock-in period, lock in period, locked, lock, locks, lock hota, lock rehta, lock period, lockd]
+  elss: [tax saver fund, tax saving funds, tax saver funds, tax saving fund]
+  exit: [exit load]
+  trader: [traders, trade, trades]
+  next: [agla, agli, upcoming, coming, next one]
+  rate: [rates, percentage, percent, "%"]
+  year: [years, saal, yearly, annual, annually, financial year, fy, ek saal]
+  early: [premature, prematurely, before maturity, jaldi, early exit]
+  holiday: [holidays, trading holiday, trading holidays, chutti, chhutti, chutiyan]
+  borrowed: [loan, borrowing, margin interest, borrow, borrowing money, udhaar, udhar, karz, karza]
+  fall: [falls, fell, falling, crash, crashes, crashed, crashing, drop, drops, dropped, gir, gire, girta, girti, girega, girne, girawat, down]
+  move: [moves, rise, rises, rising, jump, jumps, upar, neeche, niche, badh, badhta, chadh, go up, up and down]
+  allot: [allotted, alloted, allotment, allocated, allocation, alloted me]
+  maturity: [matures, mature, matured, on maturity, redeemed at maturity]
+  holder: [original, secondary market]
+  company: [companies, firm, employer company]
+  business: [business income, dhandha, vyapar]
+  ppf: [public provident fund, ppf account]
+  epf: [employees provident fund, "employees' provident fund", employee provident fund, provident fund, pf account, pf, epfo]
+  pension: [annuity, monthly pension]
+  ssy: [sukanya samriddhi yojana, sukanya samriddhi, sukanya, sukanya yojana, sukanya account]
+  scss: [senior citizens savings scheme, "senior citizens' savings scheme", senior citizen savings scheme, senior citizen scheme, senior citizens scheme, senior citizen saving scheme]
+  nsc: [national savings certificate, national saving certificate]
+  kvp: [kisan vikas patra]
+  post_office: [post office, postoffice, dak ghar, dakghar]
+  mis: [monthly income scheme, monthly income, pomis]
+  rd: [recurring deposit, recurring deposits]
+  td: [time deposit, time deposits, term deposit]
+  savings: [savings account, saving account, bachat khata]
+  retire: [retirement, retiring, retired, exit at 60]
+  put: [deposit karna, jama, deposit kar, contribute, contribution, contributions, deposit, deposits]
+  nav: [same day nav, same-day nav, cut off, cut-off, cutoff, cut off time, cutoff time, cut-off time]
+  expiry: [expiries, expire, expires, expiry day, expiry date, expiring]
+  weekly: [weeklies, har hafte, every week, hafte, hafta]
+  monthly: [every month, har mahine]
+  banknifty: [bank nifty, nifty bank]
+  lot: [lot size, lotsize, lots, ek lot, one lot, "1 lot"]
+  sebi: [sebi rule, sebi rules]
+  cut: [cuts, kaata, kaat, kaatta, kaatega, kata, katega, kat, katta, kaat liya, kaat liye, took, less came]
+  sensex: [bankex, bse options, bse option, bse futures]
+  mediclaim: [health insurance, medical insurance, health policy, health cover]
+  least: [minimum, at least, kam se kam]
+  zero: [nil, shunya]
+  withdraw: [withdrawal, withdrawals, withdrawing, withdrawn, nikalna, nikalne, nikaal, nikal, nikalu, take out]
+  bank_day: [bank holiday, bank holidays, bank open, bank closed, bank band, bank khula, banks open, banks closed, bank timing, bank timings, bank time]
+  account_open: [account opening, open account, open an account, open demat account, open a demat account, account kholna, account khulwana, khata kholna, account open, close account, close demat account, close my demat account, account close, account closing, account closure, account band, demat band]
+  ipo_list: [upcoming ipo, upcoming ipos, next ipo, ipo tomorrow, ipo today, ipo this week, latest ipo, which ipo, ipo list, ipo calendar]
+  other_thing: [holding company, tier 2, tier ii, tier-2, tier2]
+
+# The holidays of the exchange: a part of its name in the circular, and what people call it.
+festivals:
+  Republic Day: [republic day]
+  Id-Ul-Fitr: [eid ul fitr, eid-ul-fitr, id-ul-fitr, ramzan eid, ramadan eid, ramzan id, eid, ramzan]
+  Holi: [holi, holika, dhulandi]
+  Good Friday: [good friday]
+  Ambedkar: [ambedkar jayanti, dr ambedkar jayanti]
+  Ram Navami: [ram navami, ramnavami, ram navmi, ramnavmi]
+  Mahavir: [mahavir jayanti, mahaveer jayanti]
+  Bakri: [bakri eid, bakri id, bakrid, bakra eid, eid al adha, eid ul adha]
+  Muharram: [muharram, moharram]
+  Mahashivratri: [mahashivratri, maha shivratri, shivratri, shivaratri]
+  Maharashtra Day: [maharashtra day, may day, labour day, labor day]
+  Independence Day: [independence day]
+  Ganesh Chaturthi: [ganesh chaturthi, ganesh chaturti, ganpati, ganeshotsav]
+  Gandhi: [gandhi jayanti, gandhi jayanthi]
+  Dussehra: [dussehra, dussera, dasara, dasera, vijayadashami, vijay dashami]
+  Balipratipada: [balipratipada, bali pratipada, padwa]
+  Nanak: [guru nanak jayanti, gurpurab, gurpurb, guru purab, guru nanak]
+  Christmas: [christmas, xmas, x-mas, bada din]
+
+# Holidays of the United States and their month.
+us_festivals: {thanksgiving: 11, juneteenth: 6, memorial day: 5, fourth of july: 7, 4th of july: 7, martin luther king day: 1, mlk day: 1, presidents day: 2}
+
+filler: >
+  quantity agle allow allows allowed soon segment segments stay stays call calls
+  paas ne run runs category catagory le alag maine week weeks morning evening night afternoon started earning came because
+  collects collect rejected rejection skte skta daal dal bheja bheju hazaar hazar thousand di two three four five six seven eight nine ten
+  this onwards
+  ja jaa rbi s says said say saying told asking asked question means mean meaning called call it's i'm i've i'll don't dont doesn't didn't isn't can't cannot
+  gave given giving gives put putting use used uses cover covers covered covering count counts counted till until within during since
+  must should've needs needed wants wanted wish like likely right rightly correct true false sure itself myself himself herself themselves
+  thing things something anything nothing everything case cases example instance way ways reason because bcoz coz cause
+  first second last previous recently recent already yet soon later again once twice only just even too very quite almost around approx approximately
+  own owner his her their them they him us both either neither another each such same different few several more less most least lot's
+  long much-needed big huge little bit part normally usually generally basically maybe perhaps suppose supposing assume
+  keep keeps kept keeping stay stays let's think thinking thought heard read see seen look find found understand confused doubt help
+  hi hello sir bro madam ji dear thanks thank thx ok okay yes haan nahi nahin na mat nhi
+  someone somebody everyone anyone nobody guy guys man woman wife's husband's
+  where when's what'll who's how's there's where's
+  shud wud cud wat wht hw tht ths abt frm thru wen wich wch bcz bcos plss u ur r n nd b4 coz tk tym
+  ek do teen char paanch yahi wahi yaha waha isme usme inme unme isko usko iske uske inka unka unko humko hamko humein humara hamara tum tumhara
+  rehta rehti rehte raha rahi rahe chal chala chale chalta chalti gayi gaye tha the thaa hue karta karti karte karna karoge karenge karega karegi kari kara
+  diya diye dete deti deke dekar lete leti leke lekar lena lene lo rakha rakhe rakhu rakhna rakhne rakhta dala dale daalna daale daala dalna dalne dalu lagaya lagaye lagana lagane lagte
+  sakta sakti jaye jaaye jaayega jayega jayegi jana jaana jane bas sirf kewal thoda zyada jyada jada kam-se-kam lagbhag kyu kyun kyon kyunki isliye matlab
+  sahi galat pata pata-nahi samajh samjhao dikhao bolo bola bole kehta kehte aise waise jaise phir fir waha chahta chahte chahti saath sath liye-liye
+  total-kitna sab sabhi har kisi kuchh kitnaa kitnee kabhi yaani
+  a an the is are was were am be been do does did will would shall can could may might should i me my mine we our you your he she
+  it its this that these those there here of on in at for to from by with as if when while and or but so than then not no any all
+  what whats which who whom whose why how much many what's tell show explain give get gets getting got know want need please pls plz
+  have has had let about per each every rule rules law india indian current currently latest present now one some other also
+  hone mil upar jaunga jaungi looks beyond figure owned ca d writing heavy announced picked
+  apply applies applicable available pay paid paying payable value calculate calculated calculation computed work works working happens happen
+  kya kitna kitni kitne hai hain h ho hota hoti hote hoga hogi honge hoge ka ki ke ko se me mein mai main par pe pr tak bhi agar
+  to toh kaise kaun kaunsa konsa kaunsi wala wale wali lagta lagti lagte lagega lagegi lagenge lagna dena deta dene padta padega padegi
+  aaya aaye milta milti milega milegi milenge aata aati aayega ayega jata jaati hua hui huye liye liya karna karne karu kare karun kar kiya ke
+  mujhe mera meri mere apna apne apni aur ya bata batao bataye batana hi rahega rahegi rahta hu hoon par koi sabse kuch wo woh ye yeh
+  under after before up upto over above below between into out off using using make made come comes take takes taken go goes
+  rn ab abhi aapka aap hame hamein kis kisko jab tab jo uska iska uspe ispe baad pehle
+  exact exactly really actually simple still ever total whole amounts kind type types people person person's investor investors
+ 
+  sakta sakte sakti sakenge
+  tha thi gaya vs versus or date dates list lists full detail details benefit benefits please batao
+
+soft: >
+  put when year money rate limit days day months owed trader market first
+vague: >
+  gain loss buy sell back money equity market when open account rate limit interest year days day months tax charge hold time put next first
+
+# How words are cut short when typed.
+sms: {strt: start, undr: under, frwd: forward, sal: saal, redeemd: redeemed, ktna: kitna, ktni: kitna, ktne: kitna, lgta: lagta, lgti: lagta, lgte: lagta, hga: hoga, hgi: hoga, mlta: milta, mlti: milta,
+      krna: karna, krte: karte, skta: sakta, skti: sakta, rhta: rehta, nhi: nahi, kb: kab, qty: quantity, wil: will, wht: what,
+      aftr: after, nxt: next, mkt: market, mrkt: market, amt: amount, yrs: years, yr: year, mnth: month,
+      mnths: months, nw: now, acc: account, acct: account, acnt: account, fwd: forward, chrg: charge,
+      chrgs: charges, chgs: charges, intt: interest, wk: week, wks: week, tmr: tomorrow, tmw: tomorrow,
+      tdy: today, bfr: before, btw: between, invst: invest, shr: share, shrs: shares, prft: profit,
+      dvd: dividend, bt: but, lgegi: lagega, lgega: lagega, hld: hold, sld: sold, bght: bought, opn: open,
+      clse: close, lmt: limit, pct: percent, dlvry: delivery}
+# Subjects of topics. No topic answers a question that names one of them which it does not know.
+named: >
+  borrowed crypto foreign gift inherit buyback gold gold_etf sgb commodity currency fd bond ppf epf nps ssy scss nsc kvp
+  post_office mis rd td ipo dividend fo intraday debt_fund elss auction preopen aftermarket muhurat settlement circuit
+  halt stt stamp_duty gst dp lot expiry nav lrs tcs_tax audit turnover presumptive advance_tax tax_return surcharge
+  rebate s80c s80d s80ccd mediclaim standard harvest set_off tds sensex least quote_price pension
+  withdraw early bank_day account_open ipo_list other_thing unsold gold_fund nsdl
+# With one of these, or one of those above, a question says what it is about.
+about: >
+  relative friend equity fund equity_fund etf sip market delivery short_term long_term capital_gain ltcg stcg holiday regime slab
+# What the rule book does not hold. With one of these no topic answers.
+others: >
+  tier
+  house flat property plot land makan zameen registry rent rental kiraya tenant car bike vehicle gadi lottery
+  betting gambling casino game winnings fantasy dream11 trust huf partnership llp nri nris nre nro oci dubai gulf japan
+  canada uk london singapore europe germany australia china nepal bangladesh pakistan 
+  railway atm creditcard visa insurance lic ulip policy timber farm
+  agriculture farming kheti art painting antique royalty freelance freelancer consulting youtube penalty penalties fine
+  jurmana late delay delayed missed forgot refund claim nominee nomination joint transfer transferring
+  document documents aadhaar aadhar pan kyc eligible eligibility process procedure online offline calculator software
+  app website link password otp login status track complaint fraud scam cheated best better good bad great safe risky
+  worth recommend recommended recommendation suggest suggestion tip tips target targets multibagger prediction predict
+  forecast expert guru chahiye achha accha acha badhiya wait gmp grey gray margin leverage mtf pledge pledging pledged
+  collateral slb shorting sme mainboard anchor subscription oversubscribed professional wealth estate electricity
+  petrol diesel vat customs excise startup esop esops rsu rsus unlisted aif pms reit reits invit invits p2p chit nidhi
+  silver chandi platinum diamond copper wheat cotton extend extension resignation gratuity bonus
+  rights split splits merger demerger delisting delisted suspended outlook valuation aum expense ratio performance top cross touch hit bullish bearish rally
+# Places and errands in a story. They hinder only a question that names one thing of a topic and no more.
+places: >
+  home ghar school college restaurant hotel office shop job train flight passport food
+# Shares people name. Which company it is changes no rule.
+companies: [reliance industries, reliance, ril, infosys, infy, hdfc bank, hdfc, icici bank, icici, state bank of india, sbi,
+  axis bank, kotak bank, kotak, itc, wipro, hcl tech, hcl, tech mahindra, tata steel, tata motors, tata power, tatasteel,
+  tatamotors, tata, adani ports, adani power, adani green, adani enterprises, adani, coal india, ongc, ntpc, power grid,
+  powergrid, bharti airtel, airtel, larsen, l&t, maruti suzuki, maruti, mahindra, bajaj finance, bajaj finserv,
+  bajaj auto, bajaj, asian paints, titan, nestle, hindustan unilever, hul, sun pharma, cipla, dr reddy, ultratech,
+  jsw steel, jsw, hindalco, vedanta, bpcl, ioc, indian oil, gail, zomato, eternal, paytm, nykaa, swiggy, irctc, irfc, rvnl,
+  ireda, suzlon, yes bank, yesbank, vodafone idea, vodafone, trent, dmart, britannia, dabur, eicher, hero motocorp,
+  indusind, pnb, bank of baroda, canara bank, hal, bel, bhel, sail, nhpc, jio financial]
+
+implies:
+  withdraw: sell
+  capital_gain: tax gain
+  ltcg: long_term gain tax
+  stcg: short_term gain tax
+
+topics:
+# Taxes on gains
+- id: gains
+  asks: [tax gain, tax equity, tax equity_fund, tax delivery]
+  with: tax gain owed back hold equity equity_fund capital income sell buy rate delivery etf listed year cess money listing company withdraw
+  rules: [tax.equity.short_term, tax.equity.long_term, tax.equity.long_term_free, tax.equity.long_term_after, tax.cess]
+  says: "Shares and equity funds: the gain is taxed at {tax.equity.short_term} when you held them up to {tax.equity.long_term_after} months, and at {tax.equity.long_term} when longer, then only on what is above {tax.equity.long_term_free} in the year. {tax.cess} cess on the tax comes on top"
+  next: "With your own figures: the service “What is left if I sell”."
+- id: gains_short_long
+  asks: [short_term long_term]
+  with: tax gain equity equity_fund capital income sell rate difference vs listed year months holding buy hold back listing company
+  rules: [tax.equity.short_term, tax.equity.long_term, tax.equity.long_term_free, tax.equity.long_term_after, tax.cess]
+  says: "Shares and equity funds: short-term gains, held up to {tax.equity.long_term_after} months, are taxed at {tax.equity.short_term}; long-term ones at {tax.equity.long_term}, only on what is above {tax.equity.long_term_free} in the year. {tax.cess} cess on the tax comes on top"
+  next: "With your own figures: the service “What is left if I sell”."
+- id: long_free
+  asks: [long_term free, long_term limit tax, tax gain free, tax gain limit, equity free, gain free, equity_fund free, fund free]
+  with: long_term free limit gain tax equity equity_fund fund capital income year money section 112a sell without rate buy hold back listing company
+  rules: [tax.equity.long_term_free, tax.equity.long_term, tax.equity.long_term_after, tax.equity.short_term]
+  says: "Long-term gains on shares and equity funds are free of tax up to {tax.equity.long_term_free} a year; above it {tax.equity.long_term}. Short-term gains have no free amount: {tax.equity.short_term} from the first rupee"
+  next: "With your own figures: the service “What is left if I sell”."
+- id: long_gain
+  asks: [long_term tax, long_term gain]
+  with: hold long_term gain tax equity equity_fund capital income rate sell listed year 112a section buy back listing company least withdraw
+  rules: [tax.equity.long_term, tax.equity.long_term_free, tax.equity.long_term_after, tax.cess]
+  says: "Long-term gains on shares and equity funds, held for more than {tax.equity.long_term_after} months: {tax.equity.long_term} of what is above {tax.equity.long_term_free} in the year, and {tax.cess} cess on the tax"
+  next: "With your own figures: the service “What is left if I sell”."
+- id: short_gain
+  asks: [short_term tax, short_term gain]
+  with: hold short_term gain tax equity equity_fund capital income rate sell listed 111a section year buy back listing company withdraw
+  rules: [tax.equity.short_term, tax.equity.long_term_after, tax.cess]
+  says: "Short-term gains on shares and equity funds, held up to {tax.equity.long_term_after} months: {tax.equity.short_term}, and {tax.cess} cess on the tax. There is no free amount"
+  next: "With your own figures: the service “What is left if I sell”."
+- id: holding
+  asks: [holding, months long_term, hold long_term, long_term when, months hold tax, hold tax when]
+  with: hold holding long_term short_term months year equity equity_fund fund gain tax capital income gold listed bond considered counted becomes when long rate buy sell back listing company least
+  rules: [tax.equity.long_term_after, tax.listed.long_term_after, tax.unlisted.long_term_after, tax.gold.long_term_after]
+  says: "Shares and equity funds count as long-term when held for more than {tax.equity.long_term_after} months, and so do listed bonds and gold ETFs. Gold, shares that are not listed and older units of other funds: more than {tax.gold.long_term_after} months"
+- id: debt_fund
+  asks: [debt_fund tax, debt_fund gain, debt_fund short_term, debt_fund long_term]
+  with: back hold debt_fund tax gain long_term short_term capital income rate sell holding year months slab indexation benefit buy listing company least withdraw
+  rules: [tax.debt_fund, tax.specified_fund, tax.other.long_term, tax.unlisted.long_term_after, tax.cess]
+  says: "Debt funds bought since April 2023: the gain is taxed {tax.debt_fund}, however long you hold. Units bought before and held for more than {tax.unlisted.long_term_after} months: {tax.other.long_term}. {tax.cess} cess on the tax comes on top"
+  next: "With your own figures: the service “What is left if I sell”."
+- id: funds
+  asks: [fund tax, tax equity_fund debt_fund, fund short_term, fund long_term]
+  with: back hold fund tax gain capital income rate sell short_term long_term equity equity_fund debt_fund year switch buy listing company withdraw
+  rules: [tax.equity.short_term, tax.equity.long_term, tax.equity.long_term_free, tax.equity.long_term_after, tax.debt_fund, tax.cess]
+  says: "Equity funds are taxed like shares: {tax.equity.short_term} when held up to {tax.equity.long_term_after} months, {tax.equity.long_term} when longer, only on what is above {tax.equity.long_term_free} in the year. Debt funds bought since April 2023: {tax.debt_fund}. {tax.cess} cess on the tax comes on top"
+  next: "With your own figures: the service “What is left if I sell”."
+- id: sip_tax
+  asks: [sip tax, sip long_term, sip short_term]
+  with: back hold sip tax gain fund equity equity_fund capital income sell long_term short_term rate holding months year money parts buy listing company withdraw
+  rules: [tax.equity.long_term_after, tax.equity.short_term, tax.equity.long_term, tax.equity.long_term_free, tax.cess]
+  says: "Every payment of a SIP has its own {tax.equity.long_term_after} months, and the oldest units are sold first. Units of equity funds held up to {tax.equity.long_term_after} months: {tax.equity.short_term} of the gain; longer: {tax.equity.long_term} of what is above {tax.equity.long_term_free} in the year"
+  next: "With your own figures: the service “What is left if I sell”."
+- id: grandfather
+  now: true
+  asks: [grandfather, grandfather tax, grandfather equity tax, grandfather gain tax, grandfather equity price, grandfather equity charge]
+  with: grandfather tax gain equity equity_fund fund buy sell long_term capital income price limit market clause value hold back listing company price charge hold relative day
+  rules: [tax.equity.valued_on, tax.equity.long_term, tax.equity.long_term_free]
+  says: "For shares and equity funds bought before 1 February 2018, the highest price of 31 January 2018 may stand for the cost, but never more than the sale. The gain up to that day stays free; what came after is taxed at {tax.equity.long_term} above {tax.equity.long_term_free} a year"
+  next: "With your own figures: the service “What is left if I sell”."
+- id: gold
+  asks: [gold tax, gold_etf tax, gold long_term, gold_etf long_term, gold_fund tax, gold_fund long_term]
+  with: hold back gold gold_etf etf gold_fund fund tax gain capital income sell buy rate long_term short_term months holding year listing company least
+  rules: [tax.gold.long_term_after, tax.listed.long_term_after, tax.other.long_term, tax.cess]
+  says: "Gold and units of gold funds held for more than {tax.gold.long_term_after} months, and gold ETFs held for more than {tax.listed.long_term_after}: {tax.other.long_term} of the gain. Sold earlier, the gain is taxed like your other income, at your own rate. {tax.cess} cess on the tax comes on top"
+  next: "With your own figures: the service “What is left if I sell”."
+- id: sgb_tax
+  asks: [sgb tax, sgb free, sgb maturity]
+  with: early exit back sgb tax gain free capital income sell maturity interest long_term redeem year holder market equity buy rate allot when sebi gold hold back listing company
+  rules: [sgb.redemption_tax_free, tax.listed.long_term_after, tax.other.long_term, sgb.interest]
+  says: "When the RBI pays a gold bond back, the gain is free of tax for some: {sgb.redemption_tax_free}. Sold on the exchange after more than {tax.listed.long_term_after} months: {tax.other.long_term} of the gain. The interest is taxed like your other income"
+- id: bonds
+  asks: [bond tax]
+  with: bond tax gain capital income interest sell listed long_term short_term rate year buy hold back listing company
+  rules: [tax.listed.long_term_after, tax.other.long_term, tax.interest, tax.cess]
+  says: "Interest on bonds is taxed {tax.interest}. The gain on a listed bond held for more than {tax.listed.long_term_after} months is taxed at {tax.other.long_term}, and sold earlier like your other income"
+  next: "With your own figures: the service “What is left if I sell”."
+- id: us_dividend
+  asks: [foreign dividend, foreign dividend tax, foreign dividend cut]
+  with: foreign dividend tax tds cut rate equity company income year when bank
+  rules: [tax.us_dividend_withheld, tax.dividend]
+  says: "The United States takes {tax.us_dividend_withheld} off dividends of its companies when you live in India. In India the whole dividend is taxed {tax.dividend}, and the tax paid there may be set against it"
+- id: foreign_tax
+  asks: [foreign tax]
+  never: etf fund equity_fund sip
+  with: hold foreign tax gain equity capital income sell rate long_term short_term dividend year buy back listing company
+  rules: [tax.unlisted.long_term_after, tax.other.long_term, tax.cess]
+  says: "Shares listed abroad count here like shares that are not listed: held for more than {tax.unlisted.long_term_after} months the gain is taxed at {tax.other.long_term}, sold earlier like your other income, at your own rate. Dividends are other income too. The other country may take its own tax"
+- id: crypto
+  asks: [crypto, crypto tax]
+  with: crypto tax gain loss capital income sell buy rate set_off tds carry year hold back listing company
+  rules: [tax.crypto, tax.crypto_deducted, tax.cess]
+  says: "Gains on crypto coins are taxed at {tax.crypto}, and {tax.cess} cess comes on top. Only the price paid counts as a cost, a loss lowers nothing, and {tax.crypto_deducted} of each sale is taken off in advance"
+- id: surcharge
+  asks: [surcharge]
+  with: surcharge tax gain capital income equity rate long_term short_term dividend new regime limit fund buy sell hold back listing company
+  rules: [tax.surcharge_on_gains_most, tax.new_regime.surcharge]
+  says: "The surcharge is a part of the tax and grows with the yearly income: {tax.new_regime.surcharge}. On gains from shares and funds and on dividends it is never more than {tax.surcharge_on_gains_most}"
+- id: rebate
+  asks: [rebate]
+  with: rebate section tax gain capital income limit equity long_term short_term new old regime lakh12 free buy sell hold back listing company
+  rules: [tax.new_regime.rebate_up_to, tax.new_regime.rebate_most, tax.new_regime.rebate_on_gains, tax.old_regime.rebate_up_to]
+  says: "Rebate of section 87A: no tax up to {tax.new_regime.rebate_up_to} of yearly income in the new regime, that is at most {tax.new_regime.rebate_most} of tax. It does not cover the tax on gains with a rate of their own, such as those on shares. Old regime: up to {tax.old_regime.rebate_up_to}, and there it may also lower the tax on short-term gains on shares"
+- id: lakh_free
+  asks: [lakh12 tax, lakh12 gain, lakh12 free, income zero, income tax zero, income tax free, income limit regime, tax zero regime]
+  with: lakh12 tax free gain capital income long_term short_term equity zero limit new regime no buy sell hold back listing company year rate salary
+  rules: [tax.new_regime.rebate_up_to, tax.new_regime.rebate_on_gains, tax.equity.short_term, tax.equity.long_term, tax.equity.long_term_free]
+  says: "Up to {tax.new_regime.rebate_up_to} of yearly income there is no tax in the new regime. This does not cover gains on shares: they are taxed at {tax.equity.short_term} or, held longer, at {tax.equity.long_term} above {tax.equity.long_term_free}, also below that income"
+  next: "With your own figures: the service “What is left if I sell”."
+# Trading
+- id: fo_tax
+  asks: [fo tax]
+  with: fo tax gain income business rate loss sell buy trader money market capital equity year slab capital_gain salary hold back listing company sensex banknifty
+  rules: [tax.fo, tax.fo.loss_against, tax.fo.loss_carried, tax.fo.turnover, tax.audit_above, tax.return_due.trading]
+  says: "Profit from futures and options is business income, taxed {tax.fo}. A loss may lower {tax.fo.loss_against}, and what is left is carried forward for {tax.fo.loss_carried} years against business profit"
+- id: trading_tax
+  asks: [tax market, tax market gain, tax trader]
+  with: tax gain income market trader loss rate equity capital money year fo intraday business buy sell hold back listing company
+  rules: [tax.equity.short_term, tax.equity.long_term, tax.intraday, tax.fo]
+  says: "It depends on the kind of trade. Shares you kept overnight: {tax.equity.short_term} of the gain, or {tax.equity.long_term} when held for more than a year. Shares bought and sold on one day: {tax.intraday}. Futures and options: {tax.fo}"
+- id: fo_loss
+  asks: [fo loss]
+  with: fo loss set_off carry tax salary income gain year trader business tax_return file equity capital buy sell hold back listing company sensex banknifty
+  rules: [tax.fo.loss_against, tax.fo.loss_carried, tax.fo, tax.return_due.trading]
+  says: "A loss in futures and options may lower {tax.fo.loss_against}. What is left is carried forward for {tax.fo.loss_carried} years against business profit, if you file the return in time: {tax.return_due.trading}"
+- id: intraday_tax
+  asks: [intraday tax]
+  with: intraday tax gain income business rate loss equity trader money market capital year slab buy sell hold back listing company
+  rules: [tax.intraday, tax.intraday.loss_against, tax.intraday.loss_carried, tax.audit_above, tax.return_due.trading]
+  says: "Profit from intraday trades in shares is business income of its own kind, taxed {tax.intraday}. A loss may lower {tax.intraday.loss_against}, and is carried forward for {tax.intraday.loss_carried} years"
+- id: intraday_loss
+  asks: [intraday loss]
+  with: intraday loss set_off carry tax salary income gain year trader business equity fo tax_return file capital delivery long_term short_term buy sell hold back listing company
+  rules: [tax.intraday.loss_against, tax.intraday.loss_carried, tax.intraday]
+  says: "A loss from intraday trades may lower {tax.intraday.loss_against}, never salary or gains on shares. It is carried forward for {tax.intraday.loss_carried} years, if you file the return in time"
+- id: audit
+  asks: [audit, turnover tax, turnover limit, turnover audit, turnover trader, intraday turnover, fo turnover, fo audit, presumptive]
+  with: audit turnover fo intraday trader tax limit income business loss gain equity presumptive year required necessary form rate file buy sell hold back listing company
+  rules: [tax.audit_above, tax.fo.turnover, tax.presumptive_profit, tax.return_due.audit]
+  says: "An audit is needed when the turnover of your trading is above {tax.audit_above} in a year, with at most 5% of it in cash. Turnover of futures and options is {tax.fo.turnover}, not the value of the contracts"
+# Losses
+- id: set_off
+  asks: [loss set_off, loss carry, loss short_term, loss long_term, loss equity, loss equity set_off, loss tax, harvest, loss capital, loss fund]
+  with: loss set_off carry short_term long_term equity equity_fund fund tax gain capital income salary year file tax_return harvest dividend sell rate buy hold back listing company
+  rules: [tax.set_off.short_loss, tax.set_off.long_loss, tax.set_off.other_income, tax.loss_carried, tax.equity.long_term_free]
+  says: "A short-term loss on shares may lower {tax.set_off.short_loss}, a long-term loss {tax.set_off.long_loss}. Neither lowers salary, interest or rent. What is left is carried forward for {tax.loss_carried} years, if you file the return in time"
+# Regimes and deductions
+- id: s80c
+  asks: [s80c, s80c limit]
+  with: s80c section limit tax deduction new old regime income year elss money
+  rules: [tax.section_80c, tax.nps_more, tax.section_80d]
+  says: "Section 80C: up to {tax.section_80c} a year may be taken off your income, only in the old regime. EPF, PPF, ELSS, life insurance and repaid home loans share this one amount"
+- id: nps_more
+  asks: [s80ccd, nps deduction, nps tax]
+  with: s80ccd nps deduction tax section limit new old regime income year free employer
+  rules: [tax.nps_more, tax.section_80c]
+  says: "Your own payments into NPS take up to {tax.nps_more} a year more off your income, on top of 80C, only in the old regime. What an employer pays in counts in both regimes"
+- id: s80d
+  asks: [s80d, mediclaim deduction, mediclaim limit, mediclaim regime, mediclaim tax, mediclaim]
+  with: s80d section limit tax deduction new old regime income year health insurance mediclaim relative deduction
+  rules: [tax.section_80d]
+  says: "Section 80D: up to {tax.section_80d} a year for health insurance may be taken off your income, and ₹50,000 when the insured is 60 or older, only in the old regime. Insurance for your parents has a second amount of the same size"
+- id: elss
+  asks: [elss, elss lockin, elss tax, elss deduction]
+  with: elss lockin tax deduction s80c section limit year sell gain fund new old regime sip money lockin equity_fund short_term long_term buy hold back listing company least withdraw
+  rules: [elss.lock_in, tax.section_80c, tax.equity.long_term, tax.equity.long_term_free]
+  says: "Tax-saving funds (ELSS) are locked for {elss.lock_in} years, every payment of a SIP on its own. They count towards the {tax.section_80c} of section 80C, only in the old regime. The gain is taxed like that of shares"
+- id: standard
+  asks: [standard deduction]
+  with: standard deduction salary new old regime tax income year limit
+  rules: [tax.standard_deduction]
+  says: "{tax.standard_deduction} a year is taken off a salary or pension in the new regime before tax, 50,000 rupees in the old one"
+- id: regimes
+  asks: [old new regime, old regime, old slab, regime]
+  with: old new regime tax slab income rate vs or better which difference compare deduction limit year
+  rules: [tax.new_regime.slabs, tax.old_regime.slabs, tax.new_regime.rebate_up_to, tax.old_regime.rebate_up_to, tax.standard_deduction, tax.section_80c]
+  says: "Two sets of rates, below in full. New regime: no tax up to {tax.new_regime.rebate_up_to} of income, and few deductions. Old regime: no tax up to {tax.old_regime.rebate_up_to}, with 80C, 80D and house rent. The new one holds unless you choose the old one"
+- id: slabs
+  asks: [slab, tax slab, new slab]
+  with: slab tax income new regime rate year limit
+  rules: [tax.new_regime.slabs, tax.new_regime.rebate_up_to, tax.cess, tax.old_regime.slabs]
+  says: "Slabs of the new regime, the one that holds unless you choose the old one: {tax.new_regime.slabs}. No tax up to {tax.new_regime.rebate_up_to} of income, and {tax.cess} cess on the tax"
+- id: due
+  asks: [tax_return due_day, tax_return owed, tax_return when, back due_day, back file, tax_return file, due_day tax, due_day file, tax_return closed, fo file due_day, fo back due_day, trader back due_day, fo file when, trader file back when]
+  with: tax_return back owed when due_day file tax income gain equity date year fo trader capital last closed time salary buy sell hold listing company audit fo trader intraday back
+  rules: [tax.return_due.gains, tax.return_due.trading, tax.return_due.audit]
+  says: "Return of a year that ended in March: by {tax.return_due.gains} with salary, interest, dividends and gains; by {tax.return_due.trading} with futures, options or intraday trades; by {tax.return_due.audit} when an audit is needed"
+- id: form
+  asks: [form tax_return, form file, form tax, form equity, form fo, form intraday, tax_return equity, tax_return fo, tax_return intraday, tax_return gain]
+  with: form tax_return back file tax equity fo intraday trader gain capital income salary fund short_term long_term buy sell hold listing company
+  rules: [tax.return_due.gains, tax.return_due.trading]
+  says: "Gains on shares and funds go into ITR-2 (small long-term gains also fit ITR-1). Futures, options and intraday trades are business: ITR-3, or ITR-4 for the simple way. By {tax.return_due.gains} and {tax.return_due.trading}"
+- id: advance
+  asks: [advance_tax]
+  with: advance_tax tax due_day owed when parts gain capital income equity limit year pay date fo trader rate closed buy sell hold back listing company
+  rules: [tax.advance_parts, tax.advance_above]
+  says: "Advance tax is due when more than {tax.advance_above} of tax remains for the year: {tax.advance_parts}. Tax on a gain made later goes into the parts that are still to come"
+# Dividends, interest, gifts
+- id: dividend
+  asks: [dividend tax]
+  with: dividend tax income equity fund rate slab year sell borrowed interest free money buy hold back listing company cut bank
+  rules: [tax.dividend, tax.dividend_deducted, tax.dividend_deducted_above, tax.dividend_interest_cost]
+  says: "Dividends are taxed {tax.dividend}. A company that pays you more than {tax.dividend_deducted_above} in a year takes {tax.dividend_deducted} off first, which counts towards your tax"
+- id: dividend_tds
+  asks: [dividend tds, dividend tds limit, dividend cut, dividend company cut, company cut, equity cut bank]
+  with: when dividend tds limit tax income equity rate year company money buy sell hold back listing cut bank
+  rules: [tax.dividend_deducted, tax.dividend_deducted_above, tax.dividend]
+  says: "A company takes {tax.dividend_deducted} off your dividend when it pays you more than {tax.dividend_deducted_above} in a year. That counts towards your tax; the dividend itself is taxed {tax.dividend}"
+- id: interest
+  asks: [fd tax, fd tds, interest tax]
+  with: fd tax tds interest income rate limit year bank slab buy sell hold back listing company
+  rules: [tax.interest, tax.interest_deducted_above]
+  says: "Interest on deposits is taxed {tax.interest}. A bank takes 10% off first when it pays you more than {tax.interest_deducted_above} in a year, twice that from 60 years of age"
+- id: gift
+  asks: [gift, gift tax, inherit tax, inherit equity, inherit, relative money tax, relative money free, friend money tax, friend money free]
+  with: gift friend tax equity relative inherit money limit free fund gain sell capital income year gold wedding marriage grandfather equity_fund delivery limit buy hold back listing company grandfather
+  rules: [tax.gift_free_up_to, tax.gift_relatives, tax.gift_cost]
+  says: "Gifts from relatives, at your wedding or by a will are free of tax without a limit. From others all gifts together are free up to {tax.gift_free_up_to} a year, above that the whole amount is income. Friends and cousins are no relatives here. When you sell shares you were given, two things count: {tax.gift_cost}"
+# Charges
+- id: dp
+  asks: [dp, dp charge, broker dp, dp cut]
+  with: dp charge broker sell equity delivery tax limit money gst rate day cut money tds
+  rules: [depository.brokers, depository.cdsl.sell, gst.broker_services]
+  says: "Taken once a day for each share name you sell from your account, whatever the number of shares. The depository CDSL takes {depository.cdsl.sell}; what brokers take in all, before {gst.broker_services} GST: {depository.brokers}"
+  next: "With your own figures: the service “True cost of a trade”."
+- id: delivery_charges
+  asks: [charge delivery, charge equity, charge buy, charge sell, charge delivery sell]
+  with: charge delivery equity buy sell broker market tax money government govt trader
+  rules: [stt.delivery.buy, stt.delivery.sell, stamp_duty.delivery.buy, exchange_charge.nse.delivery, sebi.turnover_fee, gst.broker_services, depository.brokers]
+  says: "Shares you keep overnight: transaction tax {stt.delivery.buy} when you buy and {stt.delivery.sell} when you sell, stamp duty {stamp_duty.delivery.buy} when you buy, exchange charge {exchange_charge.nse.delivery} each time, your broker's fee, {gst.broker_services} GST on the fees, and a depository charge when you sell"
+  next: "With your own figures: the service “True cost of a trade”."
+- id: intraday_charges
+  asks: [charge intraday]
+  with: charge intraday equity buy sell broker market tax money trader
+  rules: [stt.intraday.sell, stamp_duty.intraday.buy, exchange_charge.nse.intraday, sebi.turnover_fee, gst.broker_services]
+  says: "Shares bought and sold on one day: transaction tax {stt.intraday.sell} on the sale only, stamp duty {stamp_duty.intraday.buy} when you buy, exchange charge {exchange_charge.nse.intraday} each time, your broker's fee and {gst.broker_services} GST on the fees"
+  next: "With your own figures: the service “True cost of a trade”."
+- id: fo_charges
+  asks: [charge fo]
+  with: charge fo buy sell broker market tax money trader sensex banknifty
+  rules: [stt.option.sell, stt.future.sell, stamp_duty.option.buy, stamp_duty.future.buy, exchange_charge.nse.option, exchange_charge.nse.future, gst.broker_services]
+  says: "Transaction tax on the sale: {stt.option.sell} of the premium for options, {stt.future.sell} for futures. Exchange charge each time: {exchange_charge.nse.option} of the premium, {exchange_charge.nse.future} for futures. Stamp duty when you buy, your broker's fee, and {gst.broker_services} GST on the fees"
+  next: "With your own figures: the service “True cost of a trade”."
+# Days and hours
+- id: muhurat
+  strict: true
+  now: true
+  asks: [muhurat]
+  with: muhurat market time open closed holiday today day when 2026 2027 sensex
+  rules: [hours.muhurat]
+- id: holidays
+  now: true
+  asks: [holiday]
+  with: holiday market equity next when year fo foreign closed sensex
+  rules: [calendar.in.holidays]
+- id: hours_fo
+  asks: [fo time, fo market open, fo market closed, fo open, fo closed]
+  with: fo time market open closed day sell buy trader auction sensex order days banknifty
+  rules: [hours.fo, hours.shares]
+  says: "Futures and options trade from {hours.fo}, shares from {hours.shares}. On its last day an index contract ends at 15:30"
+- id: hours_commodity
+  asks: [commodity time, commodity market open, commodity market closed]
+  with: commodity time market open closed day
+  rules: [hours.commodity]
+  no_days: "The holidays of the commodity exchanges are not in the rule book, and they differ from those for shares: look at the page of the MCX. Their usual hours are: ask for commodity market timings"
+  says: "Commodities trade from {hours.commodity}, until 23:55 while America has winter time. Farm goods end at 21:00"
+- id: hours_currency
+  asks: [currency time, currency market open, currency market closed]
+  with: currency time market open closed day fo
+  rules: [hours.currency]
+  no_days: "The holidays of currency trading are not in the rule book: look at the page of the exchange. Its usual hours are: ask for currency market timings"
+  says: "Futures and options on rupee pairs trade from {hours.currency}"
+- id: preopen
+  asks: [preopen]
+  with: preopen market time open closed equity order day sensex
+  rules: [hours.pre_open, hours.shares]
+  says: "The session before the opening runs from {hours.pre_open}; it finds the opening price. Normal trading runs from {hours.shares}"
+- id: auction
+  asks: [auction, aftermarket]
+  with: auction aftermarket market time open closed equity order day price new sensex
+  rules: [hours.closing_auction, hours.after_close, hours.shares]
+  says: "From {hours.closing_auction} an auction finds the closing price of shares that have futures and options. From {hours.after_close} you can still trade at the closing price"
+- id: hours
+  asks: [market time, equity time, market open closed, equity open closed, market closed when, market open when, equity open when, equity closed when, time open, time closed]
+  with: market equity time open closed day when buy sell order sensex
+  rules: [hours.shares, hours.fo, hours.pre_open, hours.closing_auction, hours.after_close]
+  says: "Shares trade from {hours.shares} Indian time, Monday to Friday except trading holidays; futures and options from {hours.fo}. Orders for the opening price are taken from {hours.pre_open}"
+- id: halt
+  asks: [halt, circuit halt, market halt, fall halt, fall halt hold, halt hold, halt time]
+  with: hold circuit halt market equity nifty50 rate day time fall when sensex banknifty fo closed open
+  rules: [circuit.market_halts, circuit.market_wide]
+  says: "When the Nifty 50 or the Sensex moves so far from the last close, all trading stops for: {circuit.market_halts}"
+- id: circuit
+  asks: [circuit, circuit halt, market halt, equity move limit, equity move rate, equity move day, market fall halt, equity fall limit, fall halt]
+  with: hold circuit halt market equity limit nifty nifty50 rate day time fall falls fo closed move equity fo sensex order banknifty
+  rules: [circuit.share_bands, circuit.market_wide, circuit.market_halts]
+  says: "A single share may move by {circuit.share_bands} from its last close, each share by one of these; shares with futures and options have no fixed limit. The whole market stops when the Nifty 50 or the Sensex moves by {circuit.market_wide}"
+- id: settlement
+  asks: [settlement, money sell when, money sell days, money sell credit, money sell time, sell days, buy days, equity credit when, equity credit days]
+  with: settlement when credit money sell buy days equity market bank account delivery time cycle in get day equity credit bank withdraw
+  never: fund equity_fund debt_fund sip gold_fund
+  rules: [settlement.equity_days]
+  says: "{settlement.equity_days} trading day after the trade: shares you bought are in your account then, and the money of a sale is with your broker then. Weekends, trading holidays and bank holidays do not count"
+# New issues and buybacks
+- id: ipo_tax
+  asks: [ipo tax, allot tax, listing tax gain, listing tax sell]
+  with: ipo tax gain listing sell equity capital income short_term rate day allot day buy hold back company
+  rules: [tax.equity.short_term, tax.equity.long_term, tax.equity.long_term_after, tax.cess]
+  says: "Shares from a new issue are taxed like others, counted from the day you got them: sold within {tax.equity.long_term_after} months, also on the first day, {tax.equity.short_term} of the gain; later {tax.equity.long_term}. {tax.cess} cess on the tax comes on top"
+  next: "With your own figures: the service “What is left if I sell”."
+- id: ipo
+  asks: [ipo limit, ipo apply, ipo upi, ipo retail, ipo listing, ipo days, ipo money, ipo, allot when]
+  with: ipo limit apply upi retail listing days money equity day time investor closed lakh open allot closed file limit
+  rules: [ipo.retail_up_to, ipo.upi_up_to, ipo.listing_after]
+  says: "As a small investor you may apply for up to {ipo.retail_up_to}, once for each PAN. UPI works up to {ipo.upi_up_to}. The share trades {ipo.listing_after} working days after the issue has closed"
+- id: buyback
+  asks: [buyback, buyback tax]
+  with: buyback tax gain equity small retail limit capital income sell share rate reserved quota equity when tcs_tax buy hold back listing company
+  rules: [tax.buyback, buyback.small_share, buyback.small_up_to, tax.equity.short_term, tax.equity.long_term]
+  says: "What a company pays you when it buys its shares back is taxed {tax.buyback}. In an offer by tender {buyback.small_share} of the shares are kept for holders with at most {buyback.small_up_to} of it on the record date"
+# Money abroad
+- id: lrs
+  asks: [lrs, foreign limit, foreign tcs_tax, foreign send, lrs limit, foreign apply, lrs foreign, tcs_tax lrs]
+  with: buy lrs foreign limit tcs_tax apply equity money tax year dollar dollars usd rate cut bank send
+  rules: [lrs.most, tax.lrs_collected]
+  says: "One person may send {lrs.most} US dollars abroad in a financial year, for all purposes together. For investing, the bank collects {tax.lrs_collected} tax in advance on what is above ₹10,00,000 a year; you set it off in your return"
+# Savings, funds, contracts
+- id: fund_time
+  late: true
+  asks: [nav, fund time, fund nav]
+  with: nav fund equity_fund debt_fund time day buy sell money apply intraday when sip closed market order get date withdraw
+  rules: [fund.cut_off, fund.stamp_duty]
+  says: "To get the value (NAV) of the same day, your order and your money must be with the fund before {fund.cut_off} on a trading day. After it, the value of the next trading day counts"
+- id: stt
+  late: true
+  asks: [stt]
+  never: fund equity_fund debt_fund etf gold_etf sip elss
+  with: stt tax charge delivery intraday fo equity sell buy market limit rate when trader money sensex banknifty
+  rules: [stt.delivery.buy, stt.delivery.sell, stt.intraday.sell, stt.future.sell, stt.option.sell, stt.option.exercise]
+  says: "Transaction tax (STT) on shares you take home: {stt.delivery.buy} when you buy and {stt.delivery.sell} when you sell; intraday {stt.intraday.sell} when you sell; futures {stt.future.sell} and options {stt.option.sell} of the premium when you sell"
+- id: stt_fund
+  asks: [stt fund, stt equity_fund, stt etf, stt elss, stt sip]
+  with: stt tax charge fund equity_fund etf elss sip sell buy market rate when money equity
+  rules: [stt.fund.buy, stt.fund.sell]
+  says: "Transaction tax (STT) on units of equity funds and of ETFs on shares: {stt.fund.buy} when you buy and {stt.fund.sell} when you sell or give them back. Debt funds and gold funds have none"
+- id: stamp
+  late: true
+  asks: [stamp_duty]
+  with: stamp_duty tax charge delivery intraday fo equity equity_fund fund sell buy market limit rate when trader money
+  rules: [stamp_duty.delivery.buy, stamp_duty.intraday.buy, stamp_duty.future.buy, stamp_duty.option.buy, fund.stamp_duty]
+  says: "Stamp duty is taken only when you buy: {stamp_duty.delivery.buy} on shares you take home, {stamp_duty.intraday.buy} intraday, {stamp_duty.future.buy} on futures, {stamp_duty.option.buy} on options, {fund.stamp_duty} on funds"
+- id: gst
+  late: true
+  asks: [gst]
+  with: gst tax charge delivery intraday fo equity sell buy market limit rate trader money broker dp
+  rules: [gst.broker_services]
+- id: expiry_weekly
+  late: true
+  asks: [expiry, expiry weekly, expiry day, expiry when, weekly fo]
+  with: expiry weekly market fo when day days sebi closed sensex banknifty
+  rules: [fo.expiry_weekday.nse, fo.expiry_weekday.bse, fo.weekly_expiry_indices]
+  says: "Futures and options of the NSE, such as those on the Nifty, expire on a {fo.expiry_weekday.nse}, and those of the BSE, such as on the Sensex, on a {fo.expiry_weekday.bse}. Only one index of each exchange has weekly contracts: the Nifty 50 and the Sensex"
+- id: lot
+  strict: true
+  late: true
+  asks: [lot, lot market]
+  with: lot market fo size when sebi new contract banknifty
+  rules: [lot.nifty50, lot.niftybank, lot.niftyfinserv, lot.niftymidselect, lot.niftynext50, fo.contract_value]
+  says: "One lot of futures or options: Nifty 50 {lot.nifty50}, Bank Nifty {lot.niftybank}, Nifty Financial Services {lot.niftyfinserv}, Nifty Midcap Select {lot.niftymidselect}, Nifty Next 50 {lot.niftynext50} units"
+- id: ppf_tax
+  asks: [ppf tax, ppf free, ppf interest tax]
+  with: ppf tax free interest maturity gain money withdraw back income sell year
+  rules: [tax.ppf, tax.section_80c]
+  says: "PPF: {tax.ppf}. What you put in counts towards the {tax.section_80c} of section 80C, only in the old regime"
+- id: ssy_tax
+  asks: [ssy tax, ssy free, ssy interest tax]
+  with: ssy tax free interest maturity gain money withdraw back income year relative
+  rules: [tax.ssy]
+  says: "Sukanya Samriddhi: {tax.ssy}"
+- id: nps_tax
+  asks: [nps withdraw tax, nps sell tax, nps maturity tax, nps exit tax, nps retire tax, nps pension tax, nps back tax]
+  with: nps tax withdraw sell maturity exit retire free money pension back income gain year limit rate
+  rules: [tax.nps_paid_out_free, nps.pension_part, nps.all_at_once_up_to]
+  says: "When you leave NPS, {tax.nps_paid_out_free} is free of tax. At least {nps.pension_part} of the balance must buy a pension at the normal exit, and a pension is taxed like other income"
+- id: unsold
+  asks: [unsold tax, unsold gain, unsold loss]
+  with: unsold tax gain equity equity_fund fund etf gold gold_etf bond crypto long_term short_term capital income year hold money company listing buy market
+  rules: [tax.gain_year]
+  says: "Without a sale there is no gain to be taxed: a gain counts {tax.gain_year}. Dividends and interest are taxed all the same"
+- id: ppf
+  late: true
+  asks: [ppf]
+  with: ppf interest limit years year put lockin time money open maturity savings when closed holding least
+  rules: [ppf.interest, ppf.most_a_year, ppf.least_a_year, ppf.years, ppf.longer_by, ppf.counts_from_day]
+  says: "PPF earns {ppf.interest} a year. You may put in {ppf.least_a_year} to {ppf.most_a_year} in a financial year, and it runs for {ppf.years} years"
+- id: ssy
+  late: true
+  asks: [ssy]
+  with: ssy interest limit years year put lockin time money open maturity savings relative when closed least
+  rules: [ssy.interest, ssy.most_a_year, ssy.years]
+  says: "Sukanya Samriddhi earns {ssy.interest} a year. The most you may put in is {ssy.most_a_year} in a financial year, and it runs for {ssy.years} years from the opening"
+- id: scss
+  late: true
+  asks: [scss]
+  with: scss interest limit years year put lockin time money open maturity savings relative when closed retire least
+  rules: [scss.interest, scss.most, scss.years]
+  says: "The savings scheme for senior citizens (SCSS) earns {scss.interest} a year. The most you may put in is {scss.most}, and it runs for {scss.years} years"
+- id: nsc
+  late: true
+  asks: [nsc]
+  with: nsc interest years year put lockin time money open maturity savings when post_office
+  rules: [nsc.interest, nsc.years]
+  says: "The national savings certificate (NSC) earns {nsc.interest} a year and runs for {nsc.years} years"
+- id: kvp
+  late: true
+  asks: [kvp interest, kvp]
+  with: kvp interest year put money savings post_office
+  rules: [kvp.interest]
+- id: epf
+  late: true
+  asks: [epf interest]
+  with: epf interest tax free year money salary savings company
+  rules: [epf.own_payments_free_up_to, epf.interest]
+  says: "Interest on your own payments into the provident fund (EPF) above {epf.own_payments_free_up_to} a year is taxed. The rate of a year is named only near its end"
+- id: epf_share
+  late: true
+  asks: [epf salary, epf put, epf limit, epf pension]
+  with: epf put salary pension limit money year company rate
+  rules: [epf.share, epf.pension_share, epf.pay_ceiling, epf.own_payments_free_up_to]
+  says: "You pay {epf.share} of your basic pay into the provident fund (EPF), and your employer the same. The pay that must be counted ends at {epf.pay_ceiling} a month"
+- id: nps_exit
+  late: true
+  asks: [nps pension, nps withdraw, nps retire, nps maturity, nps sell, nps back, nps when money]
+  with: nps pension retire maturity money sell back when free limit rate old put closed least withdraw
+  rules: [nps.pension_part, nps.all_at_once_up_to]
+  says: "At the normal exit from NPS at least {nps.pension_part} of the balance must buy a pension; the rest you may take. A balance up to {nps.all_at_once_up_to} may be taken whole"
+- id: post_office
+  late: true
+  asks: [post_office interest, post_office td, post_office fd, post_office td interest, post_office fd interest, post_office rate, post_office savings, post_office put]
+  with: post_office interest td fd year savings money put
+  rules: [post_office.time_deposit.1_year.interest, post_office.time_deposit.2_years.interest, post_office.time_deposit.3_years.interest, post_office.time_deposit.5_years.interest, post_office.recurring_deposit.interest, post_office.monthly_income.interest, post_office.savings_account.interest]
+  says: "Post office deposits: {post_office.time_deposit.1_year.interest} a year for one year, {post_office.time_deposit.2_years.interest} for two, {post_office.time_deposit.3_years.interest} for three and {post_office.time_deposit.5_years.interest} for five years. Recurring deposit {post_office.recurring_deposit.interest}, monthly income {post_office.monthly_income.interest}, savings account {post_office.savings_account.interest}"
+- id: post_office_monthly
+  late: true
+  asks: [mis, post_office mis]
+  with: post_office mis interest limit money put year savings
+  rules: [post_office.monthly_income.interest, post_office.monthly_income_most]
+  says: "The monthly income scheme of the post office earns {post_office.monthly_income.interest} a year. The most one person may put in is {post_office.monthly_income_most}"
+- id: post_office_rd
+  late: true
+  asks: [post_office rd, post_office rd interest]
+  with: post_office rd interest money put year savings monthly
+  rules: [post_office.recurring_deposit.interest]
+- id: sgb
+  late: true
+  asks: [sgb interest, sgb limit, sgb when, sgb exit, sgb years, sgb early, sgb sell]
+  with: sgb interest limit when exit years gold year money sell maturity lockin buy hold back listing company least early back
+  rules: [sgb.interest, sgb.years, sgb.early_exit_after, sgb.most_a_year, sgb.redemption_tax_free]
+  says: "Gold bonds (SGB) pay {sgb.interest} a year on the issue price and run for {sgb.years} years. You may give them back early after {sgb.early_exit_after} years, on a day when interest is paid"
+
+elsewhere:
+- when: [unsold]
+  look: "The rules here are for a sale. What you hold and do not sell has no gain to tax yet"
+- when: [money sell fund, sell fund when, money fund back, credit fund]
+  look: "A fund pays its units back itself, not through the exchange. How many days it takes is in the papers of the scheme and on the page of AMFI"
+- when: [foreign etf, foreign fund, foreign equity_fund]
+  look: "How a fund on foreign shares is taxed depends on what it holds, where it is listed and when you bought it. With your own figures: the service “What is left if I sell”"
+- when: [foreign time, foreign open]
+  look: "The hours of the American exchanges are not in the rule book, only their holidays. The page of the NYSE has them"
+- when: [penalty, late, fine, penalties]
+  look: "Fees and penalties are not in the rule book. For a late tax return the Income Tax Department names them, for a trade your broker"
+- when: [borrowed]
+  look: "Loans are not in the rule book. Your bank, post office or broker names their terms"
+- when: [ipo_list]
+  look: "Which new issues are open or coming is on the page of the exchange"
+- when: [bank_day]
+  look: "Bank holidays differ by state and are on the page of the RBI. The rule book has the days of the exchange"
+- when: [account_open]
+  look: "An account is opened with a broker; Finbuzz opens none"
+- when: [withdraw]
+  look: "Rules for taking money out early are with the scheme itself: the EPFO, your bank or the post office"
+- when: [sensex lot]
+  look: "Contracts on the Sensex are traded on the BSE, and its page has their lot"
+- when: [gmp, grey, gray]
+  look: "The grey market premium comes from trades outside the exchange, and no official source has it. What a new issue asks and when it lists is on the page of the exchange"
+- when: [nri, nris, nre, nro, non-resident, dubai, gulf]
+  look: "People who live abroad have other tax rules, which are not in Finbuzz. The Income Tax Department has them under Non-Resident"
+- when: [fd, bank]
+  look: "Every bank sets its own rates; look at the bank's page. The rule book holds those of the post office: ask for the post office time deposit rate"
+- when: [figures intraday sell, figures sell charge, figures delivery charge, figures fo charge]
+  look: "With your own figures it is worked out by the service “True cost of a trade”"
+- when: [money sell, gain sell, figures sell, figures gain, figures tax equity, figures tax fund,
+         figures tax equity_fund, figures tax debt_fund, figures tax gold]
+  look: "With your own figures it is worked out by the service “What is left if I sell”"
+- when: [house, flat, property, land, home, ghar, registration, rent]
+  look: "Finbuzz is about investments that trade. Stamp duty and registration of a house are set by your state"
+- when: [quote_price, price, bhav, quote, quotes]
+  look: "Prices are under Price history"
+- when: [good, best, better, should, worth, target, recommend, tip, tips, multibagger, lena, chahiye, achha, accha, sahi]
+  look: "Finbuzz gives no advice on what to buy. Its facts on a share are under Price history, Ratios and results, and What a company announced"
+- when: [margin, leverage, mtf, pledge, pledging]
+  look: "Margins change every day and are on the page of your broker and of the exchange's clearing house"
+- when: [reit, reits, invit, invits]
+  look: "Property and infrastructure trusts have a service of their own with that name"
+- when: [insurance, lic]
+  look: "Insurance is not in Finbuzz; the regulator is IRDAI"
+- when: [aum, nav, expense]
+  look: "Values of funds are under Price history, with the number of the fund"

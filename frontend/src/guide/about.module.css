@@ -1,0 +1,6 @@
+.about { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--s-5) var(--s-6); }
+.about > div { display: grid; gap: var(--s-3); align-content: start; }
+.about li + li { margin-top: var(--s-2); }
+.about ol, .about ul:not(:global(.plain)) { padding-left: 1.25em; }
+.about li { color: var(--c-ink-2); }
+.about li::marker { color: var(--c-ink-3); }

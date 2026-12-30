@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Models{% endblock %}
+{% block main %}
+<h1>Models</h1>
+<p>Background worker: <strong>{{ "Running" if worker_alive else "Not running" }}</strong></p>
+<h2>Who does what</h2>
+<p class="quiet">The first model does the work. The next one steps in when it cannot. A model that failed the exam is skipped.</p>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Work</th><th scope="col">Models, in order</th></tr></thead>
+<tbody>{% for c in classes %}<tr><td>{{ c.means }}</td><td>{% for m in c.models %}<div>{{ m.id }}: {% if m.exam %}<a href="/runs/{{ m.exam.run_id }}">{{ "passed" if m.exam.passed else "failed" }}</a> <span class="quiet">{{ m.exam.at | when }}</span>{% else %}not examined{% endif %}</div>{% endfor %}</td></tr>
+{% endfor %}</tbody></table></div>
+<form class="filters" method="post" action="/exams">
+  <label>Exam for <select name="task_class"><option value="all">Every kind of work</option>
+    {% for c in classes if c.name in ("sort_extract", "structured", "explain", "check") %}<option value="{{ c.name }}">{{ c.means }}</option>{% endfor %}</select></label>
+  <button>Start exam</button>
+</form>
+<p class="quiet">The full exam uses about half of a day's free Groq requests and some of your Claude plan. It takes about ten minutes. 25 Groq requests always stay free for your own questions.</p>
+<h2>Limits left</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Model</th><th scope="col">Paid by</th><th scope="col">Left</th></tr></thead>
+<tbody>{% for m in limits %}<tr><td>{{ m.model }}</td><td>{{ {"free": "Free Groq account", "plan": "Your Claude plan", "paid": "Paid"}[m.basis] }}</td><td>{% if m.stopped %}Stopped: {{ m.stopped }}{% elif m.off %}{{ m.off | capitalize }}{% elif m.rests_until %}Resting until {{ m.rests_until | when }}{% elif m.plan_used %}{{ "%.0f" | format((m.plan_used.five_hour or 0) * 100) }}% of 5 hours used, {{ "%.0f" | format((m.plan_used.seven_day or 0) * 100) }}% of the week{% elif m.requests_left is not none %}about {{ m.requests_left }} of {{ m.requests_limit }} requests a day{% else %}not used yet{% endif %}</td></tr>
+{% endfor %}</tbody></table></div>
+{% if speed %}
+<h2>Last 7 days</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Work</th><th scope="col">Model</th><th scope="col">Calls</th><th scope="col">Average time</th><th scope="col">First words</th><th scope="col">Tokens</th><th scope="col">Reused</th></tr></thead>
+<tbody>{% for s in speed %}<tr><td>{{ means[s.task_class] }}</td><td>{{ s.model }}</td><td>{{ s.calls }}</td><td class="nowrap">{{ "%.1f" | format(s.seconds) }} s{% if s.slow %} <strong class="error">Slow</strong>{% endif %}</td><td class="nowrap">{% if s.first_seconds is not none %}{{ "%.1f" | format(s.first_seconds) }} s{% endif %}</td><td>{{ "{:,}".format(s.tokens) }}</td><td>{{ "%.0f" | format((s.cached or 0) * 100) }}%</td></tr>
+{% endfor %}</tbody></table></div>
+{% endif %}
+{% endblock %}

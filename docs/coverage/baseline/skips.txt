@@ -1,0 +1,6 @@
+SKIPPED [1] skills/downtrend-duration-analyzer/scripts/tests/test_histogram_encoding.py:91: Node.js is needed for the JavaScript runtime regression
+SKIPPED [1] scripts/tests/test_coverage_waiver_expiry.py:201: uv CLI not installed
+SKIPPED [1] scripts/tests/test_generate_fmp_client.py:295: ruff 0.9.6 required for a meaningful format check, found: ruff 0.17.6
+SKIPPED [1] scripts/tests/test_supply_chain_wiring.py:18: uv CLI is required for the real lock refusal contract
+SKIPPED [1] skills/theme-detector/scripts/tests/test_finviz_group_export.py:279: could not import 'finvizfinance': No module named 'finvizfinance'
+SKIPPED [1] skills/volatility-target-sizer/scripts/tests/test_review_round2.py:130: symlinks unavailable

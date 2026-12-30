@@ -1,0 +1,376 @@
+{
+ "version": 1,
+ "run": {
+  "id": "f55440d6-25b3-4481-840b-b15a1d146f45",
+  "kind": "service",
+  "title": "Save a portfolio",
+  "does": "Save a portfolio",
+  "uses": "portfolio.save",
+  "role": null,
+  "effort": null,
+  "mission": null,
+  "status": "done",
+  "state": "Done",
+  "over": true,
+  "progress": "",
+  "reason": "",
+  "created_at": "2026-12-26T01:37:54.588160+05:30",
+  "started_at": null,
+  "finished_at": "2026-12-26T01:38:10.972213+05:30",
+  "made_up": false,
+  "example": false
+ },
+ "made_by": {
+  "by": "code",
+  "says": "Worked out by code from Yahoo Finance. No AI took part.",
+  "models": [],
+  "sources": [
+   "Yahoo Finance",
+   "You"
+  ]
+ },
+ "context": {
+  "says": "No AI took part, so nothing went to a model.",
+  "window": null,
+  "parts": null,
+  "entered": [
+   {
+    "label": "Name",
+    "lines": [
+     "Example"
+    ]
+   },
+   {
+    "label": "Holdings",
+    "lines": [
+     "symbol INFY, quantity 40, average cost 1,202.5",
+     "symbol HDFCBANK, quantity 60, average cost 742.7",
+     "symbol ICICIBANK, quantity 35, average cost 1,239.7",
+     "symbol RELIANCE, quantity 30, average cost 1,320",
+     "symbol ITC, quantity 150, average cost 279.65",
+     "symbol SUNPHARMA, quantity 20, average cost 1,796.5",
+     "symbol LT, quantity 10, average cost 4,010.8",
+     "symbol BHARTIARTL, quantity 18, average cost 1,810.6"
+    ]
+   }
+  ],
+  "notes": null,
+  "limits": null,
+  "files": null,
+  "holdings": {
+   "used": true,
+   "model_saw": "nothing",
+   "turns": [
+    "step:1:draft",
+    "service"
+   ],
+   "says": "What you own was read, and no figure of it went to a model."
+  },
+  "offered": null,
+  "left_out": [],
+  "pages": []
+ },
+ "plan": [],
+ "work": [
+  {
+   "id": "service",
+   "step": null,
+   "parent": null,
+   "state": "done",
+   "kind": "service",
+   "agent": null,
+   "title": "Save a portfolio",
+   "asked": "Name: Example; Holdings: symbol INFY, quantity 40, average cost 1,202.5, symbol HDFCBANK, quantity 60, average cost 742.7, symbol ICICIBANK, quantity 35, average cost 1,239.7, symbol RELIANCE, quantity 30, average cost…",
+   "came": "Example is saved as version 1.",
+   "why": null,
+   "found_by": null,
+   "uses": "portfolio.save",
+   "ref": null,
+   "sources": [
+    {
+     "name": "Yahoo Finance",
+     "what": "Name and kind of 8 shares",
+     "fetched_at": "2026-12-26T01:37:55.852525+05:30",
+     "model_may_read": false
+    },
+    {
+     "name": "You",
+     "what": "the holdings you entered",
+     "fetched_at": "2026-12-25T20:08:01.664717Z",
+     "model_may_read": true
+    },
+    {
+     "name": "You",
+     "what": "your saved portfolios",
+     "fetched_at": "2026-12-25T20:08:10.970235Z",
+     "model_may_read": true
+    }
+   ],
+   "day": "2026-12-26",
+   "at": "2026-12-26T01:38:10.972213+05:30",
+   "ms": null,
+   "model": null,
+   "tokens": null,
+   "paid_by": null,
+   "model_saw": null
+  },
+  {
+   "id": "step:1:draft",
+   "step": 2,
+   "parent": "service",
+   "state": "done",
+   "kind": "source",
+   "agent": null,
+   "title": "Read what you want to save",
+   "asked": null,
+   "came": "Name and kind of 8 shares and the holdings you entered",
+   "why": null,
+   "found_by": null,
+   "uses": null,
+   "ref": null,
+   "sources": [
+    {
+     "name": "Yahoo Finance",
+     "what": "Name and kind of 8 shares",
+     "fetched_at": "2026-12-26T01:37:55.852525+05:30",
+     "model_may_read": false
+    },
+    {
+     "name": "You",
+     "what": "the holdings you entered",
+     "fetched_at": "2026-12-25T20:08:01.664717Z",
+     "model_may_read": true
+    }
+   ],
+   "day": null,
+   "at": "2026-12-26T01:38:10.293638+05:30",
+   "ms": 15401,
+   "model": null,
+   "tokens": null,
+   "paid_by": null,
+   "model_saw": null
+  },
+  {
+   "id": "step:2:sealed",
+   "step": 3,
+   "parent": "service",
+   "state": "done",
+   "kind": "code",
+   "agent": null,
+   "title": "Locked your holdings away",
+   "asked": null,
+   "came": null,
+   "why": null,
+   "found_by": null,
+   "uses": null,
+   "ref": null,
+   "sources": [],
+   "day": null,
+   "at": "2026-12-26T01:38:10.432952+05:30",
+   "ms": 138,
+   "model": null,
+   "tokens": null,
+   "paid_by": null,
+   "model_saw": null
+  },
+  {
+   "id": "step:3:in few words",
+   "step": 4,
+   "parent": "service",
+   "state": "done",
+   "kind": "code",
+   "agent": null,
+   "title": "Put your portfolio in a few words",
+   "asked": null,
+   "came": null,
+   "why": null,
+   "found_by": null,
+   "uses": null,
+   "ref": null,
+   "sources": [],
+   "day": null,
+   "at": "2026-12-26T01:38:10.437005+05:30",
+   "ms": 0,
+   "model": null,
+   "tokens": null,
+   "paid_by": null,
+   "model_saw": null
+  },
+  {
+   "id": "step:4:ask",
+   "step": 5,
+   "parent": "service",
+   "state": "done",
+   "kind": "code",
+   "agent": null,
+   "title": "Asked for your yes",
+   "asked": null,
+   "came": null,
+   "why": null,
+   "found_by": null,
+   "uses": null,
+   "ref": null,
+   "sources": [],
+   "day": null,
+   "at": "2026-12-26T01:38:10.444651+05:30",
+   "ms": 7,
+   "model": null,
+   "tokens": null,
+   "paid_by": null,
+   "model_saw": null
+  },
+  {
+   "id": "step:5:save",
+   "step": 6,
+   "parent": "service",
+   "state": "done",
+   "kind": "code",
+   "agent": null,
+   "title": "Saved your portfolio",
+   "asked": null,
+   "came": null,
+   "why": null,
+   "found_by": null,
+   "uses": null,
+   "ref": null,
+   "sources": [],
+   "day": null,
+   "at": "2026-12-26T01:38:10.969847+05:30",
+   "ms": 3,
+   "model": null,
+   "tokens": null,
+   "paid_by": null,
+   "model_saw": null
+  }
+ ],
+ "checks": {
+  "says": "Code worked out every figure. No AI wrote one, so none needed a proof.",
+  "proven": null,
+  "corrected": null,
+  "removed": null,
+  "not_checked": null,
+  "checks": [
+   {
+    "name": "Is everything there, and new enough?",
+    "result": "passed",
+    "says": "Everything that was needed was there.",
+    "turn": null,
+    "at": "2026-12-26T01:38:10.972213+05:30"
+   }
+  ],
+  "rounds": [],
+  "exams": []
+ },
+ "yours": [
+  {
+   "id": "b055dc4d-b0d6-4f48-93a1-be686bcbe071",
+   "says": "Save Example with 8 holdings, listed below?",
+   "state": "yes",
+   "asked_at": "2026-12-26T01:38:10.437475+05:30",
+   "decided_at": "2026-12-26T01:38:10.625631+05:30",
+   "turn": null
+  }
+ ],
+ "answer_refs": [
+  {
+   "where": "headline",
+   "start": 28,
+   "end": 29,
+   "text": "1",
+   "proof": "service",
+   "turns": [
+    "service"
+   ],
+   "label": null,
+   "how": null
+  },
+  {
+   "where": "facts.0",
+   "start": 0,
+   "end": 0,
+   "text": "8",
+   "proof": "service",
+   "turns": [
+    "service"
+   ],
+   "label": "Holdings",
+   "how": null
+  },
+  {
+   "where": "facts.1",
+   "start": 0,
+   "end": 0,
+   "text": "0",
+   "proof": "service",
+   "turns": [
+    "service"
+   ],
+   "label": "Not matched",
+   "how": null
+  },
+  {
+   "where": "facts.2",
+   "start": 0,
+   "end": 0,
+   "text": "₹3,26,227.80",
+   "proof": "service",
+   "turns": [
+    "service"
+   ],
+   "label": "Money paid for them",
+   "how": "quantity x average cost, where a cost is known"
+  },
+  {
+   "where": "facts.3",
+   "start": 0,
+   "end": 0,
+   "text": "0",
+   "proof": "service",
+   "turns": [
+    "service"
+   ],
+   "label": "Holdings without a cost",
+   "how": null
+  },
+  {
+   "where": "facts.4",
+   "start": 0,
+   "end": 0,
+   "text": "₹0",
+   "proof": "service",
+   "turns": [
+    "service"
+   ],
+   "label": "Cash",
+   "how": null
+  },
+  {
+   "where": "facts.5",
+   "start": 0,
+   "end": 0,
+   "text": "0",
+   "proof": "service",
+   "turns": [
+    "service"
+   ],
+   "label": "Trades",
+   "how": null
+  },
+  {
+   "where": "facts.6",
+   "start": 0,
+   "end": 0,
+   "text": "2026-12-26",
+   "proof": "service",
+   "turns": [
+    "service"
+   ],
+   "label": "Counted on",
+   "how": null
+  }
+ ],
+ "not_recorded": [
+  "When the work began, and so how long the run waited in the line"
+ ],
+ "held_back": null
+}

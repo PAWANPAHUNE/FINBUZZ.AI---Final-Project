@@ -1,0 +1,19 @@
+id: report-daily
+title: Daily summary as a report
+does: Sums up the last day of your portfolios and makes a report of it
+items: [X-AT-065]
+inputs:
+  portfolios: {type: array, items: {type: string}, default: [], description: "Names of saved portfolios, one on each line. Left empty, all of them"}
+  languages:
+    type: array
+    minItems: 1
+    items: {type: string, enum: [en, hi]}
+    names: {en: English, hi: Hindi}
+    default: [en]
+    description: English, Hindi or both
+required: []
+example: {}
+steps:
+  - {id: day, uses: report.daily, given: {portfolios: $input.portfolios}}
+  - {id: report, uses: report.make, given: {languages: $input.languages}, after: [day]}
+shows: [day, report]

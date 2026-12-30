@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Items{% endblock %}
+{% block main %}
+<h1>{{ total }} items</h1>
+<p class="quiet">{% for name, count in statuses.items() %}{{ count }} {{ name }}{% if not loop.last %} · {% endif %}{% endfor %} · {{ working }} have a service that works today, at least for a part</p>
+<form class="filters" method="get" action="/items">
+  <label>Search <input type="search" name="q" value="{{ chosen.q }}"></label>
+  <label>List <select name="inventory"><option value="">All</option>
+    {% for key, name in lists.items() %}<option value="{{ key }}"{% if chosen.inventory == key %} selected{% endif %}>{{ name }}</option>{% endfor %}</select></label>
+  <label>Service <select name="service"><option value="">All</option>
+    {% for name in services %}<option{% if chosen.service == name %} selected{% endif %}>{{ name }}</option>{% endfor %}</select></label>
+  <label>Part <select name="part"><option value="">All</option>
+    {% for n in parts %}<option{% if chosen.part == n|string %} selected{% endif %}>{{ n }}</option>{% endfor %}</select></label>
+  <label class="tick"><input type="checkbox" name="starred"{% if chosen.starred %} checked{% endif %}> Starred</label>
+  <button>Show</button> <a href="/items">Clear</a>
+</form>
+{% if items %}
+<p class="quiet">Showing {{ items|length }}</p>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Item</th><th scope="col">Service</th><th scope="col">Part</th><th scope="col">India</th><th scope="col">Status</th></tr></thead>
+<tbody>
+{% for i in items %}<tr data-item="{{ i.key }}"><td>{% if own.get(i.key, {}).get("starred") %}<span title="Starred">★</span> {% endif %}<a href="/items/{{ i.key }}">{{ i.name }}</a></td><td>{{ i.service }}</td><td>{{ i.part }}</td><td>{{ india[i.india] }}</td><td>{{ i.status }}</td></tr>
+{% endfor %}
+</tbody></table></div>
+{% else %}<p>Nothing matches. <a href="/items">Show all items</a></p>{% endif %}
+{% endblock %}

@@ -1,0 +1,33 @@
+/* The sign-in page: one sentence and the form at the left, the metal at the right, in the room of the app. */
+.way-room { position: fixed; inset: 0; z-index: -2; width: 100%; height: 100%; }
+.way { position: relative; display: grid; grid-template-columns: minmax(0, 30rem) minmax(0, 1fr); align-items: center; gap: clamp(var(--s-5), 5vw, 6rem); min-height: 100vh; min-height: 100dvh; padding: var(--h-top) clamp(var(--s-4), 7vw, 7rem) var(--s-7); }
+/* The name stands where it stands in the app, so it does not move when the app opens. */
+.way-name { position: fixed; top: 0; left: clamp(var(--s-4), 2.8vw, 2.5rem); display: flex; align-items: center; height: var(--h-top); font-size: 1.375rem; font-weight: 700; letter-spacing: -.02em; }
+.way-hold { display: grid; gap: var(--s-6); }
+.way h1 { font-size: clamp(2.5rem, 1.4rem + 3.1vw, 4rem); line-height: 1.08; }
+.way h1 b { display: block; font-weight: inherit; color: var(--c-yours); }
+.way-in { display: grid; gap: var(--s-4); padding: var(--s-5) var(--s-6) var(--s-6); }
+.way-in .button { justify-self: end; min-width: 8rem; margin-top: var(--s-2); }
+/* It works on the sign-in: at once in the light letters, or they would be dark on dark for a moment. */
+.way-in .button[aria-disabled="true"] { color: var(--c-ink-2); cursor: progress; transition: none; }
+.way-said { color: var(--c-loss); font-weight: var(--w-strong); }
+.way-said:empty { display: none; }
+
+.way-metal { position: relative; justify-self: center; width: min(100%, 40rem); aspect-ratio: 1; pointer-events: none; }
+.way-metal canvas { position: absolute; inset: 0; width: 100%; height: 100%; will-change: transform; }
+.way-metal[data-plain]::before { content: ""; position: absolute; inset: 14%; border: clamp(1.5rem, 4vw, 3.5rem) solid var(--c-silver); border-radius: 50%; }
+.way-metal[data-plain]::after { content: ""; position: absolute; inset: 40%; border-radius: 50%; background: var(--gold-bead); }
+/* While the app opens the metal stands over it, where it stood. */
+body > .way-metal { position: fixed; z-index: 9; top: 50%; right: clamp(var(--s-4), 7vw, 7rem); translate: 0 -50%; }
+
+@media (max-width: 63.99rem) {
+  .way { grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; gap: var(--s-5); }
+  .way-metal { order: -1; width: min(62vw, 34vh, 20rem); }
+  .way-hold { width: min(100%, 30rem); gap: var(--s-5); }
+  .way h1 { font-size: clamp(2rem, 1.2rem + 3.4vw, 3rem); }
+  body > .way-metal { top: 6rem; right: 50%; translate: 50% 0; }
+}
+@media (max-width: 47.99rem) {
+  .way-in { padding: var(--s-4) var(--s-4) var(--s-5); }
+  .way-in .button { justify-self: stretch; }
+}

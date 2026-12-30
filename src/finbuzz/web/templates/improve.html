@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Improve{% endblock %}
+{% block main %}
+<h1>Improve</h1>
+<p>Finbuzz tries to get better at reading Indian company notices. Claude proposes new instructions for the small model. Code marks them on notices nobody has shown to Claude, three times, and keeps a change only when it clearly wins. The lesson from the first kind of notice is then offered to the second.</p>
+<form method="post" action="/improve"><button>Start a cycle</button></form>
+<p class="quiet">About 30 free Groq requests and 8 Claude calls. It takes 10 to 20 minutes.</p>
+<h2>Changes</h2>
+{% for c in changes %}
+<article>
+  <h3>{{ forms[c.task].means }}: {{ {"adopted": "in use", "rejected": "refused", "undone": "undone"}[c.status] }}</h3>
+  <p>{{ c.verdict }}.</p>
+  <p class="quiet">{{ c.at | when }}. {% if c.lessons_used %}It used {{ c.lessons_used | length }} earlier lesson{{ "" if c.lessons_used | length == 1 else "s" }}.{% else %}No earlier lesson was used.{% endif %} <a href="/runs/{{ c.run_id }}">See the run</a></p>
+  <details><summary>Why, and the exact words</summary>
+    <p class="pre">{{ c.why }}</p>
+    <h4>Before</h4><p class="pre box">{{ c.old_text }}</p>
+    <h4>After</h4><p class="pre box">{{ c.new_text }}</p>
+  </details>
+  {% if c.status == "adopted" %}<form method="post" action="/changes/{{ c.id }}"><button class="second">Undo</button></form>{% endif %}
+</article>
+{% else %}<p>None yet.</p>{% endfor %}
+<h2>Lessons</h2>
+{% for x in lessons %}
+<article>
+  <h3>From {{ forms[x.task].means | lower }}</h3>
+  <p class="quiet">{{ x.at | when }}. <a href="/runs/{{ x.run_id }}">See the run</a></p>
+  <p>{{ x.cue }}</p>
+  <details><summary>The lesson, and what it is based on</summary>
+    <p class="pre">{{ x.lesson }}</p>
+    <h4>What was seen</h4><p class="pre box">{{ x.evidence }}</p>
+  </details>
+</article>
+{% else %}<p>None yet.</p>{% endfor %}
+{% endblock %}

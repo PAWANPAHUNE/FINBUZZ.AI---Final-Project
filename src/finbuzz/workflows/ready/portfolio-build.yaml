@@ -1,0 +1,37 @@
+id: portfolio-build
+title: Build a portfolio to your limits and save the plan
+does: Builds a plan within your limits, saves it after your yes, and shows the orders it would take
+items: [X-WF-01, X-WF-02, "skillset:core-portfolio"]
+inputs:
+  portfolio: {type: string, widget: portfolio, all: true, default: Main, description: Saved portfolio to start from}
+  limits:
+    type: array
+    items:
+      type: object
+      properties:
+        what:
+          type: string
+          enum: [one_holding, one_sector, group, symbol, all_holdings, number_of_holdings]
+        name: {type: string}
+        most: {type: number}
+        least: {type: number}
+    description: Limits in percent of everything. A group or a symbol needs its name
+  words: {type: string, default: "", description: Or your limits in your own words}
+  shares: {type: array, items: {type: string}, default: [], description: Shares that may be bought}
+  name: {type: string, default: Plan, description: Name to save the plan under}
+required: []
+example: {portfolio: Main, shares: [ITC], limits: [{what: group, name: banks, most: 20}]}
+steps:
+  - id: build
+    uses: portfolio.build
+    given: {portfolio: $input.portfolio, limits: $input.limits, words: $input.words,
+            shares: $input.shares, save_as: $input.name}
+  - id: save
+    uses: portfolio.save
+    given: {name: $input.name, draft: $build.draft, replaces: $build.replaces}
+    says: Save this plan as {name}? Every row is listed below. Nothing is ordered.
+  - id: preview
+    uses: portfolio.preview
+    given: {plan: $input.name, portfolio: $input.portfolio}
+    after: [save]
+shows: [build, save, preview]

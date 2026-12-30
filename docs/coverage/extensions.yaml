@@ -1,0 +1,3156 @@
+# Finbuzz extension registry (addendum R02): services, workflows, templates, modes and platform features that upstream does not supply.
+# Hand-maintained source of truth. Checked by scripts/check_extensions.py. Counts are a baseline, not a maximum.
+version: 1
+note: Extension registry (addendum R02). Edit by hand; checked by scripts/check_extensions.py. Every entry links
+  to roles (finbuzz-agents.yaml), backlog rows and activation gates (regulatory-gates.md section 9). Upstream skills
+  are reached through the roles' skills. status 'planned' means nothing here is built.
+entries:
+- id: X-DIV-01
+  kind: service-division
+  name: 1. Market intelligence
+  roles:
+  - market-intelligence
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-25
+  - B-41
+  permission: read
+  acceptance: Daily environment report from fixtures reproduces stored breadth, regime and exposure values
+  status: planned
+- id: X-DIV-02
+  kind: service-division
+  name: 2. Macro and cross-asset
+  roles:
+  - macroeconomic
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-25
+  - B-42
+  permission: read
+  acceptance: Calendar, regime and scenario outputs cite dated sources; missing releases are typed, not blank
+  status: planned
+- id: X-DIV-03
+  kind: service-division
+  name: 3. News and catalysts
+  roles:
+  - financial-news
+  - institutional-intelligence
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-25
+  - B-43
+  - B-48
+  permission: read
+  acceptance: Every catalyst claim carries a source and timestamp; untrusted text cannot change tool choice
+  status: planned
+- id: X-DIV-04
+  kind: service-division
+  name: 4. Equity research
+  roles:
+  - equity-research
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-25
+  - B-44
+  permission: read
+  acceptance: Cited company report; every figure recomputed by a deterministic tool; no rating or target for non-founder
+    users
+  status: planned
+- id: X-DIV-05
+  kind: service-division
+  name: 5. Screening
+  roles:
+  - stock-screening
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-25
+  - B-45
+  permission: read
+  acceptance: User-defined rules produce 'matches your rules' output; saved screens replay identically on a frozen
+    fixture
+  status: planned
+- id: X-DIV-06
+  kind: service-division
+  name: 6. Technical and visual
+  roles:
+  - technical-analysis
+  - sector-intelligence
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-25
+  - B-46
+  - B-47
+  permission: read
+  acceptance: Chart and breadth outputs reproduce on fixtures; uploaded images treated as untrusted input
+  status: planned
+- id: X-DIV-07
+  kind: service-division
+  name: 7. Portfolio construction
+  roles:
+  - portfolio-construction
+  gates:
+  - G5
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-25
+  - B-49
+  permission: read
+  acceptance: Constraints hold on random inputs; weights shown as mechanics, not as advice, until activation
+  status: planned
+- id: X-DIV-08
+  kind: service-division
+  name: 8. Portfolio management
+  roles:
+  - portfolio-management
+  gates:
+  - G5
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-25
+  - B-50
+  permission: read
+  acceptance: Import reconciles holdings and flags missing or duplicate rows; what-if and rebalance preview place
+    no orders
+  status: planned
+- id: X-DIV-09
+  kind: service-division
+  name: 9. Income and dividends
+  roles:
+  - dividend-investment
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-25
+  - B-51
+  permission: read
+  acceptance: Dividend screens and SOP reproduce on fixtures; India tax kept separate, versioned and specialist-reviewed
+  status: planned
+- id: X-DIV-10
+  kind: service-division
+  name: 10. Swing trading
+  roles:
+  - swing-trading
+  gates:
+  - G7
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-25
+  - B-52
+  permission: read
+  acceptance: Screens and plans reproduce on fixtures; generated levels blocked for non-founder users; execution
+    only via the order manager
+  status: planned
+- id: X-DIV-11
+  kind: service-division
+  name: 11. Earnings intelligence
+  roles:
+  - earnings-intelligence
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-25
+  - B-53
+  permission: read
+  acceptance: Calendar, reaction and drift outputs reproduce on fixtures with point-in-time dates
+  status: planned
+- id: X-DIV-12
+  kind: service-division
+  name: 12. Options and futures
+  roles:
+  - options
+  - futures
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-25
+  - B-54
+  - B-55
+  permission: read
+  acceptance: Pricing and payoff match hand calculations; chain, margin and settlement data typed as blocked until
+    licensed
+  status: planned
+- id: X-DIV-13
+  kind: service-division
+  name: 13. Statistical arbitrage
+  roles:
+  - statistical-arbitrage
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-25
+  - B-56
+  permission: read
+  acceptance: Pair statistics match an independent calculation; borrow and two-leg execution stay gated
+  status: planned
+- id: X-DIV-14
+  kind: service-division
+  name: 14. Crypto and multi-asset
+  roles:
+  - crypto-intelligence
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-25
+  - B-57
+  permission: read
+  acceptance: Regime and allocation research reproduce on fixtures; exchange execution separate and gated
+  status: planned
+- id: X-DIV-15
+  kind: service-division
+  name: 15. Quant Lab
+  roles:
+  - quantitative-research
+  - strategy-designer
+  - strategy-reviewer
+  - scenario-analyst
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-25
+  - B-58
+  - B-59
+  - B-60
+  - B-62
+  permission: read
+  acceptance: Strategy spec round-trips between design, review and export; trial registry records every attempt
+  status: planned
+- id: X-DIV-16
+  kind: service-division
+  name: 16. Backtesting
+  roles:
+  - backtesting
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-25
+  - B-61
+  permission: read
+  acceptance: Golden hand-calculated cases; look-ahead, survivorship and cost mutants fail; holdout cannot be re-peeked
+  status: planned
+- id: X-DIV-17
+  kind: service-division
+  name: 17. Risk center
+  roles:
+  - risk-management
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-25
+  - B-63
+  permission: read
+  acceptance: Independent deterministic gate refuses stale data, over-limit exposure and expired approvals
+  status: planned
+- id: X-DIV-18
+  kind: service-division
+  name: 18. Trading coach
+  roles:
+  - trade-journal
+  - performance-coach
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-25
+  - B-65
+  - B-66
+  permission: read
+  acceptance: Imported tradebook reconciles to broker totals; findings state limits and make no profit claim
+  status: planned
+- id: X-DIV-19
+  kind: service-division
+  name: 19. Reporting
+  roles:
+  - report-generation
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-25
+  - B-67
+  permission: read
+  acceptance: Reports carry data-quality status and provenance; a report cannot omit a failed validation
+  status: planned
+- id: X-DIV-20
+  kind: service-division
+  name: 20. Studio and developer
+  roles:
+  - skill-development
+  - automation-manager
+  - master-orchestrator
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-25
+  - B-40
+  - B-68
+  - B-69
+  permission: read
+  acceptance: Custom agent, skill and workflow validated, versioned and permission-checked before use; no privilege
+    widening
+  status: planned
+- id: X-WF-01
+  kind: new-workflow
+  name: Portfolio creation
+  roles:
+  - portfolio-construction
+  gates:
+  - G5
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-49
+  - B-96
+  permission: read
+  acceptance: Runs on US and India fixtures; output equals the stored expected result; graph nodes, gates, branches
+    and failure paths declared; no execution permission inherited
+  status: planned
+- id: X-WF-02
+  kind: new-workflow
+  name: Deployment preview
+  roles:
+  - portfolio-management
+  - risk-management
+  gates:
+  - G5
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-50
+  - B-63
+  - B-96
+  permission: read
+  acceptance: Runs on US and India fixtures; output equals the stored expected result; graph nodes, gates, branches
+    and failure paths declared; no execution permission inherited
+  status: planned
+- id: X-WF-03
+  kind: new-workflow
+  name: Rebalance
+  roles:
+  - portfolio-management
+  gates:
+  - G5
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-50
+  - B-96
+  permission: read
+  acceptance: Runs on US and India fixtures; output equals the stored expected result; graph nodes, gates, branches
+    and failure paths declared; no execution permission inherited
+  status: planned
+- id: X-WF-04
+  kind: new-workflow
+  name: Deep company research
+  roles:
+  - equity-research
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-44
+  - B-96
+  permission: read
+  acceptance: Runs on US and India fixtures; output equals the stored expected result; graph nodes, gates, branches
+    and failure paths declared; no execution permission inherited
+  status: planned
+- id: X-WF-05
+  kind: new-workflow
+  name: Opportunity discovery
+  roles:
+  - stock-screening
+  - market-intelligence
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-41
+  - B-45
+  - B-96
+  permission: read
+  acceptance: Runs on US and India fixtures; output equals the stored expected result; graph nodes, gates, branches
+    and failure paths declared; no execution permission inherited
+  status: planned
+- id: X-WF-06
+  kind: new-workflow
+  name: Derivatives analysis
+  roles:
+  - options
+  - futures
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-54
+  - B-55
+  - B-96
+  permission: read
+  acceptance: Runs on US and India fixtures; output equals the stored expected result; graph nodes, gates, branches
+    and failure paths declared; no execution permission inherited
+  status: planned
+- id: X-WF-07
+  kind: new-workflow
+  name: Multi-strategy comparison
+  roles:
+  - backtesting
+  - strategy-reviewer
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-60
+  - B-61
+  - B-96
+  permission: read
+  acceptance: Runs on US and India fixtures; output equals the stored expected result; graph nodes, gates, branches
+    and failure paths declared; no execution permission inherited
+  status: planned
+- id: X-WF-08
+  kind: new-workflow
+  name: Strategy discovery, design and validation
+  roles:
+  - quantitative-research
+  - strategy-designer
+  - strategy-reviewer
+  - backtesting
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-58
+  - B-59
+  - B-60
+  - B-61
+  - B-96
+  permission: read
+  acceptance: Runs on US and India fixtures; output equals the stored expected result; graph nodes, gates, branches
+    and failure paths declared; no execution permission inherited
+  status: planned
+- id: X-WF-09
+  kind: new-workflow
+  name: Paper deployment
+  roles:
+  - trade-execution
+  - risk-management
+  gates:
+  - G10
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-63
+  - B-64
+  - B-96
+  permission: paper
+  acceptance: Runs on US and India fixtures; output equals the stored expected result; graph nodes, gates, branches
+    and failure paths declared; no execution permission inherited
+  status: planned
+- id: X-WF-10
+  kind: new-workflow
+  name: Entire trading lifecycle
+  roles:
+  - master-orchestrator
+  - trade-execution
+  - trade-journal
+  gates:
+  - G10
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-40
+  - B-64
+  - B-65
+  - B-96
+  permission: paper
+  acceptance: Runs on US and India fixtures; output equals the stored expected result; graph nodes, gates, branches
+    and failure paths declared; no execution permission inherited
+  status: planned
+- id: X-WF-11
+  kind: new-workflow
+  name: Custom user workflow
+  roles:
+  - automation-manager
+  - skill-development
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-68
+  - B-69
+  - B-96
+  permission: read
+  acceptance: Runs on US and India fixtures; output equals the stored expected result; graph nodes, gates, branches
+    and failure paths declared; no execution permission inherited
+  status: planned
+- id: X-AT-001
+  kind: automation-template
+  name: 'Trading: Swing'
+  roles:
+  - swing-trading
+  - trade-execution
+  - stock-screening
+  gates:
+  - G7
+  - OP-A4
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-45
+  - B-52
+  - B-64
+  - B-73
+  - B-97
+  permission: paper
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-002
+  kind: automation-template
+  name: 'Trading: Momentum'
+  roles:
+  - swing-trading
+  - trade-execution
+  - stock-screening
+  gates:
+  - G7
+  - OP-A4
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-45
+  - B-52
+  - B-64
+  - B-73
+  - B-97
+  permission: paper
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-003
+  kind: automation-template
+  name: 'Trading: VCP'
+  roles:
+  - swing-trading
+  - trade-execution
+  - stock-screening
+  gates:
+  - G7
+  - OP-A4
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-45
+  - B-52
+  - B-64
+  - B-73
+  - B-97
+  permission: paper
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-004
+  kind: automation-template
+  name: 'Trading: CANSLIM'
+  roles:
+  - swing-trading
+  - trade-execution
+  - stock-screening
+  gates:
+  - G7
+  - OP-A4
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-45
+  - B-52
+  - B-64
+  - B-73
+  - B-97
+  permission: paper
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-005
+  kind: automation-template
+  name: 'Trading: Earnings'
+  roles:
+  - swing-trading
+  - trade-execution
+  - earnings-intelligence
+  gates:
+  - G7
+  - OP-A4
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-52
+  - B-53
+  - B-64
+  - B-73
+  - B-97
+  permission: paper
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-006
+  kind: automation-template
+  name: 'Trading: PEAD'
+  roles:
+  - swing-trading
+  - trade-execution
+  - earnings-intelligence
+  gates:
+  - G7
+  - OP-A4
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-52
+  - B-53
+  - B-64
+  - B-73
+  - B-97
+  permission: paper
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-007
+  kind: automation-template
+  name: 'Trading: Episodic pivot'
+  roles:
+  - swing-trading
+  - trade-execution
+  gates:
+  - G7
+  - OP-A4
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-52
+  - B-64
+  - B-73
+  - B-97
+  permission: paper
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-008
+  kind: automation-template
+  name: 'Trading: Exhaustion reversal'
+  roles:
+  - swing-trading
+  - trade-execution
+  gates:
+  - G7
+  - OP-A4
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-52
+  - B-64
+  - B-73
+  - B-97
+  permission: paper
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-009
+  kind: automation-template
+  name: 'Trading: Parabolic short'
+  roles:
+  - swing-trading
+  - trade-execution
+  - technical-analysis
+  gates:
+  - G7
+  - OP-A4
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-46
+  - B-52
+  - B-64
+  - B-73
+  - B-97
+  permission: paper
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-010
+  kind: automation-template
+  name: 'Trading: Pair trades'
+  roles:
+  - swing-trading
+  - trade-execution
+  - statistical-arbitrage
+  gates:
+  - G7
+  - OP-A4
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-52
+  - B-56
+  - B-64
+  - B-73
+  - B-97
+  permission: paper
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-011
+  kind: automation-template
+  name: 'Trading: Contrarian futures'
+  roles:
+  - swing-trading
+  - trade-execution
+  - futures
+  gates:
+  - G7
+  - OP-A4
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-52
+  - B-55
+  - B-64
+  - B-73
+  - B-97
+  permission: paper
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-012
+  kind: automation-template
+  name: 'Trading: Custom validated strategy'
+  roles:
+  - swing-trading
+  - trade-execution
+  gates:
+  - G7
+  - OP-A4
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-52
+  - B-64
+  - B-73
+  - B-97
+  permission: paper
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-013
+  kind: automation-template
+  name: 'Trading: Paper trading'
+  roles:
+  - swing-trading
+  - trade-execution
+  gates:
+  - G10
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-52
+  - B-64
+  - B-73
+  - B-97
+  permission: paper
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-014
+  kind: automation-template
+  name: 'Trading: Intraday entry monitoring'
+  roles:
+  - swing-trading
+  - trade-execution
+  gates:
+  - G7
+  - OP-A4
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-52
+  - B-64
+  - B-73
+  - B-97
+  permission: paper
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-015
+  kind: automation-template
+  name: 'Trading: Exit management'
+  roles:
+  - swing-trading
+  - trade-execution
+  gates:
+  - G7
+  - OP-A4
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-52
+  - B-64
+  - B-73
+  - B-97
+  permission: paper
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-016
+  kind: automation-template
+  name: 'Portfolio: Build and save'
+  roles:
+  - portfolio-management
+  - portfolio-construction
+  - dividend-investment
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-49
+  - B-50
+  - B-51
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-017
+  kind: automation-template
+  name: 'Portfolio: Deployment preview'
+  roles:
+  - portfolio-management
+  - portfolio-construction
+  - dividend-investment
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-49
+  - B-50
+  - B-51
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-018
+  kind: automation-template
+  name: 'Portfolio: Allocation drift and rebalancing'
+  roles:
+  - portfolio-management
+  - portfolio-construction
+  - dividend-investment
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-49
+  - B-50
+  - B-51
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-019
+  kind: automation-template
+  name: 'Portfolio: Dynamic allocation'
+  roles:
+  - portfolio-management
+  - portfolio-construction
+  - dividend-investment
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-49
+  - B-50
+  - B-51
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-020
+  kind: automation-template
+  name: 'Portfolio: Dividend review'
+  roles:
+  - portfolio-management
+  - portfolio-construction
+  - dividend-investment
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-49
+  - B-50
+  - B-51
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-021
+  kind: automation-template
+  name: 'Portfolio: Dividend reinvestment'
+  roles:
+  - portfolio-management
+  - portfolio-construction
+  - dividend-investment
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-49
+  - B-50
+  - B-51
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-022
+  kind: automation-template
+  name: 'Portfolio: Growth monitoring'
+  roles:
+  - portfolio-management
+  - portfolio-construction
+  - dividend-investment
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-49
+  - B-50
+  - B-51
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-023
+  kind: automation-template
+  name: 'Portfolio: Momentum monitoring'
+  roles:
+  - portfolio-management
+  - portfolio-construction
+  - dividend-investment
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-49
+  - B-50
+  - B-51
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-024
+  kind: automation-template
+  name: 'Portfolio: Periodic contributions'
+  roles:
+  - portfolio-management
+  - portfolio-construction
+  - dividend-investment
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-49
+  - B-50
+  - B-51
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-025
+  kind: automation-template
+  name: 'Portfolio: Risk reduction review'
+  roles:
+  - portfolio-management
+  - portfolio-construction
+  - dividend-investment
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-49
+  - B-50
+  - B-51
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-026
+  kind: automation-template
+  name: 'Portfolio: Thesis monitoring'
+  roles:
+  - portfolio-management
+  - portfolio-construction
+  - dividend-investment
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-49
+  - B-50
+  - B-51
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-027
+  kind: automation-template
+  name: 'Portfolio: Multi-portfolio monitoring'
+  roles:
+  - portfolio-management
+  - portfolio-construction
+  - dividend-investment
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-49
+  - B-50
+  - B-51
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-028
+  kind: automation-template
+  name: 'Market: Pre-market brief'
+  roles:
+  - market-intelligence
+  - macroeconomic
+  - financial-news
+  - sector-intelligence
+  - institutional-intelligence
+  - crypto-intelligence
+  - earnings-intelligence
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-41
+  - B-42
+  - B-43
+  - B-47
+  - B-48
+  - B-53
+  - B-57
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-029
+  kind: automation-template
+  name: 'Market: Post-market review'
+  roles:
+  - market-intelligence
+  - macroeconomic
+  - financial-news
+  - sector-intelligence
+  - institutional-intelligence
+  - crypto-intelligence
+  - earnings-intelligence
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-41
+  - B-42
+  - B-43
+  - B-47
+  - B-48
+  - B-53
+  - B-57
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-030
+  kind: automation-template
+  name: 'Market: Regime monitor'
+  roles:
+  - market-intelligence
+  - macroeconomic
+  - financial-news
+  - sector-intelligence
+  - institutional-intelligence
+  - crypto-intelligence
+  - earnings-intelligence
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-41
+  - B-42
+  - B-43
+  - B-47
+  - B-48
+  - B-53
+  - B-57
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-031
+  kind: automation-template
+  name: 'Market: Crash and top risk'
+  roles:
+  - market-intelligence
+  - macroeconomic
+  - financial-news
+  - sector-intelligence
+  - institutional-intelligence
+  - crypto-intelligence
+  - earnings-intelligence
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-41
+  - B-42
+  - B-43
+  - B-47
+  - B-48
+  - B-53
+  - B-57
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-032
+  kind: automation-template
+  name: 'Market: Bubble'
+  roles:
+  - market-intelligence
+  - macroeconomic
+  - financial-news
+  - sector-intelligence
+  - institutional-intelligence
+  - crypto-intelligence
+  - earnings-intelligence
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-41
+  - B-42
+  - B-43
+  - B-47
+  - B-48
+  - B-53
+  - B-57
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-033
+  kind: automation-template
+  name: 'Market: Bottom and follow-through day'
+  roles:
+  - market-intelligence
+  - macroeconomic
+  - financial-news
+  - sector-intelligence
+  - institutional-intelligence
+  - crypto-intelligence
+  - earnings-intelligence
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-41
+  - B-42
+  - B-43
+  - B-47
+  - B-48
+  - B-53
+  - B-57
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-034
+  kind: automation-template
+  name: 'Market: Sector rotation'
+  roles:
+  - market-intelligence
+  - macroeconomic
+  - financial-news
+  - sector-intelligence
+  - institutional-intelligence
+  - crypto-intelligence
+  - earnings-intelligence
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-41
+  - B-42
+  - B-43
+  - B-47
+  - B-48
+  - B-53
+  - B-57
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-035
+  kind: automation-template
+  name: 'Market: Emerging theme'
+  roles:
+  - market-intelligence
+  - macroeconomic
+  - financial-news
+  - sector-intelligence
+  - institutional-intelligence
+  - crypto-intelligence
+  - earnings-intelligence
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-41
+  - B-42
+  - B-43
+  - B-47
+  - B-48
+  - B-53
+  - B-57
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-036
+  kind: automation-template
+  name: 'Market: Institutional disclosures'
+  roles:
+  - market-intelligence
+  - macroeconomic
+  - financial-news
+  - sector-intelligence
+  - institutional-intelligence
+  - crypto-intelligence
+  - earnings-intelligence
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-41
+  - B-42
+  - B-43
+  - B-47
+  - B-48
+  - B-53
+  - B-57
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-037
+  kind: automation-template
+  name: 'Market: Crypto regime'
+  roles:
+  - market-intelligence
+  - macroeconomic
+  - financial-news
+  - sector-intelligence
+  - institutional-intelligence
+  - crypto-intelligence
+  - earnings-intelligence
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-41
+  - B-42
+  - B-43
+  - B-47
+  - B-48
+  - B-53
+  - B-57
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-038
+  kind: automation-template
+  name: 'Market: Macro releases'
+  roles:
+  - market-intelligence
+  - macroeconomic
+  - financial-news
+  - sector-intelligence
+  - institutional-intelligence
+  - crypto-intelligence
+  - earnings-intelligence
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-41
+  - B-42
+  - B-43
+  - B-47
+  - B-48
+  - B-53
+  - B-57
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-039
+  kind: automation-template
+  name: 'Market: Earnings calendar'
+  roles:
+  - market-intelligence
+  - macroeconomic
+  - financial-news
+  - sector-intelligence
+  - institutional-intelligence
+  - crypto-intelligence
+  - earnings-intelligence
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-41
+  - B-42
+  - B-43
+  - B-47
+  - B-48
+  - B-53
+  - B-57
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-040
+  kind: automation-template
+  name: 'Market: News monitor'
+  roles:
+  - market-intelligence
+  - macroeconomic
+  - financial-news
+  - sector-intelligence
+  - institutional-intelligence
+  - crypto-intelligence
+  - earnings-intelligence
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-41
+  - B-42
+  - B-43
+  - B-47
+  - B-48
+  - B-53
+  - B-57
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-041
+  kind: automation-template
+  name: 'Market: Catalyst discovery'
+  roles:
+  - market-intelligence
+  - macroeconomic
+  - financial-news
+  - sector-intelligence
+  - institutional-intelligence
+  - crypto-intelligence
+  - earnings-intelligence
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-41
+  - B-42
+  - B-43
+  - B-47
+  - B-48
+  - B-53
+  - B-57
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-042
+  kind: automation-template
+  name: 'Quant: Continuous edge discovery'
+  roles:
+  - quantitative-research
+  - strategy-designer
+  - strategy-reviewer
+  - backtesting
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-58
+  - B-59
+  - B-60
+  - B-61
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-043
+  kind: automation-template
+  name: 'Quant: Strategy generation'
+  roles:
+  - quantitative-research
+  - strategy-designer
+  - strategy-reviewer
+  - backtesting
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-58
+  - B-59
+  - B-60
+  - B-61
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-044
+  kind: automation-template
+  name: 'Quant: Backtesting'
+  roles:
+  - quantitative-research
+  - strategy-designer
+  - strategy-reviewer
+  - backtesting
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-58
+  - B-59
+  - B-60
+  - B-61
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-045
+  kind: automation-template
+  name: 'Quant: Robustness tests'
+  roles:
+  - quantitative-research
+  - strategy-designer
+  - strategy-reviewer
+  - backtesting
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-58
+  - B-59
+  - B-60
+  - B-61
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-046
+  kind: automation-template
+  name: 'Quant: Optimization'
+  roles:
+  - quantitative-research
+  - strategy-designer
+  - strategy-reviewer
+  - backtesting
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-58
+  - B-59
+  - B-60
+  - B-61
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-047
+  kind: automation-template
+  name: 'Quant: Pivot'
+  roles:
+  - quantitative-research
+  - strategy-designer
+  - strategy-reviewer
+  - backtesting
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-58
+  - B-59
+  - B-60
+  - B-61
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-048
+  kind: automation-template
+  name: 'Quant: Strategy decay'
+  roles:
+  - quantitative-research
+  - strategy-designer
+  - strategy-reviewer
+  - backtesting
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-58
+  - B-59
+  - B-60
+  - B-61
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-049
+  kind: automation-template
+  name: 'Quant: Stockbee event study'
+  roles:
+  - quantitative-research
+  - strategy-designer
+  - strategy-reviewer
+  - backtesting
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-58
+  - B-59
+  - B-60
+  - B-61
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-050
+  kind: automation-template
+  name: 'Quant: Setup fluency'
+  roles:
+  - quantitative-research
+  - strategy-designer
+  - strategy-reviewer
+  - backtesting
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-58
+  - B-59
+  - B-60
+  - B-61
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-051
+  kind: automation-template
+  name: 'Quant: Strategy tournament'
+  roles:
+  - quantitative-research
+  - strategy-designer
+  - strategy-reviewer
+  - backtesting
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-58
+  - B-59
+  - B-60
+  - B-61
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-052
+  kind: automation-template
+  name: 'Quant: Paper-to-live readiness review'
+  roles:
+  - quantitative-research
+  - strategy-designer
+  - strategy-reviewer
+  - backtesting
+  gates:
+  - G12
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-58
+  - B-59
+  - B-60
+  - B-61
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-053
+  kind: automation-template
+  name: 'Risk: Drawdown'
+  roles:
+  - risk-management
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-63
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-054
+  kind: automation-template
+  name: 'Risk: Daily loss'
+  roles:
+  - risk-management
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-63
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-055
+  kind: automation-template
+  name: 'Risk: Exposure'
+  roles:
+  - risk-management
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-63
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-056
+  kind: automation-template
+  name: 'Risk: Concentration'
+  roles:
+  - risk-management
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-63
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-057
+  kind: automation-template
+  name: 'Risk: Volatility'
+  roles:
+  - risk-management
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-63
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-058
+  kind: automation-template
+  name: 'Risk: Pre-trade validation'
+  roles:
+  - risk-management
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-63
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-059
+  kind: automation-template
+  name: 'Risk: Liquidity'
+  roles:
+  - risk-management
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-63
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-060
+  kind: automation-template
+  name: 'Risk: Event risk'
+  roles:
+  - risk-management
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-63
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-061
+  kind: automation-template
+  name: 'Risk: Kill switch'
+  roles:
+  - risk-management
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-63
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-062
+  kind: automation-template
+  name: 'Risk: Data quality'
+  roles:
+  - risk-management
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-63
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-063
+  kind: automation-template
+  name: 'Memory and reporting: Fill reconciliation and journal'
+  roles:
+  - trade-journal
+  - performance-coach
+  - report-generation
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-65
+  - B-66
+  - B-67
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-064
+  kind: automation-template
+  name: 'Memory and reporting: Postmortem'
+  roles:
+  - trade-journal
+  - performance-coach
+  - report-generation
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-65
+  - B-66
+  - B-67
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-065
+  kind: automation-template
+  name: 'Memory and reporting: Daily summary'
+  roles:
+  - trade-journal
+  - performance-coach
+  - report-generation
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-65
+  - B-66
+  - B-67
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-066
+  kind: automation-template
+  name: 'Memory and reporting: Weekly digest'
+  roles:
+  - trade-journal
+  - performance-coach
+  - report-generation
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-65
+  - B-66
+  - B-67
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-067
+  kind: automation-template
+  name: 'Memory and reporting: Monthly review'
+  roles:
+  - trade-journal
+  - performance-coach
+  - report-generation
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-65
+  - B-66
+  - B-67
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-068
+  kind: automation-template
+  name: 'Memory and reporting: Behavior analysis'
+  roles:
+  - trade-journal
+  - performance-coach
+  - report-generation
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-65
+  - B-66
+  - B-67
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-069
+  kind: automation-template
+  name: 'Memory and reporting: Portfolio reports'
+  roles:
+  - trade-journal
+  - performance-coach
+  - report-generation
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-65
+  - B-66
+  - B-67
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-070
+  kind: automation-template
+  name: 'Memory and reporting: Research delivery'
+  roles:
+  - trade-journal
+  - performance-coach
+  - report-generation
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-65
+  - B-66
+  - B-67
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-071
+  kind: automation-template
+  name: 'Memory and reporting: Rule review'
+  roles:
+  - trade-journal
+  - performance-coach
+  - report-generation
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-65
+  - B-66
+  - B-67
+  - B-73
+  - B-97
+  permission: read
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-072
+  kind: automation-template
+  name: 'Developer: Skill idea discovery'
+  roles:
+  - skill-development
+  - automation-manager
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-68
+  - B-69
+  - B-73
+  - B-97
+  permission: propose
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-073
+  kind: automation-template
+  name: 'Developer: Generation'
+  roles:
+  - skill-development
+  - automation-manager
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-68
+  - B-69
+  - B-73
+  - B-97
+  permission: propose
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-074
+  kind: automation-template
+  name: 'Developer: Quality review'
+  roles:
+  - skill-development
+  - automation-manager
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-68
+  - B-69
+  - B-73
+  - B-97
+  permission: propose
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-075
+  kind: automation-template
+  name: 'Developer: Integration tests'
+  roles:
+  - skill-development
+  - automation-manager
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-68
+  - B-69
+  - B-73
+  - B-97
+  permission: propose
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-076
+  kind: automation-template
+  name: 'Developer: Regression tests'
+  roles:
+  - skill-development
+  - automation-manager
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-68
+  - B-69
+  - B-73
+  - B-97
+  permission: propose
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-077
+  kind: automation-template
+  name: 'Developer: Provider health'
+  roles:
+  - skill-development
+  - automation-manager
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-68
+  - B-69
+  - B-73
+  - B-97
+  permission: propose
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-078
+  kind: automation-template
+  name: 'Developer: Workflow health'
+  roles:
+  - skill-development
+  - automation-manager
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-68
+  - B-69
+  - B-73
+  - B-97
+  permission: propose
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-AT-079
+  kind: automation-template
+  name: 'Developer: Upstream upgrades'
+  roles:
+  - skill-development
+  - automation-manager
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-68
+  - B-69
+  - B-73
+  - B-97
+  permission: propose
+  acceptance: Input schema, calendar, permissions, budget, stop conditions and output schema validate; survives
+    disconnect and worker crash with no duplicate effect; never inherits trading permission
+  status: planned
+- id: X-EM-1
+  kind: execution-mode
+  name: Research
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-25
+  permission: read
+  acceptance: Tools and agents return typed, cited results; no order path exists
+  status: planned
+- id: X-EM-2
+  kind: execution-mode
+  name: Backtest
+  gates:
+  - G9
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-75
+  - B-77
+  - B-80
+  - B-81
+  permission: read
+  acceptance: Deterministic engine reproduces golden cases; results private and labelled hypothetical
+  status: planned
+- id: X-EM-3
+  kind: execution-mode
+  name: Paper trading (private)
+  roles:
+  - trade-execution
+  - risk-management
+  gates:
+  - G10
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-63
+  - B-64
+  - B-75
+  - B-77
+  - B-80
+  - B-81
+  permission: paper
+  acceptance: Simulated fills reproducible; single user; no sharing; data-source flag checked
+  status: planned
+- id: X-EM-4
+  kind: execution-mode
+  name: Human-approved live
+  roles:
+  - trade-execution
+  - risk-management
+  gates:
+  - G12
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-63
+  - B-64
+  - B-75
+  - B-77
+  - B-80
+  - B-81
+  permission: gated_execute
+  acceptance: Built and tested on mock brokers and sandboxes only; CI proves no default path reaches a real broker;
+    needs activation record
+  status: planned
+- id: X-EM-5
+  kind: execution-mode
+  name: Authorised automated live
+  roles:
+  - trade-execution
+  - risk-management
+  gates:
+  - G13
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-63
+  - B-64
+  - B-75
+  - B-77
+  - B-80
+  - B-81
+  permission: gated_execute
+  acceptance: Built and tested on mock brokers and sandboxes only; mandate, risk gate and kill switch tested; needs
+    activation record
+  status: planned
+- id: X-PF-01
+  kind: platform-feature
+  name: Shared paper trading and leaderboards
+  gates:
+  - G11
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-78
+  permission: read
+  acceptance: Works on simulated accounts only; has no effect without an activation record
+  status: planned
+- id: X-PF-02
+  kind: platform-feature
+  name: Strategy import and export
+  gates:
+  - G9
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-79
+  permission: read
+  acceptance: Round trip preserves spec and version; export blocked for others without activation
+  status: planned
+- id: X-PF-03
+  kind: platform-feature
+  name: Comparative research across strategies
+  gates:
+  - G9
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-75
+  - B-78
+  permission: read
+  acceptance: Compares versions without leaking holdout data; private by default
+  status: planned
+- id: X-PF-04
+  kind: platform-feature
+  name: Strategy marketplace
+  gates:
+  - G14
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-79
+  permission: read
+  acceptance: Strategy distribution blocked without activation; separate from the skill marketplace
+  status: planned
+- id: X-PF-05
+  kind: platform-feature
+  name: Agent, skill and workflow marketplace
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-79
+  permission: read
+  acceptance: Package import and export round trip; permission and entitlement checks on install
+  status: planned
+- id: X-PF-06
+  kind: platform-feature
+  name: Individual .skill export and import
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-70
+  permission: read
+  acceptance: Original packages import and export without change to content
+  status: planned
+- id: X-PF-07
+  kind: platform-feature
+  name: Multi-user architecture
+  gates:
+  - G12
+  - G13
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-82
+  permission: read
+  acceptance: Tenant isolation of data, keys and broker connections
+  status: planned
+- id: X-PF-08
+  kind: platform-feature
+  name: Multi-broker architecture
+  gates:
+  - G12
+  - G13
+  - G16
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-81
+  - B-82
+  permission: read
+  acceptance: Zerodha, Upstox, Dhan and Alpaca adapters pass mock and sandbox failure tests; live excluded by default
+  status: planned
+- id: X-PF-09
+  kind: platform-feature
+  name: Remote MCP server with OAuth sign-in
+  gates:
+  - G15
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-7
+  - B-19
+  permission: read
+  acceptance: Protected-resource metadata, PKCE, audience and scope checks, revocation and tenant binding pass;
+    browser sign-in tested
+  status: planned
+- id: X-PF-10
+  kind: platform-feature
+  name: 'Web app: 12 workspaces'
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-72
+  permission: read
+  acceptance: Every capability has a web path and an MCP path or a named exception
+  status: planned
+- id: X-PF-11
+  kind: platform-feature
+  name: Output policy gate on every entrypoint
+  gates:
+  - OP-A4
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-9
+  permission: read
+  acceptance: Web, MCP, jobs, exports, notifications and summaries all pass through the same gate
+  status: planned
+- id: X-PF-12
+  kind: platform-feature
+  name: Activation records and kill switches
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-9
+  - B-80
+  permission: read
+  acceptance: Revocation takes effect before the next claim; tested in the state machine
+  status: planned
+- id: X-PF-13
+  kind: platform-feature
+  name: Cost meter and budgets
+  gates: []
+  entrypoints:
+  - api
+  backlog:
+  - B-10
+  permission: read
+  acceptance: Pre-call reservation; hard cap fails closed; actual versus estimated recorded
+  status: planned
+- id: X-PF-14
+  kind: platform-feature
+  name: BYOK key vault
+  gates:
+  - G16
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-8
+  permission: read
+  acceptance: Keys never in logs or Git; read-only by default
+  status: planned
+- id: X-PF-15
+  kind: platform-feature
+  name: Upstream sync and drift report
+  gates: []
+  entrypoints:
+  - api
+  backlog:
+  - B-85
+  permission: read
+  acceptance: A new upstream commit produces a classified, reviewed diff, never a silent pull
+  status: planned
+- id: X-CV-1
+  kind: customer-service
+  name: Evidence Research Desk
+  roles:
+  - equity-research
+  - financial-news
+  - earnings-intelligence
+  - institutional-intelligence
+  - macroeconomic
+  - market-intelligence
+  - scenario-analyst
+  - strategy-reviewer
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-41
+  - B-42
+  - B-43
+  - B-44
+  - B-48
+  - B-53
+  - B-60
+  - B-62
+  - B-88
+  - B-89
+  permission: read
+  acceptance: Versioned dossier with filing diff, section and page citations, deterministic metrics, thesis and
+    invalidation criteria; change-only monitoring
+  status: planned
+- id: X-CV-2
+  kind: customer-service
+  name: Portfolio Health and What-if
+  roles:
+  - portfolio-management
+  - dividend-investment
+  - risk-management
+  - macroeconomic
+  gates:
+  - G5
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-42
+  - B-50
+  - B-51
+  - B-63
+  - B-88
+  - B-90
+  - B-101
+  permission: read
+  acceptance: Import reconciles; concentration, exposure and drawdown checks match hand calculations; what-if places
+    no orders
+  status: planned
+- id: X-CV-3
+  kind: customer-service
+  name: Strategy Evidence Lab
+  roles:
+  - quantitative-research
+  - strategy-designer
+  - strategy-reviewer
+  - backtesting
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-58
+  - B-59
+  - B-60
+  - B-61
+  - B-88
+  - B-91
+  permission: read
+  acceptance: Saved record with versions, trials, holdout, costs and failure reasons; biased-test mutants fail;
+    export reproduces
+  status: planned
+- id: X-CV-4
+  kind: customer-service
+  name: Trading Risk and Discipline Coach
+  roles:
+  - trade-journal
+  - performance-coach
+  - risk-management
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-63
+  - B-65
+  - B-66
+  - B-88
+  - B-92
+  - B-101
+  permission: read
+  acceptance: Tradebook import reconciles to broker totals; rule deviations and costs reported with limits; no auto
+    trades
+  status: planned
+- id: X-CV-5
+  kind: customer-service
+  name: Financial Automation Studio
+  roles:
+  - automation-manager
+  - master-orchestrator
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-40
+  - B-69
+  - B-88
+  - B-93
+  permission: read
+  acceptance: Natural-language objective compiles to a typed versioned workflow; resumes after crash; no inherited
+    execution permission
+  status: planned
+- id: X-CV-6
+  kind: customer-service
+  name: Quant and Trading Lifecycle
+  roles:
+  - strategy-designer
+  - backtesting
+  - risk-management
+  - trade-execution
+  gates:
+  - G12
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-59
+  - B-61
+  - B-63
+  - B-64
+  - B-88
+  - B-94
+  permission: read
+  acceptance: One strategy spec runs in backtest, replay and private paper; live paths gated and mock-tested
+  status: planned
+- id: X-CV-7
+  kind: customer-service
+  name: Governed Agent and Workflow Studio
+  roles:
+  - skill-development
+  - automation-manager
+  - strategy-reviewer
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-60
+  - B-68
+  - B-69
+  - B-88
+  - B-95
+  permission: read
+  acceptance: Custom agent, skill or workflow passes validation, permission and entitlement checks and is versioned
+    and replayable
+  status: planned
+- id: X-ER
+  kind: evidence-record
+  name: Decision and Research Evidence Record
+  roles:
+  - master-orchestrator
+  - report-generation
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-40
+  - B-67
+  - B-88
+  permission: read
+  acceptance: One versioned schema stores owner, market, as-of, input and entitlement provenance, versions, assumptions,
+    metrics, citations, failed validations, cost, approvals and invalidation triggers; missing, stale and not-entitled
+    values are explicit; cross-tenant leakage tests pass
+  status: planned
+- id: X-AF-1
+  kind: additional-feature
+  name: Filing and evidence diff with thesis-change timeline
+  roles:
+  - equity-research
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-44
+  - B-88
+  - B-89
+  permission: read
+  acceptance: Planned; acceptance tests are written with the owning backlog item and run on synthetic fixtures before
+    any customer use
+  status: planned
+- id: X-AF-2
+  kind: additional-feature
+  name: Dataset Quality and Entitlement Inspector
+  roles:
+  - report-generation
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-67
+  - B-88
+  permission: read
+  acceptance: Planned; acceptance tests are written with the owning backlog item and run on synthetic fixtures before
+    any customer use
+  status: planned
+- id: X-AF-3
+  kind: additional-feature
+  name: Strategy robustness dashboard
+  roles:
+  - backtesting
+  - strategy-reviewer
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-60
+  - B-61
+  - B-88
+  - B-91
+  permission: read
+  acceptance: Planned; acceptance tests are written with the owning backlog item and run on synthetic fixtures before
+    any customer use
+  status: planned
+- id: X-AF-4
+  kind: additional-feature
+  name: Portfolio and trade import reconciliation with cost attribution
+  roles:
+  - portfolio-management
+  - trade-journal
+  gates:
+  - G5
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-50
+  - B-65
+  - B-88
+  - B-101
+  permission: read
+  acceptance: Planned; acceptance tests are written with the owning backlog item and run on synthetic fixtures before
+    any customer use
+  status: planned
+- id: X-AF-5
+  kind: additional-feature
+  name: Workflow recipe library
+  roles:
+  - automation-manager
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-69
+  - B-88
+  - B-93
+  permission: read
+  acceptance: Planned; acceptance tests are written with the owning backlog item and run on synthetic fixtures before
+    any customer use
+  status: planned
+- id: X-AF-6
+  kind: additional-feature
+  name: Cross-provider and model comparison for accuracy and cost
+  roles:
+  - master-orchestrator
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-40
+  - B-88
+  - B-99
+  permission: read
+  acceptance: Planned; acceptance tests are written with the owning backlog item and run on synthetic fixtures before
+    any customer use
+  status: planned
+- id: X-AF-7
+  kind: additional-feature
+  name: Human-readable proof packs
+  roles:
+  - report-generation
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-67
+  - B-88
+  - B-102
+  permission: read
+  acceptance: Planned; acceptance tests are written with the owning backlog item and run on synthetic fixtures before
+    any customer use
+  status: planned
+- id: X-AF-8
+  kind: additional-feature
+  name: 'Team features: approval queues, templates, lineage, restricted marketplace'
+  roles:
+  - automation-manager
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-69
+  - B-79
+  - B-88
+  - B-95
+  permission: read
+  acceptance: Planned; acceptance tests are written with the owning backlog item and run on synthetic fixtures before
+    any customer use
+  status: planned
+- id: X-AF-9
+  kind: additional-feature
+  name: 'Mutual funds and SIPs: NAV history, holdings import, overlap, cost and SIP planning'
+  roles:
+  - portfolio-construction
+  - portfolio-management
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-105
+  permission: read
+  acceptance: Holdings from a synthetic CAS file reconcile; overlap and cost match hand calculation
+  status: planned
+- id: X-AF-10
+  kind: additional-feature
+  name: 'Government and corporate bonds: holdings, cash-flow ladder, yield and maturity'
+  roles:
+  - portfolio-management
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-105
+  permission: read
+  acceptance: Cash-flow ladder and yield match hand calculation on synthetic bonds
+  status: planned
+- id: X-AF-11
+  kind: additional-feature
+  name: 'Gold and silver: ETF and SGB holdings, allocation and drift'
+  roles:
+  - portfolio-management
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-105
+  permission: read
+  acceptance: Allocation and drift match hand calculation on synthetic holdings
+  status: planned
+- id: X-AF-12
+  kind: additional-feature
+  name: 'IPO tracker: calendar, offer documents, key figures with citations'
+  roles:
+  - equity-research
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-105
+  permission: read
+  acceptance: Each figure cites its offer document; missing figures are reported, never filled
+  status: planned
+- id: X-AF-13
+  kind: additional-feature
+  name: 'REITs and InvITs: distributions, yield and concentration'
+  roles:
+  - dividend-investment
+  - portfolio-management
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-105
+  permission: read
+  acceptance: Distribution yield matches hand calculation on synthetic filings
+  status: planned
+- id: X-AF-14
+  kind: additional-feature
+  name: 'Currency derivatives on rupee pairs: exposure, lot sizing and permitted-use checks'
+  roles:
+  - futures
+  - risk-management
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-105
+  permission: read
+  acceptance: Lot sizing matches contract specifications; a use outside recorded conditions is refused
+  status: planned
+- id: X-AF-15
+  kind: additional-feature
+  name: 'Small savings and retirement records: PPF, EPF, NPS in net worth and allocation'
+  roles:
+  - portfolio-management
+  gates: []
+  entrypoints:
+  - web
+  - mcp
+  - api
+  backlog:
+  - B-105
+  permission: read
+  acceptance: Balances from synthetic statements appear in allocation; nothing is traded
+  status: planned

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Activity{% endblock %}
+{% block main %}
+<h1>Activity</h1>
+<div class="scroll"><table>
+<thead><tr><th scope="col">When</th><th scope="col">What</th><th scope="col">Item</th></tr></thead>
+<tbody>{% for e in events %}<tr><td>{{ e.at.strftime("%d %b %Y, %H:%M:%S") }}</td><td>{{ e.action }}</td><td>{{ e.subject }}</td></tr>
+{% endfor %}</tbody></table></div>
+{% endblock %}

@@ -1,0 +1,23 @@
+id: stockbee-20pct-study-daily
+title: Study of big moves, once a day
+does: Finds every rise and fall of 20% in five days in your list, shows what came after each, and keeps the lesson you write. It gives no signal to buy or sell
+items: ["workflow:stockbee-20pct-study-daily"]
+inputs:
+  index: {type: string, maxLength: 30, description: "All members of this index, such as NIFTY50"}
+  symbols: {type: array, items: {type: string}, maxItems: 1000, description: "Or your own list of exchange symbols"}
+  market: {type: string, enum: [IN, US], default: IN, description: "IN for India, US for the United States"}
+  years: {type: integer, minimum: 1, maximum: 5, default: 2, description: How many years back}
+  after: {type: integer, enum: [1, 3, 5, 10, 20], default: 5, description: Compare the groups by the result this many trading days later}
+  lesson: {type: string, maxLength: 2000, description: "What you learn from it, in your own words. Leave it empty until you have seen the study"}
+example: {index: NIFTY50}
+steps:
+  - {id: study, uses: screens.big_movers, given: {index: $input.index, symbols: $input.symbols, market: $input.market, years: $input.years, after: $input.after}}
+  - id: note
+    uses: memory.save
+    when: {value: $input.lesson, is: present}
+    given: {title: Lesson from the study of big moves, text: $input.lesson, kind: lesson}
+    after: [study]
+    says: "Keep this lesson in your notes: {text}?"
+    if_missing: skip
+shows: [study, note]
+headline: study

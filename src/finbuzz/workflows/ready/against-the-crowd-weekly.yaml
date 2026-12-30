@@ -1,0 +1,22 @@
+id: against-the-crowd-weekly
+title: Against the crowd, once a week
+does: Finds crowded futures markets, asks for the three proofs in order, sizes the trade and keeps it as an idea after your yes. No order is placed
+items: ["workflow:shapiro-contrarian", "X-AT-011"]
+inputs:
+  market: {type: string, enum: [nifty50, gold, silver, copper, crude, natgas, dollar, euro, yen, sp500, nasdaq100, ust10y, bitcoin, wheat, corn, soybean, cotton, sugar, coffee], description: "One market. Empty: the most crowded one, without news and entry. nifty50 needs the exchange's files you save"}
+  news: {type: string, default: "", description: "News of the last weeks on that market, one on each line, as: 2026-12-04; rise; Central banks bought more; 10:00. Without it the second proof stays open"}
+  account: {type: number, exclusiveMinimum: 0, description: Value of your whole trading account}
+  account_money: {type: string, enum: [INR, USD], default: INR, description: Money of the account}
+  risk_percent: {type: number, exclusiveMinimum: 0, maximum: 100, default: 1, description: "Most you may lose on one trade, in percent of the account"}
+  entry: {type: number, exclusiveMinimum: 0, description: "Price of the future at which you would trade. Empty: the last close"}
+  margin: {type: number, exclusiveMinimum: 0, description: "Margin your broker asks for one contract, in the money of the account"}
+required: [account]
+together: {news: market, entry: market, margin: market}
+example: {market: gold, account: 2000000, news: "2026-12-01; rise; Central banks bought more"}
+steps:
+  - {id: crowded, uses: positioning.crowded, given: {market: $input.market}}
+  - {id: gate, uses: positioning.gate, given: {market: $crowded.chosen, news: $input.news}, if_missing: skip}
+  - {id: size, uses: positioning.futures_size, given: {contract: $gate.contract, short: $gate.short, entry: $input.entry, stop: $gate.stop, index_now: $gate.index_now, margin: $input.margin, account: $input.account, account_money: $input.account_money, risk_percent: $input.risk_percent}, when: {value: $gate.ready, is: "==", than: true}, if_missing: skip}
+  - {id: keep, uses: journal.new_idea, given: {symbol: $size.symbol, market: $size.market, kind: against the crowd, short: $size.short, planned_entry: $size.entry, stop: $size.stop, point_value: $size.point_value, statement: $gate.statement, reasons: $gate.reasons, wrong_if: $gate.wrong_if, review_every: 7, source: against-the-crowd-weekly, source_day: $gate.day}, when: {value: $size.contracts, is: ">", than: 0}, says: "Keep this trade in {symbol} as an idea in your journal? Nothing is bought or sold.", if_missing: skip}
+shows: [gate, size, keep, crowded]
+headline: gate

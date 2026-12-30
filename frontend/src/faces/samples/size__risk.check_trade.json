@@ -1,0 +1,598 @@
+{
+ "capability": "risk.check_trade",
+ "run_id": "afcf426f-da85-436f-b8d0-6b87d796ed1f",
+ "made": "2026-12-26 01:44:53.668691+05:30",
+ "given": {
+  "slow": false,
+  "asked": "",
+  "given": {
+   "rates": null,
+   "broker": {
+    "flat": "20",
+    "most": null,
+    "percent": null,
+    "per_share": null,
+    "depository": null
+   },
+   "market": "IN",
+   "orders": [
+    {
+     "band": null,
+     "idea": null,
+     "stop": "1425",
+     "entry": "1500",
+     "rules": [],
+     "short": false,
+     "action": "order",
+     "symbol": "INFY",
+     "in_plan": true,
+     "quantity": "60",
+     "planned_risk": "5000"
+    }
+   ],
+   "posture": "NEW_ENTRY_ALLOWED",
+   "segment": "delivery",
+   "us_rates": null,
+   "portfolio": "",
+   "prices_now": [],
+   "open_change": null,
+   "held_elsewhere": [],
+   "only_in_journal": true
+  },
+  "explain": false,
+  "user_class": "founder"
+ },
+ "result": {
+  "as_of": "2026-12-26T00:00:00Z",
+  "market": "IN",
+  "run_id": "afcf426f-da85-436f-b8d0-6b87d796ed1f",
+  "status": "ok",
+  "payload": {
+   "data": {
+    "next": [
+     {
+      "do": "Compare the entry and the stop with the price on your broker's screen.",
+      "fix": "entry",
+      "because": [
+       "the last price, 1083.5, is already at or beyond your stop",
+       "the entry is 38.4% from the last close, outside every price band"
+      ]
+     },
+     {
+      "do": "Answer each of your own rules for this trade.",
+      "fix": "rules",
+      "because": [
+       "no answer to: I never add to a losing trade"
+      ]
+     },
+     {
+      "do": "Look up on the exchange's page whether results are due before you decide.",
+      "fix": "events",
+      "because": [
+       "no event calendar: nobody could say what happens from 26 Dec 2026 to 29 Dec 2026. Save the exchange's file of company events for those days in var/import/nse, then start the service Read the files you saved"
+      ]
+     }
+    ],
+    "orders": [
+     {
+      "band": null,
+      "idea": "d95b7318-1e9e-4723-b470-8253500b456b",
+      "loss": 4500.0,
+      "stop": "1425",
+      "entry": "1500",
+      "action": "order",
+      "symbol": "INFY",
+      "answers": [],
+      "decision": "REVIEW_REQUIRED",
+      "findings": [
+       {
+        "fix": "entry",
+        "why": "the last price, 1083.5, is already at or beyond your stop",
+        "check": "Price",
+        "decision": "REVIEW_REQUIRED"
+       },
+       {
+        "fix": "entry",
+        "why": "the entry is 38.4% from the last close, outside every price band",
+        "check": "Price",
+        "decision": "REVIEW_REQUIRED"
+       },
+       {
+        "fix": "rules",
+        "why": "no answer to: I never add to a losing trade",
+        "check": "Your rules",
+        "decision": "REVIEW_REQUIRED"
+       },
+       {
+        "fix": "events",
+        "why": "no event calendar: nobody could say what happens from 26 Dec 2026 to 29 Dec 2026. Save the exchange's file of company events for those days in var/import/nse, then start the service Read the files you saved",
+        "check": "Events",
+        "decision": "REVIEW_REQUIRED"
+       }
+      ],
+      "quantity": "60",
+      "planned_risk": "5000",
+      "loss_with_charges": 4747.39
+     }
+    ],
+    "decision": "REVIEW_REQUIRED",
+    "loss_stop": "TRADING_ALLOWED",
+    "prices_needed": []
+   },
+   "facts": [
+    {
+     "how": "",
+     "unit": "",
+     "label": "Decision",
+     "value": "REVIEW_REQUIRED"
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Loss stop",
+     "value": "TRADING_ALLOWED"
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Reasons against it",
+     "value": 4
+    }
+   ],
+   "files": [],
+   "notes": [
+    "This checks discipline, not whether the trade is a good one. Finbuzz does not place it.",
+    "The holidays of 2026 are not yet compared with the exchange's own list.",
+    "Rates come from the dated rule book.",
+    "Not yet checked at the official page: Exchange charge, NSE, delivery; GST on brokerage and charges; SEBI turnover fee; Stamp duty, delivery, when you buy.",
+    "The depository charge on a sale is CDSL's own ₹3.5 (not yet checked at the official page). Most brokers take more, so enter what yours takes.",
+    "INFY: the written plan is your journal idea of 26 Dec 2026.",
+    "The price band of INFY today is not known. Look at the exchange's page and enter it.",
+    "The stop of INFY is 31.5% from the last close, so it can be beyond the band of 2%. On such a day the price may never reach it, and you may not get out there.",
+    "The order switch has never been set, so no program can send an order. It does not hold back what you order yourself.",
+    "Price bands: on most days an Indian share can trade only within 2, 5, 10 or 20 percent of the last close. An order outside is refused, and once the band is reached you may find nobody to trade with, so a stop may not get you out. Shares with futures and options have moving bands.",
+    "Stricter than the original skill on purpose: a loss whose time is not known counts until the end of its day, and then your calm hours begin."
+   ],
+   "charts": [],
+   "market": "IN",
+   "tables": [
+    {
+     "rows": [
+      [
+       1,
+       "Compare the entry and the stop with the price on your broker's screen.",
+       "the last price, 1083.5, is already at or beyond your stop; the entry is 38.4% from the last close, outside every price band"
+      ],
+      [
+       2,
+       "Answer each of your own rules for this trade.",
+       "no answer to: I never add to a losing trade"
+      ],
+      [
+       3,
+       "Look up on the exchange's page whether results are due before you decide.",
+       "no event calendar: nobody could say what happens from 26 Dec 2026 to 29 Dec 2026. Save the exchange's file of company events for those days in var/import/nse, then start the service Read the files you saved"
+      ]
+     ],
+     "told": false,
+     "title": "What to do next",
+     "units": [],
+     "columns": [
+      "Step",
+      "What to do",
+      "Because"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "INFY",
+       "REVIEW REQUIRED"
+      ]
+     ],
+     "told": false,
+     "title": "Orders",
+     "units": [],
+     "columns": [
+      "Symbol",
+      "Decision"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "INFY",
+       4500.0,
+       4747.39,
+       5000.0
+      ]
+     ],
+     "told": false,
+     "title": "Loss at the stop",
+     "units": [
+      "",
+      "INR",
+      "INR",
+      "INR"
+     ],
+     "columns": [
+      "Symbol",
+      "Without charges",
+      "With charges",
+      "You planned"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "INFY",
+       "REVIEW REQUIRED",
+       "Price",
+       "the last price, 1083.5, is already at or beyond your stop"
+      ],
+      [
+       "INFY",
+       "REVIEW REQUIRED",
+       "Price",
+       "the entry is 38.4% from the last close, outside every price band"
+      ],
+      [
+       "INFY",
+       "REVIEW REQUIRED",
+       "Your rules",
+       "no answer to: I never add to a losing trade"
+      ],
+      [
+       "INFY",
+       "REVIEW REQUIRED",
+       "Events",
+       "no event calendar: nobody could say what happens from 26 Dec 2026 to 29 Dec 2026. Save the exchange's file of company events for those days in var/import/nse, then start the service Read the files you saved"
+      ]
+     ],
+     "told": false,
+     "title": "Why",
+     "units": [],
+     "columns": [
+      "Symbol",
+      "Decision",
+      "Check",
+      "Reason"
+     ]
+    }
+   ],
+   "headline": "Look again before you order.",
+   "reason_code": "",
+   "output_class": "calculation"
+  },
+  "sources": [
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": false,
+     "display_others": false
+    },
+    "dataset": "your trade journal and risk limits",
+    "provider": "you",
+    "licence_id": "own",
+    "retrieved_at": "2026-12-25T20:14:57.474232Z"
+   },
+   {
+    "hash": "37c9372c90ee1a04",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:HDFCBANK",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:38:29.029270+05:30"
+   },
+   {
+    "hash": "611b850a3f07ae55",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:INFY",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:38:20.006353+05:30"
+   },
+   {
+    "hash": "c527d33934ae6479",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:RELIANCE",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:38:34.340415+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:INFY",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:38:20.006353+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:HDFCBANK",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:38:29.029270+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:RELIANCE",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:38:34.340415+05:30"
+   },
+   {
+    "hash": "b7439ade8447a6bf493ef3236753808b3c79460e97fd9c68e204adb84e5384ef",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "circuit.share_bands",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:INFY",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:37:55.852525+05:30"
+   },
+   {
+    "hash": "becf3283978adc2c2a9ef08161115d5b523beb314896fbee411ca2ccbd48fefc",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "sebi.turnover_fee",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "2eb5f1f6e76aea5d0d7af7006d65d1400d64a12bd78f0840d7280794bae7e8e7",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "gst.broker_services",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "55e4efb15b13c14d763bd26bfb6496eb7af9476182e74e3ee24df6b79acfc538",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "stt.delivery.buy",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "734c8c8de6ebc8c3ebee122e4e7ffe3c552c4a9c5144fab802ac9469f154cff4",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "stt.delivery.sell",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "25515f37284ad81c4c2895a620897fdaec2dd8e651a7fbe697de2ecc927f5dbd",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "stamp_duty.delivery.buy",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "02263c8b9031e3781673b5b89a30aa9513af08bfe9b759bbf11eee8fceaad5d9",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "exchange_charge.nse.delivery",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "b4d1a36dd20f1670e829ef9647ad7c925ca11a363df16f586debf2c3c092d0ca",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "depository.cdsl.sell",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "c388478265ef815747219ca2ee8d8c047d977ec63354f619e8649f08be1f3c0f",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "tick.equity",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   }
+  ],
+  "capability": "risk.check_trade@1",
+  "reason_code": "",
+  "output_class": "calculation",
+  "schema_version": 1,
+  "provenance_kind": "byok"
+ }
+}

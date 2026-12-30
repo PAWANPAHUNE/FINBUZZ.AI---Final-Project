@@ -1,0 +1,5 @@
+{% macro given(values) %}<dl>{% for v in values %}<dt>{{ v.name }}</dt><dd>
+{%- if v.columns is defined %}<div class="scroll"><table><thead><tr>{% for c in v.columns %}<th scope="col">{{ c }}</th>{% endfor %}</tr></thead><tbody>{% for r in v.rows %}<tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+{%- elif v.lines is defined %}<ul>{% for l in v.lines %}<li>{{ l }}</li>{% endfor %}</ul>
+{%- elif v.inside is defined %}{{ given(v.inside) }}
+{%- else %}{{ v.text }}{% endif %}</dd>{% endfor %}</dl>{% endmacro %}

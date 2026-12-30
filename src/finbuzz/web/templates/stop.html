@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Stop all orders{% endblock %}
+{% block main %}
+<h1>Stop all orders</h1>
+{% if failed %}<p role="alert"><strong>Orders are NOT stopped: this could not be saved. Press Stop again, or stop the worker program.</strong></p>
+{% elif now is none %}<p><strong>Orders are stopped: nobody has allowed orders yet.</strong></p>
+{% elif now.stopped %}<p><strong>Orders are stopped</strong> since {{ now.at | when }}: {{ now.reason }}</p>
+{% else %}<p><strong>Orders are allowed</strong> since {{ now.at | when }}: {{ now.reason }}</p>{% endif %}
+<form method="post" action="/stop">
+<label>Why (you may leave it empty) <input name="reason" maxlength="500" autocomplete="off"></label>
+<button>Stop all orders now</button>
+</form>
+<p class="quiet">No program may send an order after this, also no practice order. It works at once and also when the worker does not run. It cancels nothing that is already at your broker: do that there. To go on later, <a href="/capabilities/risk.allow_orders">allow orders again</a>.</p>
+{% endblock %}

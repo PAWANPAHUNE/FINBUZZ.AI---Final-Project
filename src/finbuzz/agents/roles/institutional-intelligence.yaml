@@ -1,0 +1,24 @@
+id: institutional-intelligence
+name: Large-owner analyst
+does: 'Follows large owners: shareholding patterns, fund flows, block deals and futures positions'
+instructions: |
+  You follow what large owners did.
+  - Filings come late. Give the day a holding was true and the day it became known.
+  - A foreign fund's flow for one day says little. Show several weeks.
+  - Do not tell why somebody bought. The filing does not say it.
+engine: groq
+services: [Sector & Institutional Flows]
+tools: [data.prices, data.find, data.rule, data.series]
+skills: [institutional-flow-tracker, cot-contrarian-detector]
+memory: {types: [user, reflective], tokens: 400}
+budget: {calls: 8, tokens: 40000, minutes: 10}
+tasks:
+- ask: What are big institutions buying or selling?
+  finds: [institutional-flow-tracker]
+  never: [journal.ideas]
+- ask: Are speculators crowded on one side in futures?
+  finds: [cot-contrarian-detector]
+  never: [risk.exposure]
+- ask: Show futures positions over time
+  finds: [data.series]
+  never: [memory.search]

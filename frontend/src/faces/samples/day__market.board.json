@@ -1,0 +1,766 @@
+{
+ "capability": "market.board",
+ "run_id": "76722de1-4305-4885-b97c-f340d941026e",
+ "made": "2026-12-26 16:07:49.749625+05:30",
+ "given": {
+  "slow": false,
+  "asked": "",
+  "given": {
+   "on": null,
+   "nikkei": null,
+   "hang_seng": null,
+   "gift_nifty": null
+  },
+  "explain": false,
+  "user_class": "founder"
+ },
+ "result": {
+  "as_of": "2026-12-25T00:00:00Z",
+  "market": "NONE",
+  "run_id": "76722de1-4305-4885-b97c-f340d941026e",
+  "status": "ok",
+  "payload": {
+   "data": {
+    "day": "2026-12-26",
+    "calm": "normal",
+    "mood": "mixed",
+    "rows": {
+     "DAX": {
+      "day": "2026-12-23",
+      "name": "DAX",
+      "value": 26305.6191,
+      "change": 1.40975478433929,
+      "is_old": false,
+      "source": "yahoo"
+     },
+     "DXY": {
+      "day": "2026-12-24",
+      "name": "US dollar index",
+      "value": 106.06,
+      "change": -0.29143555513773123,
+      "is_old": false,
+      "source": "yahoo"
+     },
+     "VIX": {
+      "day": "2026-12-24",
+      "name": "VIX",
+      "value": 14.82,
+      "change": -5.484693877551017,
+      "is_old": false,
+      "source": "yahoo"
+     },
+     "GOLD": {
+      "day": "2026-12-24",
+      "name": "Gold",
+      "value": 3646.7,
+      "change": 0.7765406296208255,
+      "is_old": false,
+      "source": "yahoo"
+     },
+     "BRENT": {
+      "day": "2026-12-24",
+      "name": "Brent crude",
+      "value": 90.8,
+      "change": 0.1654715940430096,
+      "is_old": false,
+      "source": "yahoo"
+     },
+     "DOW30": {
+      "day": "2026-12-24",
+      "name": "Dow Jones",
+      "value": 50539.1484,
+      "change": 0.8635363428751042,
+      "is_old": false,
+      "source": "yahoo"
+     },
+     "SP500": {
+      "day": "2026-12-24",
+      "name": "S&P 500",
+      "value": 7430.9302,
+      "change": 0.7114010646071645,
+      "is_old": false,
+      "source": "yahoo"
+     },
+     "COPPER": {
+      "day": "2026-12-24",
+      "name": "Copper",
+      "value": 5.455,
+      "change": 0.8131583810755849,
+      "is_old": false,
+      "source": "yahoo"
+     },
+     "SENSEX": {
+      "day": "2026-12-24",
+      "name": "BSE Sensex",
+      "value": 82179.2031,
+      "change": -0.9475343712887718,
+      "is_old": false,
+      "source": "yahoo"
+     },
+     "us.10y": {
+      "day": "2026-12-24",
+      "name": "US 10-year yield",
+      "value": 5.04,
+      "change": 0.009999999999999787,
+      "is_old": false,
+      "source": "treasury"
+     },
+     "FTSE100": {
+      "day": "2026-12-24",
+      "name": "FTSE 100",
+      "value": 10938.0,
+      "change": 0.28053980671691736,
+      "is_old": false,
+      "source": "yahoo"
+     },
+     "NIFTY50": {
+      "day": "2026-12-24",
+      "name": "Nifty 50",
+      "value": 25280.4004,
+      "change": -0.9621546658309277,
+      "is_old": false,
+      "source": "yahoo"
+     },
+     "HANGSENG": {
+      "day": "2026-12-24",
+      "name": "Hang Seng",
+      "value": 22697.4102,
+      "change": 0.45995549638451205,
+      "is_old": false,
+      "source": "yahoo"
+     },
+     "INDIAVIX": {
+      "day": "2026-12-24",
+      "name": "India VIX",
+      "value": 12.66,
+      "change": -3.136954858454477,
+      "is_old": false,
+      "source": "yahoo"
+     },
+     "SHANGHAI": {
+      "day": "2026-12-25",
+      "name": "Shanghai Composite",
+      "value": 3557.7371,
+      "change": -0.7251395273425221,
+      "is_old": false,
+      "source": "yahoo"
+     },
+     "NASDAQ100": {
+      "day": "2026-12-24",
+      "name": "Nasdaq 100",
+      "value": 28003.5098,
+      "change": 0.496933449485093,
+      "is_old": false,
+      "source": "yahoo"
+     },
+     "NIFTYBANK": {
+      "day": "2026-12-24",
+      "name": "Nifty Bank",
+      "value": 62977.1016,
+      "change": -0.02127050904501271,
+      "is_old": false,
+      "source": "yahoo"
+     },
+     "NIKKEI225": {
+      "day": "2026-12-25",
+      "name": "Nikkei 225",
+      "value": 60245.0391,
+      "change": -0.6109859168341281,
+      "is_old": false,
+      "source": "yahoo"
+     },
+     "fx.usdinr": {
+      "day": "2026-12-24",
+      "name": "Exchange rate",
+      "value": 92.89,
+      "change": 0.04308023694130636,
+      "is_old": false,
+      "source": "frankfurter"
+     }
+    },
+    "until": "2026-12-25",
+    "missing": [],
+    "opening": null
+   },
+   "facts": [
+    {
+     "how": "",
+     "unit": "",
+     "label": "Signs of taking risk",
+     "value": 4
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Signs of care",
+     "value": 2
+    },
+    {
+     "how": "India VIX: low under 12, normal to 20, raised to 30, high to 40",
+     "unit": "",
+     "label": "Expected fear in India",
+     "value": "normal"
+    }
+   ],
+   "files": [],
+   "notes": [
+    "The signs are S&P 500, VIX, the US ten-year yield, Brent, gold and the rupee. The steps for the VIX were made for the US and are not calibrated for India. The exchange rate is rupees for one US dollar.",
+    "No free source here has GIFT Nifty. Japan, Hong Kong and Shanghai show their last full day; you can type in how they move this morning.",
+    "This says what happened, not how the Indian market will open."
+   ],
+   "charts": [],
+   "market": "NONE",
+   "tables": [
+    {
+     "rows": [
+      [
+       "Nifty 50",
+       25280.4,
+       -0.96,
+       "%",
+       "2026-12-24",
+       "yahoo"
+      ],
+      [
+       "BSE Sensex",
+       82179.2,
+       -0.95,
+       "%",
+       "2026-12-24",
+       "yahoo"
+      ],
+      [
+       "Nifty Bank",
+       62977.1,
+       -0.02,
+       "%",
+       "2026-12-24",
+       "yahoo"
+      ],
+      [
+       "India VIX",
+       12.66,
+       -3.14,
+       "%",
+       "2026-12-24",
+       "yahoo"
+      ],
+      [
+       "S&P 500",
+       7430.93,
+       0.71,
+       "%",
+       "2026-12-24",
+       "yahoo"
+      ],
+      [
+       "Nasdaq 100",
+       28003.51,
+       0.5,
+       "%",
+       "2026-12-24",
+       "yahoo"
+      ],
+      [
+       "Dow Jones",
+       50539.15,
+       0.86,
+       "%",
+       "2026-12-24",
+       "yahoo"
+      ],
+      [
+       "VIX",
+       14.82,
+       -5.48,
+       "%",
+       "2026-12-24",
+       "yahoo"
+      ],
+      [
+       "US 10-year yield",
+       5.04,
+       0.01,
+       "points",
+       "2026-12-24",
+       "treasury"
+      ],
+      [
+       "Brent crude",
+       90.8,
+       0.17,
+       "%",
+       "2026-12-24",
+       "yahoo"
+      ],
+      [
+       "Gold",
+       3646.7,
+       0.78,
+       "%",
+       "2026-12-24",
+       "yahoo"
+      ],
+      [
+       "Copper",
+       5.46,
+       0.81,
+       "%",
+       "2026-12-24",
+       "yahoo"
+      ],
+      [
+       "US dollar index",
+       106.06,
+       -0.29,
+       "%",
+       "2026-12-24",
+       "yahoo"
+      ],
+      [
+       "Nikkei 225",
+       60245.04,
+       -0.61,
+       "%",
+       "2026-12-25",
+       "yahoo"
+      ],
+      [
+       "Hang Seng",
+       22697.41,
+       0.46,
+       "%",
+       "2026-12-24",
+       "yahoo"
+      ],
+      [
+       "Shanghai Composite",
+       3557.74,
+       -0.73,
+       "%",
+       "2026-12-25",
+       "yahoo"
+      ],
+      [
+       "FTSE 100",
+       10938.0,
+       0.28,
+       "%",
+       "2026-12-24",
+       "yahoo"
+      ],
+      [
+       "DAX",
+       26305.62,
+       1.41,
+       "%",
+       "2026-12-23",
+       "yahoo"
+      ],
+      [
+       "Exchange rate",
+       92.89,
+       0.04,
+       "%",
+       "2026-12-24",
+       "frankfurter"
+      ]
+     ],
+     "told": false,
+     "title": "How the markets ended",
+     "units": [],
+     "columns": [
+      "Market",
+      "Value",
+      "Move",
+      "In",
+      "Day",
+      "Source"
+     ]
+    },
+    {
+     "rows": [],
+     "told": false,
+     "title": "Not there, or old",
+     "units": [],
+     "columns": [
+      "What",
+      "Why",
+      "Newest value from"
+     ]
+    }
+   ],
+   "headline": "Overnight, the signs were mixed.",
+   "reason_code": "",
+   "output_class": "calculation"
+  },
+  "sources": [
+   {
+    "hash": "f0d295fdebebb5e9",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:NIFTY50",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:55:24.042083+05:30"
+   },
+   {
+    "hash": "a089197905110023",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:SENSEX",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:38:51.319771+05:30"
+   },
+   {
+    "hash": "12569a737fe94086",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:NIFTYBANK",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:44:17.758610+05:30"
+   },
+   {
+    "hash": "afee9cbb575a1b01",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:INDIAVIX",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:55:24.778317+05:30"
+   },
+   {
+    "hash": "1214ba4c954330e9",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:SP500",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:40:10.164642+05:30"
+   },
+   {
+    "hash": "521e5f26a6fd8b95",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:NASDAQ100",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:40:12.206894+05:30"
+   },
+   {
+    "hash": "4ef87ef9df139943",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:DOW30",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:40:14.379799+05:30"
+   },
+   {
+    "hash": "795035e73e670c79",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:VIX",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:40:17.389326+05:30"
+   },
+   {
+    "hash": "2cac1bd86b9539ee",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "figures:us.10y",
+    "provider": "treasury",
+    "licence_id": "treasury:2026-12-24",
+    "retrieved_at": "2026-12-26T15:56:34.307527+05:30"
+   },
+   {
+    "hash": "c2b8008df6e53b2d",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:BRENT",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T15:56:34.652146+05:30"
+   },
+   {
+    "hash": "5e74f264406df9e2",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:GOLD",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T15:56:35.247045+05:30"
+   },
+   {
+    "hash": "f960e0dc9be04f6d",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:COPPER",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T15:56:35.948801+05:30"
+   },
+   {
+    "hash": "23b52e190107d921",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:DXY",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T15:56:36.550822+05:30"
+   },
+   {
+    "hash": "bb922cfa9aed101f",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:NIKKEI225",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T09:14:11.902598+05:30"
+   },
+   {
+    "hash": "ae5fd6b5bace4acf",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:HANGSENG",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T15:56:37.554710+05:30"
+   },
+   {
+    "hash": "f364a84154eb9b5c",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:SHANGHAI",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T09:14:13.087938+05:30"
+   },
+   {
+    "hash": "8cc0a19fb70881b4",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:FTSE100",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T15:56:38.846493+05:30"
+   },
+   {
+    "hash": "e0f982143fb73b61",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:DAX",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T15:56:39.524366+05:30"
+   },
+   {
+    "hash": "99fe294b5bb12142",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:fx.usdinr",
+    "provider": "frankfurter",
+    "licence_id": "frankfurter:2026-12-24",
+    "retrieved_at": "2026-12-26T15:56:40.118994+05:30"
+   }
+  ],
+  "capability": "market.board@1",
+  "reason_code": "",
+  "output_class": "calculation",
+  "schema_version": 1,
+  "provenance_kind": "byok"
+ }
+}

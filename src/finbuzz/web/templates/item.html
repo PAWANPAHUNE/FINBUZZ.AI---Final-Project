@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ item.name }}{% endblock %}
+{% block main %}
+<p><a href="/items">All items</a></p>
+<h1>{{ item.name }}</h1>
+{% if item.does %}<p>{{ item.does }}</p>{% endif %}
+<dl>
+  <dt>Status</dt><dd>{{ item.status }}</dd>
+  <dt>Service</dt><dd>{{ item.service }}</dd>
+  <dt>Build part</dt><dd>{{ item.part }}</dd>
+  <dt>List</dt><dd>{{ lists[item.inventory] }}</dd>
+  <dt>India</dt><dd>{{ india[item.india] }}</dd>
+  {% if item.note %}<dt>Limit or note</dt><dd>{{ item.note }}</dd>{% endif %}
+</dl>
+{% if carried %}<h2>Works today</h2>
+<p>Finbuzz has these services for it. They may cover only a part of it.</p>
+<ul>{% for c in carried %}<li><a href="/capabilities/{{ c.id }}">{{ c.title }}</a>: {{ c.does }}</li>{% endfor %}</ul>{% endif %}
+<form class="note" method="post" action="/items/{{ item.key }}">
+  <label class="tick"><input type="checkbox" name="starred"{% if mine.starred %} checked{% endif %}> Starred</label>
+  <label>My note <textarea name="note" rows="5" maxlength="{{ max_note }}">{{ mine.note }}</textarea></label>
+  <button>Save</button>
+</form>
+{% if before %}<details><summary>Earlier texts of this note ({{ before | length }})</summary>
+{% for b in before %}<p class="quiet">Until {{ b.until | when }}</p><p>{{ b.note | exact }}</p>{% endfor %}
+<form method="post" action="/items/{{ item.key }}/before/delete"><button class="second">Delete these earlier texts</button></form></details>{% endif %}
+{% endblock %}

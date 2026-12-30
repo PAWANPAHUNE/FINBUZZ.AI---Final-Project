@@ -1,0 +1,1 @@
+{"from":"one row of a real answer of options.hedge, drawn as bars","chart":{"x":["-20%","-10%","-5%","+0%","+5%","+10%"],"kind":"bar","unit":"INR","marks":[{"y":-100000,"label":"most you would lose","yours":true}],"title":"Result at the end by move of the index","series":{"Do nothing":[-261852.87,-130926.43,-65463.22,0.0,65463.22,130926.43]}}}

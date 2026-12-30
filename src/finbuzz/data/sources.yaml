@@ -1,0 +1,377 @@
+# Every outside source: what it gives, what its terms allow, and which addresses may be opened.
+# The one place where rights are set. An adapter never says what is allowed.
+#   allowed:    uses the terms allow, read on the day in `checked`. Not listed = not allowed.
+#   by_founder: uses the founder decided on for their own account, at their own risk, with the day.
+#   needs:      settings that must be filled; without them the source is off.
+#   ask_first:  off until a person switches it on, on the Sources page.
+#   open:       host -> beginnings of the paths that may be opened. Nothing else can be.
+#   pace:       seconds between two requests to one host.
+yahoo:
+  title: Yahoo Finance
+  gives: Daily prices, five-minute prices of the last weeks, splits, dividends, yearly and quarterly company figures, headlines, search
+  terms: https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html
+  checked: 2026-12-19
+  says: Bars collecting data by program without permission. It can stop working any day.
+  allowed: []
+  by_founder: {uses: [store, display_owner, derive, paper_trading], since: 2026-12-19}
+  open: {query1.finance.yahoo.com: [/v8/finance/chart/, /v1/finance/search, /ws/fundamentals-timeseries/], feeds.finance.yahoo.com: [/rss/2.0/headline]}
+  pace: 0.5
+  tried: 2026-12-24
+nse_files:
+  title: NSE (stock exchange)
+  gives: Every share, index, future and option traded each day, delivery, positions, company notices and dates, large deals, warnings and member lists. Files you save yourself count the same
+  terms: https://www.nseindia.com/static/nse-terms-of-use
+  checked: 2026-12-20
+  says: Its terms bar collecting by program and use in simulation; they allow downloads for personal use. The owner of this Finbuzz decided to fetch the files all the same, for their own use and at their own risk.
+  allowed: [store, display_owner]
+  by_founder: {uses: [derive, paper_trading], since: 2026-12-26}
+  open: {nsearchives.nseindia.com: [/content/cm/BhavCopy_NSE_CM_, /content/cm/REG1_IND, /content/fo/BhavCopy_NSE_FO_, /content/fo/fo_secban.csv, /products/content/sec_bhavdata_full_, /content/indices/ind_close_all_, /content/nsccl/fao_participant_oi_, /content/equities/, /archives/equities/bhavcopy/pr/PR], niftyindices.com: [/IndexConstituent/]}
+  pace: 5
+  tried: 2026-12-26
+nse_old_days:
+  title: NSE (earlier years)
+  gives: Every Indian share on every day since 2016 with its real price, ISIN, volume and value, and the splits, bonuses, dividends, rights and demergers of the past, from NSE's own archive. About 4,000 files, fetched once, one at a time
+  terms: https://www.nseindia.com/static/nse-terms-of-use
+  checked: 2026-12-26
+  says: The same terms as the other files of NSE. It is off until you start it, because it asks NSE for thousands of files over many hours. A refusal ends it until you start it again.
+  allowed: [store, display_owner]
+  by_founder: {uses: [derive, paper_trading], since: 2026-12-26}
+  ask_first: true
+  part_of: nse_files
+  open: {nsearchives.nseindia.com: [/content/historical/EQUITIES/, /content/cm/BhavCopy_NSE_CM_, /archives/equities/bhavcopy/pr/PR]}
+  pace: 5
+  tried: 2026-12-26
+index_history:
+  title: Lists of past index members
+  gives: Members of 41 Indian indices with dates from 2015, old and new symbols, ISIN
+  terms: https://github.com/marketcalls/india-index-pit-universe/blob/main/LICENSE
+  checked: 2026-12-24
+  says: MIT licence. An independent rebuild, not official exchange data.
+  allowed: [store, display_owner, display_others, ai_process, derive, redistribute, paper_trading, mcp_deliver, external_ai]
+  open: {raw.githubusercontent.com: [/marketcalls/india-index-pit-universe/main/]}
+  pace: 0.5
+  tried: 2026-12-24
+amfi:
+  title: AMFI fund values
+  gives: The value of every Indian mutual fund scheme for each day
+  terms: https://www.amfiindia.com/terms-of-use
+  checked: 2026-12-24
+  says: Personal, non-commercial use. No storing of a significant portion, no derivative works. Finbuzz keeps only the schemes you ask for.
+  allowed: [store, display_owner]
+  open: {www.amfiindia.com: [/api/nav-history], portal.amfiindia.com: [/spages/NAVAll.txt]}
+  pace: 1
+  tried: 2026-12-24
+mfapi:
+  title: mfapi.in fund values
+  gives: The value of every Indian mutual fund scheme for each day since it began, passed on from AMFI, and the search for a scheme by its name
+  terms: https://www.mfapi.in/
+  checked: 2026-12-26
+  says: A free and open interface run by private people, without a key and without a named limit. The values are AMFI's, whose terms allow personal, non-commercial use. Finbuzz keeps only the schemes you ask for and compares the newest values with AMFI.
+  allowed: [store, display_owner]
+  open: {api.mfapi.in: [/mf/]}
+  pace: 1
+  tried: 2026-12-26
+mospi:
+  title: MoSPI statistics
+  gives: Indian inflation, industrial output and GDP
+  terms: https://github.com/nso-india/esankhyiki-mcp
+  checked: 2026-12-24
+  says: Official open data interface, published by the ministry for use by AI assistants. No separate data licence found.
+  allowed: [store, display_owner, ai_process, derive, paper_trading]
+  open: {api.mospi.gov.in: [/api/cpi/, /api/iip/, /api/nas/, /api/wpi/]}
+  pace: 1
+  tried: 2026-12-24
+treasury:
+  title: US Treasury
+  gives: US government bond yields for each day
+  terms: https://home.treasury.gov/subfooter/site-policies-and-notices
+  checked: 2026-12-24
+  says: Work of the US government, in the public domain. The page itself was not read.
+  allowed: [store, display_owner, display_others, ai_process, derive, paper_trading]
+  open: {home.treasury.gov: [/resource-center/data-chart-center/interest-rates/]}
+  pace: 1
+  tried: 2026-12-24
+cftc:
+  title: CFTC positions
+  gives: Who holds futures on gold, crude, the dollar and US indices, each week
+  terms: https://publicreporting.cftc.gov/
+  checked: 2026-12-24
+  says: Work of the US government, in the public domain. Published for reuse.
+  allowed: [store, display_owner, display_others, ai_process, derive, paper_trading]
+  open: {publicreporting.cftc.gov: [/resource/6dca-aqww.json]}
+  pace: 1
+  tried: 2026-12-24
+bls:
+  title: US Bureau of Labor Statistics
+  gives: US consumer prices and unemployment
+  terms: https://www.bls.gov/bls/linksite.htm
+  checked: 2026-12-24
+  says: Everything it publishes is in the public domain, free to use without permission.
+  allowed: [store, display_owner, display_others, ai_process, derive, redistribute, paper_trading, mcp_deliver, external_ai]
+  open: {api.bls.gov: [/publicAPI/v1/timeseries/data/]}
+  pace: 2
+  tried: 2026-12-24
+nyfed:
+  title: New York Fed
+  gives: The US overnight interest rate
+  terms: https://www.newyorkfed.org/privacy/termsofuse.html
+  checked: 2026-12-24
+  says: Content may be downloaded, stored and used in any format, for personal or business purposes, also by program.
+  allowed: [store, display_owner, ai_process, derive, paper_trading]
+  open: {markets.newyorkfed.org: [/api/rates/unsecured/effr/]}
+  pace: 1
+  tried: 2026-12-24
+fred:
+  title: FRED
+  gives: Nothing in Finbuzz
+  terms: https://fred.stlouisfed.org/legal/
+  checked: 2026-12-24
+  says: Its terms bar storing or caching any of it, and any use with AI. Finbuzz takes the same US figures from the offices that publish them.
+  allowed: []
+  unused: true
+  open: {}
+  tried: null
+frankfurter:
+  title: Frankfurter (European Central Bank rates)
+  gives: Exchange rates of the rupee for each day
+  terms: https://frankfurter.dev/
+  checked: 2026-12-24
+  says: Free, also commercially; rates may be stored as long as you like. AI use is not mentioned.
+  allowed: [store, display_owner, derive, paper_trading]
+  open: {api.frankfurter.dev: [/v1/]}
+  pace: 1
+  tried: 2026-12-24
+sec:
+  title: SEC EDGAR
+  gives: Figures and filings of US companies with the day they were filed
+  terms: https://www.sec.gov/privacy.htm#dissemination
+  checked: 2026-12-14
+  says: Public information, free to copy. It asks programs for a contact in the User-Agent.
+  allowed: [store, display_owner, display_others, ai_process, derive, paper_trading]
+  needs: [sec_user_agent]
+  open: {www.sec.gov: [/files/company_tickers.json], data.sec.gov: [/api/xbrl/companyfacts/, /submissions/]}
+  pace: 0.2
+  tried: null
+rbi_feed:
+  title: RBI press releases
+  gives: Titles and links of RBI press releases
+  terms: https://www.rbi.org.in/Scripts/Disclaimer.aspx
+  checked: 2026-12-24
+  says: May be reproduced accurately, naming RBI as the source. AI use is not mentioned.
+  allowed: [store, display_owner, derive]
+  open: {www.rbi.org.in: [/pressreleases_rss.xml, /notifications_rss.xml]}
+  pace: 1
+  tried: 2026-12-24
+rbi_rates:
+  title: RBI rates
+  gives: Policy rates, reserve ratios, yields of government bonds and treasury bills, the rate between banks and reference exchange rates, as RBI's front page shows them that day
+  terms: https://www.rbi.org.in/Scripts/Disclaimer.aspx
+  checked: 2026-12-26
+  says: May be reproduced accurately, naming RBI as the source. Programs and AI use are not mentioned.
+  allowed: [store, display_owner, derive]
+  by_founder: {uses: [paper_trading], since: 2026-12-26}
+  open: {www.rbi.org.in: [/]}
+  pace: 1
+  tried: 2026-12-26
+nsdl:
+  title: NSDL foreign investment
+  gives: What foreign investors bought and sold in India each day, in shares, debt and funds, as the depository counts it
+  terms: https://www.fpi.nsdl.co.in/web/Disclaimer.aspx
+  checked: 2026-12-26
+  says: Its page of terms opened without any text, so what it allows a program is not known. The owner of this Finbuzz decided to use the public report for their own use and at their own risk.
+  allowed: []
+  by_founder: {uses: [store, display_owner, derive, paper_trading], since: 2026-12-26}
+  open: {www.fpi.nsdl.co.in: [/web/Reports/Latest.aspx, /web/Reports/Archive.aspx]}
+  pace: 3
+  tried: 2026-12-26
+sebi_feed:
+  title: SEBI feed
+  gives: Titles and links of SEBI circulars, orders and news
+  terms: https://www.sebi.gov.in/website-policy.html
+  checked: 2026-12-24
+  says: Reproduction needs permission by mail. Reading its public feed is what the feed is for.
+  allowed: [store, display_owner]
+  open: {www.sebi.gov.in: [/sebirss.xml]}
+  pace: 1
+  tried: 2026-12-24
+pib_feed:
+  title: PIB feed
+  gives: Nothing in Finbuzz
+  terms: https://www.pib.gov.in/copyright.aspx
+  checked: 2026-12-24
+  says: The feed gives no dates and answered in Hindi, so its items cannot be placed in time. The terms page could not be opened.
+  allowed: []
+  unused: true
+  open: {}
+  tried: 2026-12-24
+nse_feed:
+  title: NSE announcement feeds
+  gives: Company announcements, results, board meetings and insider trades of recent days
+  terms: https://www.nseindia.com/static/nse-terms-of-use
+  checked: 2026-12-20
+  says: Unclear. NSE invites feed readers, while its general terms bar collecting by program. The owner of this Finbuzz decided to read it all the same.
+  allowed: [display_owner]
+  by_founder: {uses: [store, derive], since: 2026-12-26}
+  open: {nsearchives.nseindia.com: [/content/RSS/]}
+  pace: 5
+  tried: 2026-12-26
+google_news:
+  title: Google News
+  gives: Headlines of the last seven days that name an Indian share, each with its publisher and link
+  terms: https://policies.google.com/terms
+  checked: 2026-12-26
+  says: Its terms bar programs where the robots file does, and that file closes this address to them. The feed itself says it is only for a personal feed reader and personal, non-commercial use. The owner of this Finbuzz decided to read the feed all the same, for their own use and at their own risk. Finbuzz keeps the title, the publisher, the time and the link.
+  allowed: [display_owner]
+  by_founder: {uses: [store, derive], since: 2026-12-26}
+  open: {news.google.com: [/rss/search]}
+  pace: 2
+  tried: 2026-12-26
+economic_times:
+  title: Economic Times
+  gives: Headlines about Indian shares
+  terms: https://economictimes.indiatimes.com/terms-conditions
+  checked: 2026-12-26
+  says: Personal, non-commercial use only. Bars keeping copies, collecting by program and any use with AI. The owner of this Finbuzz decided to read the feed all the same, for their own use and at their own risk. Finbuzz keeps the title, the time and the link.
+  allowed: [display_owner]
+  by_founder: {uses: [store, derive], since: 2026-12-26}
+  open: {economictimes.indiatimes.com: [/markets/stocks/rssfeeds/2146842.cms]}
+  pace: 2
+  tried: 2026-12-26
+mint:
+  title: Mint
+  gives: Headlines about Indian markets
+  terms: https://www.livemint.com/terms-of-use
+  checked: 2026-12-26
+  says: Personal, non-commercial use only, its feeds included. Bars reading, keeping or copying by program and any use with AI. The owner of this Finbuzz decided to read the feed all the same, for their own use and at their own risk. Finbuzz keeps the title, the time and the link.
+  allowed: [display_owner]
+  by_founder: {uses: [store, derive], since: 2026-12-26}
+  open: {www.livemint.com: [/rss/markets]}
+  pace: 2
+  tried: 2026-12-26
+businessline:
+  title: BusinessLine
+  gives: Headlines about Indian shares
+  terms: https://www.thehindubusinessline.com/termsofuse/
+  checked: 2026-12-26
+  says: Personal, non-commercial use with credit to the publisher. Programs and AI are not mentioned in what was read. Finbuzz keeps the title, the time and the link.
+  allowed: [display_owner]
+  by_founder: {uses: [store, derive], since: 2026-12-26}
+  open: {www.thehindubusinessline.com: [/markets/stock-markets/feeder/default.rss]}
+  pace: 2
+  tried: 2026-12-26
+cnbctv:
+  title: CNBC-TV18
+  gives: Headlines about Indian markets
+  terms: https://www.cnbctv18.com/terms-of-use/
+  checked: 2026-12-26
+  says: The terms page could not be opened, so nothing is known to be allowed. The feed is offered to the public. The owner of this Finbuzz decided to read the feed all the same, for their own use and at their own risk. Finbuzz keeps the title, the time and the link.
+  allowed: [display_owner]
+  by_founder: {uses: [store, derive], since: 2026-12-26}
+  open: {www.cnbctv18.com: [/commonfeeds/v1/cne/rss/market.xml]}
+  pace: 2
+  tried: 2026-12-26
+binance:
+  title: Binance public prices
+  gives: Daily prices of crypto pairs against USDT
+  terms: https://www.binance.com/en/terms
+  checked: 2026-12-24
+  says: A public address without a key. No statement on storing or AI use could be read.
+  allowed: [display_owner, derive]
+  open: {data-api.binance.vision: [/api/v3/klines]}
+  pace: 0.5
+  tried: 2026-12-24
+coingecko:
+  title: CoinGecko
+  gives: Daily prices of a coin, one value for each day
+  terms: https://www.coingecko.com/en/api_terms
+  checked: 2026-12-24
+  says: Discourages storing; stored data must be refreshed every 24 hours. Must be named as the source.
+  allowed: [display_owner]
+  open: {api.coingecko.com: [/api/v3/coins/]}
+  pace: 3
+  tried: 2026-12-24
+upstox:
+  title: Upstox
+  gives: Daily prices of Indian shares
+  terms: https://upstox.com/developer/api-documentation/api-usage-policy/
+  checked: 2026-12-14
+  says: Storing, research and paper trading for your own private use. No showing to others. AI use is not mentioned.
+  allowed: [store, display_owner, derive, paper_trading]
+  needs: [upstox_analytics_token]
+  open: {api.upstox.com: [/v3/historical-candle/]}
+  pace: 0.2
+  tried: null
+fyers:
+  title: FYERS
+  gives: Daily prices of Indian shares and indices
+  terms: https://fyers.in/products/api/
+  checked: 2026-12-20
+  says: Bars building a database from it without consent.
+  allowed: [display_owner]
+  needs: [fyers_app_id, fyers_access_token]
+  open: {api-t1.fyers.in: [/data/history]}
+  pace: 0.5
+  tried: null
+breeze:
+  title: ICICI Direct Breeze
+  gives: Nothing in Finbuzz yet
+  terms: https://www.icicidirect.com/futures-and-options/api/breeze
+  checked: 2026-12-19
+  says: Not connected. ICICI uses share codes of its own, and without an account nobody could check that a code means the right company. Its data terms were not read.
+  allowed: []
+  unused: true
+  open: {}
+  tried: null
+angel:
+  title: Angel One
+  gives: Daily prices of Indian shares
+  terms: https://smartapi.angelbroking.com/faq
+  checked: 2026-12-14
+  says: No passing on to others. Its other data terms were not read. Only prices and the name search are open; every order address is closed.
+  allowed: [display_owner]
+  needs: [angel_api_key, angel_access_token]
+  open: {apiconnect.angelone.in: [/rest/secure/angelbroking/historical/v1/getCandleData, /rest/secure/angelbroking/order/v1/searchScrip]}
+  pace: 0.5
+  tried: null
+alpaca:
+  title: Alpaca market data
+  gives: Daily prices of US shares
+  terms: https://files.alpaca.markets/disclosures/library/TermsAndConditions.pdf
+  checked: 2026-12-14
+  says: No publishing again without consent. Storing and AI use are not settled.
+  allowed: [display_owner]
+  needs: [alpaca_api_key, alpaca_secret_key]
+  open: {data.alpaca.markets: [/v2/stocks/]}
+  pace: 0.4
+  tried: null
+fmp:
+  title: Financial Modeling Prep
+  gives: Prices, figures and members of the S&P 500
+  terms: https://site.financialmodelingprep.com/terms-of-service
+  checked: 2026-12-14
+  says: Showing it to others needs an agreement. Storing and AI use were not readable.
+  allowed: [display_owner]
+  needs: [fmp_api_key]
+  open: {financialmodelingprep.com: [/stable/]}
+  pace: 0.5
+  tried: null
+tavily:
+  title: Tavily web search
+  gives: Pages found for a question
+  terms: https://tavily.com/terms
+  checked: 2026-12-24
+  says: Results are for your own internal use, made for AI programs. The pages found keep their own rights.
+  allowed: [display_owner, ai_process, derive]
+  needs: [tavily_api_key]
+  open: {api.tavily.com: [/search]}
+  pace: 1
+  tried: null
+you:
+  title: Series you saved
+  gives: Any series from a file of days and values, such as RBI yields
+  terms: https://data.rbi.org.in/
+  checked: 2026-12-24
+  says: Your own files. You know where they come from, so no model sees them until you allow it.
+  allowed: [store, display_owner, derive, paper_trading]
+  open: {}
+  tried: null

@@ -1,0 +1,674 @@
+# Upstream audit: market-regime category (17 skills)
+# Source: claude-trading-skills at commit 314ee8b3d4a604d0440cb7c068f694ed18471706
+# Paths are relative to skills/<id>/ unless stated otherwise.
+skills:
+  - id: "breadth-chart-analyst"
+    purpose: "Assess S&P 500 breadth (200MA/8MA breadth index and uptrend ratio) from TraderMonty CSVs, with optional chart-image reading, and write a positioning report."
+    entrypoints:
+      - "scripts/fetch_breadth_csv.py [--json] [--days N] (primary, stdlib)"
+      - "scripts/extract_chart_right_edge.py image_path|--dir [--percent 25] [--output]"
+      - "scripts/detect_breadth_values.py image_path [--json] [--debug] (OpenCV, deprecated)"
+      - "scripts/detect_uptrend_ratio.py image_path [--json] [--debug] (OpenCV, deprecated)"
+    engine: "mixed"
+    data_needs: ["breadth_csv", "chart_image"]
+    network: ["tradermonty.github.io", "raw.githubusercontent.com"]
+    env_vars: []
+    side_effects:
+      - "extract/detect scripts write cropped, marked and debug images"
+      - "LLM writes reports/breadth_200ma_analysis_DATE.md, uptrend_ratio_analysis_DATE.md, breadth_combined_analysis_DATE.md"
+    outputs: ["breadth CSV summary (text or JSON)", "Markdown breadth assessment report"]
+    depends_on: []
+    us_assumptions:
+      - "S&P 500 labels and universe (scripts/fetch_breadth_csv.py:412; SKILL.md:53)"
+      - "200MA breadth bands 60/50/40 (scripts/fetch_breadth_csv.py:38-43); 8MA bands 73/60/40/23 (:45-51); uptrend ratio 37/30/20/15 (:53-59)"
+      - "OpenCV reader calibrated to 0.73/0.23 reference lines and chart colours (scripts/detect_breadth_values.py:48-54)"
+      - "Uptrend chart upper line 37% (scripts/detect_uptrend_ratio.py:58-60)"
+    india_method: "Keep the CSV-reading and threshold logic shape. Replace the TraderMonty CSVs with Finbuzz-generated point-in-time NIFTY 500 (and NIFTY 50) breadth series using a fixed denominator, minimum history and missing-bar rule. Re-estimate every band (60/50/40, 73/23, 37/9.7) on Indian history. Use the chart path only for Finbuzz-rendered charts with Indian labels, and validate the vision reading against the numeric series."
+    india_status: "equivalent_needed"
+    india_data: "Adjusted NSE EOD bars for NIFTY 500 constituents with point-in-time index membership (licensed vendor, e.g. Global Datafeeds or TrueData, under evaluation); Finbuzz-computed breadth CSV in the upstream schema."
+    india_tests:
+      - "Synthetic NIFTY 500 breadth CSV with latest 200MA breadth 0.35 -> report classifies below the recalibrated low band and labels the universe NIFTY 500, not S&P 500"
+      - "CSV whose last row is 10 NSE sessions old -> run refuses or flags stale data (upstream has no freshness check)"
+      - "Chart image with Indian labels vs numeric CSV differing by more than 5 points -> numeric value wins and the mismatch is reported"
+    policy_class: "commentary"
+    surface: "agent_skill"
+    integration: "wrap_with_adapter"
+    difficulty: 3
+    blockers:
+      - reason: "No licensed point-in-time NIFTY 500 constituent and adjusted bar source is selected."
+        unblock: "Vendor contract and rights review approved (Phase 0 data decision)."
+      - reason: "Use and redistribution rights of the TraderMonty CSVs are unconfirmed."
+        unblock: "Written licence confirmation, or replace with Finbuzz-generated data."
+    notes:
+      - "--days is parsed but unused in the analysis path (scripts/fetch_breadth_csv.py:325-340, 510)"
+      - "No data freshness check anywhere in fetch_breadth_csv.py"
+      - "fetch_sector_data silently skips bad rows (scripts/fetch_breadth_csv.py:307) while other loaders fail closed"
+      - "Missing ma_10/slope become 0.0 instead of missing (scripts/fetch_breadth_csv.py:357-359)"
+      - "skills-index marks chart_image required; SKILL.md:30 says optional with CSV primary"
+      - "SKILL.md:68-71 calls the strategy backtested; no backtest evidence in the repo"
+      - "Forces English-only output (SKILL.md:449) and emits positioning recommendations"
+
+  - id: "breakout-breadth-analyzer"
+    purpose: "Measure breakout breadth and forward breakout success rates across a universe from daily bars, with cost-aware 5-day outcomes."
+    entrypoints:
+      - "scripts/analyze_breakout_breadth.py --events|--daily-bars --universe --calendar | --fmp --current-constituents sp500|nasdaq100 [--current-symbols-file] [--as-of | --from --to] [--min-coverage] [--max-fail-rate] [--anchor] [--workers] [--save-events] [--output-dir]"
+      - "scripts/reconcile_research.py research_dir"
+    engine: "deterministic"
+    data_needs: ["eod_prices", "index_constituents"]
+    network: ["financialmodelingprep.com"]
+    env_vars: ["FMP_API_KEY"]
+    side_effects:
+      - "cache under .cache/breakout-breadth-analyzer"
+      - "writes report files and a history CSV to --output-dir"
+    outputs: ["breakout_breadth_<series>_<date>.json", "breakout_breadth_<series>_<date>.md", "history CSV", "optional saved events file"]
+    depends_on: []
+    us_assumptions:
+      - "Venue XNYS, America/New_York, data completion 17:00 ET (scripts/session_calendar.py:18-21); supplied calendar validated against XNYS (:66)"
+      - "Constituent lists sp500 / nasdaq100 from FMP (scripts/fetch_fmp_bars.py:43)"
+      - "Universe filters USD 2B market cap, USD 10 price, 100k volume (references/methodology.md:9)"
+      - "Lookback 63, cooldown 20, horizon 5 sessions (scripts/breakout_events.py:30-32); 10 bps cost per side, min_n 30, coverage 80%, fail 5%, anchor 2020-01-02 (scripts/breakout_rates.py:243-249)"
+    india_method: "Keep the event and rate algorithm. Replace venue with an XNSE calendar adapter, universe with point-in-time NIFTY 500 / NSE eligible list, filters with INR thresholds, and cost with STT, stamp duty, GST, exchange and SEBI fees plus slippage. Treat circuit-locked next-open bars as unfillable. Re-validate horizons and thresholds on Indian history."
+    india_status: "adaptable"
+    india_data: "Adjusted NSE/BSE EOD bars with corporate actions, point-in-time index membership, NSE trading calendar incl. special sessions, circuit-limit flags."
+    india_tests:
+      - "Daily bars plus NSE calendar containing a Muhurat session -> calendar accepted by the XNSE adapter and the session counted once"
+      - "Breakout whose next-open bar is upper-circuit locked -> event excluded from fill statistics with a reason"
+      - "Universe snapshot older than 90 days -> staleness warning emitted (upstream applies the last snapshot forever)"
+      - "Round-trip cost model with Indian charges -> net 5-day return lower than gross by the configured INR cost"
+    policy_class: "calculation"
+    surface: "tool"
+    integration: "wrap_with_adapter"
+    difficulty: 3
+    blockers:
+      - reason: "Shared _market_calendar.py and session_calendar.py support no XNSE/XBOM venue; correctness of pandas-market-calendars NSE special sessions is unverified."
+        unblock: "Finbuzz NSE calendar adapter verified against NSE holiday and special-session circulars."
+      - reason: "No point-in-time NSE constituent source selected."
+        unblock: "Vendor selection and rights approval."
+    notes:
+      - "The last universe snapshot applies to all later dates with no staleness warning (scripts/breakout_events.py:336-337)"
+      - "Uses private pandas-market-calendars attribute mc._schedule (scripts/session_calendar.py:33)"
+      - "Research claims in references/methodology.md:41 are not reproducible from repo contents"
+      - "Network and FMP_API_KEY used only with --fmp; --daily-bars path is offline"
+
+  - id: "cot-contrarian-detector"
+    purpose: "Screen CFTC Commitments of Traders data for crowded speculative positioning (COT index extremes) as step 1 of a Shapiro contrarian process."
+    entrypoints:
+      - "scripts/screen_cot_crowding.py [--core | --symbols ...] [--lookback-weeks 156] [--short-lookback-weeks 26] [--threshold-high 90] [--threshold-low 10] [--as-of] [--format] [--sleep-seconds 0.25] [--api-key] [--output-dir]"
+    engine: "mixed"
+    data_needs: ["futures_positioning"]
+    network: ["financialmodelingprep.com"]
+    env_vars: ["FMP_API_KEY"]
+    side_effects: ["writes report files to --output-dir"]
+    outputs: ["cot_crowding_<as-of>.json", "cot_crowding_<as-of>.md"]
+    depends_on: []
+    us_assumptions:
+      - "23 CFTC core markets (scripts/screen_cot_crowding.py:91-98)"
+      - "CFTC legacy non-commercial long/short fields (scripts/cot_index.py:19-20)"
+      - "America/New_York timing (scripts/screen_cot_crowding.py:430); Tuesday positions released Friday 15:30 ET (SKILL.md:125-127)"
+    india_method: "Keep the CFTC screen unchanged for global futures. Build a separate India proxy from NSE participant-wise open interest (Client, DII, FII, Pro) in index futures and options. It is daily, exchange-aggregate and by product class, not per contract, and its categories differ from CFTC, so calibrate its own lookback and thresholds and never label it COT."
+    india_status: "proxy_only"
+    india_data: "CFTC via FMP (global); NSE participant-wise OI daily reports (rights for redistribution unverified)."
+    india_tests:
+      - "Synthetic NSE participant OI with FII net index-futures long at the 95th percentile of its 3-year range -> proxy flags crowded-long, labelled NSE participant OI proxy"
+      - "--as-of a Wednesday with a CFTC report dated the previous Tuesday -> report excluded because it is released Friday (fixes look-ahead)"
+      - "Row with long present and short missing -> row rejected, not treated as 0"
+    policy_class: "calculation"
+    surface: "tool"
+    integration: "overlay_needed"
+    difficulty: 4
+    blockers:
+      - reason: "No validated mapping or calibration from NSE participant OI to a COT-style crowding index."
+        unblock: "Backtested proxy definition reviewed and approved by Codex."
+      - reason: "Redistribution rights for NSE participant OI data unverified."
+        unblock: "Exchange or vendor licence confirmation."
+    notes:
+      - "Missing long or short counts become 0 (scripts/cot_index.py:19-20); guard only requires any valid row (scripts/screen_cot_crowding.py:255), so partial rows can distort min/max"
+      - "--as-of filters on report (position) date, not Friday release date: look-ahead of up to 3 days (scripts/screen_cot_crowding.py:342-344)"
+      - "No staleness check on data_date; index uses raw contracts, OI-normalised value only displayed"
+      - "Downstream consumers: news-reaction-failure-analyzer, position-sizer"
+      - "FMP COT endpoints need a Premium+ plan (SKILL.md prerequisites)"
+
+  - id: "crypto-regime-analyzer"
+    purpose: "Score the global crypto market regime (BTC trend, alt breadth, dominance, funding, drawdown, momentum) into a 0-100 composite."
+    entrypoints:
+      - "scripts/crypto_regime_analyzer.py [--input-json] [--output-dir] [--cache-dir .crypto_regime_cache] [--top-n 20] [--quiet]"
+    engine: "deterministic"
+    data_needs: ["crypto"]
+    network: ["api.coingecko.com", "fapi.binance.com"]
+    env_vars: []
+    side_effects: ["cache dir .crypto_regime_cache incl. dominance_history.json", "writes report files"]
+    outputs: ["crypto_regime.json", "crypto_regime.md"]
+    depends_on: []
+    us_assumptions:
+      - "USD quote currency (scripts/data_client.py:183, 240)"
+      - "Binance USD-M perpetual funding, assumed 8h interval (scripts/funding_calculator.py:80)"
+      - "Weights BTC trend .25, alt breadth .20, dominance .15, funding .15, drawdown/vol .15, momentum .10 (scripts/scorer.py:27-34); fail closed under 4 components or 65% weight (:45-46)"
+    india_method: "Market neutral: keep the USD global model unchanged. Add optional INR display conversion with a stated USDINR source and timestamp, and label venue. Do not present it as Indian market data; India VDA tax/TDS treatment and venue access must be shown as context, to be verified by compliance."
+    india_status: "market_neutral"
+    india_data: "CoinGecko and Binance public endpoints (terms unverified for commercial use); USDINR reference rate (RBI or vendor) for display."
+    india_tests:
+      - "Fixture --input-json with USDINR 83.0 -> INR display values equal USD x 83.0 and composite score unchanged"
+      - "Funding fixture with a 4h-interval contract -> annualisation uses 4h, not the hard-coded 8h"
+      - "Dominance history missing one day of 31 -> component marked unavailable with reason and composite reweighted per fail-closed rule"
+    policy_class: "commentary"
+    surface: "tool"
+    integration: "wrap_as_is"
+    difficulty: 2
+    blockers:
+      - reason: "Commercial-use terms of CoinGecko free API and Binance futures API, and India access to Binance, unverified."
+        unblock: "Legal review of provider terms and venue accessibility."
+      - reason: "India VDA tax/TDS treatment not verified."
+        unblock: "Compliance confirmation from primary sources (Income Tax Act, CBDT)."
+    notes:
+      - "Funding interval assumed 8h for every contract (scripts/funding_calculator.py:80)"
+      - "Dominance needs 31 contiguous days; one missed day disables it (scripts/data_client.py:279-283)"
+      - "Series keyed by symbol, so duplicate symbols collide (scripts/data_client.py:334)"
+      - "Last market_chart point can be a partial day; thresholds unvalidated per references/VALIDATION.md"
+
+  - id: "downtrend-duration-analyzer"
+    purpose: "Measure historical peak-to-trough downtrend depth and duration across a stock universe and report percentile distributions by sector and cap tier."
+    entrypoints:
+      - "scripts/analyze_downtrends.py [--api-key] [--sector] [--lookback-years 5] [--peak-window 20] [--trough-window 20] [--min-depth 5.0] [--max-stocks 100] [--output-dir]"
+      - "scripts/generate_histogram_html.py --input --output-dir"
+    engine: "deterministic"
+    data_needs: ["eod_prices", "fundamentals", "sector_taxonomy"]
+    network: ["financialmodelingprep.com", "cdn.plot.ly"]
+    env_vars: ["FMP_API_KEY"]
+    side_effects: ["writes JSON, Markdown and HTML files"]
+    outputs: ["downtrend_analysis_<ts>.json", "downtrend_analysis_<ts>.md", "histogram HTML"]
+    depends_on: []
+    us_assumptions:
+      - "USD cap tiers 200B/10B/2B (scripts/analyze_downtrends.py:29-34)"
+      - "FMP sector names (scripts/analyze_downtrends.py:37-49)"
+      - "Actively traded screener universe, 500-row cap, no exchange or country filter (scripts/fmp_client.py:445-450), then truncated to max_stocks (scripts/analyze_downtrends.py:664)"
+      - "Plotly from cdn.plot.ly (scripts/generate_histogram_html.py:25)"
+    india_method: "Keep the peak/trough detection algorithm. Replace universe with point-in-time NSE listings including delisted names, cap tiers with AMFI large/mid/small ranks, sectors with an NSE or Finbuzz taxonomy. Add NIFTY 50 / SENSEX index mode. Use adjusted total-return closes. Bundle Plotly locally."
+    india_status: "adaptable"
+    india_data: "Adjusted NSE EOD history incl. delisted securities, AMFI semi-annual cap classification, sector taxonomy."
+    india_tests:
+      - "NIFTY 50 index series with a known 2020 drawdown fixture -> peak, trough, depth and duration match hand-computed values"
+      - "Universe fixture containing a delisted stock -> stock included up to delisting (no survivorship drop)"
+      - "Stock ranked 101 by AMFI -> classified mid cap regardless of USD tier"
+    policy_class: "calculation"
+    surface: "tool"
+    integration: "wrap_with_adapter"
+    difficulty: 3
+    blockers:
+      - reason: "No survivorship-free NSE history source selected."
+        unblock: "Vendor contract covering delisted securities."
+    notes:
+      - "Report 'Key Insights' are hard-coded claims regardless of data (scripts/analyze_downtrends.py:578-582)"
+      - "Survivorship bias: current screener universe and current market cap applied to history"
+      - "Ongoing right-edge downtrends dropped (needs 2 x window bars after trough)"
+      - "DEFAULT_SECTORS defined (scripts/analyze_downtrends.py:37) but not referenced elsewhere in scripts/*.py"
+      - "Adjustment basis of closes not stated"
+
+  - id: "exposure-coach"
+    purpose: "Combine regime, top-risk, breadth, uptrend, FTD, theme, sector and institutional-flow artifacts into one equity exposure ceiling and posture."
+    entrypoints:
+      - "scripts/calculate_exposure.py [--breadth] [--uptrend] [--regime] [--top-risk] [--ftd] [--theme] [--sector] [--institutional] [--output-dir] [--json-only] [--require-provenance --run-id --as-of --max-age-days 3]"
+    engine: "deterministic"
+    data_needs: ["upstream_artifacts"]
+    network: []
+    env_vars: []
+    side_effects: ["writes report files to --output-dir"]
+    outputs: ["exposure_posture_<ts>.json", "exposure_posture_<ts>.md"]
+    depends_on: ["market-breadth-analyzer", "uptrend-analyzer", "macro-regime-detector", "market-top-detector", "ftd-detector", "theme-detector", "sector-analyst", "institutional-flow-tracker"]
+    us_assumptions:
+      - "Weights regime .25, top_risk .20, breadth .15, uptrend .15, institutional .10, sector/theme/ftd .05 (scripts/calculate_exposure.py:24-33)"
+      - "SOURCE_TIMEZONE America/New_York and 11 US GICS-style sectors (scripts/sector_contract.py:17-33); ratio bands 0.50/0.37/0.25/0.097 (:67-75)"
+      - "Index names sp500/nasdaq (scripts/calculate_exposure.py:460); growth/value sector names (:599-612)"
+      - "Institutional input is 13F-style ownership flow"
+    india_method: "Keep the weighted aggregation and ceiling logic as a policy engine. Feed it only Indian-market artifacts carrying an explicit market field. Replace 13F flow with NSE/NSDL FII/DII flows, US sectors with NIFTY sector indices, America/New_York with Asia/Kolkata. Express limits as INR risk budgets. Gate the output behind the Finbuzz advice policy because it states an exposure percentage."
+    india_status: "equivalent_needed"
+    india_data: "India versions of every upstream artifact; FII/DII daily flows (NSDL/NSE); NIFTY sector indices."
+    india_tests:
+      - "Zero inputs -> result is 'insufficient inputs', not composite 50 with a 50% ceiling"
+      - "US breadth artifact passed with an India regime artifact -> run rejected for market mismatch"
+      - "ftd artifact with status 'No FTD' -> treated as missing or neutral, not as score 0"
+      - "--require-provenance with a stale top-risk artifact (5 NSE sessions old) -> rejected, not only breadth/uptrend gated"
+    policy_class: "security_opinion"
+    surface: "workflow_step"
+    integration: "overlay_needed"
+    difficulty: 4
+    blockers:
+      - reason: "All eight upstream inputs need India equivalents first."
+        unblock: "India artifacts for at least regime, breadth, uptrend and top-risk verified."
+      - reason: "Exposure percentage advice may be investment advice under SEBI rules."
+        unblock: "Regulatory gate decision on posture outputs."
+    notes:
+      - "Zero inputs give composite 50 with no haircut -> 50% ceiling, REDUCE_ONLY (scripts/calculate_exposure.py:394-395, 413): fail-open"
+      - "A nonexistent input path is silently treated as missing (scripts/calculate_exposure.py:116)"
+      - "'No FTD' and data-gap reports carry total_score 0, consumed as score 0 not missing (scripts/calculate_exposure.py:275-277 with ftd-detector scripts/post_ftd_monitor.py:290-292, 472-475)"
+      - "Strict provenance covers only breadth and uptrend (plus sector age); regime, top_risk and ftd ungated (scripts/provenance_contract.py:177-203)"
+      - "No market identity field in inputs, so US and India artifacts could be mixed"
+      - "Distribution days counted in both top-risk and ftd inputs (double counting)"
+
+  - id: "ftd-detector"
+    purpose: "Track O'Neil rally attempts and Follow-Through Days on S&P 500 and Nasdaq, plus post-FTD health and distribution days."
+    entrypoints:
+      - "scripts/ftd_detector.py [--api-key | --input-dir DIR] [--nasdaq-symbol ^IXIC|QQQ] [--output-dir]"
+    engine: "deterministic"
+    data_needs: ["eod_prices", "quotes"]
+    network: ["financialmodelingprep.com"]
+    env_vars: ["FMP_API_KEY", "FTD_RESUME_NEW_HIGH", "FTD_CORRECTION_DD_COUNT", "FTD_CORRECTION_MIN_DRAWDOWN_PCT"]
+    side_effects: ["writes report files to --output-dir"]
+    outputs: ["FTD JSON report (schema_version 2)", "FTD Markdown report"]
+    depends_on: []
+    us_assumptions:
+      - "^GSPC as primary index (scripts/ftd_detector.py:119, 148, 293); ^IXIC or QQQ secondary (:65)"
+      - "as_of in New York time (scripts/ftd_detector.py:186); XNYS early-close handling (scripts/rally_tracker.py:298; scripts/post_ftd_monitor.py:92)"
+      - "Correction 3% with 3 down days, FTD day 4-10, gain 1.25/1.5/2.0%, distribution -0.2% over 25 sessions, 5% rally expiry, SMA50, 10% drawdown (scripts/rally_tracker.py:75-101); self-described uncalibrated (:87-89)"
+    india_method: "Keep the rally state machine. Map NIFTY 50 (primary) and NIFTY 500 or NIFTY Bank (secondary) into the offline --input-dir snapshot, relabel indices, swap XNYS early-close logic for an XNSE calendar, and recalibrate gain thresholds to NIFTY volatility. Define index volume explicitly (aggregate constituent turnover or a futures/ETF proxy) because zero volume is treated as a gap."
+    india_status: "adaptable"
+    india_data: "NIFTY 50 / NIFTY 500 EOD OHLC; a defined volume series (NSE index turnover or constituent aggregate); NSE calendar."
+    india_tests:
+      - "NIFTY 50 fixture: 4% decline with 3 down days, then day-5 gain of 1.6% on higher volume -> FTD confirmed on day 5 (with recalibrated threshold)"
+      - "Index bars with volume 0 -> run reports a volume data gap, not an FTD"
+      - "Muhurat trading session in the window -> handled by XNSE calendar and not counted as a full session for volume comparison"
+    policy_class: "calculation"
+    surface: "tool"
+    integration: "wrap_with_adapter"
+    difficulty: 3
+    blockers:
+      - reason: "No agreed definition and source for NIFTY index volume."
+        unblock: "Data decision on index volume proxy, validated on history."
+      - reason: "No XNSE venue in vendored _market_calendar.py."
+        unblock: "Finbuzz NSE calendar adapter."
+    notes:
+      - "Either index confirming suffices, so the better status wins (scripts/rally_tracker.py:969-980, 1020-1025)"
+      - "Parameters self-described as uncalibrated (scripts/rally_tracker.py:87-89)"
+      - "--input-dir offline snapshot mode makes no network calls"
+      - "market-top-detector has its own FTD rule (gain >= 1.5%, days 4-7; market-top-detector/scripts/scorer.py:472-478) that disagrees with this skill's 1.25%, days 4-10"
+
+  - id: "ibd-distribution-day-monitor"
+    purpose: "Count IBD distribution days on QQQ/SPY, classify market risk and map it to a TQQQ/QQQ exposure policy."
+    entrypoints:
+      - "scripts/ibd_monitor.py [--symbols QQQ,SPY] [--lookback-days 80] [--instrument TQQQ|QQQ] [--current-exposure] [--base-trailing-stop] [--as-of] [--config config/default.yaml] [--api-key] [--output-dir]"
+    engine: "deterministic"
+    data_needs: ["eod_prices"]
+    network: ["financialmodelingprep.com"]
+    env_vars: ["FMP_API_KEY"]
+    side_effects: ["writes report files to --output-dir"]
+    outputs: ["ibd_distribution_day_monitor_<ts>.json", "ibd_distribution_day_monitor_<ts>.md"]
+    depends_on: []
+    us_assumptions:
+      - "-0.2% on higher volume, 25-session expiry, 5% high-based invalidation; CAUTION d25>=3, HIGH 5/3/2, SEVERE 6/4/5+MA (config/default.yaml:17-34)"
+      - "XNYS sessions (scripts/distribution_day_tracker.py:44; scripts/ibd_monitor.py:236)"
+      - "QQQ/SPY combination rules (scripts/risk_classifier.py:46-56)"
+      - "TQQQ policy 100/75/50/25 and QQQ 100/100/75/50 (scripts/exposure_policy.py:10-22)"
+    india_method: "Keep detection, configured through config with NIFTY 50 and NIFTY Bank or NIFTY 500 symbols and an XNSE calendar. Drop the TQQQ leveraged-ETF policy (no 3x Indian ETF); replace with an explicit index-ETF or cash posture policy behind the advice gate. Recalibrate thresholds and define index volume."
+    india_status: "adaptable"
+    india_data: "NIFTY index or ETF (e.g. NIFTYBEES) EOD OHLCV with valid volume; NSE calendar."
+    india_tests:
+      - "Fixture with 6 NIFTY 50 distribution days in 25 sessions and close below 50MA -> SEVERE (recalibrated) with Indian labels"
+      - "--instrument TQQQ under India profile -> rejected as not applicable"
+      - "--as-of 200 sessions back -> enough history fetched or run fails closed (upstream fetches only recent lookback+5)"
+    policy_class: "security_opinion"
+    surface: "tool"
+    integration: "wrap_with_adapter"
+    difficulty: 3
+    blockers:
+      - reason: "No Indian 3x leveraged ETF; posture policy must be redefined and approved."
+        unblock: "Approved India posture policy under the advice gate."
+      - reason: "Index volume definition and XNSE calendar missing."
+        unblock: "Same data and calendar decisions as ftd-detector."
+    notes:
+      - "Field market_below_21ema_or_50ma actually requires below both (scripts/ibd_monitor.py:211-212) vs SKILL.md:60 'or'"
+      - "NORMAL target 100% gives a positive delta, i.e. suggests moving to 100% TQQQ (scripts/exposure_policy.py:11, 67)"
+      - "--as-of still fetches only lookback+5 recent sessions (scripts/ibd_monitor.py:530), so historical dates lack data"
+      - "Config keys allow_cached_data, allow_switch_to_qqq, allow_hedge_recommendation, invalidation_session_scope have no Python references"
+      - "Explanation text hard-coded Japanese (scripts/ibd_monitor.py:263-279)"
+      - "Non-TQQQ instruments silently get the QQQ policy with empty rationale (scripts/exposure_policy.py:50, 70)"
+
+  - id: "macro-regime-detector"
+    purpose: "Classify the cross-asset macro regime from monthly ETF ratios and the Treasury yield curve."
+    entrypoints:
+      - "scripts/macro_regime_detector.py [--api-key] [--output-dir] [--days 600]"
+    engine: "deterministic"
+    data_needs: ["eod_prices", "macro"]
+    network: ["financialmodelingprep.com", "yfinance (Yahoo Finance)"]
+    env_vars: ["FMP_API_KEY"]
+    side_effects: ["writes report files to --output-dir"]
+    outputs: ["macro_regime_<ts>.json", "macro_regime_<ts>.md"]
+    depends_on: []
+    us_assumptions:
+      - "REQUIRED_ETFS RSP, SPY, IWM, TLT, SHY, HYG, LQD, XLY, XLP (scripts/macro_regime_detector.py:70)"
+      - "US Treasury year10/year2 (scripts/yield_curve_calculator.py:82-83); curve bands -0.5/0/0.5/1.5 (:274-285)"
+      - "Weights .25/.20/.15/.15/.15/.10 (scripts/scorer.py:29-36); momentum cap 5%, gap 1% (scripts/utils.py:349-361)"
+      - "Posture names TIPS/Treasuries (scripts/scorer.py:300-310)"
+    india_method: "Keep the ratio-and-score structure. Add the RBI repo rate and MPC stance. Replace: RSP/SPY with NIFTY 50 Equal Weight/NIFTY 50; IWM/SPY with NIFTY Smallcap 250/NIFTY 50; TLT/SHY and the curve with G-Sec 10Y vs 2Y (or 91-day T-bill); HYG/LQD with AAA vs AA/A corporate spreads (proxy, no liquid HY ETF); XLY/XLP with NIFTY Auto or Consumer Durables vs NIFTY FMCG; equity vs bonds with NIFTY vs a G-Sec or Bharat Bond index. Add USDINR and FII flows. Record release date, period and revision in IST. Recalibrate all bands."
+    india_status: "equivalent_needed"
+    india_data: "NSE index EOD series; RBI DBIE / CCIL G-Sec yields; corporate bond spread series (vendor); USDINR (RBI reference rate); FII flows."
+    india_tests:
+      - "Fixture with 10Y G-Sec 7.0% and 2Y 7.2% -> curve inverted (-0.2) and posture names use G-Sec, not TIPS/Treasuries"
+      - "Credit spread component missing -> weight redistributed and component marked unavailable (upstream scores 0)"
+      - "Run mid-month -> current incomplete month excluded from month-end ratios"
+    policy_class: "commentary"
+    surface: "workflow_step"
+    integration: "reimplement"
+    difficulty: 4
+    blockers:
+      - reason: "No licensed Indian credit-spread series and no equal-weight/HY equivalents verified."
+        unblock: "Vendor selection for bond and index data, rights review."
+      - reason: "yfinance is not an acceptable production dependency (spec 10.1)."
+        unblock: "Replace with licensed source."
+    notes:
+      - "Missing components score 0 with no weight redistribution, so the composite understates (scripts/scorer.py:65-67), unlike market-top-detector"
+      - "adjClose falls back to close per bar, and FMP vs yfinance symbols can mix price bases in one ratio (scripts/utils.py:43-45)"
+      - "Current incomplete month counts as a month-end point (scripts/utils.py:51-56)"
+      - "Ratios joined by month, not exact date (scripts/utils.py:74-85)"
+      - "Default 'best' regime is concentration when all scores are 0 (scripts/scorer.py:204-208)"
+      - "FMP_API_KEY optional; yfinance used without it"
+      - "'Probability' ranges are heuristics (scripts/scorer.py:409-420); no data_provenance or as-of"
+
+  - id: "market-breadth-analyzer"
+    purpose: "Score S&P 500 breadth health (0-100) from TraderMonty's breadth CSV across six components with exposure zones."
+    entrypoints:
+      - "scripts/market_breadth_analyzer.py [--detail-url] [--summary-url] [--output-dir reports] [--run-id]"
+    engine: "deterministic"
+    data_needs: ["breadth_csv"]
+    network: ["tradermonty.github.io"]
+    env_vars: []
+    side_effects: ["writes report files", "updates market_breadth_history.json (max 20 entries)"]
+    outputs: ["market_breadth_<ts>.json", "market_breadth_<ts>.md", "market_breadth_history.json"]
+    depends_on: []
+    us_assumptions:
+      - "CSV columns Date, S&P500_Price, Breadth_Index_Raw/_200MA/_8MA, Breadth_200MA_Trend, Bearish_Signal, Is_Peak, Is_Trough, Is_Trough_8MA_Below_04 (scripts/csv_client.py:27-38)"
+      - "Weights .25/.20/.20/.15/.10/.10 (scripts/scorer.py:30-37); zones 80/60/40/20 mapped to 90-100/75-90/60-75/40-60/25-40% exposure"
+      - "Thresholds tuned on S&P 500 history (8MA level .70 to .20, gap +-.05/.10/.15, divergence 3%/1%)"
+    india_method: "Best adapter case and candidate first slice. Generate an India CSV in the same schema from point-in-time NIFTY 500 constituents and pass it via --detail-url (price column holds NIFTY 500 despite its S&P500_Price name). Rebuild peak, trough and bearish-signal flags with a documented algorithm, and recalibrate thresholds on NIFTY 500 history."
+    india_status: "adaptable"
+    india_data: "Finbuzz-computed NIFTY 500 breadth CSV (adjusted NSE bars, point-in-time membership), hosted on an http URL the script can GET."
+    india_tests:
+      - "India CSV fixture via --detail-url -> report metadata names the India source, not 'TraderMonty'"
+      - "India CSV whose last row is 6 NSE sessions old -> freshness evaluated on that CSV (upstream checks the default URL)"
+      - "Breadth_200MA_Trend 0 with no signal -> treated as neutral/missing, not 'fully bearish' 10"
+    policy_class: "calculation"
+    surface: "tool"
+    integration: "wrap_with_adapter"
+    difficulty: 3
+    blockers:
+      - reason: "Upstream CSV generator (peak/trough/bearish flags) is outside this repo, so its algorithm is unknown."
+        unblock: "Obtain generator source or define and validate a Finbuzz algorithm."
+      - reason: "TraderMonty CSV use rights unconfirmed."
+        unblock: "Licence confirmation or Finbuzz-generated data only."
+    notes:
+      - "Freshness check ignores a custom URL: check_data_freshness(detail_rows) HEADs the default URL (scripts/market_breadth_analyzer.py:117)"
+      - "metadata.data_source hard-coded 'TraderMonty' (scripts/market_breadth_analyzer.py:260)"
+      - "All components unavailable -> composite 50 Neutral (scripts/scorer.py:88-95)"
+      - "Trend 0 with no signal scores 10 'fully bearish' and any trend != 1 treated as downtrend (scripts/calculators/bearish_signal_calculator.py:105-112)"
+      - "Flat 8MA treated as falling (scripts/calculators/ma_crossover_calculator.py:48)"
+      - "Age uses machine-local datetime.now() (scripts/csv_client.py:221); stale data only warns"
+
+  - id: "market-environment-analysis"
+    purpose: "LLM-driven global market environment report (indices, FX, commodities, yields, VIX, risk-on/off) with a small calendar-aware utility script."
+    entrypoints:
+      - "scripts/market_utils.py [--as-of offset-bearing ISO-8601 timestamp]"
+    engine: "llm"
+    data_needs: ["news_search", "quotes", "macro", "chart_image"]
+    network: ["LLM WebSearch/WebFetch tool"]
+    env_vars: []
+    side_effects: ["none from script (prints to stdout); LLM may save a report"]
+    outputs: ["market session status and hours text", "Markdown market environment report (LLM)"]
+    depends_on: []
+    us_assumptions:
+      - "Session venues only XTKS, XLON, XNYS (scripts/market_utils.py:25-29); Shanghai/HK/Singapore display-only (:52-55)"
+      - "Trading days to event counted on XNYS only (scripts/market_utils.py:92-106)"
+      - "VIX bands 12/20/30/40 (scripts/market_utils.py:117-128)"
+      - "Core collection list: S&P 500, NASDAQ, Dow, Nikkei, USD/JPY, US Treasuries, VIX (SKILL.md:29-35); Japan-centric reference levels (references/indicators.md)"
+    india_method: "Keep the report structure. Replace the data list with NIFTY 50, SENSEX, NIFTY Bank, India VIX, USDINR, 10Y G-Sec, Brent and gold in INR, FII/DII flows, RBI and MoSPI releases; add XNSE to the session utility and count event days on XNSE. Require cited, timestamped (IST) sources for every number. Rebuild VIX bands for India VIX."
+    india_status: "equivalent_needed"
+    india_data: "Licensed NSE/BSE index quotes, India VIX, RBI reference rates, RBI/MoSPI release calendar, news search with citations."
+    india_tests:
+      - "--as-of 2026-11-02T10:00:00+05:30 on an NSE trading day -> XNSE reported open (needs adapter)"
+      - "Event date 5 NSE sessions ahead spanning an NSE-only holiday -> count excludes the holiday"
+      - "Report without a source timestamp for India VIX -> fails the citation check"
+    policy_class: "commentary"
+    surface: "agent_skill"
+    integration: "overlay_needed"
+    difficulty: 3
+    blockers:
+      - reason: "Vendored _market_calendar.py has no XNSE/XBOM venue."
+        unblock: "Finbuzz NSE calendar adapter."
+      - reason: "Real-time quote display rights for NSE data unconfirmed (SEBI and exchange redistribution rules)."
+        unblock: "Vendor/exchange approval or delayed-data policy."
+    notes:
+      - "Code VIX bands 12/20/30/40 (scripts/market_utils.py:117-128) differ from references/indicators.md bands 10-15/15-20/20-30/30+"
+      - "Script makes no network calls; report numbers come from LLM web search with no structured source or as-of contract"
+      - "SKILL output asks for 'Recommended position adjustments' (SKILL.md:120)"
+
+  - id: "market-news-analyst"
+    purpose: "LLM workflow that collects the past 10 days of market-moving news via web search and ranks events by a heuristic impact score."
+    entrypoints:
+      - "knowledge-only skill: SKILL.md workflow; no runtime script (scripts/tests/test_skill_contract.py only)"
+    engine: "llm"
+    data_needs: ["news_search", "quotes"]
+    network: ["LLM WebSearch/WebFetch tool"]
+    env_vars: []
+    side_effects: ["LLM may save reports/market_news_analysis_<start>_to_<end>.md"]
+    outputs: ["Markdown impact-ranked news report"]
+    depends_on: []
+    us_assumptions:
+      - "US equities and commodities as primary subject (SKILL.md:10, 308)"
+      - "Search set FOMC, CPI, NFP, US mega-cap earnings (SKILL.md:50-60); sources FederalReserve.gov, SEC, BLS (SKILL.md:75)"
+      - "Impact bands on S&P 500/Nasdaq moves (+-2%/1-2%/0.5-1%), 10Y Treasury bps, DXY (references/impact_assessment_framework.md)"
+    india_method: "Keep the 6-step workflow and impact scoring idea. Replace searches with RBI MPC, CPI/IIP/GDP (MoSPI), Union Budget, SEBI circulars, NSE/BSE corporate filings, top NIFTY constituents' results, FII flows and monsoon. Replace sources with RBI, SEBI, NSE/BSE announcements, PIB and reputable Indian wires. Recalibrate bands on NIFTY 50, 10Y G-Sec and USDINR. Require IST timestamps and citations per event."
+    india_status: "equivalent_needed"
+    india_data: "News search with publication timestamps; NSE/BSE corporate announcements; RBI/MoSPI/SEBI releases; NIFTY daily moves."
+    india_tests:
+      - "Fixture: RBI MPC 25bp cut with NIFTY +1.3% and NIFTY Bank +2.5% -> Major price impact with cross-asset breadth, cited RBI source"
+      - "Event dated 12 days before as-of -> excluded from the 10-day window"
+      - "Event without a source URL -> dropped, never fabricated"
+    policy_class: "commentary"
+    surface: "agent_skill"
+    integration: "overlay_needed"
+    difficulty: 2
+    blockers:
+      - reason: "Commercial news search and content licensing for India news unresolved."
+        unblock: "News provider selection and rights review."
+    notes:
+      - "Formula says Impact = Price x Breadth + Forward modifier (SKILL.md:142) but worked examples multiply by 1.25 (references/impact_assessment_framework.md, Example Calculations)"
+      - "No script; scores, ranking and prices all produced by the LLM, so not reproducible"
+      - "Upstream test only checks SKILL.md text and reference presence (scripts/tests/test_skill_contract.py:30-51)"
+      - "Forces English thinking and output (SKILL.md:302-303)"
+
+  - id: "market-top-detector"
+    purpose: "Score 2-8 week market-top risk (0-100) from distribution days, leading ETFs, defensive rotation, breadth divergence, index technicals and sentiment."
+    entrypoints:
+      - "scripts/market_top_detector.py [--api-key] [--breadth-200dma] [--breadth-50dma] [--put-call] [--vix-term steep_contango|contango|flat|backwardation] [--margin-debt-yoy] [--*-date YYYY-MM-DD] [--context k=v ...] [--no-auto-breadth] [--static-basket] [--as-of] [--output-dir]"
+    engine: "mixed"
+    data_needs: ["eod_prices", "quotes", "options", "breadth_csv", "macro", "user_input"]
+    network: ["financialmodelingprep.com", "tradermonty.github.io", "yfinance (Yahoo Finance)"]
+    env_vars: ["FMP_API_KEY"]
+    side_effects: ["writes report files", "reads the latest market_top_*.json in --output-dir for deltas"]
+    outputs: ["market_top_YYYY-MM-DD_HHMMSS.json", "market_top_YYYY-MM-DD_HHMMSS.md"]
+    depends_on: []
+    us_assumptions:
+      - "^GSPC, QQQ, ^VIX, ^VIX3M (scripts/market_top_detector.py:388-436; scripts/fmp_client.py:521-522)"
+      - "Leading ETFs ARKK, WCLD, IGV, XBI, SOXX, SMH, KWEB, TAN and 20-ETF pool (scripts/calculators/leading_stock_calculator.py:26-51)"
+      - "Defensive XLU, XLP, XLV, VNQ vs offensive XLK, XLC, XLY, QQQ (scripts/calculators/defensive_rotation_calculator.py:29-30)"
+      - "CBOE equity put/call bands 0.60/0.70/0.80, VIX 12/14/16/25, FINRA margin debt 10/20/30% (scripts/calculators/sentiment_calculator.py:79-151)"
+      - "S&P 500 breadth from TraderMonty CSV (scripts/breadth_csv_client.py:22); XNYS business days (scripts/utils.py:20-26); weights .25/.20/.15/.15/.15/.10 (scripts/scorer.py:26-33)"
+    india_method: "Keep the six-component framework and weight redistribution. Replace: indices with NIFTY 50 and NIFTY 500 or NIFTY Bank; leading basket with NIFTY sector/thematic indices (IT, Auto, Realty, PSU Bank, Smallcap 250); defensive set with NIFTY FMCG, Pharma, IT vs Bank, Auto, Metal; breadth with Finbuzz NIFTY 500 breadth; VIX with India VIX. CBOE equity P/C and VIX3M term structure have no exact equivalent: use NSE index-option PCR and India VIX futures only as calibrated proxies. Margin debt -> NSE MTF data if available. Re-estimate all thresholds; do not reuse US scores or historical-top templates."
+    india_status: "equivalent_needed"
+    india_data: "NIFTY index and sector index EOD; India VIX; NSE option chain PCR; Finbuzz NIFTY 500 breadth; NSE MTF/margin data (availability unverified)."
+    india_tests:
+      - "NIFTY 50 fixture with 5 distribution days in 25 sessions -> distribution component 90 and labels NIFTY 50"
+      - "No P/C input but India VIX 11 -> sentiment marked partial, not scored as if P/C were healthy"
+      - "Quote with yearHigh 0 -> breadth divergence unavailable, not 'near highs'"
+      - "--as-of earlier than today -> refused (keep upstream fail-closed behaviour)"
+    policy_class: "security_opinion"
+    surface: "workflow_step"
+    integration: "reimplement"
+    difficulty: 5
+    blockers:
+      - reason: "No validated India equivalents for CBOE equity P/C, VIX3M term structure and margin debt."
+        unblock: "Proxy definitions backtested on NSE data and approved."
+      - reason: "Historical-top templates (2000/2007/2018/2022) are US-only."
+        unblock: "India episode set built from NIFTY history or comparator disabled for India."
+    notes:
+      - "yfinance fallback for quotes and history (scripts/fmp_client.py:367, 424)"
+      - "Missing put/call scores 0 points instead of missing when VIX is present (scripts/calculators/sentiment_calculator.py:92-95)"
+      - "yearHigh 0 sets index distance 0, read as near highs (scripts/market_top_detector.py:520-525)"
+      - "Dynamic basket picks ETFs closest to 52-week highs (scripts/calculators/leading_stock_calculator.py:54-83), biasing the deterioration score down"
+      - "Leading ETF history is 60 bars (scripts/market_top_detector.py:443, 452), so the 200DMA branch never runs and an estimate is used (scripts/calculators/leading_stock_calculator.py:253-262)"
+      - "Breadth docstring bands (scripts/calculators/breadth_calculator.py:11-15) differ from the interpolated code (:109-118)"
+      - "Internal FTD uses gain >= 1.5% on days 4-7 (scripts/scorer.py:472-478), unlike ftd-detector (1.25%, days 4-10)"
+      - "Good: historical --as-of refused as non point-in-time (scripts/market_top_detector.py:350-356); unavailable components redistributed (scripts/scorer.py:114-123)"
+
+  - id: "news-reaction-failure-analyzer"
+    purpose: "Test whether a crowded futures market failed to react to news favourable to the crowd, using a clustered drift-significance verdict (Shapiro step 2)."
+    entrypoints:
+      - "scripts/analyze_news_reaction.py --symbol COT_SYMBOL [--price-symbol] [--direction CROWDED_LONG|CROWDED_SHORT | --detector-json] [--max-detector-age-days 10] --events-json [--window-days 10] [--min-events 3] [--z-threshold 0.5] [--drift-z 1.45] [--as-of] [--format] [--api-key] [--sleep-seconds 0.25] [--output-dir]"
+    engine: "mixed"
+    data_needs: ["eod_prices", "news_search", "upstream_artifacts"]
+    network: ["financialmodelingprep.com"]
+    env_vars: ["FMP_API_KEY"]
+    side_effects: ["writes report files to --output-dir"]
+    outputs: ["nrf_<symbol>_<as-of>.json", "nrf_<symbol>_<as-of>.md", "handoff block for contrarian-setup-gate"]
+    depends_on: ["cot-contrarian-detector"]
+    us_assumptions:
+      - "CFTC symbols mapped to FMP USD futures/ETF proxies (scripts/analyze_news_reaction.py:102-139)"
+      - "Event effective date in ET, close cutoff 16:00 ET (scripts/reaction_math.py:28, 86, 146-149)"
+      - "Source tiers BLS, Fed, SEC, Treasury (references/news-failure-patterns.md:50-57)"
+      - "Thresholds z 0.5, drift 1.45, min 3 clusters, 60-day stdev, 3-day windows (scripts/reaction_math.py:34-82)"
+    india_method: "Keep reaction_math (pure, adaptable). Parameterise timezone and close time (Asia/Kolkata, 15:30 IST, special sessions). For Indian use the crowding input is the NSE participant-OI proxy (proxy_only, see cot-contrarian-detector); price series from NIFTY/Bank NIFTY futures or indices; events from RBI, MoSPI, SEBI and NSE filings with IST timestamps. Re-verify null false-positive rates on Indian returns."
+    india_status: "proxy_only"
+    india_data: "NSE index futures or index EOD series; India event timestamps from official releases; NSE participant OI proxy output."
+    india_tests:
+      - "Event at 15:45 IST -> effective date is the next NSE session"
+      - "Event at 14:00 on a shortened session closing 13:00 -> next session (upstream ignores early closes)"
+      - "3 bullish events with adjusted z3 of -1.2 each in separate clusters for a crowded-long proxy -> drift_stat -2.08, CONFIRMED"
+      - "Default 10-day window on a Wednesday as-of -> reports at most 2 usable clusters and INSUFFICIENT_EVIDENCE with reason"
+    policy_class: "calculation"
+    surface: "workflow_step"
+    integration: "wrap_with_adapter"
+    difficulty: 3
+    blockers:
+      - reason: "Depends on an India crowding proxy that does not exist yet."
+        unblock: "Approved NSE participant-OI proxy (cot-contrarian-detector blocker)."
+    notes:
+      - "Close cutoff hard-coded hour >= 16 ET and ignores early-close days (scripts/reaction_math.py:146-149)"
+      - "Default --window-days 10 calendar days holds at most 9 weekday sessions; 3 non-overlapping 3-day clusters with complete windows fit only on holiday-free Thursday/Friday as-of dates, so the default often cannot reach --min-events 3 (scripts/analyze_news_reaction.py:84, 637; scripts/reaction_math.py:61, 82)"
+      - "--as-of defaults to machine-local date.today() (scripts/analyze_news_reaction.py:923)"
+      - "build_sorted_series keeps the last duplicate date silently (scripts/reaction_math.py:102-109)"
+      - "Events are LLM-curated; the CLI cannot verify that source_url supports the claimed impact"
+      - "Good: fail-closed verdicts and Monte Carlo null bounds documented (references/news-failure-patterns.md:135-142)"
+
+  - id: "sector-analyst"
+    purpose: "Rank US sectors by uptrend ratio, score cyclical vs defensive regime, flag overbought/oversold and estimate cycle phase, with an LLM scenario report."
+    entrypoints:
+      - "scripts/analyze_sector_rotation.py [--json] [--save] [--output-dir reports/] [--url] [--uptrend-url] [--timeout 30]"
+    engine: "mixed"
+    data_needs: ["breadth_csv", "sector_taxonomy", "chart_image"]
+    network: ["raw.githubusercontent.com"]
+    env_vars: []
+    side_effects: ["with --save writes sector_rotation_<date>.md|.json; LLM writes sector_analysis_YYYY-MM-DD.md"]
+    outputs: ["sector ranking, regime score, cycle phase (text or JSON)", "Markdown scenario report (LLM)"]
+    depends_on: []
+    us_assumptions:
+      - "TraderMonty uptrend-dashboard CSVs (scripts/analyze_sector_rotation.py:33-39)"
+      - "11 US GICS-style sectors grouped cyclical/defensive/commodity (scripts/analyze_sector_rotation.py:43-59)"
+      - "Overbought 0.37, oversold 0.097 (scripts/analyze_sector_rotation.py:62-63); cycle phase leader/laggard map (:69-86)"
+    india_method: "Keep ranking, regime and phase logic. Replace inputs with Finbuzz-computed uptrend ratios per NIFTY sector index (or NSE industry taxonomy) and regroup Indian sectors (e.g. IT as export-cyclical, FMCG/Pharma defensive, Metal/Energy commodity). Recalibrate 0.37/0.097 and the phase map. Validate any chart image against numeric data."
+    india_status: "equivalent_needed"
+    india_data: "Per-sector uptrend ratios computed from NSE constituents (point-in-time sector membership); NIFTY sector index series."
+    india_tests:
+      - "11-sector India fixture -> median sector counted in only one half (upstream overlaps)"
+      - "Timeseries CSV unreachable -> run marked freshness-unknown in output, not silently fresh"
+      - "Sector row with Ratio 'nan' -> rejected as invalid"
+    policy_class: "security_opinion"
+    surface: "agent_skill"
+    integration: "wrap_with_adapter"
+    difficulty: 3
+    blockers:
+      - reason: "Uptrend rule is documented only as Finviz screener criteria (uptrend-analyzer/references/uptrend_methodology.md:10-25); the generator code is not in this repo and USD filters (price > USD 10, mcap > USD 50M) need INR equivalents."
+        unblock: "Finbuzz NSE uptrend generator implemented from that rule with INR filters and validated."
+      - reason: "No India sector taxonomy chosen."
+        unblock: "Taxonomy decision (NSE industry classification or vendor)."
+    notes:
+      - "top_half [:n//2+1] and bottom_half [n//2:] overlap, so the middle sector is both leader and laggard (scripts/analyze_sector_rotation.py:377-378)"
+      - "Freshness fail-open: fetch failure returns None and run continues (scripts/analyze_sector_rotation.py:198-199, 733-734); age uses local date.today() calendar days (:212-213)"
+      - "Bad rows skipped silently and float() accepts 'nan' (scripts/analyze_sector_rotation.py:159-180)"
+      - "skills-index marks chart_image required; SKILL.md:33 says optional"
+      - "LLM assigns scenario probabilities and positioning recommendations (SKILL.md:96-117, 201-210)"
+
+  - id: "uptrend-analyzer"
+    purpose: "Score US market participation breadth (0-100) from Monty's Uptrend Ratio Dashboard CSVs across five components with exposure zones."
+    entrypoints:
+      - "scripts/uptrend_analyzer.py [--output-dir reports/] [--run-id]"
+    engine: "deterministic"
+    data_needs: ["breadth_csv", "sector_taxonomy"]
+    network: ["raw.githubusercontent.com"]
+    env_vars: []
+    side_effects: ["writes report files to --output-dir"]
+    outputs: ["uptrend_analysis_YYYY-MM-DD_HHMMSS.json (with data_provenance and evaluation_coverage)", "uptrend_analysis_YYYY-MM-DD_HHMMSS.md"]
+    depends_on: []
+    us_assumptions:
+      - "~2,800 US stocks, 11 GICS sectors, Finviz screener rule with price > USD 10, avg volume > 100K, mcap > USD 50M (references/uptrend_methodology.md:5-25)"
+      - "Monty thresholds 0.37/0.097 and bands 0.50/0.37/0.25/0.097 (scripts/calculators/market_breadth_calculator.py:27-28, 111-125)"
+      - "Cyclical/defensive/commodity US sector groups (scripts/calculators/sector_rotation_calculator.py:31-47)"
+      - "Weights .30/.25/.15/.20/.10 (scripts/scorer.py:35-41); history only since 2023-08-11, sectors since 2024-07-21 (references/uptrend_methodology.md:34-36)"
+    india_method: "Keep calculators and scorer. Generate the two CSVs in the same schema from NSE stocks with the documented uptrend rule (price > SMA20, > SMA200, SMA50 > SMA200, 30% above 52W low, 4-week up) and INR base filters, using NIFTY sector/industry groups. Recalibrate bands and regroup sectors; Indian history can be longer than the upstream 2023+ window. Add weight redistribution for unavailable components."
+    india_status: "adaptable"
+    india_data: "Adjusted NSE EOD bars for the eligible universe with point-in-time listing status; sector taxonomy; Finbuzz-generated timeseries and sector summary CSVs."
+    india_tests:
+      - "India timeseries fixture with latest all-ratio 0.42 and trend up, slope > 0 -> market_breadth score in the 70-89 band (pre-recalibration) and NSE labels"
+      - "sector_summary missing -> fallback built from timeseries and coverage verdict 'partial' reported"
+      - "All CSVs unreachable -> run exits non-zero (no composite 50 published)"
+    policy_class: "calculation"
+    surface: "workflow_step"
+    integration: "wrap_with_adapter"
+    difficulty: 3
+    blockers:
+      - reason: "Generator code for the uptrend CSVs is not in this repo; only the rule is documented."
+        unblock: "Finbuzz NSE generator implemented and validated against hand-checked samples."
+      - reason: "Point-in-time NSE universe data source not selected."
+        unblock: "Vendor selection and rights approval."
+    notes:
+      - "No weight redistribution: unavailable components keep neutral 50 at full weight (scripts/scorer.py:90-93), unlike market-top-detector"
+      - "Sector summary date never verified (scripts/uptrend_analyzer.py:161, as_of_verified False)"
+      - "Mutates parsed sector_summary rows in place to add Count/Total (scripts/uptrend_analyzer.py:169-172)"
+      - "Malformed numeric cells silently become None via _safe_float/_safe_int instead of failing (scripts/data_fetcher.py:213-227, 286-303)"
+      - "Short history (since 2023-08-11) makes percentile component and thresholds weakly calibrated (references/uptrend_methodology.md:34-36)"
+      - "Same TraderMonty data-rights question as market-breadth-analyzer"
+
+  - id: "us-market-bubble-detector"
+    purpose: "Score US bubble risk (0-15) from six user-supplied quantitative indicators and three strict qualitative adjustments (Minsky/Kindleberger v2.1)."
+    entrypoints:
+      - "scripts/bubble_scorer.py --manual | --scores JSON [--output text|json]"
+    engine: "mixed"
+    data_needs: ["user_input", "news_search", "options", "macro", "eod_prices"]
+    network: []
+    env_vars: []
+    side_effects: ["none (stdout only)"]
+    outputs: ["bubble score text or JSON (phase, risk budget, Minsky phase)", "LLM Markdown evaluation report"]
+    depends_on: []
+    us_assumptions:
+      - "CBOE equity P/C, VIX, FINRA margin debt, S&P 500 % above 50DMA, Renaissance IPO stats (SKILL.md:54-83, 263-270)"
+      - "Thresholds P/C 0.70/0.85, VIX 12/15 within 5% of highs, margin +10/+20% YoY, IPO 1.5x/2x 5-year average, 3-month return 85th/95th percentile of 10 years (SKILL.md:95-153)"
+      - "Valuation adjustment requires P/E > 25 (SKILL.md:216)"
+    india_method: "Retain the US model unchanged for US. Build a separate India variant, recalibrated: NSE index-option PCR (proxy), India VIX with NIFTY 52-week high distance, NSE margin trading facility and broker margin funding growth, mainboard vs SME IPO counts with subscription multiples and listing gains (SEBI/NSE data), NIFTY 500 % above 50DMA, NIFTY 3-month return percentile, NIFTY P/E vs history, demat account growth as a measurable retail-penetration signal, and bank/NBFC credit growth (RBI DBIE) as a candidate credit indicator. Compute indicator scores in code, not by the LLM."
+    india_status: "equivalent_needed"
+    india_data: "NSE option chain PCR; India VIX; NSE MTF statistics; SEBI/NSE IPO data incl. SME; NSE index P/E; CDSL/NSDL demat counts; RBI DBIE bank/NBFC credit growth (candidate); Finbuzz NIFTY 500 breadth. Availability and rights of each are unverified."
+    india_tests:
+      - "India inputs: PCR 0.65, India VIX 11 at 2% from NIFTY high, MTF +25% YoY at all-time high -> 2+2+2 points from the India thresholds computed in code"
+      - "SME IPO surge with mainboard IPOs normal -> IPO heat scored per the defined SME rule, not merged silently"
+      - "Score JSON with value 3 for a 0-2 indicator -> rejected (keep upstream validation)"
+    policy_class: "security_opinion"
+    surface: "agent_skill"
+    integration: "reimplement"
+    difficulty: 4
+    blockers:
+      - reason: "India thresholds and indicator mappings have no calibration evidence."
+        unblock: "Backtest on Indian episodes (e.g. 2008, 2017-18 small caps, 2021, 2024 SME) reviewed by Codex."
+      - reason: "Output recommends profit-taking and short selling, which needs the SEBI advice gate."
+        unblock: "Regulatory gate decision on risk-budget and short-selling outputs."
+    notes:
+      - "Scorer validates only integer ranges; measured values never reach code, so 'mechanical' thresholds are applied by the LLM (scripts/bubble_scorer.py:146-161)"
+      - "Volatility rule leaves gaps, e.g. VIX < 12 at 7% from highs (SKILL.md:107-110); scorer guideline maps them to 0 (scripts/bubble_scorer.py:239-240)"
+      - "Leverage rule undefined for +20% YoY without all-time high (SKILL.md:117-120); guideline gives 0 (scripts/bubble_scorer.py:241)"
+      - "SKILL recommends short selling and puts at high scores (SKILL.md:385-389)"
+      - "US-named skill also lists Japanese market sources (SKILL.md:272-277)"
+      - "Only test is scripts/tests/test_skill_contract.py; no threshold tests"

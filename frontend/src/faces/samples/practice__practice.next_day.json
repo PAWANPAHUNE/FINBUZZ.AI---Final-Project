@@ -1,0 +1,419 @@
+{
+ "capability": "practice.next_day",
+ "run_id": "2fde8f42-90fe-427a-bdab-5918f2e4a12d",
+ "made": "2026-12-26 08:24:13.901133+05:30",
+ "given": {
+  "slow": false,
+  "asked": "",
+  "given": {
+   "days": 1,
+   "gone": [],
+   "after": null,
+   "account": "Election 3",
+   "real_moves": [],
+   "until_something": false
+  },
+  "explain": false,
+  "user_class": "founder"
+ },
+ "result": {
+  "as_of": "2024-06-10T00:00:00Z",
+  "market": "IN",
+  "run_id": "2fde8f42-90fe-427a-bdab-5918f2e4a12d",
+  "status": "ok",
+  "payload": {
+   "data": {
+    "days": [
+     "2024-06-10"
+    ],
+    "name": "Election 3",
+    "fills": [],
+    "names": [],
+    "needs": [],
+    "replay": {
+     "begins": "2024-06-03",
+     "evening": "2024-06-10",
+     "has_ended": false,
+     "is_hidden": false
+    },
+    "account": "64dd057b-b99f-4743-9efa-2c17fe701aa3",
+    "stopped": ""
+   },
+   "facts": [
+    {
+     "how": "",
+     "unit": "",
+     "label": "Evening of",
+     "value": "2024-06-10"
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Market days worked now",
+     "value": 1
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Finished up to",
+     "value": "2024-06-10"
+    },
+    {
+     "how": "at the closes of that day",
+     "unit": "INR",
+     "label": "Money and shares",
+     "value": 505087.47
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Money",
+     "value": 421907.47
+    }
+   ],
+   "files": [],
+   "notes": [
+    "This is a replay of days that have been. You may remember how it went on, so its result proves nothing about a way to trade, and it is never counted with your other accounts.",
+    "This is practice with virtual money. Nothing is sent to a broker.",
+    "A market order is filled at the opening price of its day plus 0.05% for slippage. One day fills at most 5% of the shares that were traded.",
+    "Charges and the days until the money of a sale can buy again follow the rules of their time. Where the rule book does not reach back so far, the oldest ones in it count."
+   ],
+   "charts": [],
+   "market": "IN",
+   "tables": [],
+   "headline": "Replay, evening of 10 Jun 2024: Election 3 is worth ₹5,05,087.47. 1 market day worked, no order was filled.",
+   "reason_code": "",
+   "output_class": "calculation"
+  },
+  "sources": [
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": false,
+     "display_others": false
+    },
+    "dataset": "your practice account",
+    "provider": "you",
+    "licence_id": "own",
+    "retrieved_at": "2026-12-26T02:54:14.663582Z"
+   },
+   {
+    "hash": "28fd4d5fe1a0f581",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:SBIN",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:59:14.189467+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:SBIN",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:59:14.189467+05:30"
+   },
+   {
+    "hash": "a7e0c205e0d5fc340446562cb895d2eb28a2591959c93dc63d1681324862df53",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "settlement.equity_days",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "f5d5e7d4d575a4d0366b5e46f83fbb09742b9b04683a4e1e112e0bbffddac80d",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "circuit.share_bands",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:SBIN",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "1becc0f7478a96e30fc116a1e87896d602b0bfa33e5dbe811ff8836c4d33a669",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "sebi.turnover_fee",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "275329899a460cc14765e4d6a1b6a3c6619204c292019781951f45b71578b23e",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "gst.broker_services",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "66b3316e386ff9e1777bc7b7de318ee02c1e19404c4a2b79269a1f30779a39b9",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "stt.delivery.buy",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "983d3ccad3a81edbbc39126f38d2909e34b833a1ab5ad76a34651a60c5b36d86",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "stt.delivery.sell",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "c984c44712ebd40eaae03fcb8e01784687ca8cff6e6e59bbc2f94123a4769366",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "stamp_duty.delivery.buy",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "181ce3390993ee7c2d07705c3babfa75f35537d39746dee0756f304bdda09e05",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "exchange_charge.nse.delivery",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "583ef2ed9fee457a31c3be430ee0176bd74252e7abf5d7507d2bee0205057744",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "depository.cdsl.sell",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "af85b12772b0936d92254345e68638cbb2e3606aee594ad5b6325dbfb809dbf0",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "exchange_charge.nse.delivery",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:HDFCBANK (with yahoo)",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "37c9372c90ee1a04",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:HDFCBANK",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:38:29.029270+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "closing prices",
+    "provider": "the sources of these days",
+    "licence_id": "practice",
+    "retrieved_at": "2026-12-26T02:54:14.794873Z"
+   }
+  ],
+  "capability": "practice.next_day@1",
+  "reason_code": "",
+  "output_class": "calculation",
+  "schema_version": 1,
+  "provenance_kind": "byok"
+ }
+}

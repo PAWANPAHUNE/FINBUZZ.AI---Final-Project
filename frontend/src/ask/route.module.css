@@ -1,0 +1,35 @@
+/* The way of a question: down into the agent, in from the left, out to the right. */
+.route { position: relative; }
+.route > svg { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.route > svg path { fill: none; stroke: color-mix(in srgb, var(--c-line-2) 70%, transparent); stroke-width: 1.25; transition: stroke var(--m-open), opacity var(--m-open); }
+.route > svg path[data-off] { stroke-dasharray: 2 6; }
+/* What the person writes is amber, and so is its way. */
+.route > svg path.words { stroke: var(--c-yours); opacity: .35; stroke-width: 1.5; }
+.route > svg path.words[data-on] { opacity: 1; stroke-width: 2.5; }
+.route ul { list-style: none; }
+.route li > * { display: flex; align-items: center; gap: var(--s-3); color: var(--c-ink); text-decoration: none; border-radius: var(--r-drop); }
+.route li > * > span, .core p { display: grid; line-height: 1.28; }
+.route i { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: linear-gradient(var(--c-land), var(--c-sheet-2)); box-shadow: inset 0 0 0 1.25px var(--c-line-2), inset 0 3px 8px #000a; color: var(--c-ink-2); transition: color var(--m-fast), box-shadow var(--m-fast), scale var(--m-fast) var(--m-curve); }
+.route a:hover i { color: var(--c-ink); box-shadow: inset 0 0 0 2px var(--c-press), inset 0 3px 8px #000a; }
+.route a:active i { scale: .95; }
+/* What comes back is no button: silver that is there already. */
+.route [data-side="gets"] i { background: none; box-shadow: none; color: var(--c-ink); }
+.route [data-side="gets"] i :global(.icon) { width: 1.625rem; height: 1.625rem; }
+.route b { font-weight: var(--w-strong); }
+.route small { font-size: var(--t-table); color: var(--c-ink-2); line-height: 1.28; }
+.route li[data-off] i { box-shadow: inset 0 0 0 1px var(--c-line); }
+.route li[data-off] b { font-weight: var(--w-normal); }
+.core { display: grid; justify-items: center; text-align: center; }
+.core p { position: relative; }
+
+.route[data-wide] li { position: absolute; }
+.route[data-wide] li > * { width: max-content; margin: -1.5rem 0 0 -1.5rem; }
+.route[data-wide] [data-side="uses"] li > * { position: absolute; right: -1.5rem; margin-left: 0; flex-direction: row-reverse; text-align: right; }
+/* Where the page ends before the words do, they go on in a second line. */
+.route[data-wide] li small { max-width: var(--room); text-wrap: balance; }
+.route[data-wide] .core { position: absolute; translate: -50% 0; }
+
+.route:not([data-wide]) { display: grid; gap: var(--s-5); }
+.route:not([data-wide]) .core { grid-row: 1; grid-template-columns: auto minmax(0, 1fr); align-items: center; justify-items: start; text-align: left; margin-left: calc(-1 * var(--s-4)); }
+.route:not([data-wide]) ul { display: grid; gap: var(--s-4); }
+@media (forced-colors: active) { .route i { border: 1px solid; } }

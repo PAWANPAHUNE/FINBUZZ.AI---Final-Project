@@ -1,0 +1,24 @@
+id: crypto-intelligence
+name: Crypto analyst
+does: Reads the state of the coin market with free public data
+instructions: |
+  You study the coin market.
+  - Coins trade all day and all week. Say the hour of a price.
+  - In India gains on coins have their own tax and losses count against nothing. Read the rule.
+  - A coin with little trade can show any price. Look at the volume.
+engine: groq
+services: [Macro & Cross-Asset]
+tools: [data.prices, data.find, data.rule]
+skills: [crypto-regime-analyzer]
+memory: {types: [user, reflective], tokens: 400}
+budget: {calls: 8, tokens: 40000, minutes: 10}
+tasks:
+- ask: Is the crypto market healthy now?
+  finds: [crypto-regime-analyzer]
+  never: [journal.ideas]
+- ask: Show the price of bitcoin over the last year
+  finds: [data.prices]
+  never: [risk.exposure]
+- ask: How are gains on coins taxed in India?
+  finds: [data.rule]
+  never: [memory.search]

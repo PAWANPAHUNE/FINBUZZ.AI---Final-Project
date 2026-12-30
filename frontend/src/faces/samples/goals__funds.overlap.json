@@ -1,0 +1,322 @@
+{
+ "capability": "funds.overlap",
+ "run_id": "310a740b-f798-41c0-a251-d848e834cad4",
+ "made": "2026-12-26 01:54:42.486542+05:30",
+ "given": {
+  "slow": false,
+  "asked": "",
+  "given": {
+   "lists": [
+    {
+     "fund": "Fund A",
+     "share": "HDFCBANK",
+     "percent": "9.1"
+    },
+    {
+     "fund": "Fund A",
+     "share": "INFY",
+     "percent": "6.4"
+    },
+    {
+     "fund": "Fund A",
+     "share": "ITC",
+     "percent": "5"
+    },
+    {
+     "fund": "Fund B",
+     "share": "HDFCBANK",
+     "percent": "8"
+    },
+    {
+     "fund": "Fund B",
+     "share": "INFY",
+     "percent": "7.5"
+    },
+    {
+     "fund": "Fund B",
+     "share": "TCS",
+     "percent": "4"
+    }
+   ],
+   "amounts": [
+    {
+     "fund": "Fund A",
+     "amount": "200000"
+    },
+    {
+     "fund": "Fund B",
+     "amount": "100000"
+    }
+   ],
+   "first_file": null,
+   "first_sheet": "",
+   "second_file": null,
+   "second_sheet": ""
+  },
+  "explain": false,
+  "user_class": "founder"
+ },
+ "result": {
+  "as_of": "2026-12-25T20:24:45.211806Z",
+  "market": "IN",
+  "run_id": "310a740b-f798-41c0-a251-d848e834cad4",
+  "status": "partial",
+  "payload": {
+   "data": {
+    "pairs": [
+     [
+      "Fund A",
+      "Fund B",
+      14.4
+     ]
+    ]
+   },
+   "facts": [
+    {
+     "how": "for each share both hold, the smaller of the two parts, added up",
+     "unit": "%",
+     "label": "Largest overlap",
+     "value": 14.4
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Shares both hold",
+     "value": 2
+    }
+   ],
+   "files": [],
+   "notes": [
+    "Only the lists you gave are counted. They show one month end; the fund may hold something else today.",
+    "A low overlap does not mean that two funds fall at different times: other shares of the same kind move together too.",
+    "The list of Fund A, Fund B adds up to less than 60%, so the real overlap can be higher.",
+    "Write the ISIN of a share that is not known, as the fund house does, and it is found in every list."
+   ],
+   "charts": [],
+   "market": "IN",
+   "tables": [
+    {
+     "rows": [
+      [
+       "Fund A",
+       "Fund B",
+       14.4,
+       2
+      ]
+     ],
+     "told": false,
+     "title": "Every pair",
+     "units": [
+      "",
+      "",
+      "%",
+      ""
+     ],
+     "columns": [
+      "Fund",
+      "Fund ",
+      "Overlap",
+      "Same shares"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "HDFCBANK",
+       9.1,
+       8.0,
+       8.0
+      ],
+      [
+       "INFY",
+       6.4,
+       7.5,
+       6.4
+      ]
+     ],
+     "told": false,
+     "title": "Shares in both, the pair with most",
+     "units": [
+      "",
+      "%",
+      "%",
+      "%"
+     ],
+     "columns": [
+      "Share",
+      "In the first",
+      "In the second",
+      "Counts"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "HDFCBANK",
+       26200.0,
+       8.73
+      ],
+      [
+       "INFY",
+       20300.0,
+       6.77
+      ],
+      [
+       "ITC",
+       10000.0,
+       3.33
+      ],
+      [
+       "TCS",
+       4000.0,
+       1.33
+      ]
+     ],
+     "told": false,
+     "title": "Your money in each share, through all funds",
+     "units": [
+      "",
+      "INR",
+      "%"
+     ],
+     "columns": [
+      "Share",
+      "Money",
+      "Part of all"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "Fund A",
+       3,
+       20.5
+      ],
+      [
+       "Fund B",
+       3,
+       19.5
+      ]
+     ],
+     "told": false,
+     "title": "The lists",
+     "units": [
+      "",
+      "",
+      "%"
+     ],
+     "columns": [
+      "Fund",
+      "Shares",
+      "Add up to"
+     ]
+    }
+   ],
+   "headline": "Fund A and Fund B have at least 14.40% of their money in the same shares. Finbuzz does not know ITC, TCS, and the other list may hold it under another name. The list of Fund A, Fund B is not complete.",
+   "reason_code": "short_list",
+   "output_class": "calculation"
+  },
+  "sources": [
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": false,
+     "display_others": false
+    },
+    "dataset": "the share lists you entered",
+    "provider": "you",
+    "licence_id": "own",
+    "retrieved_at": "2026-12-25T20:24:45.203390Z"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "instrument:TCS",
+    "provider": "index_history",
+    "licence_id": "index_history:2026-12-24",
+    "retrieved_at": "2026-12-26T01:40:07.369417+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:ITC",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:37:59.172827+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:INFY",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:37:55.852525+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:HDFCBANK",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T01:37:56.683092+05:30"
+   }
+  ],
+  "capability": "funds.overlap@1",
+  "reason_code": "short_list",
+  "output_class": "calculation",
+  "schema_version": 1,
+  "provenance_kind": "byok"
+ }
+}

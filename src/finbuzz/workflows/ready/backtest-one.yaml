@@ -1,0 +1,39 @@
+id: backtest-one
+title: Backtest a strategy and keep a report
+does: Tests the rules of a strategy on past prices after charges, and makes a report with its proof
+items: [X-EM-2, X-DIV-16, X-AT-044, N-22, N-30]
+inputs:
+  strategy: {type: string, minLength: 1, maxLength: 20000, widget: long, description: The name of a strategy you saved, or the whole text of a strategy file}
+  start: {type: string, format: date, description: First day of the test}
+  end: {type: string, format: date, description: Last day. The last fifth of the first test is held back}
+  cash: {type: number, exclusiveMinimum: 0, default: 1000000, description: "Money at the beginning, in rupees or for US shares dollars"}
+required: [strategy, start, end]
+example:
+  start: "2019-01-01"
+  end: "2024-12-31"
+  cash: 1000000
+  strategy: |
+    id: shares-gold-or-cash
+    title: Shares, gold or cash
+    market: IN
+    universe:
+      symbols: [NIFTYBEES, GOLDBEES, LIQUIDBEES]
+    params:
+      days: 120
+    enter: rank(change(close, days)) == 1
+    exit:
+      when: rank(change(close, days)) > 1
+    size:
+      weight_percent: 98
+    limits:
+      positions: 1
+      most_in_one_percent: 98
+    costs:
+      broker: {flat: 20}
+steps:
+  - id: test
+    uses: backtest.run
+    given: {strategy: $input.strategy, start: $input.start, end: $input.end, cash: $input.cash}
+  - {id: report, uses: report.make, given: {languages: [en]}, after: [test], if_missing: skip}
+shows: [test, report]
+headline: test

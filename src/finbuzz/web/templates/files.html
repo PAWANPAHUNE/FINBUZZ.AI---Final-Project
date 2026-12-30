@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Files{% endblock %}
+{% block main %}
+<h1>Files</h1>
+<p class="quiet">CSV, XLSX, PDF, PNG, JPEG, HTML or text, up to {{ most }} MB. Files are stored encrypted on this computer.</p>
+{% if problem %}<div role="alert" class="error"><p>{{ failed }}: {{ problem }}.</p></div>{% endif %}
+{% include "upload.html" %}
+{% if files %}<div class="scroll"><table><thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Size</th><th scope="col">Added</th><th scope="col">Who may read it</th><th scope="col">Delete</th></tr></thead><tbody>
+{% for f in files %}<tr><td><a href="/files/{{ f.id }}">{{ f.name }}</a></td><td>{{ f.kind }}{% if f.run_id %}, made by Finbuzz{% endif %}</td><td>{{ (f.size / 1024) | round(1) }} KB</td><td>{{ f.created_at | when }}</td>
+<td><form method="post" action="/files/{{ f.id }}/privacy"><input type="hidden" name="wanted" value="{{ "local" if f.privacy == "model" else "model" }}">{{ "Groq and Claude too" if f.privacy == "model" else "Only this computer" }} <button class="second">{{ "Keep it here" if f.privacy == "model" else "Let a model read it" }}</button></form></td>
+<td><a href="/files/{{ f.id }}/delete">Delete</a></td></tr>{% endfor %}
+</tbody></table></div>
+<p class="quiet">Before a file is deleted, Finbuzz asks whether the runs that read it and the holdings that came from it go too.</p>
+{% else %}<p>No files yet.</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,35 @@
+/* What stands under the picture of a feature: short, in one row, and folded. */
+.steps { display: grid; gap: var(--s-5); }
+.steps ul, .behind > ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3); }
+.steps :global(.button .icon) { width: 1.1rem; height: 1.1rem; }
+.agent { padding-left: var(--s-2) !important; }
+.agent canvas { pointer-events: none; }
+.open :global(.icon) { transition: rotate var(--m-fast) var(--m-curve); }
+.open[aria-expanded="true"] :global(.icon) { rotate: 180deg; }
+.explained { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-4); width: min(100%, 52rem); margin-inline: auto; padding: var(--s-5); }
+.explained > div { display: grid; gap: var(--s-3); align-content: center; }
+
+.behind { display: grid; gap: var(--s-4); }
+.behind > ul { gap: var(--s-1) var(--s-2); }
+.behind > ul button { display: inline-flex; align-items: center; gap: var(--s-2); min-height: var(--h-control); padding: 0 var(--s-4); border: 0; border-radius: var(--r-drop); background: none; color: var(--c-ink-2); font: inherit; cursor: pointer; transition: background-color var(--m-fast), color var(--m-fast); }
+.behind > ul button:hover, .behind > ul button[aria-expanded="true"] { color: var(--c-ink); background: var(--c-press-tint); }
+.behind > ul :global(.icon) { width: 1rem; height: 1rem; transition: rotate var(--m-fast) var(--m-curve); }
+.behind > ul [aria-expanded="true"] :global(.icon) { rotate: 180deg; }
+.panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5); padding: var(--s-5) var(--s-6); animation: opens var(--m-open) var(--m-curve); }
+@keyframes opens { from { opacity: 0; translate: 0 -10px; } }
+/* Pages of before bring sections of their own. Here they stand inside one slab. */
+.panel :global(.block) { display: block; padding: 0; border: 0; }
+.panel :global(.block + .block) { padding-top: var(--s-5); border-top: 1px solid var(--c-line); }
+.panel :global(h2) { font-size: var(--t-h3); font-weight: var(--w-strong); }
+.from { display: grid; gap: var(--s-3); max-width: var(--measure); color: var(--c-ink-2); }
+.from b { color: var(--c-ink); font-weight: var(--w-strong); }
+
+.warn { display: flex; align-items: center; justify-content: center; gap: var(--s-2); color: var(--c-doubt); text-align: center; }
+.warn :global(.icon) { width: 1.1rem; height: 1.1rem; }
+
+@media (max-width: 47.99rem) {
+  .steps ul, .behind > ul, .warn { justify-content: start; text-align: left; }
+  .panel { padding: var(--s-4); }
+  .explained { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .panel { animation: none; } }

@@ -1,0 +1,27 @@
+/* One line of quicksilver between the answer and its picture. Silver is the agents; what can be pressed
+   is amber, as everywhere. */
+.silver { position: relative; min-width: 0; }
+.line { display: flex; align-items: center; gap: 0 var(--s-4); min-height: 3rem; }
+/* The hair of silver that joins the marks with the drop, and runs on behind the words. */
+.line::after { content: ""; order: 1; flex: 1 1 1rem; height: 1px; background: linear-gradient(90deg, color-mix(in srgb, var(--c-ink) 55%, transparent), color-mix(in srgb, var(--c-line-2) 30%, transparent)); }
+.flow { flex: none; display: inline-flex; align-items: center; }
+.flow i { width: 1.5rem; height: 1px; margin-right: -.4rem; background: linear-gradient(90deg, var(--c-line-2), var(--c-ink)); }
+.mark { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--c-sheet-2); box-shadow: inset 0 0 0 1px var(--c-line-2); color: var(--c-ink-2); }
+.mark + .mark { margin-left: -.4rem; }
+.mark :global(.icon) { width: 1rem; height: 1rem; }
+.says { min-width: 0; margin: 0; color: var(--c-ink-2); font-size: 1rem; line-height: 1.3; }
+.silver[data-live] .says { color: var(--c-ink); }
+.acts { order: 2; flex: none; display: inline-flex; gap: var(--s-1); }
+.silver .acts :is(button, a) { display: inline-flex; align-items: center; gap: var(--s-1); min-height: var(--h-control); padding: 0 var(--s-3); border: 0; border-radius: var(--r-drop); background: none; color: var(--c-press); font: inherit; font-size: 1rem; font-weight: var(--w-strong); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--m-fast), color var(--m-fast); }
+.silver .acts :is(button, a):hover { color: var(--c-press-hover); background: var(--c-press-tint); }
+.acts :is(button, a):focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+.acts :global(.icon) { width: 1.05rem; height: 1.05rem; transition: rotate var(--m-open) var(--m-curve); }
+.acts [aria-expanded="true"] :global(.icon) { rotate: 180deg; }
+.inside { display: grid; gap: var(--s-4); padding: var(--s-3) 0 var(--s-5); }
+
+@media (max-width: 47.99rem) {
+  .line { flex-wrap: wrap; padding: var(--s-2) 0; }
+  .line::after { display: none; }
+  .says { flex: 1 1 10rem; }
+  .acts { flex: 1 0 100%; margin-left: calc(-1 * var(--s-3)); }
+}

@@ -1,0 +1,768 @@
+# Every upstream capability, addition and idea has exactly one home: one of the services below, or the
+# universal layer that all services share. Other services may reuse it. Checked by tests/unit/test_full_plan.py.
+# First placement drafted by Codex (2026-12-20), expanded to exact ids and adjusted by Claude Code.
+# brain = the stronger model this service may need: groq (fast work only) or claude (hard reasoning).
+# runtime: python | langgraph | claude-sdk | deep-agents | jobs (DBOS). part = build part in Plan/Full-Plan.md.
+# early: items built before their service because others need them. An item whose inputs come later is
+# ready later; guides.readiness works that out and Plan/Services.md lists it.
+# uses: services it calls; "*" means any service.
+early:
+  skill:trader-memory-core: 4
+services:
+- id: data-rulebook
+  name: Data & Rulebook
+  group: Run and learn
+  part: 4
+  job: Keeps every price, filing and rule with its date, source and permission.
+  ask: Can I trust the HDFC Bank prices I have for 2020?
+  files: CSV, Excel, exchange files, circulars
+  code: Checks gaps and wrong values, adjusts for splits and bonuses, stores what was known on each date
+  ai: Finds the right rule or document and explains it
+  gives: Data health report, dated archive, searchable rule book
+  brain: groq
+  runtime:
+  - python
+  - jobs
+  uses: []
+  items:
+  - skill:data-quality-checker
+  - maintainer:provider-contract-canaries
+  - maintainer:provider-contracts
+  - X-AT-062
+  - X-AF-2
+  - N-01
+  - N-56
+- id: risk-sizing
+  name: Risk & Position Sizing
+  group: Trade
+  part: 4
+  job: Says how much you can buy, what you can lose and when to stop.
+  ask: I have ₹5 lakh. How many Infosys shares with a stop at ₹1,425?
+  files: Holdings, entry and stop prices, your risk rules
+  code: Share count, charges, drawdown, stress losses, limits and block reasons
+  ai: Explains the result in plain words
+  gives: Allowed quantity, worst loss, stress table, reasons for any block
+  brain: groq
+  runtime:
+  - python
+  uses:
+  - data-rulebook
+  items:
+  - skill:volatility-target-sizer
+  - skill:drawdown-circuit-breaker
+  - skill:exposure-coach
+  - skill:position-sizer
+  - skill:pre-trade-discipline-gate
+  - X-DIV-17
+  - X-AT-053
+  - X-AT-054
+  - X-AT-055
+  - X-AT-056
+  - X-AT-057
+  - X-AT-058
+  - X-AT-059
+  - X-AT-060
+  - X-AT-061
+  - X-CV-4
+  - N-15
+  - N-42
+  - N-44
+- id: portfolio-builder
+  name: Portfolio Builder & Reconstructor
+  group: Invest
+  part: 5
+  job: Builds a portfolio from your goal, or rebuilds the one you already have.
+  ask: Here is my holdings file and ₹3 lakh. Rebuild this for 10 years with no more than 20% in banks.
+  files: Holdings statement (CAS PDF), broker CSV or Excel, notes, goals
+  code: Reads and matches holdings, applies your limits, optimises, rounds to whole shares, adds charges
+  ai: Turns your words into limits you confirm, compares the choices, challenges the result
+  gives: Target portfolio, two alternatives, a buy and sell preview, every limit checked
+  brain: claude
+  runtime:
+  - langgraph
+  uses:
+  - data-rulebook
+  - portfolio-manager
+  - risk-sizing
+  - funds-gold
+  - reports-evidence
+  items:
+  - skillset:core-portfolio
+  - bundle:portfolio
+  - X-DIV-07
+  - X-WF-01
+  - X-WF-02
+  - X-AT-016
+  - X-AT-017
+  - X-AT-024
+  - N-41
+  - X-WF-03
+- id: portfolio-manager
+  name: Portfolio Manager & Health
+  group: Invest
+  part: 5
+  job: Shows everything you own in one place and what has changed.
+  ask: What is my real exposure to banks across shares and funds?
+  files: Several statements, contract notes, fund folios
+  code: Matches positions, returns, drift, overlap, hidden concentration
+  ai: Answers questions about your own records
+  gives: One view of all accounts, health report, what-if results
+  brain: groq
+  runtime:
+  - python
+  - jobs
+  uses:
+  - data-rulebook
+  - risk-sizing
+  - funds-gold
+  items:
+  - skill:portfolio-manager
+  - workflow:core-portfolio-weekly
+  - workflow:portfolio-holdings-review
+  - maintainer:weekly-core-collect
+  - X-DIV-08
+  - X-AT-018
+  - X-AT-019
+  - X-AT-022
+  - X-AT-023
+  - X-AT-025
+  - X-AT-026
+  - X-AT-027
+  - X-CV-2
+  - X-AF-4
+  - N-39
+  - N-40
+  - N-43
+  - N-54
+- id: reports-evidence
+  name: Reports & Evidence
+  group: Run and learn
+  part: 5
+  job: Turns any saved run into a report where each number can be traced.
+  ask: Make a Hindi report of last week with proof for every number.
+  files: Saved runs, templates, language
+  code: Builds tables, checks each number and citation against its source
+  ai: Writes the linking text and translations
+  gives: PDF or Markdown report, CSV, proof pack
+  brain: groq
+  runtime:
+  - python
+  uses:
+  - data-rulebook
+  items:
+  - X-DIV-19
+  - X-AT-065
+  - X-AT-069
+  - X-AT-070
+  - X-ER
+  - X-AF-7
+  - N-58
+- id: agent-gym
+  name: Agent Gym
+  group: Gym
+  part: 6
+  job: Takes any finance task, plans it, and uses the other services as tools.
+  ask: Check my portfolio for hidden risk, replay March 2020 on it and show me better choices.
+  files: Anything the other services accept, links, earlier runs
+  code: Permissions, budgets, saved progress, number and citation checks
+  ai: Plans, picks skills, runs helpers, challenges its own answer
+  gives: A cited answer, the files it made, a run you can replay or save as a workflow
+  brain: claude
+  runtime:
+  - claude-sdk
+  - deep-agents
+  uses:
+  - '*'
+  items:
+  - skill:trading-skills-navigator
+  - X-EM-1
+- id: agent-skill-studio
+  name: Agent & Skill Studio
+  group: Gym
+  part: 6
+  job: Makes, imports, tests and improves skills, agents and workflows.
+  ask: Turn the way I check promoter pledges into a skill.
+  files: Skill files, prompts, test cases, upstream changes
+  code: Package checks, sandbox tests, score comparison, versions and rollback
+  ai: Drafts skills, reviews them, proposes improvements
+  gives: A tested skill with scores, permissions and an undo button
+  brain: claude
+  runtime:
+  - claude-sdk
+  uses:
+  - reports-evidence
+  items:
+  - skill:dual-axis-skill-reviewer
+  - skill:skill-designer
+  - skill:skill-idea-miner
+  - skill:skill-integration-tester
+  - maintainer:ci-pipeline
+  - maintainer:release-pipeline
+  - maintainer:quality-dashboard
+  - maintainer:repo-hygiene
+  - maintainer:static-quality-checks
+  - maintainer:shared-code-generators
+  - maintainer:autonomous-skill-loop
+  - maintainer:docs-generation
+  - maintainer:dev-utilities
+  - maintainer:maintainer-tests
+  - X-DIV-20
+  - X-AT-072
+  - X-AT-073
+  - X-AT-074
+  - X-AT-075
+  - X-AT-076
+  - X-AT-077
+  - X-AT-079
+  - X-PF-05
+  - X-PF-06
+  - X-PF-15
+  - X-CV-7
+  - X-AF-8
+  - N-57
+- id: market-intelligence
+  name: Market Intelligence
+  group: Research
+  part: 8
+  job: Says what state the market is in, with the reasons.
+  ask: Is the market healthy enough to take new trades today?
+  files: Index lists, breadth files, watchlist
+  code: Breadth, trend rules, distribution days, top and bottom signals
+  ai: Writes the short brief from computed signals
+  gives: Morning brief, closing review, market-state history
+  brain: groq
+  runtime:
+  - langgraph
+  - jobs
+  uses:
+  - data-rulebook
+  items:
+  - skill:breakout-breadth-analyzer
+  - skill:breadth-chart-analyst
+  - skill:downtrend-duration-analyzer
+  - skill:ftd-detector
+  - skill:ibd-distribution-day-monitor
+  - skill:market-breadth-analyzer
+  - skill:market-environment-analysis
+  - skill:market-top-detector
+  - skill:uptrend-analyzer
+  - skill:us-market-bubble-detector
+  - workflow:market-regime-daily
+  - skillset:market-regime
+  - X-DIV-01
+  - X-AT-028
+  - X-AT-029
+  - X-AT-030
+  - X-AT-031
+  - X-AT-032
+  - X-AT-033
+  - N-08
+- id: macro-cross-asset
+  name: Macro & Cross-Asset
+  group: Research
+  part: 8
+  job: Follows RBI, inflation, growth, currency and crypto, and plays out what a headline could lead to.
+  ask: What changed in today’s RBI policy and what does it touch?
+  files: RBI releases, Budget PDFs, economic series
+  code: Aligns release dates, changes, correlations, regime scores
+  ai: Compares old and new policy text; two helpers build scenarios and challenge them
+  gives: Economy board, policy change brief, 18-month scenarios
+  brain: claude
+  runtime:
+  - langgraph
+  - jobs
+  uses:
+  - data-rulebook
+  items:
+  - skill:crypto-regime-analyzer
+  - skill:economic-calendar-fetcher
+  - skill:fxmacrodata-calendar
+  - skill:macro-regime-detector
+  - skill:stanley-druckenmiller-investment
+  - workflow:multi-asset-opportunity-daily
+  - X-DIV-02
+  - X-DIV-14
+  - X-AT-037
+  - X-AT-038
+  - N-13
+  - N-14
+  - agent:scenario-analyst
+  - agent:strategy-reviewer
+  - command:scenario-analyzer
+  - skill:scenario-analyzer
+- id: sector-institutional
+  name: Sector & Institutional Flows
+  group: Research
+  part: 8
+  job: Finds where money is moving and who is buying or selling.
+  ask: Which sectors did foreign funds leave this month?
+  files: Shareholding PDFs, fund disclosures, flow files
+  code: Ownership changes, flow totals, sector strength
+  ai: Names themes and links them to evidence
+  gives: Sector ranking, promoter and fund changes, theme list
+  brain: groq
+  runtime:
+  - python
+  - jobs
+  uses:
+  - data-rulebook
+  items:
+  - skill:institutional-flow-tracker
+  - skill:sector-analyst
+  - skill:theme-detector
+  - X-AT-034
+  - X-AT-035
+  - X-AT-036
+  - N-03
+  - N-07
+- id: news-earnings
+  name: News, Earnings & Catalysts
+  group: Research
+  part: 8
+  job: Watches news, results and announcements for what you own or follow.
+  ask: Did anything happen today to the companies I own?
+  files: News links, result PDFs, announcement feeds
+  code: Removes repeats, fixes event times, measures surprise and price reaction
+  ai: Sorts, summarises and scores the tone of each item
+  gives: Event calendar, results analysis, alerts with links
+  brain: groq
+  runtime:
+  - langgraph
+  - jobs
+  uses:
+  - data-rulebook
+  - portfolio-manager
+  items:
+  - skill:earnings-calendar
+  - skill:earnings-trade-analyzer
+  - skill:market-news-analyst
+  - skill:pead-screener
+  - workflow:earnings-weekly
+  - X-DIV-03
+  - X-DIV-11
+  - X-AT-005
+  - X-AT-006
+  - X-AT-039
+  - X-AT-040
+  - X-AT-041
+  - N-12
+  - N-31
+  - N-38
+- id: company-ipo
+  name: Company & IPO Research
+  group: Research
+  part: 9
+  job: Studies one business deeply and argues against its own view.
+  ask: Is Tata Motors’ cash flow as good as its profit says?
+  files: Annual reports, call transcripts, IPO papers, your notes
+  code: Ratios, warning-sign scores, value range, differences between documents
+  ai: Reads filings, runs bull, bear and judge, tracks management promises
+  gives: Research file with page references, value range, red flags
+  brain: claude
+  runtime:
+  - claude-sdk
+  - langgraph
+  uses:
+  - data-rulebook
+  - news-earnings
+  - reports-evidence
+  items:
+  - skill:us-stock-analysis
+  - bundle:analysis
+  - X-DIV-04
+  - X-WF-04
+  - X-CV-1
+  - X-AF-1
+  - X-AF-12
+  - N-02
+  - N-04
+  - N-09
+  - N-10
+  - N-11
+  - N-37
+- id: discovery-screening
+  name: Stock Discovery & Screening
+  group: Research
+  part: 9
+  job: Finds shares that match rules you can see.
+  ask: Small companies growing over 20% with low debt and enough trading volume.
+  files: A list of shares, saved filters
+  code: Filters, ranks, factor scores, liquidity checks
+  ai: Turns plain words into exact filters you confirm
+  gives: Shortlist with the reason each share passed or failed
+  brain: groq
+  runtime:
+  - python
+  uses:
+  - data-rulebook
+  - market-intelligence
+  items:
+  - skill:relative-strength-ranker
+  - skill:canslim-screener
+  - skill:finviz-screener
+  - skill:stockbee-exhaustion-hammer-screener
+  - skill:stockbee-momentum-burst-screener
+  - skill:vcp-screener
+  - skill:us-undervalued-growth-screener
+  - command:us-undervalued-growth-screen
+  - bundle:screeners
+  - X-DIV-05
+  - X-WF-05
+  - X-AT-002
+  - X-AT-003
+  - X-AT-004
+  - X-AT-008
+  - N-05
+  - N-06
+- id: chart-swing
+  name: Chart & Swing Trading Lab
+  group: Trade
+  part: 9
+  job: Reads charts and prepares a trade plan with conditions.
+  ask: Is there a valid breakout setup here? Where would it be wrong?
+  files: Chart pictures, price files, watchlists
+  code: Indicators, pattern rules, levels, exits, event studies
+  ai: Reads a chart picture and checks it against computed levels
+  gives: Marked chart, setup checklist, practice trade plan
+  brain: claude
+  runtime:
+  - langgraph
+  uses:
+  - data-rulebook
+  - risk-sizing
+  - market-intelligence
+  items:
+  - skill:exit-manager
+  - skill:breakout-trade-planner
+  - skill:parabolic-short-trade-planner
+  - skill:stockbee-20pct-study
+  - skill:stockbee-episodic-pivot-analyzer
+  - skill:stockbee-setup-fluency-trainer
+  - skill:technical-analyst
+  - skill:vcp-intraday-entry
+  - workflow:stockbee-20pct-study-daily
+  - workflow:stockbee-ep-daily
+  - workflow:stockbee-fluency-loop
+  - workflow:swing-opportunity-daily
+  - skillset:swing-opportunity
+  - X-DIV-06
+  - X-DIV-10
+  - X-AT-001
+  - X-AT-007
+  - X-AT-009
+  - X-AT-014
+  - X-AT-015
+  - X-AT-049
+  - X-AT-050
+- id: income-bonds-tax
+  name: Income, Bonds & Tax
+  group: Invest
+  part: 10
+  job: Plans income from dividends, bonds and trusts, and shows the tax view.
+  ask: What income will I get month by month, and what tax could apply?
+  files: Dividend statements, bond schedules, tax lots
+  code: Cash-flow ladders, yields, dated tax rules
+  ai: Explains which rule was used
+  gives: Income calendar, comparison, tax worksheet marked for review
+  brain: groq
+  runtime:
+  - python
+  uses:
+  - data-rulebook
+  - portfolio-manager
+  items:
+  - skill:dividend-growth-pullback-screener
+  - skill:dividend-growth-ranker
+  - skill:kanchi-dividend-review-monitor
+  - skill:kanchi-dividend-sop
+  - skill:kanchi-dividend-us-tax-accounting
+  - skill:value-dividend-screener
+  - workflow:kanchi-dividend-weekly
+  - skillset:dividend-income
+  - X-DIV-09
+  - X-AT-020
+  - X-AT-021
+  - X-AF-10
+  - X-AF-13
+  - N-36
+  - N-45
+- id: funds-gold
+  name: Mutual Funds, ETFs & Gold
+  group: Invest
+  part: 10
+  job: Compares funds, their cost and what they really hold.
+  ask: Do my three funds own the same shares?
+  files: Holdings statement, fund factsheets, gold bond papers
+  code: Returns, overlap, tracking difference, direct against regular cost
+  ai: Explains the trade-offs
+  gives: Fund comparison, SIP simulation, overlap table, gold comparison
+  brain: groq
+  runtime:
+  - python
+  uses:
+  - data-rulebook
+  items:
+  - X-AF-9
+  - X-AF-11
+  - N-32
+  - N-33
+  - N-34
+  - N-35
+- id: personal-finance
+  name: Personal Finance & Retirement
+  group: Invest
+  part: 10
+  job: Plans money goals across savings, loans, insurance and retirement.
+  ask: Can I buy a house in 6 years and still retire at 55?
+  files: Bank statements, expenses, loans, PPF, EPF and NPS records
+  code: Cash flow, goal funding, inflation and retirement projections
+  ai: Asks for what is missing and explains scenarios
+  gives: Net worth, savings needed, retirement scenarios
+  brain: groq
+  runtime:
+  - langgraph
+  uses:
+  - portfolio-manager
+  - funds-gold
+  items:
+  - X-AF-15
+  - N-46
+  - N-47
+  - N-48
+  - N-49
+- id: derivatives-hedging
+  name: Derivatives & Hedging Lab
+  group: Trade
+  part: 10
+  job: Studies options and futures, and the cost of protection.
+  ask: What would it cost to protect my portfolio from a 10% fall?
+  files: Option chains, positions, expiry files
+  code: Greeks, payoff, lots, margin, rollover, expiry risk
+  ai: Compares hedges in plain words
+  gives: Payoff table, hedge comparison, expiry risk report
+  brain: claude
+  runtime:
+  - langgraph
+  uses:
+  - data-rulebook
+  - risk-sizing
+  - portfolio-manager
+  items:
+  - skill:contrarian-setup-gate
+  - skill:cot-contrarian-detector
+  - skill:futures-position-sizer
+  - skill:options-strategy-advisor
+  - workflow:shapiro-contrarian
+  - X-DIV-12
+  - X-WF-06
+  - X-AT-011
+  - X-AF-14
+  - N-23
+  - N-24
+  - N-25
+  - N-26
+  - N-27
+  - N-28
+  - skill:news-reaction-failure-analyzer
+- id: quant-research
+  name: Quant Research Lab
+  group: Quant
+  part: 11
+  job: Tests whether a market belief is true.
+  ask: Do Indian shares really rise before Diwali?
+  files: Price tables, factor returns, event dates
+  code: Statistical tests, pairs, volatility forecasts, luck checks
+  ai: Frames the question and picks the test
+  gives: Repeatable study with rejected ideas kept
+  brain: claude
+  runtime:
+  - python
+  - claude-sdk
+  uses:
+  - data-rulebook
+  items:
+  - skill:quant-method-selector
+  - skill:pair-trade-screener
+  - skill:residual-edge-analyzer
+  - X-DIV-13
+  - X-DIV-15
+  - X-AT-010
+  - N-20
+  - N-21
+- id: strategy-designer
+  name: Strategy Designer
+  group: Quant
+  part: 11
+  job: Turns an idea into exact rules that can be tested.
+  ask: Make a strategy from my notes on buying after good results.
+  files: Your notes, papers, strategy files
+  code: Checks the rules are complete and within limits, keeps versions
+  ai: Finds ideas, drafts rules, reviews them critically
+  gives: A strategy file, test plan and critique
+  brain: claude
+  runtime:
+  - langgraph
+  - claude-sdk
+  uses:
+  - quant-research
+  - discovery-screening
+  items:
+  - skill:edge-candidate-agent
+  - skill:edge-concept-synthesizer
+  - skill:edge-hint-extractor
+  - skill:edge-pipeline-orchestrator
+  - skill:edge-signal-aggregator
+  - skill:edge-strategy-designer
+  - skill:edge-strategy-reviewer
+  - skill:strategy-pivot-designer
+  - skill:trade-hypothesis-ideator
+  - workflow:strategy-research-pipeline
+  - skillset:strategy-research
+  - X-WF-08
+  - X-AT-012
+  - X-AT-042
+  - X-AT-043
+  - X-AT-047
+  - X-PF-02
+  - X-PF-04
+  - X-CV-6
+- id: backtest-robustness
+  name: Backtesting & Robustness Lab
+  group: Quant
+  part: 11
+  job: Checks if a strategy survives costs, bad luck and new data.
+  ask: Would this have worked after charges, on shares that later delisted?
+  files: Strategy file, prices, past index members
+  code: Simulates trades and costs, tests on unseen periods, corrects for many tries
+  ai: Explains failures. Never changes the score
+  gives: Trade list, equity curve, robustness report
+  brain: groq
+  runtime:
+  - python
+  - jobs
+  uses:
+  - data-rulebook
+  - strategy-designer
+  - risk-sizing
+  items:
+  - skill:backtest-expert
+  - skill:manifoldbt-backtester
+  - skill:mt5-robot-tester
+  - bundle:backtesting
+  - X-DIV-16
+  - X-WF-07
+  - X-AT-044
+  - X-AT-045
+  - X-AT-046
+  - X-AT-048
+  - X-AT-051
+  - X-EM-2
+  - X-PF-03
+  - X-CV-3
+  - X-AF-3
+  - N-18
+  - N-19
+  - N-22
+  - N-29
+  - N-30
+- id: paper-trading
+  name: Paper Trading & Execution Simulator
+  group: Trade
+  part: 11
+  job: Practises with virtual rupees, or Alpaca paper money for the US.
+  ask: Run this strategy with ₹1 lakh of virtual money for a month.
+  files: Strategy file, practice cash, order tickets
+  code: Order steps, fills, circuit limits, matching, kill switch
+  ai: Explains what happened. Never places an order itself
+  gives: Practice account, live test board, order history
+  brain: groq
+  runtime:
+  - langgraph
+  - jobs
+  uses:
+  - risk-sizing
+  - strategy-designer
+  - backtest-robustness
+  items:
+  - X-WF-09
+  - X-WF-10
+  - X-AT-013
+  - X-AT-052
+  - X-EM-3
+  - X-EM-4
+  - X-EM-5
+  - X-PF-01
+  - N-16
+  - N-17
+  - N-52
+- id: journal-coach
+  name: Trade Journal & Coach
+  group: Run and learn
+  part: 12
+  job: Learns from your decisions and shows your habits.
+  ask: Why do I lose money on Fridays?
+  files: Trade CSV, screenshots, voice notes
+  code: Matches fills, works out what pays and what does not, rule-keeping score
+  ai: Finds patterns, writes the review, suggests rule changes
+  gives: Journal, review of each trade, weekly digest
+  brain: claude
+  runtime:
+  - langgraph
+  - jobs
+  uses:
+  - paper-trading
+  - portfolio-manager
+  - reports-evidence
+  items:
+  - skill:signal-postmortem
+  - skill:trade-performance-coach
+  - skill:trader-memory-core
+  - skill:weekly-performance-digest
+  - workflow:monthly-performance-review
+  - workflow:trade-memory-loop
+  - skillset:trade-memory
+  - X-DIV-18
+  - X-AT-063
+  - X-AT-064
+  - X-AT-066
+  - X-AT-067
+  - X-AT-068
+  - X-AT-071
+  - N-53
+- id: automation-studio
+  name: Automation Studio
+  group: Run and learn
+  part: 12
+  job: Runs any service or workflow on a schedule or an event.
+  ask: Every day at 8:30 send me a brief, and alert me if a holding falls 5%.
+  files: Plain-word rules, schedules, saved workflows
+  code: Compiles rules, schedules, retries, stops repeats
+  ai: Turns your words into a rule you confirm
+  gives: A tested automation, alerts, run history
+  brain: groq
+  runtime:
+  - jobs
+  - langgraph
+  uses:
+  - '*'
+  items:
+  - maintainer:workflow-replay-and-runners
+  - X-WF-11
+  - X-AT-078
+  - X-CV-5
+  - X-AF-5
+  - N-50
+  - N-51
+platform:
+  name: Universal layer
+  items:
+  - X-PF-07
+  - X-PF-08
+  - X-PF-09
+  - X-PF-10
+  - X-PF-11
+  - X-PF-12
+  - X-PF-13
+  - X-PF-14
+  - X-AF-6
+  - N-55

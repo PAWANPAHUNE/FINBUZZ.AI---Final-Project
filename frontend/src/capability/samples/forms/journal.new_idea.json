@@ -1,0 +1,476 @@
+{
+ "id": "journal.new_idea",
+ "service": "Trade Journal & Coach",
+ "title": "New trade idea",
+ "does": "Saves why you want a trade, its prices and what would prove it wrong",
+ "items": [
+  "skill:trader-memory-core"
+ ],
+ "writes": true,
+ "private": true,
+ "explains": true,
+ "example": {
+  "symbol": "INFY",
+  "statement": "Breaks out of a four-month base on high volume",
+  "kind": "breakout",
+  "planned_entry": 1500,
+  "stop": 1425,
+  "target": 1700
+ },
+ "fields": [
+  {
+   "name": "symbol",
+   "path": "symbol",
+   "label": "Symbol",
+   "widget": "text",
+   "help": "Exchange symbol, such as INFY or AAPL",
+   "options": null,
+   "required": true,
+   "must": true,
+   "empty": false,
+   "items": null,
+   "whole": false,
+   "usual": null,
+   "start": null,
+   "yours": "",
+   "example": "INFY",
+   "own": false
+  },
+  {
+   "name": "statement",
+   "path": "statement",
+   "label": "Statement",
+   "widget": "long",
+   "help": "Why this trade should work, in your own words",
+   "options": null,
+   "required": true,
+   "must": true,
+   "empty": false,
+   "items": null,
+   "whole": false,
+   "usual": null,
+   "start": null,
+   "yours": "",
+   "example": "Breaks out of a four-month base on high volume",
+   "own": false
+  },
+  {
+   "name": "market",
+   "path": "market",
+   "label": "Market",
+   "widget": "choice",
+   "help": "IN for India, US for the United States",
+   "options": [
+    "IN",
+    "US"
+   ],
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": "IN",
+   "start": "IN",
+   "yours": "",
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "kind",
+   "path": "kind",
+   "label": "Kind",
+   "widget": "text",
+   "help": "Type of trade, such as breakout, dividend, results drift or mean reversion",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": "other",
+   "start": "other",
+   "yours": "",
+   "example": "breakout",
+   "own": false
+  },
+  {
+   "name": "short",
+   "path": "short",
+   "label": "Short",
+   "widget": "tick",
+   "help": "Tick if you sell first and hope the price falls",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": false,
+   "start": false,
+   "yours": "",
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "planned_entry",
+   "path": "planned_entry",
+   "label": "Planned entry",
+   "widget": "number",
+   "help": "Price at which you want to enter",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": null,
+   "start": null,
+   "yours": "",
+   "example": "1500",
+   "own": false
+  },
+  {
+   "name": "stop",
+   "path": "stop",
+   "label": "Stop",
+   "widget": "number",
+   "help": "Price at which you would give up",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": null,
+   "start": null,
+   "yours": "",
+   "example": "1425",
+   "own": false
+  },
+  {
+   "name": "target",
+   "path": "target",
+   "label": "Target",
+   "widget": "number",
+   "help": "Price at which you want to take the profit",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": null,
+   "start": null,
+   "yours": "",
+   "example": "1700",
+   "own": false
+  },
+  {
+   "name": "reasons",
+   "path": "reasons",
+   "label": "Reasons",
+   "widget": "lines",
+   "help": "Reasons for it, one on each line",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": "string",
+   "whole": false,
+   "usual": [],
+   "start": "",
+   "yours": "",
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "wrong_if",
+   "path": "wrong_if",
+   "label": "Wrong if",
+   "widget": "lines",
+   "help": "What would prove the idea wrong, one on each line",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": "string",
+   "whole": false,
+   "usual": [],
+   "start": "",
+   "yours": "",
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "point_value",
+   "path": "point_value",
+   "label": "Point value",
+   "widget": "number",
+   "help": "Money for one point of price: 1 for shares, the lot size for one futures lot",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": "1",
+   "start": "1",
+   "yours": "",
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "review_every",
+   "path": "review_every",
+   "label": "Review every",
+   "widget": "number",
+   "help": "Look again after this many days",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": true,
+   "usual": 30,
+   "start": 30,
+   "yours": "",
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "source",
+   "path": "source",
+   "label": "Source",
+   "widget": "text",
+   "help": "Where it came from, such as a screen",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": "",
+   "start": "",
+   "yours": "",
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "source_day",
+   "path": "source_day",
+   "label": "Source day",
+   "widget": "date",
+   "help": "Day of that screen or report",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": null,
+   "start": null,
+   "yours": "",
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "sector",
+   "path": "sector",
+   "label": "Sector",
+   "widget": "text",
+   "help": "Sector of the company",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": "",
+   "start": "",
+   "yours": "",
+   "example": "",
+   "own": false
+  }
+ ],
+ "schema": {
+  "additionalProperties": false,
+  "properties": {
+   "symbol": {
+    "description": "Exchange symbol, such as INFY or AAPL",
+    "pattern": "^[A-Za-z0-9&.^=_-]{1,40}$",
+    "shape": "is one exchange symbol without spaces, such as INFY",
+    "title": "Symbol",
+    "type": "string"
+   },
+   "statement": {
+    "description": "Why this trade should work, in your own words",
+    "maxLength": 4000,
+    "minLength": 1,
+    "title": "Statement",
+    "type": "string"
+   },
+   "market": {
+    "default": "IN",
+    "description": "IN for India, US for the United States",
+    "enum": [
+     "IN",
+     "US"
+    ],
+    "title": "Market",
+    "type": "string"
+   },
+   "kind": {
+    "default": "other",
+    "description": "Type of trade, such as breakout, dividend, results drift or mean reversion",
+    "maxLength": 60,
+    "minLength": 1,
+    "title": "Kind",
+    "type": "string"
+   },
+   "short": {
+    "default": false,
+    "description": "Tick if you sell first and hope the price falls",
+    "title": "Short",
+    "type": "boolean"
+   },
+   "planned_entry": {
+    "anyOf": [
+     {
+      "exclusiveMinimum": 0.0,
+      "maximum": 1000000000000.0,
+      "type": "number"
+     },
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "description": "Price at which you want to enter",
+    "title": "Planned Entry"
+   },
+   "stop": {
+    "anyOf": [
+     {
+      "exclusiveMinimum": 0.0,
+      "maximum": 1000000000000.0,
+      "type": "number"
+     },
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "description": "Price at which you would give up",
+    "title": "Stop"
+   },
+   "target": {
+    "anyOf": [
+     {
+      "exclusiveMinimum": 0.0,
+      "maximum": 1000000000000.0,
+      "type": "number"
+     },
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "description": "Price at which you want to take the profit",
+    "title": "Target"
+   },
+   "reasons": {
+    "default": [],
+    "description": "Reasons for it, one on each line",
+    "items": {
+     "type": "string"
+    },
+    "maxItems": 30,
+    "title": "Reasons",
+    "type": "array",
+    "widget": "lines"
+   },
+   "wrong_if": {
+    "default": [],
+    "description": "What would prove the idea wrong, one on each line",
+    "items": {
+     "type": "string"
+    },
+    "maxItems": 30,
+    "title": "Wrong If",
+    "type": "array",
+    "widget": "lines"
+   },
+   "point_value": {
+    "anyOf": [
+     {
+      "exclusiveMinimum": 0.0,
+      "maximum": 1000000000000.0,
+      "type": "number"
+     },
+     {
+      "type": "string"
+     }
+    ],
+    "default": "1",
+    "description": "Money for one point of price: 1 for shares, the lot size for one futures lot",
+    "title": "Point Value"
+   },
+   "review_every": {
+    "default": 30,
+    "description": "Look again after this many days",
+    "maximum": 730,
+    "minimum": 1,
+    "title": "Review Every",
+    "type": "integer"
+   },
+   "source": {
+    "default": "",
+    "description": "Where it came from, such as a screen",
+    "maxLength": 200,
+    "title": "Source",
+    "type": "string"
+   },
+   "source_day": {
+    "anyOf": [
+     {
+      "format": "date",
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "description": "Day of that screen or report",
+    "title": "Source Day"
+   },
+   "sector": {
+    "default": "",
+    "description": "Sector of the company",
+    "maxLength": 100,
+    "title": "Sector",
+    "type": "string"
+   }
+  },
+  "required": [
+   "symbol",
+   "statement"
+  ],
+  "title": "Idea",
+  "type": "object"
+ },
+ "slow": false,
+ "has_example": true,
+ "off": "",
+ "own_page": "",
+ "files": []
+}

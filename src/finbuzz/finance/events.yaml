@@ -1,0 +1,223 @@
+# What an event usually does to Indian sectors. Made by Finbuzz from general knowledge, in the
+# form of the sector table of the original scenario-analyzer. It is not measured: check a line
+# before you rely on it, and change it here.
+#
+# sectors: [name, order, usual course, good course, bad course, why]
+#   order 1: hit at once. 2: through suppliers, customers or loans. 3: slow and wide.
+#   order 0: not a sector but another investment.
+#   ++ strong gain, + gain, 0 little, - loss, -- strong loss
+rate_cut:
+  name: RBI lowers its rate
+  kind: Rates
+  words: '(?=.*\b(?:rbi|mpc|repo|policy rate|interest rates?)\b)(?=.*\b(?:cuts?|cutting|lowers?|lowered|reduces?|reduced|slash(?:es|ed)?|eas(?:es|ed|ing))\b)'
+  usual: Banks pass on part of the cut within two or three quarters. Loans grow a little faster.
+  good: The cut is passed on fast, prices stay calm and a second cut follows.
+  bad: Prices rise again, or the cut answers a slump that is worse than thought.
+  watch: [Lending rates of new loans, Food prices, Growth of bank loans, Rupees for a dollar]
+  sectors:
+    - [Lenders without a bank licence, 1, +, ++, "-", 'They borrow at market rates that fall fast']
+    - [Banks, 1, "-", +, "--", 'Loans tied to the repo rate reprice before deposits do']
+    - [Homes and property, 2, +, ++, "-", 'Lower instalments bring more buyers']
+    - [Cars and vehicles, 2, +, +, "-", 'Most vehicles are bought on a loan']
+    - [Building materials, 2, +, +, "-", 'More homes and roads need cement and paint']
+    - [Power and utilities, 3, +, +, "0", 'High debt gets cheaper over years']
+    - [Software exporters, 3, "0", "0", +, 'A weaker rupee in the bad course lifts their income']
+    - [Government bonds, 0, +, ++, "-", 'Prices rise when yields fall']
+    - [Rupee, 0, "-", "0", "--", 'A smaller gap to US rates draws less money']
+rate_hike:
+  name: RBI raises its rate
+  kind: Rates
+  words: '(?=.*\b(?:rbi|mpc|repo|policy rate|interest rates?)\b)(?=.*\b(?:hikes?|hiked|hiking|raises?|raised|increases?|increased|tightens?|tightened)\b)'
+  usual: Loans get dearer within a quarter, deposits later. Demand on credit slows.
+  good: Prices calm down fast and the rise is the last one.
+  bad: More rises follow while growth already slows.
+  watch: [Inflation without food and fuel, Growth of bank loans, Late payments on small loans]
+  sectors:
+    - [Banks, 1, +, +, "-", 'Loans reprice before deposits, until borrowers fall behind']
+    - [Lenders without a bank licence, 1, "-", "0", "--", 'Their own borrowing gets dearer first']
+    - [Homes and property, 2, "-", "0", "--", 'Higher instalments keep buyers away']
+    - [Cars and vehicles, 2, "-", "0", "--", 'Most vehicles are bought on a loan']
+    - [Building materials, 2, "-", "0", "-", 'Fewer homes are started']
+    - [Power and utilities, 3, "-", "0", "-", 'High debt gets dearer over years']
+    - [Everyday goods, 3, "0", +, "0", 'Calm prices help sales in the good course']
+    - [Government bonds, 0, "-", +, "--", 'Prices fall when yields rise']
+    - [Rupee, 0, +, +, "0", 'A wider gap to US rates draws money']
+oil_up:
+  name: Crude oil gets much dearer
+  kind: Raw materials
+  words: '(?=.*\b(?:crude|oil|brent|opec)\b)(?=.*\b(?:surges?|surged|spikes?|spiked|jumps?|jumped|soars?|soared|rises?|rose|climbs?|climbed|rally|rallies|output cuts?|production cuts?)\b)'
+  usual: India imports most of its oil. The import bill, the rupee and prices feel it for quarters.
+  good: The jump fades within weeks as more oil comes to market.
+  bad: The price stays high, the rupee falls and RBI cannot lower its rate.
+  watch: [Price of Brent, Rupees for a dollar, Pump prices, Trade gap]
+  sectors:
+    - [Oil producers, 1, +, "0", +, 'They sell at a higher price unless a special tax takes it']
+    - [Oil refiners and pumps, 1, "--", "-", "--", 'Pump prices often stay fixed while crude rises']
+    - [Airlines, 1, "--", "-", "--", 'Fuel is the largest cost']
+    - [Paint and tyres, 2, "-", "0", "--", 'Their raw materials come from oil']
+    - [Chemicals, 2, "-", "0", "-", 'Inputs get dearer before prices follow']
+    - [Cars and vehicles, 2, "-", "0", "-", 'Dear fuel puts buyers off']
+    - [Everyday goods, 3, "-", "0", "-", 'Packing and transport cost more']
+    - [Software exporters, 3, +, "0", +, 'A weaker rupee lifts income in dollars']
+    - [Rupee, 0, "-", "0", "--", 'The import bill needs more dollars']
+    - [Government bonds, 0, "-", "0", "--", 'Higher prices keep yields up']
+oil_down:
+  name: Crude oil gets much cheaper
+  kind: Raw materials
+  words: '(?=.*\b(?:crude|oil|brent|opec)\b)(?=.*\b(?:falls?|fell|slumps?|slumped|plunges?|plunged|drops?|dropped|crash(?:es|ed)?|slides?|slid|tumbles?|tumbled|output hikes?|raises output)\b)'
+  usual: The import bill shrinks and prices calm down over some quarters.
+  good: Oil stays cheap because there is more of it, and RBI can lower its rate.
+  bad: Oil is cheap because the world economy shrinks, and exports fall too.
+  watch: [Price of Brent, Factory output of the US and China, Tax on fuel]
+  sectors:
+    - [Oil refiners and pumps, 1, +, ++, "-", 'They earn more for each litre until stocks lose value']
+    - [Airlines, 1, ++, ++, "0", 'Fuel is the largest cost']
+    - [Oil producers, 1, "-", "-", "--", 'They sell at a lower price']
+    - [Paint and tyres, 2, +, ++, "0", 'Raw materials get cheaper']
+    - [Chemicals, 2, +, +, "-", 'Cheaper inputs, but customers wait for lower prices']
+    - [Everyday goods, 3, +, +, "0", 'Households keep more money']
+    - [Rupee, 0, +, +, "-", 'The import bill needs fewer dollars']
+    - [Government bonds, 0, +, ++, +, 'Calm prices let yields fall']
+rupee_weak:
+  name: The rupee falls fast
+  kind: Currency
+  words: '(?=.*\brupee\b)(?=.*\b(?:falls?|fell|weakens?|weakened|slumps?|slumped|slides?|slid|record low|all-time low|plunges?|plunged|depreciat\w+)\b)'
+  usual: RBI smooths the fall with its dollars. Importers pay more, exporters earn more.
+  good: The fall stops soon and exports gain.
+  bad: Foreign investors sell, and RBI has to raise its rate.
+  watch: [Dollar reserves of RBI, Net buying of foreign investors, Price of Brent, US yields]
+  sectors:
+    - [Software exporters, 1, +, +, ++, 'They earn in dollars and pay wages in rupees']
+    - [Medicine makers, 1, +, +, +, 'A large part of sales is abroad']
+    - [Oil refiners and pumps, 1, "-", "0", "--", 'Crude is paid in dollars']
+    - [Airlines, 1, "-", "0", "--", 'Fuel and aircraft leases are paid in dollars']
+    - [Electronics makers, 2, "-", "0", "-", 'Parts are imported']
+    - [Companies with dollar loans, 2, "-", "0", "--", 'The debt grows in rupees']
+    - [Banks, 3, "0", "0", "-", 'A higher rate and foreign selling weigh on them']
+    - [Gold, 0, +, "0", ++, 'Its price in rupees rises when the rupee falls']
+    - [Government bonds, 0, "-", "0", "--", 'Foreign money leaves']
+war:
+  name: War or a military clash
+  kind: World politics
+  words: '\b(?:war|wars|airstrikes?|air strikes?|missiles?|invasion|invades?|invaded|military (?:clash|strike|action)|ceasefire (?:broken|collapses))\b'
+  usual: Shares fall for days or weeks and recover when the fight stays limited.
+  good: Talks begin soon and trade routes stay open.
+  bad: The fight spreads, oil jumps and trade routes close.
+  watch: [Price of Brent, Cost of freight, India VIX, Statements of the governments]
+  sectors:
+    - [Defence, 1, +, "0", ++, 'Orders are expected to rise']
+    - [Airlines, 1, "-", "0", "--", 'Closed airspace and dearer fuel']
+    - [Hotels and travel, 1, "-", "0", "--", 'Trips are cancelled']
+    - [Oil refiners and pumps, 2, "-", "0", "--", 'Crude gets dearer']
+    - [Exporters of goods, 2, "-", "0", "--", 'Freight costs more and takes longer']
+    - [Banks, 3, "-", "0", "-", 'Foreign investors sell large shares first']
+    - [Gold, 0, +, "0", ++, 'Money looks for safety']
+    - [Rupee, 0, "-", "0", "--", 'Money looks for safety in dollars']
+tariffs:
+  name: Higher tariffs on Indian goods
+  kind: World politics
+  words: '\btariffs?\b|\bimport dut(?:y|ies) on indian\b|\btrade war\b'
+  usual: Orders move or shrink within two quarters. Some makers pay part of the duty themselves.
+  good: A trade deal takes most of the duty back.
+  bad: The duty rises again and covers services or medicine too.
+  watch: [Talks on a trade deal, Export figures by product, Duty on rival countries]
+  sectors:
+    - [Textiles, 1, "--", "0", "--", 'A large part is sold to the US at thin margins']
+    - [Jewellery and gems, 1, "--", "0", "--", 'The US is the largest buyer']
+    - [Shrimp and sea food, 1, "--", "0", "--", 'The US is the largest buyer']
+    - [Car parts, 1, "-", "0", "--", 'Part of the sales goes to US car makers']
+    - [Medicine makers, 2, "0", "0", "--", 'Often left out of duties, until they are not']
+    - [Software exporters, 3, "-", "0", "-", 'US customers spend less when they are unsure']
+    - [Everyday goods, 3, "0", +, "0", 'They sell at home']
+    - [Rupee, 0, "-", +, "--", 'Fewer dollars come in from exports']
+weak_monsoon:
+  name: A weak monsoon
+  kind: Weather
+  words: '(?=.*\b(?:monsoon|rainfall|rains?|el ni[nñ]o)\b)(?=.*\b(?:weak|below[- ]normal|deficit|deficient|delay(?:ed)?|poor|drought|el ni[nñ]o)\b)'
+  usual: Sowing falls behind, food gets dearer in autumn and villages spend less.
+  good: Late rain fills the reservoirs and the harvest is near normal.
+  bad: The harvest fails, exports of food are stopped and RBI cannot lower its rate.
+  watch: [Rain against the long average, Water in the reservoirs, Area sown, Prices of vegetables]
+  sectors:
+    - [Farming and fertiliser, 1, "-", "0", "--", 'Less is sown and less is spread']
+    - [Tractors, 1, "--", "0", "--", 'Farmers put off buying']
+    - [Everyday goods, 2, "-", "0", "--", 'Villages buy a large part of them']
+    - [Two-wheelers, 2, "-", "0", "--", 'Villages buy a large part of them']
+    - [Small loan lenders, 2, "-", "0", "--", 'Repayment in villages slows']
+    - [Power and utilities, 3, +, "0", +, 'Heat and pumps need more current']
+    - [Government bonds, 0, "-", "0", "--", 'Dear food keeps rates high']
+state_spending:
+  name: The state spends more on building
+  kind: Budget and tax
+  words: '(?=.*\b(?:budget|government|centre|cabinet)\b)(?=.*\b(?:capex|capital expenditure|infrastructure|railways?|highways?|roads?)\b)'
+  usual: Orders come over one to two years. Builders gain first, suppliers after them.
+  good: Money is paid out on time and private companies build too.
+  bad: Spending slips, or the state borrows so much that rates rise.
+  watch: [Monthly accounts of the state, Order books of builders, Yield of state bonds]
+  sectors:
+    - [Roads and building, 1, +, ++, "-", 'They win the orders']
+    - [Railways, 1, +, ++, "-", 'A large part of the money goes there']
+    - [Building materials, 2, +, ++, "0", 'Cement and steel follow the orders']
+    - [Machine makers, 2, +, ++, "0", 'Builders need machines']
+    - [Banks, 3, +, +, "-", 'Projects need loans']
+    - [Government bonds, 0, "-", "0", "--", 'The state borrows more']
+tax_cut:
+  name: Lower GST or income tax
+  kind: Budget and tax
+  words: '(?=.*\b(?:gst|income tax|tax slabs?)\b)(?=.*\b(?:cuts?|lowers?|lowered|reduces?|reduced|slash(?:es|ed)?|relief|exempts?|exempted)\b)'
+  usual: Households buy more for some quarters. Part of the money is saved.
+  good: Demand lasts and companies build new plants.
+  bad: Companies keep the difference, or the state spends less because it earns less.
+  watch: [Monthly GST receipts, Car and two-wheeler sales, Prices in shops]
+  sectors:
+    - [Everyday goods, 1, +, ++, "0", 'Lower shelf prices bring more sales']
+    - [Cars and vehicles, 1, +, ++, "0", 'A lower tax cuts the price at once']
+    - [Shops and restaurants, 1, +, ++, "0", 'Households keep more money']
+    - [Lenders without a bank licence, 2, +, +, "0", 'More goods are bought on loans']
+    - [Roads and building, 3, "0", "0", "-", 'The state may cut spending when it earns less']
+    - [Government bonds, 0, "-", "0", "--", 'The state may borrow more']
+tighter_rules:
+  name: Stricter rules for finance
+  kind: Rules
+  words: '(?=.*\b(?:rbi|sebi|regulator)\b)(?=.*\b(?:curbs?|bans?|banned|tightens norms|stricter|tighter rules|tighter norms|restricts?|restricted|risk weights?|penalt(?:y|ies))\b)'
+  usual: The companies named fall at once. Others with the same business follow for some weeks.
+  good: The rule is softer in its final form, or comes with a long delay.
+  bad: More rules follow and the business model no longer pays.
+  watch: [The final text of the rule, Day from which it holds, Statements of the companies]
+  sectors:
+    - [Exchanges and brokers, 1, "-", "0", "--", 'Less trading brings lower fees']
+    - [Lenders without a bank licence, 1, "-", "0", "--", 'More capital is needed for each loan']
+    - [Banks, 2, "-", "0", "-", 'The same rules often follow for them']
+    - [Payment and finance apps, 2, "-", "0", "--", 'They live from the products that get limits']
+    - [Large private banks, 3, "0", +, "0", 'Business moves to the strongest']
+us_slowdown:
+  name: The US economy shrinks
+  kind: World economy
+  words: '(?=.*\b(?:us|u\.s\.|america|american|fed|global)\b)(?=.*\b(?:recession|slowdown|slump|job losses|jobless|contracts|hard landing)\b)'
+  usual: Orders from the US slow for two to four quarters. Foreign investors sell first.
+  good: The Fed lowers its rate fast and money flows to India.
+  bad: The slump turns into a credit crisis and all shares fall together.
+  watch: [US jobs, Rate of the Fed, Net buying of foreign investors, Orders of software companies]
+  sectors:
+    - [Software exporters, 1, "--", "-", "--", 'More than half of their sales is in the US']
+    - [Metals and mining, 1, "-", "0", "--", 'World prices fall']
+    - [Medicine makers, 2, "0", +, "0", 'Demand for medicine hardly changes']
+    - [Banks, 3, "-", +, "--", 'Foreign investors sell large shares first']
+    - [Everyday goods, 3, +, +, "0", 'They sell at home and costs fall']
+    - [Gold, 0, +, +, ++, 'Lower US rates and fear help it']
+    - [Government bonds, 0, +, ++, "-", 'Lower US yields pull Indian yields down']
+ai_shift:
+  name: Software work is replaced by machines
+  kind: Technology
+  words: '\b(?:artificial intelligence|generative ai|ai (?:agents?|tools?|models?|boom|shift)|automation)\b'
+  usual: Prices for simple software work fall over years. Demand for power and data centres grows.
+  good: Indian software companies win new work from it.
+  bad: Large contracts are not renewed and jobs in cities disappear.
+  watch: [New contracts of software companies, Hiring, Power demand of data centres]
+  sectors:
+    - [Software exporters, 1, "-", +, "--", 'Less paid work for the same result']
+    - [Call centres and back offices, 1, "--", "-", "--", 'Simple work is replaced first']
+    - [Data centres, 1, ++, ++, +, 'More computing is needed']
+    - [Power and utilities, 2, +, ++, +, 'Data centres need current all day']
+    - [Cooling and cables, 2, +, ++, +, 'Data centres need both']
+    - [Homes and property, 3, "-", "0", "--", 'Fewer well-paid jobs in software cities']

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% from "notes.html" import notes %}
+{% block title %}{% if run.status == "done" and run.state != "Done" %}{{ run.state }}: {% endif %}{{ run.title | truncate(60) }}{% endblock %}
+{% block main %}
+<h1 class="question">{{ run.title }}</h1>
+{% if twice %}<p class="flag">{{ twice }}</p>
+{% endif %}<p role="status"{% if is_open %} data-open="{{ 5000 if run.status == "paused" else 1000 }}"{% endif %}><strong>{{ state(run) }}</strong>{% if is_open and run.progress %}. {{ run.progress }}{% endif %}</p>
+{% if run.reason %}<p>{{ run.reason }}.{% if run.resume_at %} Finbuzz tries again on {{ run.resume_at | when }}.{% endif %} {% if run.status == "paused" %}What is done so far is saved.{% endif %}</p>{% endif %}
+{% include "asked.html" %}
+{% if is_open %}<div class="buttons">
+  {% if run.status == "paused" and not asked %}<form method="post" action="/runs/{{ run.id }}/resume"><button>Go on now</button></form>{% endif %}
+  <form method="post" action="/runs/{{ run.id }}/cancel"><button class="second">Stop</button></form>
+</div>{% endif %}
+{% if is_open and run.partial and run.kind == "ask" %}<p class="quiet">Being written, not checked yet</p><div class="answer draft">{{ run.partial | model_text }}</div>{% endif %}
+
+{% if run.kind == "ask" and run.result %}
+{% set r = run.result %}
+{% if r.payload %}
+<div class="answer">{{ r.payload.text | model_text }}</div>
+<p class="quiet">Nothing was looked up for this answer. It rests on your question, your notes and what the model knows. <a href="/ask">Ask without that tick</a> to use prices, rules and the other services.</p>
+{% if other_language %}<p class="flag">{{ not_read }}</p>{% endif %}
+{% if r.output_class == "security_opinion" %}<p class="flag">This is a model's opinion for your own use. It is not a fact and not advice from a registered adviser.</p>{% endif %}
+{% if r.payload.removed %}<p class="flag">{{ r.payload.removed }} number(s) had no proof and were taken out.</p>{% endif %}
+{% if r.payload.assumed %}<p class="flag">These numbers went into a sum without proof of their own: {{ r.payload.assumed | join(", ") }}. Check that they are right.</p>{% endif %}
+{% if not r.payload.qualified %}<p class="flag">{{ r.payload.model }} is unqualified for this kind of work: it has not passed the exam. Do not base a decision on it.</p>{% endif %}
+{% else %}<p>This answer cannot be shown: it is an opinion on an investment, and those are open to the founder only.</p>{% endif %}
+{% set memory = (run.steps | selectattr("kind", "equalto", "memory") | list | first) or {} %}
+{{ notes(memory.response) }}
+{% if sums %}<h2>Calculated</h2>
+<div class="scroll"><table><tbody>{% for s in sums if s.response.result is defined %}<tr><td>{{ s.response.expression }}</td><td>= {{ s.response.result }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+{% elif run.kind in ("service", "gym", "workflow") and run.result %}
+{% if held %}<p class="quiet"><a href="/capabilities/{{ held.id }}">{{ held.title }}</a> · {{ held.service }}</p>{% endif %}
+{% if run.result.payload %}{% include "view.html" %}{% endif %}
+{% if entered %}<details{% if entered | map(attribute="lines") | sum(start=[]) | length <= 12 %} open{% endif %}><summary>What you entered, as it was read</summary>
+<dl>{% for e in entered %}<dt>{{ e.label }}</dt><dd>{% for line in e.lines %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</dd>{% endfor %}</dl></details>{% endif %}
+{% if after %}<h2>Go on with this</h2><p>{% for a in after %}<a href="{{ a.where }}">{{ a.text }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+{% elif run.kind == "exam" and run.result %}
+{% for x in run.result.results %}<h2>{{ means[x.task_class] }}: {{ x.model }}</h2>
+<p><strong>{{ "Passed" if x.passed else "Not passed" }}</strong></p>
+<dl>{% for k, v in x.scores.items() %}<dt>{{ k | replace("_", " ") }}</dt><dd>{{ v if v or v == 0 else "none" }}</dd>{% endfor %}</dl>{% endfor %}
+{% elif run.kind == "improve" and run.result %}
+{% for t in run.result.tasks %}<h2>{{ t.means }}</h2>
+<p>{{ t.why }}.</p>
+<dl><dt>Learning notices</dt><dd>{% for k, v in t.learning.items() %}{{ {"base": "current", "inv": "proposal A", "dom": "proposal B", "compose": "combined"}[k] }} {{ "%.1f" | format(v * 100) }}%{% if not loop.last %}, {% endif %}{% endfor %}</dd>
+<dt>Work done</dt><dd>{{ t.ledger.tries }} tries, {{ t.ledger.proposals }} proposals</dd>
+<dt>Earlier lessons used</dt><dd>{{ t.lessons_used | length }}</dd></dl>{% endfor %}
+<p><a href="/improve">See the exact changes and lessons</a></p>
+{% endif %}
+
+{% if calls %}
+<h2>Models used</h2>
+<dl>
+  <dt>Charged</dt><dd>{% if charged %}${{ "%.4f" | format(charged) }}{% else %}₹0{% endif %} <span class="quiet">(the same work on a paid account: ${{ "%.4f" | format(list_price) }})</span></dd>
+  <dt>Tokens</dt><dd>{{ "{:,}".format(tokens) }}</dd>
+</dl>
+<details><summary>Every step ({{ run.steps | length }})</summary>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Step</th><th scope="col">What</th><th scope="col">Time</th><th scope="col">Tokens in, reused, out</th><th scope="col">Prompt</th></tr></thead>
+<tbody>{% for s in run.steps %}<tr><td>{{ s.key }}</td><td>{{ s.name }}{% if s.kind == "failure" %}: {{ s.response.detail | truncate(200) }}{% elif s.kind == "check" and s.response.unproven %}: no proof for {{ s.response.unproven | join(", ") }}{% endif %}</td><td class="nowrap">{{ "%.1f" | format(s.ms / 1000) }} s</td><td class="nowrap">{% if s.kind == "model" %}{{ s.input_tokens }}, {{ s.cached_tokens }}, {{ s.output_tokens }}{% endif %}</td><td>{{ s.prompt_name or "" }} {{ (s.prompt_digest or "")[:8] }}</td></tr>
+{% endfor %}</tbody></table></div></details>
+{% endif %}
+{% if can_replay %}
+{% if replayed %}<p role="status">{% if replayed.same %}Done again from the saved record: everything came out the same.{% else %}Done again from the saved record. Different: {{ replayed.differences | join(", ") }}.{% endif %}</p>
+{% else %}<p><a href="/runs/{{ run.id }}?replay=1">Repeat this from the saved record</a></p>{% endif %}
+{% endif %}
+{% if not is_open and run.kind in ("ask", "service", "gym", "workflow") %}<details><summary>Delete this run</summary>
+<p>Its answer, every step, the files that it made, your marks of right and wrong and the test cases made from it go for good. What you saved with it stays: your journal, your portfolios, your limits and your notes.</p>
+<form method="post" action="/runs/{{ run.id }}/delete"><button class="second">Delete it</button></form></details>{% endif %}
+{% endblock %}
+{% block script %}{% if is_open %}<script src="/static/live.js" defer></script>{% endif %}{% endblock %}

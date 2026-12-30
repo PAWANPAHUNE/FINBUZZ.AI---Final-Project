@@ -1,0 +1,486 @@
+{
+ "capability": "research.fair_value",
+ "run_id": "5645725b-baf6-4b90-933f-a34ac258d9a9",
+ "made": "2026-12-26 10:13:18.494475+05:30",
+ "given": {
+  "slow": false,
+  "asked": "",
+  "given": {
+   "peers": [],
+   "growth": [],
+   "market": "IN",
+   "symbol": "TITAN",
+   "figures": "",
+   "forever": null,
+   "discount": [],
+   "known_on": null,
+   "year_ends": 3,
+   "not_finance": false
+  },
+  "explain": false,
+  "user_class": "founder"
+ },
+ "result": {
+  "as_of": "2026-12-24T00:00:00Z",
+  "market": "IN",
+  "run_id": "5645725b-baf6-4b90-933f-a34ac258d9a9",
+  "status": "partial",
+  "payload": {
+   "data": {
+    "low": 535.2875897025052,
+    "way": "profit",
+    "high": 1880.6645432304533,
+    "price": 4776.0,
+    "spans": [
+     [
+      535.2875897025052,
+      1880.6645432304533
+     ]
+    ],
+    "assumed": [
+     39.829401278990915,
+     54.05767002149029
+    ]
+   },
+   "facts": [
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Price",
+     "value": 4776.0
+    },
+    {
+     "how": "yearly growth of profit for five years",
+     "unit": "%",
+     "label": "Growth the price assumes, least",
+     "value": 39.8
+    },
+    {
+     "how": "yearly growth of profit for five years",
+     "unit": "%",
+     "label": "Growth the price assumes, most",
+     "value": 54.1
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Lowest case",
+     "value": 535.29
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Highest case",
+     "value": 1880.66
+    },
+    {
+     "how": "newest year, on the middle of its first and last day",
+     "unit": "%",
+     "label": "Profit on the owners' money",
+     "value": 37.1
+    },
+    {
+     "how": "yearly, two years",
+     "unit": "%",
+     "label": "Growth of sales so far",
+     "value": 30.9
+    },
+    {
+     "how": "",
+     "unit": "%",
+     "label": "Growth for ever",
+     "value": 5.0
+    }
+   ],
+   "files": [],
+   "notes": [
+    "14 yearly figures were compared with “Titan Company Limited results Q4 FY2026”: 14 differ by more than 1%. That page is of the company alone and the data of its whole group, so they must differ, and the page was not put into the accounts.",
+    "Splits and dividends of TITAN are known up to 24 Dec 2026.",
+    "The source gives no day of publication. The last day the law allows is taken, so a figure can be used some weeks late, never early.",
+    "No source names the business. The accounts tell short-term from long-term money, which banks, insurers and nearly all lenders in India do not, so this is taken as no finance company. If it is one, do not use this result.",
+    "Of the profit of three years only 39% was left as cash: 26,159 crore INR went into stock. That is the price of growing and no loss, so the value from cash is far too low here, and the value from profit is used.",
+    "From its profit: to grow by a tenth, the company needs a tenth more stock, shops and debts of customers. So as much of the profit stays inside as the money of the owners must grow, and only the rest counts for them. Debt is taken to grow along with sales.",
+    "This takes for granted that new money earns as much as the old, 37% a year. Lower returns on new shops or plants make the value lower.",
+    "Its own past reaches back 43 months, to Jun 2023, because the data has the profits of no earlier year.",
+    "Where you gave no rate, the rate is our choice and not a fact.",
+    "A small change of growth or discount rate moves the result a lot. This is what follows from the assumptions, not a target and no advice to buy or sell."
+   ],
+   "charts": [],
+   "market": "IN",
+   "tables": [
+    {
+     "rows": [
+      [
+       "Return asked for %",
+       11.0,
+       14.0
+      ],
+      [
+       0.0,
+       767.63,
+       535.29
+      ],
+      [
+       10.0,
+       1183.34,
+       756.76
+      ],
+      [
+       20.0,
+       1880.66,
+       1121.18
+      ],
+      [
+       "Growth that the price assumes %",
+       39.8,
+       54.1
+      ]
+     ],
+     "told": false,
+     "title": "Value of one share from its profit",
+     "units": [],
+     "columns": [
+      "Growth for five years %",
+      "Case 1",
+      "Case 2"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "Profit for the owners",
+       11906.0
+      ],
+      [
+       "Growth of the stock",
+       -26159.0
+      ],
+      [
+       "Growth of what customers owe",
+       -242.0
+      ],
+      [
+       "Plants and shops beyond what wore out",
+       16.0
+      ],
+      [
+       "Everything else, such as dues to suppliers, taxes and interest",
+       19136.0
+      ],
+      [
+       "Free cash left",
+       4657.0
+      ]
+     ],
+     "told": false,
+     "title": "Where the profit of three years went",
+     "units": [],
+     "columns": [
+      "What",
+      "In crore INR"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "Return asked for %",
+       11.0,
+       14.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       10.0,
+       94.21,
+       0.0
+      ],
+      [
+       20.0,
+       402.99,
+       133.68
+      ],
+      [
+       "Growth that the price assumes %",
+       60.0,
+       72.5
+      ]
+     ],
+     "told": false,
+     "title": "Value of one share from its cash, which does not fit here",
+     "units": [],
+     "columns": [
+      "Growth for five years %",
+      "Case 1",
+      "Case 2"
+     ]
+    },
+    {
+     "rows": [
+      [
+       83.5,
+       89.0,
+       99.4,
+       83.5,
+       4774.5,
+       5686.05,
+       43,
+       "2023-06-04"
+      ]
+     ],
+     "told": false,
+     "title": "Price on profit against its own past",
+     "units": [],
+     "columns": [
+      "Lower quarter",
+      "Middle",
+      "Upper quarter",
+      "Now",
+      "Share at the lower quarter",
+      "Share at the upper quarter",
+      "Months",
+      "Since"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "Revenue",
+       "2026-03-31",
+       77554.0,
+       87305.0,
+       -11.2
+      ],
+      [
+       "Interest",
+       "2026-03-31",
+       955.0,
+       1180.0,
+       -19.1
+      ],
+      [
+       "Depreciation",
+       "2026-03-31",
+       596.0,
+       826.0,
+       -27.8
+      ],
+      [
+       "Net profit",
+       "2026-03-31",
+       4630.0,
+       5073.0,
+       -8.7
+      ],
+      [
+       "Inventory",
+       "2026-03-31",
+       34980.0,
+       42743.0,
+       -18.2
+      ],
+      [
+       "Receivables",
+       "2026-03-31",
+       892.0,
+       916.0,
+       -2.6
+      ],
+      [
+       "Cash",
+       "2026-03-31",
+       156.0,
+       1087.0,
+       -85.6
+      ],
+      [
+       "Current assets",
+       "2026-03-31",
+       42149.0,
+       50781.0,
+       -17.0
+      ],
+      [
+       "Total assets",
+       "2026-03-31",
+       53617.0,
+       60561.0,
+       -11.5
+      ],
+      [
+       "Equity",
+       "2026-03-31",
+       20487.0,
+       15703.0,
+       30.5
+      ],
+      [
+       "Current liabilities",
+       "2026-03-31",
+       30775.0,
+       39793.0,
+       -22.7
+      ],
+      [
+       "Total liabilities",
+       "2026-03-31",
+       33130.0,
+       44858.0,
+       -26.1
+      ],
+      [
+       "Operating cash flow",
+       "2026-03-31",
+       4865.0,
+       5590.0,
+       -13.0
+      ],
+      [
+       "Capital expenditure",
+       "2026-03-31",
+       -473.0,
+       -902.0,
+       47.6
+      ]
+     ],
+     "told": false,
+     "title": "Where your results page and the data differ",
+     "units": [],
+     "columns": [
+      "Figure",
+      "Year to",
+      "Results page, crore",
+      "Data, crore",
+      "Difference %"
+     ]
+    }
+   ],
+   "headline": "At 4,776.00 INR the price assumes that profit grows by 40 to 54% a year for five years; sales grew by 31% a year. Under the assumptions below one share is worth between 535 and 1,881 INR. At its own past price on profit it would be 4,774 to 5,686 INR. Not done: comparison: you named no similar companies.",
+   "reason_code": "not_all_methods",
+   "output_class": "security_opinion"
+  },
+  "sources": [
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "instrument:TITAN",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:29.833711+05:30"
+   },
+   {
+    "hash": "565a648af91d28c4744575b42954d3d0ba8be53c528831e7d5d0ae27f3516fa5",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": false,
+     "display_others": false
+    },
+    "dataset": "your html file 7a3c6ab7",
+    "provider": "you",
+    "licence_id": "own",
+    "retrieved_at": "2026-12-26T09:45:42.642272+05:30"
+   },
+   {
+    "hash": "41a361d46ce46f3d",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:TITAN",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T09:44:48.780471+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "figures:TITAN",
+    "provider": "nse_files",
+    "licence_id": "nse_files:2026-12-20",
+    "retrieved_at": "2026-12-26T04:52:51.902644+05:30"
+   },
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "actions:TITAN",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:59:29.387509+05:30"
+   },
+   {
+    "hash": "cdcf9c1b983ab54a",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": false,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": false
+    },
+    "dataset": "prices:TITAN",
+    "provider": "yahoo",
+    "licence_id": "yahoo:2026-12-19",
+    "retrieved_at": "2026-12-26T02:59:29.387509+05:30"
+   }
+  ],
+  "capability": "research.fair_value@1",
+  "reason_code": "not_all_methods",
+  "output_class": "security_opinion",
+  "schema_version": 1,
+  "provenance_kind": "byok"
+ }
+}

@@ -1,0 +1,1357 @@
+{
+ "id": "risk.position_size",
+ "service": "Risk & Position Sizing",
+ "title": "Position size",
+ "does": "How many shares fit your risk, your limits and your cash, with charges counted",
+ "items": [
+  "skill:position-sizer",
+  "X-AT-058"
+ ],
+ "writes": false,
+ "private": true,
+ "explains": true,
+ "example": {
+  "account": 500000,
+  "entry": 1500,
+  "stop": 1425,
+  "risk_percent": 1,
+  "most_position": 25
+ },
+ "fields": [
+  {
+   "name": "account",
+   "path": "account",
+   "label": "Account",
+   "widget": "number",
+   "help": "Value of your whole trading account",
+   "options": null,
+   "required": true,
+   "must": true,
+   "empty": false,
+   "items": null,
+   "whole": false,
+   "usual": null,
+   "start": "800000",
+   "yours": "limits.account",
+   "example": "500000",
+   "own": true
+  },
+  {
+   "name": "entry",
+   "path": "entry",
+   "label": "Entry",
+   "widget": "number",
+   "help": "Price at which you would buy",
+   "options": null,
+   "required": true,
+   "must": true,
+   "empty": false,
+   "items": null,
+   "whole": false,
+   "usual": null,
+   "start": null,
+   "yours": "",
+   "example": "1500",
+   "own": false
+  },
+  {
+   "name": "method",
+   "path": "method",
+   "label": "Method",
+   "widget": "choice",
+   "help": "stop: from your own stop. atr: the stop follows the usual daily range. kelly: from the results of your earlier trades",
+   "options": [
+    "stop",
+    "atr",
+    "kelly"
+   ],
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": "stop",
+   "start": "stop",
+   "yours": "",
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "stop",
+   "path": "stop",
+   "label": "Stop",
+   "widget": "number",
+   "help": "Price at which you would give up",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": null,
+   "start": null,
+   "yours": "",
+   "example": "1425",
+   "own": false
+  },
+  {
+   "name": "risk_percent",
+   "path": "risk_percent",
+   "label": "Risk percent",
+   "widget": "number",
+   "help": "Most you may lose, in percent of the account. Left empty, your saved limit counts, or 1 if you saved none",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": null,
+   "start": "1",
+   "yours": "limits.risk_per_trade",
+   "example": "1",
+   "own": true
+  },
+  {
+   "name": "symbol",
+   "path": "symbol",
+   "label": "Symbol",
+   "widget": "text",
+   "help": "Only for atr: read the range from the data",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": null,
+   "start": null,
+   "yours": "",
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "atr",
+   "path": "atr",
+   "label": "Atr",
+   "widget": "number",
+   "help": "Average true range in money, if you know it",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": null,
+   "start": null,
+   "yours": "",
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "atr_times",
+   "path": "atr_times",
+   "label": "Atr times",
+   "widget": "number",
+   "help": "Stop this many ranges away",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": "2",
+   "start": "2",
+   "yours": "",
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "win_rate",
+   "path": "win_rate",
+   "label": "Win rate",
+   "widget": "number",
+   "help": "Only for kelly: wins in percent of trades",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": null,
+   "start": null,
+   "yours": "",
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "average_win",
+   "path": "average_win",
+   "label": "Average win",
+   "widget": "number",
+   "help": "Only for kelly: average win",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": null,
+   "start": null,
+   "yours": "",
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "average_loss",
+   "path": "average_loss",
+   "label": "Average loss",
+   "widget": "number",
+   "help": "Only for kelly: average loss, as a positive number",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": null,
+   "start": null,
+   "yours": "",
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "kelly_part",
+   "path": "kelly_part",
+   "label": "Kelly part",
+   "widget": "number",
+   "help": "Part of full Kelly to use, in percent",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": "50",
+   "start": "50",
+   "yours": "",
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "short",
+   "path": "short",
+   "label": "Short",
+   "widget": "tick",
+   "help": "Tick if you sell first and buy back later",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": false,
+   "start": false,
+   "yours": "",
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "lot",
+   "path": "lot",
+   "label": "Lot",
+   "widget": "number",
+   "help": "Shares in one lot; 1 for shares",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": true,
+   "usual": 1,
+   "start": 1,
+   "yours": "",
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "cash",
+   "path": "cash",
+   "label": "Cash",
+   "widget": "number",
+   "help": "Money free to spend; left out, the account",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": null,
+   "start": null,
+   "yours": "",
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "most_position",
+   "path": "most_position",
+   "label": "Most position",
+   "widget": "number",
+   "help": "Most in one share, in percent of the account",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": null,
+   "start": null,
+   "yours": "",
+   "example": "25",
+   "own": false
+  },
+  {
+   "name": "most_sector",
+   "path": "most_sector",
+   "label": "Most sector",
+   "widget": "number",
+   "help": "Most in one sector, in percent of the account",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": null,
+   "start": null,
+   "yours": "",
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "sector_now",
+   "path": "sector_now",
+   "label": "Sector now",
+   "widget": "number",
+   "help": "Already in this sector, in percent of the account",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": "0",
+   "start": "0",
+   "yours": "",
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "segment",
+   "path": "segment",
+   "label": "Segment",
+   "widget": "choice",
+   "help": "Decides which taxes and charges count",
+   "options": [
+    "delivery",
+    "intraday",
+    "future",
+    "option"
+   ],
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": "delivery",
+   "start": "delivery",
+   "yours": "",
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "market",
+   "path": "market",
+   "label": "Market",
+   "widget": "choice",
+   "help": "IN for India, US for the United States",
+   "options": [
+    "IN",
+    "US"
+   ],
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": "IN",
+   "start": "IN",
+   "yours": "",
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "broker",
+   "path": "broker",
+   "label": "Broker",
+   "widget": "boxes",
+   "help": "Your broker's charges. Left out, brokerage counts as zero",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": null,
+   "start": null,
+   "yours": "broker",
+   "fields": [
+    {
+     "name": "percent",
+     "path": "broker.percent",
+     "label": "Percent",
+     "widget": "number",
+     "help": "Brokerage in percent of the order",
+     "options": null,
+     "required": false,
+     "must": false,
+     "empty": true,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    },
+    {
+     "name": "most",
+     "path": "broker.most",
+     "label": "Most",
+     "widget": "number",
+     "help": "Most money taken for one order",
+     "options": null,
+     "required": false,
+     "must": false,
+     "empty": true,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    },
+    {
+     "name": "flat",
+     "path": "broker.flat",
+     "label": "Flat",
+     "widget": "number",
+     "help": "Fixed money for one order, if it is so",
+     "options": null,
+     "required": false,
+     "must": false,
+     "empty": true,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    },
+    {
+     "name": "depository",
+     "path": "broker.depository",
+     "label": "Depository",
+     "widget": "number",
+     "help": "Charge for each share name sold from delivery, before GST. Left out, only the depository's own part counts, and most brokers take more",
+     "options": null,
+     "required": false,
+     "must": false,
+     "empty": true,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    },
+    {
+     "name": "per_share",
+     "path": "broker.per_share",
+     "label": "Per share",
+     "widget": "number",
+     "help": "US only: commission for one share",
+     "options": null,
+     "required": false,
+     "must": false,
+     "empty": true,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    }
+   ],
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "rates",
+   "path": "rates",
+   "label": "Rates",
+   "widget": "boxes",
+   "help": "Your own rates in percent. Left out, the rule book is used",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": null,
+   "start": null,
+   "yours": "",
+   "fields": [
+    {
+     "name": "stt_buy",
+     "path": "rates.stt_buy",
+     "label": "Stt buy",
+     "widget": "number",
+     "help": "Securities transaction tax on buying, in percent",
+     "options": null,
+     "required": true,
+     "must": false,
+     "empty": false,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    },
+    {
+     "name": "stt_sell",
+     "path": "rates.stt_sell",
+     "label": "Stt sell",
+     "widget": "number",
+     "help": "Securities transaction tax on selling, in percent",
+     "options": null,
+     "required": true,
+     "must": false,
+     "empty": false,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    },
+    {
+     "name": "exchange",
+     "path": "rates.exchange",
+     "label": "Exchange",
+     "widget": "number",
+     "help": "Exchange transaction charge, in percent",
+     "options": null,
+     "required": true,
+     "must": false,
+     "empty": false,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    },
+    {
+     "name": "sebi",
+     "path": "rates.sebi",
+     "label": "Sebi",
+     "widget": "number",
+     "help": "SEBI fee, in percent (10 rupees a crore is 0.0001)",
+     "options": null,
+     "required": true,
+     "must": false,
+     "empty": false,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    },
+    {
+     "name": "stamp_buy",
+     "path": "rates.stamp_buy",
+     "label": "Stamp buy",
+     "widget": "number",
+     "help": "Stamp duty on buying, in percent",
+     "options": null,
+     "required": true,
+     "must": false,
+     "empty": false,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    },
+    {
+     "name": "gst",
+     "path": "rates.gst",
+     "label": "Gst",
+     "widget": "number",
+     "help": "GST on the fees, in percent",
+     "options": null,
+     "required": true,
+     "must": false,
+     "empty": false,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    }
+   ],
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "us_rates",
+   "path": "us_rates",
+   "label": "Us rates",
+   "widget": "boxes",
+   "help": "US only: the two fees on a sale. Left out, the rule book",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": null,
+   "start": null,
+   "yours": "",
+   "fields": [
+    {
+     "name": "sec_percent",
+     "path": "us_rates.sec_percent",
+     "label": "Sec percent",
+     "widget": "number",
+     "help": "SEC fee on the value sold, in percent",
+     "options": null,
+     "required": true,
+     "must": false,
+     "empty": false,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    },
+    {
+     "name": "taf",
+     "path": "us_rates.taf",
+     "label": "Taf",
+     "widget": "number",
+     "help": "FINRA fee in dollars for one share sold",
+     "options": null,
+     "required": true,
+     "must": false,
+     "empty": false,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    },
+    {
+     "name": "taf_most",
+     "path": "us_rates.taf_most",
+     "label": "Taf most",
+     "widget": "number",
+     "help": "Most FINRA fee for one order",
+     "options": null,
+     "required": false,
+     "must": false,
+     "empty": true,
+     "items": null,
+     "whole": false,
+     "usual": null,
+     "start": null,
+     "yours": ""
+    }
+   ],
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "price_step",
+   "path": "price_step",
+   "label": "Price step",
+   "widget": "number",
+   "help": "Smallest price step on the exchange. Left out, it is looked up",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": null,
+   "start": null,
+   "yours": "",
+   "example": "",
+   "own": false
+  },
+  {
+   "name": "band",
+   "path": "band",
+   "label": "Band",
+   "widget": "number",
+   "help": "Price band of the share today, in percent, as the exchange shows it",
+   "options": null,
+   "required": false,
+   "must": false,
+   "empty": true,
+   "items": null,
+   "whole": false,
+   "usual": null,
+   "start": null,
+   "yours": "",
+   "example": "",
+   "own": false
+  }
+ ],
+ "schema": {
+  "$defs": {
+   "Broker": {
+    "additionalProperties": false,
+    "description": "What your broker takes. Left out, brokerage counts as zero, and the result says so.",
+    "properties": {
+     "percent": {
+      "anyOf": [
+       {
+        "maximum": 100.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Brokerage in percent of the order",
+      "title": "Percent"
+     },
+     "most": {
+      "anyOf": [
+       {
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Most money taken for one order",
+      "title": "Most"
+     },
+     "flat": {
+      "anyOf": [
+       {
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Fixed money for one order, if it is so",
+      "title": "Flat"
+     },
+     "depository": {
+      "anyOf": [
+       {
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Charge for each share name sold from delivery, before GST. Left out, only the depository's own part counts, and most brokers take more",
+      "title": "Depository"
+     },
+     "per_share": {
+      "anyOf": [
+       {
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "US only: commission for one share",
+      "title": "Per Share"
+     }
+    },
+    "title": "Broker",
+    "type": "object",
+    "yours": "broker"
+   },
+   "TypedRates": {
+    "additionalProperties": false,
+    "description": "Rates from your broker's page, in percent of the traded value.",
+    "properties": {
+     "stt_buy": {
+      "anyOf": [
+       {
+        "maximum": 100.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "description": "Securities transaction tax on buying, in percent",
+      "title": "Stt Buy"
+     },
+     "stt_sell": {
+      "anyOf": [
+       {
+        "maximum": 100.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "description": "Securities transaction tax on selling, in percent",
+      "title": "Stt Sell"
+     },
+     "exchange": {
+      "anyOf": [
+       {
+        "maximum": 100.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "description": "Exchange transaction charge, in percent",
+      "title": "Exchange"
+     },
+     "sebi": {
+      "anyOf": [
+       {
+        "maximum": 100.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "description": "SEBI fee, in percent (10 rupees a crore is 0.0001)",
+      "title": "Sebi"
+     },
+     "stamp_buy": {
+      "anyOf": [
+       {
+        "maximum": 100.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "description": "Stamp duty on buying, in percent",
+      "title": "Stamp Buy"
+     },
+     "gst": {
+      "anyOf": [
+       {
+        "maximum": 100.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "description": "GST on the fees, in percent",
+      "title": "Gst"
+     }
+    },
+    "required": [
+     "stt_buy",
+     "stt_sell",
+     "exchange",
+     "sebi",
+     "stamp_buy",
+     "gst"
+    ],
+    "title": "TypedRates",
+    "type": "object"
+   },
+   "TypedUsRates": {
+    "additionalProperties": false,
+    "description": "The two fees on sales in the United States.",
+    "properties": {
+     "sec_percent": {
+      "anyOf": [
+       {
+        "maximum": 100.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "description": "SEC fee on the value sold, in percent",
+      "title": "Sec Percent"
+     },
+     "taf": {
+      "anyOf": [
+       {
+        "maximum": 1.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "description": "FINRA fee in dollars for one share sold",
+      "title": "Taf"
+     },
+     "taf_most": {
+      "anyOf": [
+       {
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Most FINRA fee for one order",
+      "title": "Taf Most"
+     }
+    },
+    "required": [
+     "sec_percent",
+     "taf"
+    ],
+    "title": "TypedUsRates",
+    "type": "object"
+   }
+  },
+  "additionalProperties": false,
+  "properties": {
+   "account": {
+    "anyOf": [
+     {
+      "exclusiveMinimum": 0.0,
+      "maximum": 10000000000000.0,
+      "type": "number"
+     },
+     {
+      "type": "string"
+     }
+    ],
+    "description": "Value of your whole trading account",
+    "title": "Account",
+    "yours": "limits.account"
+   },
+   "entry": {
+    "anyOf": [
+     {
+      "exclusiveMinimum": 0.0,
+      "maximum": 10000000000000.0,
+      "type": "number"
+     },
+     {
+      "type": "string"
+     }
+    ],
+    "description": "Price at which you would buy",
+    "title": "Entry"
+   },
+   "method": {
+    "default": "stop",
+    "description": "stop: from your own stop. atr: the stop follows the usual daily range. kelly: from the results of your earlier trades",
+    "enum": [
+     "stop",
+     "atr",
+     "kelly"
+    ],
+    "title": "Method",
+    "type": "string"
+   },
+   "stop": {
+    "anyOf": [
+     {
+      "exclusiveMinimum": 0.0,
+      "maximum": 10000000000000.0,
+      "type": "number"
+     },
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "description": "Price at which you would give up",
+    "title": "Stop"
+   },
+   "risk_percent": {
+    "anyOf": [
+     {
+      "exclusiveMinimum": 0.0,
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "type": "number"
+     },
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "description": "Most you may lose, in percent of the account. Left empty, your saved limit counts, or 1 if you saved none",
+    "title": "Risk Percent",
+    "yours": "limits.risk_per_trade"
+   },
+   "symbol": {
+    "anyOf": [
+     {
+      "pattern": "^[A-Za-z0-9&.^=_-]{1,40}$",
+      "shape": "is one exchange symbol without spaces, such as INFY",
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "description": "Only for atr: read the range from the data",
+    "title": "Symbol"
+   },
+   "atr": {
+    "anyOf": [
+     {
+      "exclusiveMinimum": 0.0,
+      "maximum": 10000000000000.0,
+      "type": "number"
+     },
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "description": "Average true range in money, if you know it",
+    "title": "Atr"
+   },
+   "atr_times": {
+    "anyOf": [
+     {
+      "exclusiveMinimum": 0.0,
+      "maximum": 20.0,
+      "type": "number"
+     },
+     {
+      "type": "string"
+     }
+    ],
+    "default": "2",
+    "description": "Stop this many ranges away",
+    "title": "Atr Times"
+   },
+   "win_rate": {
+    "anyOf": [
+     {
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "type": "number"
+     },
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "description": "Only for kelly: wins in percent of trades",
+    "title": "Win Rate"
+   },
+   "average_win": {
+    "anyOf": [
+     {
+      "exclusiveMinimum": 0.0,
+      "maximum": 10000000000000.0,
+      "type": "number"
+     },
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "description": "Only for kelly: average win",
+    "title": "Average Win"
+   },
+   "average_loss": {
+    "anyOf": [
+     {
+      "exclusiveMinimum": 0.0,
+      "maximum": 10000000000000.0,
+      "type": "number"
+     },
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "description": "Only for kelly: average loss, as a positive number",
+    "title": "Average Loss"
+   },
+   "kelly_part": {
+    "anyOf": [
+     {
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "type": "number"
+     },
+     {
+      "type": "string"
+     }
+    ],
+    "default": "50",
+    "description": "Part of full Kelly to use, in percent",
+    "title": "Kelly Part"
+   },
+   "short": {
+    "default": false,
+    "description": "Tick if you sell first and buy back later",
+    "title": "Short",
+    "type": "boolean"
+   },
+   "lot": {
+    "default": 1,
+    "description": "Shares in one lot; 1 for shares",
+    "maximum": 1000000,
+    "minimum": 1,
+    "title": "Lot",
+    "type": "integer"
+   },
+   "cash": {
+    "anyOf": [
+     {
+      "exclusiveMinimum": 0.0,
+      "maximum": 10000000000000.0,
+      "type": "number"
+     },
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "description": "Money free to spend; left out, the account",
+    "title": "Cash"
+   },
+   "most_position": {
+    "anyOf": [
+     {
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "type": "number"
+     },
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "description": "Most in one share, in percent of the account",
+    "title": "Most Position"
+   },
+   "most_sector": {
+    "anyOf": [
+     {
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "type": "number"
+     },
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "description": "Most in one sector, in percent of the account",
+    "title": "Most Sector"
+   },
+   "sector_now": {
+    "anyOf": [
+     {
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "type": "number"
+     },
+     {
+      "type": "string"
+     }
+    ],
+    "default": "0",
+    "description": "Already in this sector, in percent of the account",
+    "title": "Sector Now"
+   },
+   "segment": {
+    "default": "delivery",
+    "description": "Decides which taxes and charges count",
+    "enum": [
+     "delivery",
+     "intraday",
+     "future",
+     "option"
+    ],
+    "title": "Segment",
+    "type": "string"
+   },
+   "market": {
+    "default": "IN",
+    "description": "IN for India, US for the United States",
+    "enum": [
+     "IN",
+     "US"
+    ],
+    "title": "Market",
+    "type": "string"
+   },
+   "broker": {
+    "anyOf": [
+     {
+      "$ref": "#/$defs/Broker"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "description": "Your broker's charges. Left out, brokerage counts as zero"
+   },
+   "rates": {
+    "anyOf": [
+     {
+      "$ref": "#/$defs/TypedRates"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "description": "Your own rates in percent. Left out, the rule book is used"
+   },
+   "us_rates": {
+    "anyOf": [
+     {
+      "$ref": "#/$defs/TypedUsRates"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "description": "US only: the two fees on a sale. Left out, the rule book"
+   },
+   "price_step": {
+    "anyOf": [
+     {
+      "exclusiveMinimum": 0.0,
+      "maximum": 100.0,
+      "type": "number"
+     },
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "description": "Smallest price step on the exchange. Left out, it is looked up",
+    "title": "Price Step"
+   },
+   "band": {
+    "anyOf": [
+     {
+      "exclusiveMinimum": 0.0,
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "type": "number"
+     },
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "description": "Price band of the share today, in percent, as the exchange shows it",
+    "title": "Band"
+   }
+  },
+  "required": [
+   "account",
+   "entry"
+  ],
+  "title": "SizeInput",
+  "type": "object"
+ },
+ "slow": false,
+ "has_example": true,
+ "off": "",
+ "own_page": "",
+ "files": []
+}

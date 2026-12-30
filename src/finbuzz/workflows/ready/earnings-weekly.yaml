@@ -1,0 +1,68 @@
+id: earnings-weekly
+title: Shares after their results, once a week
+does: Checks your loss stop, grades how shares took their results, shows which fell back for a week and rise again, and takes the one you choose through its weekly chart, size and journal to the check before an order. No order is placed
+items: ["workflow:earnings-weekly"]
+inputs:
+  index: {type: string, maxLength: 30, description: "All members of this index, such as NIFTY50"}
+  symbols: {type: array, items: {type: string}, maxItems: 100, description: "Or your own list of exchange symbols. India only"}
+  back: {type: integer, minimum: 7, maximum: 60, default: 35, description: "Days to look back for results. After one week no share can have fallen back and risen again"}
+  least_gap: {type: number, minimum: 0, maximum: 50, default: 3, description: "Least rise on the results, in percent"}
+  posture: {type: string, enum: [NEW_ENTRY_ALLOWED, REDUCE_ONLY, CASH_PRIORITY, not known], description: "What your check of the whole market says today. With REDUCE_ONLY or CASH_PRIORITY nothing is looked for"}
+  prices_now: {type: array, items: {type: object, properties: {symbol: {type: string, description: Share}, price: {type: number, description: Its price now}}, required: [symbol, price], additionalProperties: false}, description: "Prices now of the shares you hold, needed only while the market is open"}
+  symbol: {type: string, description: "The one share you want to go on with. Leave it empty the first time: you then get the candidates"}
+  entry: {type: number, exclusiveMinimum: 0, description: "Price you would pay for that share"}
+  stop: {type: number, exclusiveMinimum: 0, description: "Price at which you would give up. The table shows the low of the week in which the share fell back"}
+  target: {type: number, exclusiveMinimum: 0, description: "Price at which you would take the profit"}
+  why: {type: string, maxLength: 4000, description: "What you read in the results and why the rise should go on, in your own words"}
+  wrong_if: {type: array, items: {type: string}, maxItems: 30, widget: lines, description: "What would prove you wrong, one on each line"}
+  account: {type: number, exclusiveMinimum: 0, yours: limits.account, description: "Value of your whole trading account"}
+  intent: {type: string, enum: [watch, order], default: watch, description: "order: you want to place the order yourself today. watch: only on your list"}
+required: [posture]
+example: {index: NIFTY50, posture: NEW_ENTRY_ALLOWED}
+steps:
+  - {id: gate, uses: risk.loss_stop, given: {prices_now: $input.prices_now}}
+  - id: graded
+    uses: news.reactions
+    given: {index: $input.index, symbols: $input.symbols, back: $input.back}
+    when:
+      - {value: $input.posture, is: in, than: [NEW_ENTRY_ALLOWED, not known]}
+      - {value: $gate.allowed, is: "==", than: true}
+  - id: drift
+    uses: news.drift
+    given: {index: $input.index, symbols: $input.symbols, back: $input.back, least_gap: $input.least_gap}
+    after: [graded]
+    when:
+      - {value: $input.posture, is: in, than: [NEW_ENTRY_ALLOWED, not known]}
+      - {value: $gate.allowed, is: "==", than: true}
+  - id: chart
+    uses: charts.look
+    given: {symbol: $input.symbol, each: week}
+    after: [drift]
+    when:
+      - {value: $input.posture, is: in, than: [NEW_ENTRY_ALLOWED, not known]}
+      - {value: $gate.allowed, is: "==", than: true}
+      - {value: $input.symbol, is: present}
+  - id: chart_fits
+    uses: approve
+    when: {value: $chart.symbol, is: present}
+    given: {symbol: $chart.symbol, close: $chart.close, trend: $chart.trend, support: $chart.support, resistance: $chart.resistance}
+    says: "Have you read the results of {symbol} yourself, does its weekly chart rise again after falling back, and is no news against it? It closed at {close}, trend: {trend}. If you are not sure, say no"
+  - id: size
+    uses: risk.position_size
+    when: {value: $chart_fits.symbol, is: present}
+    given: {account: $input.account, entry: $input.entry, stop: $input.stop, symbol: $chart_fits.symbol}
+    if_missing: skip
+  - id: keep
+    uses: journal.new_idea
+    when: {value: $size.shares, is: ">", than: 0}
+    given: {symbol: $chart_fits.symbol, kind: drift after results, statement: $input.why, planned_entry: $size.entry, stop: $size.stop, target: $input.target, wrong_if: $input.wrong_if, review_every: 7, source: earnings-weekly, source_day: $chart.day}
+    says: "Keep this trade in {symbol} as an idea in your journal? Nothing is bought or sold."
+    if_missing: skip
+  - id: check
+    uses: risk.check_trade
+    when: {value: $keep.id, is: present}
+    given: {orders: [{symbol: $chart_fits.symbol, action: $input.intent, entry: $size.entry, stop: $size.stop, quantity: $size.shares, idea: $keep.id}], posture: $input.posture, prices_now: $input.prices_now}
+    says: "Check this trade against your own rules and limits and keep the answer? No order is placed."
+    if_missing: skip
+shows: [drift, graded, gate, chart, size, keep, check]
+headline: drift

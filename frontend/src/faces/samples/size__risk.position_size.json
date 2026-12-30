@@ -1,0 +1,344 @@
+{
+ "capability": "risk.position_size",
+ "run_id": "1931c7bd-5d7e-4c70-9364-7c66f8e87954",
+ "made": "2026-12-26 16:01:24.967168+05:30",
+ "given": {
+  "slow": false,
+  "asked": "Example: Position size",
+  "given": {
+   "atr": null,
+   "lot": 1,
+   "band": null,
+   "cash": null,
+   "stop": "1425",
+   "entry": "1500",
+   "rates": null,
+   "short": false,
+   "broker": null,
+   "market": "IN",
+   "method": "stop",
+   "symbol": null,
+   "account": "500000",
+   "segment": "delivery",
+   "us_rates": null,
+   "win_rate": null,
+   "atr_times": "2",
+   "kelly_part": "50",
+   "price_step": null,
+   "sector_now": "0",
+   "average_win": null,
+   "most_sector": null,
+   "average_loss": null,
+   "risk_percent": "1",
+   "most_position": "25"
+  },
+  "explain": false,
+  "user_class": "founder"
+ },
+ "result": {
+  "as_of": "2026-12-26T10:31:25.550597Z",
+  "market": "IN",
+  "run_id": "1931c7bd-5d7e-4c70-9364-7c66f8e87954",
+  "status": "partial",
+  "payload": {
+   "data": {
+    "loss": "4935.20",
+    "stop": "1425",
+    "entry": "1500",
+    "value": "94500",
+    "needed": "94612.71",
+    "shares": 63,
+    "binding": "risk",
+    "by_risk": 63,
+    "charges": "210.20"
+   },
+   "facts": [
+    {
+     "how": "rounded down to whole lots",
+     "unit": "shares",
+     "label": "Shares",
+     "value": 63
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Set by",
+     "value": "risk"
+    },
+    {
+     "how": "entry x shares + charges without brokerage",
+     "unit": "INR",
+     "label": "Money needed",
+     "value": 94612.71
+    },
+    {
+     "how": "",
+     "unit": "INR",
+     "label": "Stop",
+     "value": 1425.0
+    },
+    {
+     "how": "(entry - stop) x shares + charges without brokerage",
+     "unit": "INR",
+     "label": "Loss at the stop",
+     "value": 4935.2
+    },
+    {
+     "how": "",
+     "unit": "%",
+     "label": "Loss in percent of the account",
+     "value": 0.987
+    },
+    {
+     "how": "both orders, without brokerage",
+     "unit": "INR",
+     "label": "Charges if stopped out",
+     "value": 210.2
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Brokerage",
+     "value": "not entered, so counted as zero; your broker may take some"
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Rates of the taxes and exchange charges",
+     "value": "from the dated rule book"
+    },
+    {
+     "how": "not entered, so the part of CDSL alone; most brokers take more",
+     "unit": "INR",
+     "label": "Depository charge for each share name sold, before GST",
+     "value": 3.5
+    }
+   ],
+   "files": [],
+   "notes": [
+    "Brokerage is counted as zero. Enter your broker's plan.",
+    "Rates come from the dated rule book.",
+    "Counted as a share. An ETF pays far less STT.",
+    "The depository charge on a sale is CDSL's own ₹3.5 (not yet checked at the official page). Most brokers take more, so enter what yours takes.",
+    "Your entry was not compared with the market.",
+    "The price band is not known. Look at the exchange's page and enter it.",
+    "The stop is 5.0% from the entry, so it can be beyond the band of 2%. On such a day the price may never reach it, and you may not get out there.",
+    "Price bands: on most days an Indian share can trade only within 2, 5, 10 or 20 percent of the last close. An order outside is refused, and once the band is reached you may find nobody to trade with, so a stop may not get you out. Shares with futures and options have moving bands.",
+    "Enter the symbol too, or shares of it that you hold already are not counted in the limit for one share.",
+    "A price can jump past a stop, so the loss can be larger."
+   ],
+   "charts": [],
+   "market": "IN",
+   "tables": [
+    {
+     "rows": [
+      [
+       "risk",
+       63
+      ],
+      [
+       "cash",
+       332
+      ],
+      [
+       "position limit",
+       83
+      ],
+      [
+       "saved position limit",
+       106
+      ]
+     ],
+     "told": false,
+     "title": "What each rule allows",
+     "units": [],
+     "columns": [
+      "Rule",
+      "Shares"
+     ]
+    }
+   ],
+   "headline": "Buy at most 63 shares; the limit is your risk.",
+   "reason_code": "charges_missing",
+   "output_class": "calculation"
+  },
+  "sources": [
+   {
+    "hash": "",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": false,
+     "display_others": false
+    },
+    "dataset": "your risk limits and your broker's charges",
+    "provider": "you",
+    "licence_id": "own",
+    "retrieved_at": "2026-12-26T10:31:25.549924Z"
+   },
+   {
+    "hash": "5808857c8f4abd62f78ea2d27a3a6a864c4a7461da88a9cd839ce64f11e86bc3",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "sebi.turnover_fee",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-26T00:00:00Z"
+   },
+   {
+    "hash": "108e2b173ad2a1fe7884c9fbe3a0b5cc02989ea197b566d0f91edbbc109b28af",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "gst.broker_services",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-26T00:00:00Z"
+   },
+   {
+    "hash": "66b3316e386ff9e1777bc7b7de318ee02c1e19404c4a2b79269a1f30779a39b9",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "stt.delivery.buy",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "983d3ccad3a81edbbc39126f38d2909e34b833a1ab5ad76a34651a60c5b36d86",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "stt.delivery.sell",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "d2ead8bf3a57695eea6ec7659b2de296b5fe3391ed11de6d18c2cd88af0e6253",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "stamp_duty.delivery.buy",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-26T00:00:00Z"
+   },
+   {
+    "hash": "9d33411643d1bed710edd71c4031e8b5f5c4983b85b2b97b48f5afae5a835eaf",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "exchange_charge.nse.delivery",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-26T00:00:00Z"
+   },
+   {
+    "hash": "583ef2ed9fee457a31c3be430ee0176bd74252e7abf5d7507d2bee0205057744",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "depository.cdsl.sell",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-24T00:00:00Z"
+   },
+   {
+    "hash": "405df181698d41798f1114214fd3a1330a9780afd91a556617f1d5b3e2307d3c",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": true,
+     "mcp_deliver": true,
+     "redistribute": true,
+     "display_owner": true,
+     "paper_trading": true,
+     "display_others": true
+    },
+    "dataset": "circuit.share_bands",
+    "provider": "rulebook",
+    "licence_id": "finbuzz-notes",
+    "retrieved_at": "2026-12-26T00:00:00Z"
+   }
+  ],
+  "capability": "risk.position_size@1",
+  "reason_code": "charges_missing",
+  "output_class": "calculation",
+  "schema_version": 1,
+  "provenance_kind": "byok"
+ }
+}

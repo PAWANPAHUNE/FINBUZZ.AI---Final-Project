@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Sources{% endblock %}
+{% macro turn(s, switch, on, label) %}<form method="post" action="/sources/{{ s.source.name }}/{{ switch }}"><input type="hidden" name="on" value="{{ "false" if on else "true" }}"><button class="second" aria-label="{{ label }}: {{ s.source.title }}">{{ label }}</button></form>{% endmacro %}
+{% block main %}
+<h1>Sources</h1>
+<p>The fetch program is <strong>{{ "running" if alive else "not running" }}</strong>. It is the only one that opens these addresses. <a href="/capabilities/data.collect">Get today's files now</a> · <a href="/capabilities/data.check_sources">Check the sources now</a> · <a href="/capabilities/data.import">Read the files you saved</a></p>
+<p class="quiet"><strong>Files of your own.</strong> What NSE publishes for each trading day Finbuzz fetches by itself in the evening. Prices of all shares since 2016, also of those that left the exchange, come from <a href="#nse_old_days">NSE (earlier years)</a> once you start it; a strategy test needs them. Put other old files, a list of holidays, or a series of your own (a file such as in.bank_credit.csv with the columns date and value) into the folder var/import/nse or var/import/series, then choose "Read the files you saved". Your files are never changed or deleted.</p>
+<p class="quiet">What a source's terms do not clearly allow is off. If you let a hosted model read a source against its terms, that is your own decision and risk. You can take it back at any time; what was sent cannot be called back.</p>
+<p class="quiet"><strong>What a provider learns.</strong> A question goes from this computer straight to the provider, so it sees your internet address and the share, fund or coin you asked about, not your name or how much you own. Finbuzz asks only when you or your work needs an answer that is not stored yet. The daily archive repeats the questions of the last 30 days for company figures and headlines, once a day, because their first day cannot be found out later; prices are not repeated. NSE's daily files are the same for everybody, so they tell NSE nothing about you. To stop the daily repeats, set FINBUZZ_DAILY_ARCHIVE=false in .env.</p>
+{% for s in sources %}<article id="{{ s.source.name }}">
+<h2>{{ s.source.title }}</h2>
+<p>{{ s.source.gives }}.</p>
+<p><strong>{{ s.state | capitalize }}</strong>{% if s.says and s.state != "not used" %}. {{ s.says.rstrip(".") }}.{% endif %}{% if s.last_ok %} <span class="quiet">Last answer {{ s.last_ok | when }}.</span>{% endif %}</p>
+{% if s.checked_at %}<p class="quiet">Checked {{ s.checked_at | when }}: {{ s.check_result }}</p>{% endif %}
+<p>{{ s.source.says }} <a href="{{ s.source.terms }}" rel="noreferrer">Terms</a>, read {{ s.source.checked.strftime("%d %b %Y") }}</p>
+<p>Hosted AI models: <strong>{% if s.source.unused %}no{% elif s.source.rights.ai_process %}allowed by its terms{% elif s.ai %}allowed by you{% else %}not allowed{% endif %}</strong></p>
+{% if may_switch %}<div class="buttons">
+{% if fits(s.source, "use") %}{% set once = s.source.part_of %}{{ turn(s, "use", s.used, ("Pause it" if once else "Switch it off") if s.used else "Start it" if once else "Switch it on") }}{% endif %}
+{% if fits(s.source, "ai_process") %}{{ turn(s, "ai_process", s.ai, "Stop sending it to AI models" if s.ai else "Let AI models read it") }}{% endif %}
+</div>{% endif %}
+</article>
+{% endfor %}
+{% endblock %}

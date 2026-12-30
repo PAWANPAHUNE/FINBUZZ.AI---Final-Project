@@ -1,0 +1,56 @@
+/* The question of the first visit: two ways under one line of metal. */
+.both { display: grid; gap: var(--s-4); }
+.hang { position: relative; }
+.hang canvas { position: absolute; pointer-events: none; }
+.hang canvas[data-plain] { display: none; }
+.ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 4rem; }
+.ways section { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; justify-items: center; align-items: start; text-align: center; }
+.ways h2 span { white-space: nowrap; }
+.ways h2 { font-size: 1.5rem; }
+.ways p { margin: var(--s-1) 0 var(--s-5); color: var(--c-ink-2); }
+.not { justify-self: center; color: var(--c-ink-2); }
+.rests { display: grid; place-items: center; gap: var(--s-6); min-height: 22rem; align-content: center; }
+/* The two answers are in sight; only the values scroll. */
+.asks { max-width: 62rem; }
+.asks :global(.approval) { display: flex; flex-direction: column; max-height: max(22rem, calc(100vh - 24rem)); }
+.asks :global(.approval) > :global(.inside) { min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.asks :global(.approval) > footer { padding-top: var(--s-4); border-top: 1px solid var(--c-line); }
+
+/* Four steps on one thread. */
+.trail { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-block: var(--s-7) var(--s-6); list-style: none; }
+.trail li { position: relative; display: grid; justify-items: center; gap: var(--s-4); text-align: center; font-size: var(--t-h3); }
+.trail li:not(:first-child)::before { content: ""; position: absolute; top: calc(2.25rem - 1px); left: calc(-50% + 2.25rem); right: calc(50% + 2.25rem); height: 2px; border-radius: 1px; background: var(--silver-line); }
+.trail i { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; border-radius: 50%; background: var(--silver-bead); box-shadow: 0 18px 34px -14px #000d; color: var(--c-land); font: var(--w-strong) 1.5rem/1 var(--f-sans); }
+.trail b { font-weight: var(--w-strong); }
+.begin { display: grid; justify-items: center; gap: var(--s-3); }
+
+/* The four steps over the page that one stands on. */
+.guide { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: var(--s-4) var(--s-5); margin-bottom: var(--s-5); padding: .375rem .5rem .375rem var(--s-4); border: 1px solid color-mix(in srgb, var(--c-glow) 20%, transparent); border-radius: var(--r-drop); background: linear-gradient(color-mix(in srgb, var(--c-sheet-3) 62%, transparent), color-mix(in srgb, var(--c-sheet) 70%, transparent)); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--c-glow) 22%, transparent); }
+.guide ol { display: flex; list-style: none; }
+.guide li { position: relative; }
+.guide li:not(:first-child) { padding-left: .875rem; }
+.guide li:not(:first-child)::before { content: ""; position: absolute; top: calc(50% - 1px); left: 0; width: .875rem; height: 2px; background: var(--c-line-2); }
+.guide li a { display: grid; place-items: center; min-width: 1.75rem; min-height: 2.75rem; color: inherit; text-decoration: none; }
+.guide i { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border: 1px solid var(--c-line-2); border-radius: 50%; font: 580 .9375rem/1 var(--f-sans); color: var(--c-ink-2); transition: border-color var(--m-fast), color var(--m-fast); }
+.guide li[data-seen] i { border-color: transparent; background: var(--silver-bead); color: var(--c-land); }
+.guide a:hover i { border-color: var(--c-press); }
+.guide a[aria-current] i { border-color: transparent; background: var(--metal-bead); color: var(--c-on-press); }
+.guide p { font-size: 1.0625rem; line-height: 1.35; text-wrap: pretty; }
+.guide p b { font-weight: var(--w-strong); }
+.leave { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: none; color: var(--c-ink-2); cursor: pointer; }
+.leave:hover { color: var(--c-ink); background: color-mix(in srgb, var(--c-glow) 11%, transparent); }
+.farewell { grid-template-columns: minmax(0, 1fr) auto auto; padding-left: var(--s-5); min-height: 3.5rem; }
+
+@media (max-width: 47.99rem) {
+  .ways { column-gap: var(--s-5); }
+  .ways :global(.button) { padding-inline: var(--s-2); font-size: 1rem; white-space: nowrap; }
+  .ways h2 { font-size: var(--t-h3); }
+  .trail { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); margin-block: var(--s-5); }
+  .trail li { grid-template-columns: 3.5rem minmax(0, 1fr); align-items: center; justify-items: start; text-align: left; }
+  .trail i { width: 3.5rem; height: 3.5rem; }
+  .trail li:not(:first-child)::before { top: calc(-1 * var(--s-5)); left: calc(1.75rem - 1px); right: auto; width: 2px; height: var(--s-5); }
+  .guide { grid-template-columns: minmax(0, 1fr) auto auto; padding: var(--s-2) var(--s-2) var(--s-4) var(--s-4); border-radius: 1.5rem; }
+  .guide p { grid-column: 1 / -1; grid-row: 2; }
+  .farewell p { grid-row: 1; grid-column: 1; }
+  .farewell { padding-block: var(--s-3); }
+}

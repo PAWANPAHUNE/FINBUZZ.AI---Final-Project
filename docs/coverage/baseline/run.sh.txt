@@ -1,0 +1,92 @@
+#!/bin/bash
+# $1 = baseline dir. Builds the locked environment online, then tests offline in a sandbox.
+# Revised after the Codex review of 2026-12-15 (findings 2 and 21) and again on 2026-12-17: the earlier profile allowed
+# `local ip localhost:*`, which also matched outbound connects, so the run was NOT network-isolated; the probe caught it. The committed results.tsv comes from the
+# earlier version of this runner. The 2026-12-17 rerun with this version is in baseline/README.md (B-86).
+#   - the profile, this runner and the results live in $B/control, which the sandbox cannot write
+#   - tests write only to $B/work
+#   - the network probe must fail, or the run aborts
+#   - setup and discovery failures abort the run; each suite gets exactly one result row
+set -euo pipefail
+B="$1"; cd "$B/repo"
+B="$(cd "$B" && pwd -P)"; CTL="$B/control"; WORK="$B/work"
+mkdir -p "$CTL" "$WORK/home" "$WORK/tmp" "$CTL/logs" "$B/repo/reports"
+uv sync --locked --no-install-project --extra dev --extra ci -q
+cat > "$CTL/profile.sb" <<SB
+(version 1)
+(allow default)
+(deny network*)
+(allow network* (remote ip "localhost:*"))
+(allow network-bind (local ip "localhost:*"))
+(allow network-inbound (local ip "localhost:*"))
+(deny file-write*)
+; Five upstream tests (exit-manager, ftd-detector) write a reports/ folder into the working directory: the one
+; exception to the read-only source. Any other change to the source is listed in $CTL/source-changes.txt.
+(allow file-write* (subpath "$WORK") (subpath "/dev") (subpath "$B/repo/reports"))
+(deny file-read* (subpath "$HOME/.ssh") (subpath "$HOME/.claude") (subpath "$HOME/.codex") (subpath "$HOME/.config") (subpath "$HOME/Library/Keychains") (subpath "$HOME/Documents") (subpath "$HOME/Desktop") (subpath "$CTL"))
+SB
+PY="$B/repo/.venv/bin/python"
+run() { env -i PATH="$B/repo/.venv/bin:/usr/bin:/bin" HOME="$WORK/home" TMPDIR="$WORK/tmp" LANG=en_US.UTF-8 sandbox-exec -f "$CTL/profile.sb" "$@"; }
+# The profile also denies reads of $CTL, so a test cannot read or alter the policy or the results.
+[ "$(run "$PY" -c "print('control-ok')" 2>&1 | tail -1)" = "control-ok" ] || { echo "interpreter control failed under the sandbox"; exit 4; }
+PROBE="$(run "$PY" -c "import socket;s=socket.socket();s.settimeout(3);s.connect(('1.1.1.1',443))" 2>&1 | tail -1 || true)"
+# Only the sandbox's own denial counts; a timeout or an unreachable network proves nothing.
+[ "$PROBE" = "PermissionError: [Errno 1] Operation not permitted" ] || { echo "isolation not proven: $PROBE"; exit 4; }
+echo "network probe failed as required"
+run "$PY" scripts/ci_test_matrix.py list | sed '/^Covered exclusions:/,$d' > "$CTL/ids.txt"
+[ -s "$CTL/ids.txt" ] || { echo "no suites discovered"; exit 5; }
+if [ "$(sort "$CTL/ids.txt" | uniq -d | wc -l)" -ne 0 ]; then echo "duplicate suite ids"; exit 6; fi
+printf 'suite\texit\tsummary\n' > "$CTL/results.tsv"
+while IFS= read -r id; do
+  [ -n "$id" ] || continue
+  log="$CTL/logs/${id//\//_}.log"
+  # Output goes through a pipe: the sandboxed process cannot write the control folder, so a redirect to $log exits 120.
+  set +e; run "$PY" scripts/ci_test_matrix.py run "$id" 2>&1 < /dev/null | cat > "$log"; code=${PIPESTATUS[0]}; set -e
+  printf '%s\t%s\t%s\n' "$id" "$code" "$(grep -E '(passed|failed|error).* in ' "$log" | tail -1)" >> "$CTL/results.tsv"
+done < "$CTL/ids.txt"
+expected=$(grep -c . "$CTL/ids.txt"); got=$(($(wc -l < "$CTL/results.tsv") - 1))
+[ "$expected" -eq "$got" ] || { echo "expected $expected result rows, got $got"; exit 7; }
+echo "rows: $got nonzero: $(awk -F'\t' 'NR>1 && $2!=0' "$CTL/results.tsv" | wc -l)"
+echo "skips (reasons are in each log): $(grep -l -E 'skipped' "$CTL"/logs/*.log | wc -l) suites report skips"
+git -C "$B/repo" status --porcelain --untracked-files=all | grep -v -E '^\?\? (reports/|\.pytest_cache|pytest-cache-files)' > "$CTL/source-changes.txt" || true
+echo "source changes outside reports/: $(grep -c . "$CTL/source-changes.txt" || true)"
+grep -h -E "^SKIPPED" "$CTL"/logs/*.log > "$CTL/skips.txt" || true
+echo "skip lines recorded: $(grep -c . "$CTL/skips.txt" || true)"
+
+# Stage 2. A suite that failed above is rerun in a disposable writable copy (network still denied) to tell a real
+# failure from one caused by the read-only source and the closed temporary folders. These rows are reported
+# separately and never replace a failure in results.tsv. The original checkout stays write-denied, the second
+# profile gets its own network probe, and the original is checked again at the end.
+FAILED="$(awk -F'\t' 'NR>1 && $2!=0 {print $1}' "$CTL/results.tsv")"
+printf 'suite\texit\tsummary\n' > "$CTL/results-writable-copy.tsv"
+if [ -n "$FAILED" ]; then
+  RW="$WORK/rwcopy"; rm -rf "$RW"; cp -R "$B/repo" "$RW"
+  mkdir -p /private/tmp/position_sizer_test  # one upstream test writes a fixed path under /tmp
+  cat > "$CTL/profile-rw.sb" <<SB
+(version 1)
+(allow default)
+(deny network*)
+(allow network* (remote ip "localhost:*"))
+(allow network-bind (local ip "localhost:*"))
+(allow network-inbound (local ip "localhost:*"))
+(deny file-write*)
+(allow file-write* (subpath "$WORK") (subpath "/dev") (subpath "/private/var/folders") (subpath "/private/tmp/position_sizer_test"))
+(deny file-write* (subpath "$CTL") (subpath "$B/repo"))
+(deny file-read* (subpath "$HOME/.ssh") (subpath "$HOME/.claude") (subpath "$HOME/.codex") (subpath "$HOME/.config") (subpath "$HOME/Library/Keychains") (subpath "$HOME/Documents") (subpath "$HOME/Desktop") (subpath "$CTL"))
+SB
+  rw() { env -i PATH="$RW/.venv/bin:/usr/bin:/bin" HOME="$WORK/home" TMPDIR="$WORK/tmp" LANG=en_US.UTF-8 sandbox-exec -f "$CTL/profile-rw.sb" "$@"; }
+  PROBE2="$(rw "$RW/.venv/bin/python" -c "import socket;s=socket.socket();s.settimeout(3);s.connect(('1.1.1.1',443))" 2>&1 | tail -1 || true)"
+  [ "$PROBE2" = "PermissionError: [Errno 1] Operation not permitted" ] || { echo "stage 2 isolation not proven: $PROBE2"; exit 4; }
+  echo "stage 2 network probe failed as required"
+  for id in $FAILED; do
+    log="$CTL/logs/rw-${id//\//_}.log"
+    cd "$RW"; set +e
+    rw "$RW/.venv/bin/python" scripts/ci_test_matrix.py run "$id" 2>&1 < /dev/null | cat > "$log"
+    code=${PIPESTATUS[0]}; set -e; cd "$B/repo"
+    printf '%s\t%s\t%s\n' "$id" "$code" "$(grep -E '(passed|failed|error).* in ' "$log" | tail -1)" >> "$CTL/results-writable-copy.tsv"
+  done
+fi
+echo "suites rerun in a writable copy: $(grep -c . <<<"$FAILED" || true); still failing there: $(awk -F'\t' 'NR>1 && $2!=0' "$CTL/results-writable-copy.tsv" | wc -l)"
+git -C "$B/repo" status --porcelain --untracked-files=all | grep -v -E '^\?\? (reports/|\.pytest_cache|pytest-cache-files)' > "$CTL/source-changes-final.txt" || true
+git -C "$B/repo" diff --quiet || echo "TRACKED FILES CHANGED in the original checkout" >> "$CTL/source-changes-final.txt"
+echo "original checkout changes after both stages: $(grep -c . "$CTL/source-changes-final.txt" || true)"

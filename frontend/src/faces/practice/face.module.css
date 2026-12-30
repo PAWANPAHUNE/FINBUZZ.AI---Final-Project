@@ -1,0 +1,68 @@
+.room { composes: face from "../portfolio/frame.module.css"; }
+.beside { text-align: right; font-size: 24px; color: var(--c-ink); }
+.beside span { display: block; font-size: 16px; color: var(--c-ink-2); }
+
+/* A strip of film with its holes along both edges: a lit frame for each evening, and one that is dark. */
+.film { position: relative; display: flex; gap: 4px; margin-top: 14px; padding: 24px 10px; border-radius: 14px; background: color-mix(in srgb, var(--c-land) 78%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-line-2) 45%, transparent), 0 26px 50px -26px var(--c-land); }
+.film::before, .film::after { content: ""; position: absolute; left: 14px; right: 14px; height: 10px; background: radial-gradient(closest-side, color-mix(in srgb, var(--c-ink) 17%, transparent) 88%, transparent) 0 0 / 26px 10px, linear-gradient(90deg, transparent 5px, color-mix(in srgb, var(--c-ink) 17%, transparent) 5px 21px, transparent 21px) 0 0 / 26px 10px; border-radius: 4px; }
+.film::before { top: 7px; }
+.film::after { bottom: 7px; }
+.lit { position: relative; flex: 0 1 var(--most); min-height: 0; min-width: 0; }
+.lit ol { display: flex; gap: 4px; height: 100%; }
+.lit li { flex: 1 1 0; min-width: 0; }
+.lit li button { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; width: 100%; height: 100%; padding: 0 2px 8px; border: 0; border-radius: 5px; font-size: 16px; line-height: 1.3; color: var(--c-ink-2); white-space: nowrap; overflow: hidden;
+  background: linear-gradient(color-mix(in srgb, var(--c-ink) 15%, transparent), color-mix(in srgb, var(--c-ink) 5%, transparent)); transition: background-color var(--m-fast), opacity var(--m-fast); }
+.lit li button:hover { background-color: color-mix(in srgb, var(--c-ink) 8%, transparent); }
+.lit li button[aria-current] { color: var(--c-ink); background-image: linear-gradient(color-mix(in srgb, var(--c-press) 26%, transparent), color-mix(in srgb, var(--c-press) 7%, transparent)); }
+.lit li button[data-after] { opacity: .4; }
+.tags { display: grid; justify-items: center; min-height: 21px; }
+.tags em { font-style: normal; color: var(--c-yours); }
+.tags em[data-kind="refused"] { color: var(--c-loss); }
+/* No room for the word: a drop in its colour. The word is read out all the same. */
+.film[data-narrow] .tags { display: flex; justify-content: center; gap: 4px; }
+.film[data-narrow] .tags em { width: 9px; height: 9px; margin-top: 6px; border-radius: 50%; background: currentColor; font-size: 0; }
+.lines { position: absolute; inset: 22px 0 66px; pointer-events: none; }
+.lines svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.lines path { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.mine { stroke: var(--c-press); stroke-width: 3; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--c-metal-shade) 90%, transparent)); }
+.index { stroke: var(--c-ink-2); stroke-width: 1.5; opacity: .85; }
+.lines b, .lines i { position: absolute; border-radius: 50%; transition: left 200ms var(--ease), top 200ms var(--ease); }
+.lines b { width: 26px; height: 26px; margin: -13px; background: var(--metal-bead); }
+.lines i { width: 10px; height: 10px; margin: -5px; background: var(--c-ink-2); }
+.lit[data-forged] b { background: none; }
+
+/* The day that nobody has seen. */
+.blank { flex: 1 1 0; min-width: 0; border-radius: 5px; background: repeating-linear-gradient(90deg, var(--c-land) 0 166px, transparent 166px 170px); opacity: .7; }
+.dark { flex: 0 0 210px; display: grid; align-content: center; justify-items: center; gap: 10px; min-width: 0; padding: 12px; border-radius: 5px; background: var(--c-land); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-line-2) 60%, transparent); text-align: center; font-size: 16px; color: var(--c-ink-2); }
+.dark ul { display: grid; gap: 2px; }
+.dark li { color: var(--c-yours); overflow-wrap: anywhere; }
+.dark .play { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border: 1px solid var(--c-press); border-radius: 99px; background: var(--c-press-tint); color: var(--c-press); font-size: 18px; font-weight: var(--w-strong, 700); transition: transform var(--m-fast), background-color var(--m-fast); }
+.dark .play:hover { background: color-mix(in srgb, var(--c-press) 26%, transparent); }
+.dark .play:active { transform: scale(.97); }
+.play svg { width: 13px; height: 13px; fill: currentColor; }
+.dark button[aria-disabled="true"], .under button[aria-disabled="true"] { opacity: .5; cursor: default; }
+
+.under { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-height: 52px; padding-top: 8px !important; padding-right: var(--corner, 0px) !important; font-size: 16px; color: var(--c-ink-2); }
+.under button { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 16px; border: 1px solid color-mix(in srgb, var(--c-yours) 50%, transparent); border-radius: 99px; background: var(--c-yours-tint); }
+.under b { color: var(--c-yours); }
+.under [data-up="true"] { color: var(--c-gain); }
+.under [data-up="false"] { color: var(--c-loss); }
+.under div { display: flex; flex-wrap: wrap; margin-left: auto; }
+.under [data-bare] { border-color: transparent; background: none; color: var(--c-ink); }
+.under [data-bare]:hover { background: color-mix(in srgb, var(--c-glow) 9%, transparent); }
+
+.stage { display: flex; flex-wrap: wrap; gap: 18px 40px; color: var(--c-ink-2); }
+.stage > div { flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; }
+.stage h3 { margin: 0 0 6px; font-size: 17px; color: var(--c-ink); }
+.stage p { margin: 0 0 8px; }
+.link { font: inherit; color: var(--c-yours); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+
+@container (max-width: 640px) {
+  .beside { text-align: left; font-size: 20px; }
+  .film { flex-direction: column; }
+  .lit { flex: none; height: 270px; }
+  .dark { flex: none; }
+  .blank { display: none; }
+  .under div { margin-left: -12px; }
+}
+@media (prefers-reduced-motion: reduce) { .lines b, .lines i { transition: none; } }

@@ -1,0 +1,108 @@
+/* The relief and the guide. The parts themselves are in styles/parts.css. */
+
+/* ---------- The relief ---------- */
+.relief { display: grid; gap: var(--s-3); min-width: 0; }
+.says { font-weight: var(--w-strong); font-variant-numeric: tabular-nums; max-width: 80ch; min-height: calc(2 * var(--t-body) * var(--lh-body)); }
+.stage { position: relative; min-width: 0; outline-offset: 4px; }
+/* As large as the screen lets it be, with its sentence and its buttons still in sight. */
+.box { position: relative; height: clamp(29rem, calc(100vh - 22.5rem), 44rem); }
+.beside .box { height: clamp(22rem, calc(100vh - 31rem), 36rem); }
+.canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
+.box[data-turning] .canvas { cursor: grabbing; }
+.over { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.waits { position: absolute; inset: 0; display: grid; place-items: center; }
+.tools { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: center; }
+.figures { display: grid; gap: var(--s-2); }
+.figures:focus { outline: none; }
+.frame { max-height: 30rem; border: 1px solid var(--c-line); }
+.frame th[scope="row"], .frame thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--c-sheet); }
+.frame thead th:first-child { z-index: 3; background: var(--c-sheet-2); }
+.day { white-space: nowrap; }
+.working { display: grid; gap: var(--s-1); width: min(100%, 24rem); }
+
+.over text, .flat text { font: var(--w-normal) .875rem/1 var(--f-sans); fill: var(--c-ink-2); font-variant-numeric: tabular-nums; }
+.over text { paint-order: stroke; stroke: var(--c-sheet); stroke-width: 3px; stroke-linejoin: round; }
+.over :global(.level.zero) { fill: var(--c-ink); font-weight: var(--w-strong); }
+.over :global(.notch) { stroke: var(--c-line-2); fill: none; }
+.over :global(.stem) { stroke: var(--c-ink); stroke-width: 1.25; fill: none; }
+.over :global(.dot), .flat :global(.dot) { fill: var(--c-ink); stroke: var(--c-sheet); stroke-width: 2; }
+.over :global(.dot.behind) { fill: var(--c-sheet); stroke: var(--c-ink); stroke-width: 1.75; }
+.over :global(.pin) { fill: var(--c-ink); font-size: var(--t-body); font-weight: var(--w-strong); text-anchor: middle; stroke-width: 4px; }
+.over :global(.pin.under) { font-size: .875rem; font-weight: var(--w-normal); fill: var(--c-ink-2); }
+
+/* ---------- The flat map ---------- */
+.flat { display: block; width: 100%; height: auto; cursor: pointer; touch-action: pan-y; }
+.flat :global(.above) { fill: var(--chart-heat-gain-1); }
+.flat :global(.below) { fill: var(--chart-heat-loss-1); }
+.flat [data-tone="0"] { fill: color-mix(in srgb, var(--chart-heat-gain-2) 0%, var(--chart-heat-gain-1)); }
+.flat [data-tone="1"] { fill: color-mix(in srgb, var(--chart-heat-gain-2) 10%, var(--chart-heat-gain-1)); }
+.flat [data-tone="2"] { fill: color-mix(in srgb, var(--chart-heat-gain-2) 20%, var(--chart-heat-gain-1)); }
+.flat [data-tone="3"] { fill: color-mix(in srgb, var(--chart-heat-gain-2) 30%, var(--chart-heat-gain-1)); }
+.flat [data-tone="4"] { fill: color-mix(in srgb, var(--chart-heat-gain-2) 40%, var(--chart-heat-gain-1)); }
+.flat [data-tone="5"] { fill: color-mix(in srgb, var(--chart-heat-gain-2) 50%, var(--chart-heat-gain-1)); }
+.flat [data-tone="6"] { fill: color-mix(in srgb, var(--chart-heat-gain-2) 60%, var(--chart-heat-gain-1)); }
+.flat [data-tone="7"] { fill: color-mix(in srgb, var(--chart-heat-gain-2) 70%, var(--chart-heat-gain-1)); }
+.flat [data-tone="8"] { fill: color-mix(in srgb, var(--chart-heat-gain-2) 80%, var(--chart-heat-gain-1)); }
+.flat [data-tone="9"] { fill: color-mix(in srgb, var(--chart-heat-gain-2) 90%, var(--chart-heat-gain-1)); }
+.flat [data-tone="10"] { fill: color-mix(in srgb, var(--chart-heat-gain-2) 100%, var(--chart-heat-gain-1)); }
+.flat [data-tone="-1"] { fill: color-mix(in srgb, var(--chart-heat-loss-2) 10%, var(--chart-heat-loss-1)); }
+.flat [data-tone="-2"] { fill: color-mix(in srgb, var(--chart-heat-loss-2) 20%, var(--chart-heat-loss-1)); }
+.flat [data-tone="-3"] { fill: color-mix(in srgb, var(--chart-heat-loss-2) 30%, var(--chart-heat-loss-1)); }
+.flat [data-tone="-4"] { fill: color-mix(in srgb, var(--chart-heat-loss-2) 40%, var(--chart-heat-loss-1)); }
+.flat [data-tone="-5"] { fill: color-mix(in srgb, var(--chart-heat-loss-2) 50%, var(--chart-heat-loss-1)); }
+.flat [data-tone="-6"] { fill: color-mix(in srgb, var(--chart-heat-loss-2) 60%, var(--chart-heat-loss-1)); }
+.flat [data-tone="-7"] { fill: color-mix(in srgb, var(--chart-heat-loss-2) 70%, var(--chart-heat-loss-1)); }
+.flat [data-tone="-8"] { fill: color-mix(in srgb, var(--chart-heat-loss-2) 80%, var(--chart-heat-loss-1)); }
+.flat [data-tone="-9"] { fill: color-mix(in srgb, var(--chart-heat-loss-2) 90%, var(--chart-heat-loss-1)); }
+.flat [data-tone="-10"] { fill: color-mix(in srgb, var(--chart-heat-loss-2) 100%, var(--chart-heat-loss-1)); }
+.flat :global(.contour) { fill: none; stroke: var(--c-ink-2); stroke-width: 1; opacity: .55; }
+.flat :global(.contour.zero) { stroke: var(--c-ink); stroke-width: 2.25; opacity: 1; }
+.flat :global(.course) { stroke: var(--c-ink-2); stroke-width: 1; opacity: .2; }
+.flat :global(.rim) { fill: none; stroke: var(--c-line-2); }
+.flat :global(.open) { fill: var(--c-sheet); stroke: var(--c-line-2); stroke-dasharray: 3 3; }
+.flat text { paint-order: stroke; stroke: var(--c-sheet); stroke-width: 3px; stroke-linejoin: round; }
+.flat :global(.height.zero) { fill: var(--c-ink); font-weight: var(--w-strong); }
+.flat :global(.pin) { fill: var(--c-ink); font-size: var(--t-body); font-weight: var(--w-strong); stroke-width: 5px; }
+
+.sector { display: grid; gap: var(--s-3); padding-top: var(--s-4); border-top: 1px solid var(--c-line); }
+.sector:focus { outline: none; }
+
+/* ---------- The guide ---------- */
+.look { position: relative; display: block; width: min(30rem, 100vw - 2rem); }
+.look > :global(.icon) { position: absolute; left: 1.25rem; top: 50%; translate: 0 -50%; color: var(--c-ink-2); pointer-events: none; }
+.look > :global(.input) { width: 100%; padding-left: 3.25rem; border-radius: var(--r-drop); font-size: 1.1875rem; }
+.found { padding: var(--s-4) var(--s-5); }
+.moments { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 var(--s-6); align-items: start; }
+.moment { border-bottom: 1px solid var(--c-line); }
+.moment[open] { grid-column: 1 / -1; }
+.moment > summary { width: 100%; justify-content: space-between; min-height: 2.75rem; font-size: var(--t-body); font-weight: var(--w-strong); }
+.moment > ul { padding-bottom: var(--s-4); }
+.ways { list-style: none; }
+.ways > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-1) var(--s-5); padding: var(--s-2) 0; }
+.ways > li + li { border-top: 1px solid var(--c-line); }
+.does { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); align-content: start; }
+.about { display: block; color: var(--c-ink-2); }
+.service { grid-template-columns: minmax(0, 1fr) auto; }
+.promise { font-size: var(--t-h2); line-height: var(--lh-table); max-width: 40ch; }
+.example { border-block: 2px dashed var(--c-line-2); }
+.shorter { max-width: 80ch; }
+.points { display: grid; gap: var(--s-2); align-content: start; }
+.points > ul { display: grid; gap: var(--s-2); padding-left: 1.1rem; max-width: 70ch; }
+.how { display: grid; gap: var(--s-2); padding-left: 1.4rem; max-width: 70ch; }
+.how > li::marker { font-variant-numeric: tabular-nums; font-weight: var(--w-strong); }
+.built > div { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 0 var(--s-5); padding: var(--s-2) 0; border-bottom: 1px solid var(--c-line); }
+.built > div:first-child { border-top: 1px solid var(--c-line); }
+.built dt { font-weight: var(--w-strong); }
+.soon { display: flex; justify-content: space-between; gap: var(--s-3); padding: var(--s-3) 0; }
+.next { font-weight: var(--w-strong); }
+
+@media (max-width: 63.99rem) {
+  .box, .beside .box { height: 24rem; }
+}
+@media (max-width: 47.99rem) {
+  .box, .beside .box { height: 14.5rem; }
+  .tools { display: grid; grid-template-columns: 1fr 1fr; }
+  .tools > :global(.row) { display: contents; }
+  .tools > :global(.bare) { grid-column: 1 / -1; }
+  .moments, .ways > li, .built > div { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,297 @@
+{
+ "capability": "files.check_text",
+ "run_id": "91040acb-9cc3-48bd-bfda-c029a5b3f064",
+ "made": "2026-12-26 01:52:34.501686+05:30",
+ "given": {
+  "slow": false,
+  "asked": "",
+  "given": {
+   "file": "508f5f9a-c435-477c-8ea6-95010b9d3934",
+   "text": "Example Textiles Limited: revenue from operations was Rs 1,248.6 crore in FY2026. Total borrowings were Rs 500 crore in FY2026.",
+   "company": "",
+   "year_ends": 3
+  },
+  "explain": false,
+  "user_class": "founder"
+ },
+ "result": {
+  "as_of": "2026-12-25T20:22:35.739567Z",
+  "market": "IN",
+  "run_id": "91040acb-9cc3-48bd-bfda-c029a5b3f064",
+  "status": "partial",
+  "payload": {
+   "data": {
+    "findings": [
+     {
+      "ok": true,
+      "end": 70,
+      "why": "",
+      "kind": "number",
+      "page": null,
+      "text": "Rs 1,248.6 crore",
+      "known": {
+       "also": [],
+       "open": "",
+       "unit": "crore",
+       "basis": "",
+       "place": "page 1, table 1, row 2, column 2",
+       "value": "1248.6",
+       "called": "Revenue from operations",
+       "metric": "revenue",
+       "period": "FY2026",
+       "versus": "",
+       "company": "Example Textiles Limited",
+       "formula": "",
+       "currency": "INR",
+       "document": "your file"
+      },
+      "start": 54,
+      "result": "proven",
+      "closest": []
+     },
+     {
+      "ok": false,
+      "end": 116,
+      "why": "the saved figure has another value",
+      "kind": "number",
+      "page": null,
+      "text": "Rs 500 crore",
+      "known": {
+       "also": [],
+       "open": "",
+       "unit": "crore",
+       "basis": "",
+       "place": "page 2, table 1, row 4, column 2",
+       "value": "540.0",
+       "called": "Total borrowings",
+       "metric": "total debt",
+       "period": "FY2026",
+       "versus": "",
+       "company": "Example Textiles Limited",
+       "formula": "",
+       "currency": "INR",
+       "document": "your file"
+      },
+      "start": 104,
+      "result": "differs",
+      "closest": [
+       {
+        "also": [],
+        "open": "",
+        "unit": "crore",
+        "basis": "",
+        "place": "page 2, table 1, row 4, column 2",
+        "value": "540.0",
+        "called": "Total borrowings",
+        "metric": "total debt",
+        "period": "FY2026",
+        "versus": "",
+        "company": "Example Textiles Limited",
+        "formula": "",
+        "currency": "INR",
+        "document": "your file"
+       },
+       {
+        "also": [],
+        "open": "",
+        "unit": "crore",
+        "basis": "",
+        "place": "page 2, table 1, row 4, column 3",
+        "value": "465.0",
+        "called": "Total borrowings",
+        "metric": "total debt",
+        "period": "FY2025",
+        "versus": "",
+        "company": "Example Textiles Limited",
+        "formula": "",
+        "currency": "INR",
+        "document": "your file"
+       },
+       {
+        "also": [],
+        "open": "",
+        "unit": "crore",
+        "basis": "",
+        "place": "page 2, table 1, row 4, column 4",
+        "value": "402.0",
+        "called": "Total borrowings",
+        "metric": "total debt",
+        "period": "FY2024",
+        "versus": "",
+        "company": "Example Textiles Limited",
+        "formula": "",
+        "currency": "INR",
+        "document": "your file"
+       }
+      ]
+     }
+    ]
+   },
+   "facts": [
+    {
+     "how": "",
+     "unit": "",
+     "label": "Numbers and quotes",
+     "value": 2
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Differ from the file",
+     "value": 1
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Could not be checked",
+     "value": 0
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Proven",
+     "value": 1
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Seen but not checked",
+     "value": 0
+    },
+    {
+     "how": "",
+     "unit": "",
+     "label": "Figures in the file",
+     "value": 24
+    }
+   ],
+   "files": [],
+   "notes": [
+    "Only figures of the accounts and quotes are checked, not what the words around them say, such as 'below last year' or 'a profit'. Anything else the text says, such as how many plants there are, stays in it unchecked."
+   ],
+   "charts": [],
+   "market": "IN",
+   "tables": [
+    {
+     "rows": [
+      [
+       "Rs 500 crore",
+       "number",
+       "differs from the file",
+       "the file has INR 540.0 crore (page 2, table 1, row 4, column 2)"
+      ],
+      [
+       "Rs 1,248.6 crore",
+       "number",
+       "proven",
+       "page 1, table 1, row 2, column 2"
+      ]
+     ],
+     "told": false,
+     "title": "What was checked",
+     "units": [],
+     "columns": [
+      "Text",
+      "Kind",
+      "Result",
+      "Why or where"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "Rs 500 crore",
+       "INR 540.0 crore",
+       "Total borrowings",
+       "FY2026",
+       "",
+       "page 2, table 1, row 4, column 2",
+       ""
+      ],
+      [
+       "Rs 500 crore",
+       "INR 465.0 crore",
+       "Total borrowings",
+       "FY2025",
+       "",
+       "page 2, table 1, row 4, column 3",
+       ""
+      ],
+      [
+       "Rs 500 crore",
+       "INR 402.0 crore",
+       "Total borrowings",
+       "FY2024",
+       "",
+       "page 2, table 1, row 4, column 4",
+       ""
+      ]
+     ],
+     "told": false,
+     "title": "Closest figures in the file, to compare",
+     "units": [],
+     "columns": [
+      "Text",
+      "In the file",
+      "Measure",
+      "Period",
+      "Accounts",
+      "Where",
+      "Open"
+     ]
+    },
+    {
+     "rows": [
+      [
+       "Example Textiles Limited: revenue from operations was Rs 1,248.6 crore in FY2026.",
+       "only its figures and quotes are proven",
+       "page 1, table 1, row 2, column 2"
+      ],
+      [
+       "Total borrowings were Rs 500 crore in FY2026.",
+       "differs from the file",
+       "the file has INR 540.0 crore (page 2, table 1, row 4, column 2)"
+      ]
+     ],
+     "told": false,
+     "title": "Sentence by sentence",
+     "units": [],
+     "columns": [
+      "Sentence",
+      "Result",
+      "Why"
+     ]
+    }
+   ],
+   "headline": "1 of 2 numbers and quotes are proven by the file. 1 differs from the file.",
+   "reason_code": "differs",
+   "output_class": "data"
+  },
+  "sources": [
+   {
+    "hash": "de5b87a852fbc40ba1a714441e6a246668a99b396eee0ded7a8392da76051912",
+    "rights": {
+     "store": true,
+     "derive": true,
+     "delay_min": 0,
+     "ai_process": true,
+     "external_ai": false,
+     "mcp_deliver": false,
+     "redistribute": false,
+     "display_owner": true,
+     "paper_trading": false,
+     "display_others": false
+    },
+    "dataset": "your pdf file 508f5f9a",
+    "provider": "you",
+    "licence_id": "own",
+    "retrieved_at": "2026-12-26T01:52:32.583494+05:30"
+   }
+  ],
+  "capability": "files.check_text@1",
+  "reason_code": "differs",
+  "output_class": "data",
+  "schema_version": 1,
+  "provenance_kind": "byok"
+ }
+}

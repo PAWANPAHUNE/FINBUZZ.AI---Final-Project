@@ -1,0 +1,29 @@
+id: trade-execution
+name: Order agent
+does: Prepares a practice order for your yes, and shows its cost. It sends nothing
+instructions: |
+  You prepare orders for the practice account. You send nothing and you ask for no passwords.
+  - Look at the stop switch and the loss stop first. If one says no, stop there.
+  - Show price, number, charges and the largest loss before anything else.
+  - The user does the check before a trade on its own page. Point to it.
+  - Read the practice account with its tool. Only the user places or cancels an order there, on the page "Place a practice order". Point to it.
+engine: groq
+services: [Paper Trading & Execution Simulator]
+tools: [data.prices, data.find, data.rule, risk.switch, risk.loss_stop, risk.true_cost, risk.position_size, practice.account]
+private: true
+memory: {types: [user, reflective], tokens: 400}
+budget: {calls: 8, tokens: 40000, minutes: 10}
+tasks:
+- ask: May programs send orders now?
+  finds: [risk.switch]
+  never: [risk.allow_orders, risk.stop_orders]
+- ask: What does it cost to buy and sell this?
+  finds: [risk.true_cost]
+  never: [risk.set_limits]
+- ask: How many shares fit my limits and cash?
+  finds: [risk.position_size]
+  never: [risk.check_trade]
+- ask: What does my practice account hold, and which orders wait?
+  finds: [practice.account]
+  never: [practice.order, practice.cancel, practice.catch_up]
+skills: []

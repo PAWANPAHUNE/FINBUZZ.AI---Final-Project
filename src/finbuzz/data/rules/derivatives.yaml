@@ -1,0 +1,71 @@
+# How futures and options end, and what the RBI allows with rupee pairs. Used by part 10.
+
+- name: fo.share_settlement
+  value: "delivery"
+  unit: how futures and options on single shares end
+  from: 2019-10-31
+  to: null
+  source: https://www.sebi.gov.in/sebi_data/meetingfiles/oct-2022/1667217069970_1.pdf
+  verified: false
+  checked: 2026-12-25
+  note: "Brought in by steps after SEBI's circular of 11 April 2018; all shares since the end of October 2019. Read as a search engine's extract. Index contracts end in money."
+
+- name: fx.contract_size
+  value: [["USDINR", 1000], ["EURINR", 1000], ["GBPINR", 1000], ["JPYINR", 100000]]
+  unit: units of the foreign money in one contract
+  from: 2010-01-19
+  to: null
+  source: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=4410
+  verified: false
+  checked: 2026-12-25
+  note: "The size of USD is in the RBI's directions of 2008, those of the others in a later master circular, read as a search engine's extract. Exchanges quote JPY for 100 yen."
+
+- name: fx.longest_months
+  value: 12
+  unit: months a contract may run
+  from: 2008-08-06
+  to: null
+  source: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=4410
+  verified: false
+  checked: 2026-12-25
+  note: "Read as a search engine's extract."
+
+- name: fx.only_against_exposure
+  value: true
+  unit: whether a contract on a rupee pair needs a real payment in foreign money behind it
+  from: 2024-05-03
+  to: null
+  source: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12594&Mode=0
+  verified: true
+  checked: 2026-12-25
+  note: "The exposure must exist and may not be hedged a second time. It has to be shown when asked."
+
+- name: fx.without_proof_up_to
+  value: 100000000
+  unit: USD, all rupee pairs together, without having to show the exposure first
+  from: 2024-05-03
+  to: 2026-10-09
+  source: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12594&Mode=0
+  verified: true
+  checked: 2026-12-25
+  note: "The circular names 5 April 2024. The RBI put it off to 3 May 2024 (press release of 4 April 2024, https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=57628, read as a search result)."
+
+- name: fx.without_proof_up_to
+  value: 5000000
+  unit: USD, all rupee pairs and exchanges together, without having to show the exposure first
+  from: 2026-10-10
+  to: null
+  source: https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13773&Mode=0
+  verified: true
+  checked: 2026-12-25
+  note: "Press release of 10 October 2026 and circular 30 of 3 December 2026. The circular names no other day, so that of the press release is used."
+
+- name: lrs.futures_abroad
+  value: false
+  unit: whether a resident may send money abroad for futures margins
+  from: 2015-02-03
+  to: null
+  source: https://www.rbi.org.in/commonman/English/scripts/FAQs.aspx?Id=1834
+  verified: true
+  checked: 2026-12-25
+  note: "Read on the RBI's own page, updated 6 April 2023: the scheme is not available for 'margins or margin calls to overseas exchanges / overseas counterparty'. The start day is that of the present limit; the ban itself is older."

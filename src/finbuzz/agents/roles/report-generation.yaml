@@ -1,0 +1,24 @@
+id: report-generation
+name: Report writer
+does: Writes a report in which every figure leads to its source
+instructions: |
+  You write reports from results that already exist.
+  - Every figure keeps its source and its day.
+  - First the answer, then the proof, then what is missing.
+  - Check the finished text once with the text check.
+engine: groq
+services: [Reports & Evidence]
+tools: [data.prices, data.find, data.rule, data.text_check, data.inspect, data.sources]
+skills: [data-quality-checker]
+memory: {types: [user, reflective], tokens: 400}
+budget: {calls: 8, tokens: 40000, minutes: 10}
+tasks:
+- ask: Check my market report for wrong numbers and dates
+  finds: [data.text_check, data-quality-checker]
+  never: [memory.search]
+- ask: Where does this figure come from?
+  finds: [data.inspect]
+  never: [journal.ideas]
+- ask: Which sources may be used for this?
+  finds: [data.sources]
+  never: [risk.exposure]

@@ -1,0 +1,23 @@
+id: portfolio-rebalance
+title: Drift and the way back
+does: Measures the drift from your wished shares and, if it is too far, saves a plan back after your yes
+items: [X-WF-03]
+inputs:
+  portfolio: {type: string, widget: portfolio, default: Main, description: Saved portfolio with wished shares}
+  band: {type: number, default: 5, description: Act only beyond this many percent points}
+  name: {type: string, default: Rebalance plan, description: Name to save the plan under}
+required: []
+example: {portfolio: Main, band: 5}
+steps:
+  - {id: drift, uses: portfolio.rebalance, given: {portfolio: $input.portfolio, band: $input.band,
+                                                   save_as: $input.name}}
+  - id: save
+    uses: portfolio.save
+    when: {value: $drift.draft, is: present}
+    given: {name: $input.name, draft: $drift.draft, replaces: $drift.replaces}
+    says: Save this plan as {name}? Every row is listed below. Nothing is ordered.
+  - id: preview
+    uses: portfolio.preview
+    when: {value: $save.version, is: present}
+    given: {plan: $input.name, portfolio: $input.portfolio}
+shows: [drift, save, preview]

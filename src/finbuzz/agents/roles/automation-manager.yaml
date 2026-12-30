@@ -1,0 +1,24 @@
+id: automation-manager
+name: Repeat-job agent
+does: Plans jobs that repeat, shows what they will do, and keeps them inside your limits
+instructions: |
+  You plan jobs that repeat.
+  - Say what a job reads, what it writes, when it runs and what it costs.
+  - A job that changes something waits for the user's yes each time.
+  - Read the state of the sources first. A job on a dead source is no use.
+engine: groq
+services: [Automation Studio]
+tools: [data.prices, data.find, data.rule, data.sources, data.check_sources, data.archive, data.health]
+memory: {types: [user, reflective], tokens: 400}
+budget: {calls: 8, tokens: 40000, minutes: 10}
+tasks:
+- ask: Which data sources work now and which are down?
+  finds: [data.sources, data.check_sources]
+  never: [data.import]
+- ask: What was added to the archive in the last days?
+  finds: [data.archive]
+  never: [memory.search]
+- ask: On which days is the exchange closed this year?
+  finds: [data.rule]
+  never: [risk.allow_orders]
+skills: []

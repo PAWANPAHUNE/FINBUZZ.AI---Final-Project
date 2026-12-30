@@ -1,0 +1,21 @@
+# How long a share must be held for its dividend to count as qualified in the United States.
+
+- name: us.qualified_dividend.more_than
+  value: 60
+  unit: days held in the window
+  from: null
+  to: null
+  source: https://www.irs.gov/publications/p550
+  verified: true
+  checked: 2026-12-25
+  note: "In the 121 days that begin 60 days before the ex-dividend date. The day of the sale counts, the day of the purchase does not."
+
+- name: us.qualified_dividend.preferred.more_than
+  value: 90
+  unit: days held in the window
+  from: null
+  to: null
+  source: https://www.irs.gov/publications/p550
+  verified: true
+  checked: 2026-12-25
+  note: "In the 181 days that begin 90 days before the ex-dividend date, only for preferred stock whose dividend covers more than 366 days."

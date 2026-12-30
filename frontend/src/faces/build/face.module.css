@@ -1,0 +1,63 @@
+.face { composes: face from "../portfolio/frame.module.css"; }
+.verdict { composes: verdict from "../portfolio/frame.module.css"; margin-bottom: 8px !important; }
+.big { composes: big from "../portfolio/frame.module.css"; }
+.sub { composes: sub from "../portfolio/frame.module.css"; }
+.quiet { composes: quiet from "../portfolio/frame.module.css"; }
+.more { composes: more from "../portfolio/frame.module.css"; }
+
+.flow { position: relative; display: grid; grid-template-columns: 210px minmax(0, 1fr) 210px; grid-template-rows: 34px auto; margin-top: 8px; }
+.flow[data-short] { grid-template-columns: 300px minmax(0, 1fr) 300px; }
+.now, .after { position: relative; font-size: 18px; line-height: 26px; color: var(--c-ink-2); }
+.now { grid-column: 1; grid-row: 1; text-align: right; }
+.after { grid-column: 3; grid-row: 1; }
+.left, .right { position: relative; grid-row: 2; }
+.left { grid-column: 1; }
+.right { grid-column: 3; }
+.streams { grid-column: 2; grid-row: 2; width: 100%; overflow: visible; }
+
+/* What is the person's is gold: the slabs. What the agents propose is silver: the streams. */
+.slab { position: absolute; width: 26px; border-radius: 8px; background: var(--metal); transition: top 0.5s var(--ease), height 0.5s var(--ease); }
+.flow[data-forged] .slab { background: none; }
+.left .slab { right: 0; }
+.right .slab { left: 0; }
+.label { padding: 0; border: 0; background: none; position: absolute; display: flex; flex-direction: column; justify-content: center; line-height: 1.25; cursor: pointer; transition: top 0.5s var(--ease); }
+.left .label { left: 0; right: 38px; align-items: flex-end; text-align: right; }
+.right .label { left: 38px; right: 0; align-items: flex-start; text-align: left; }
+.name { font-size: 16px; font-weight: var(--w-strong, 700); overflow-wrap: anywhere; }
+.pct { font-size: 15px; color: var(--c-ink-2); }
+/* One line for each name where the screen is low. */
+[data-short] .label { flex-direction: row; justify-content: flex-start; align-items: center; gap: 10px; white-space: nowrap; }
+[data-short] .left .label { justify-content: flex-end; }
+[data-short] .name { font-size: 15px; }
+.pct em { font-style: normal; color: var(--c-ink); font-weight: var(--w-strong, 700); }
+
+.stopEdge { stop-color: var(--c-ink-2); stop-opacity: 0.55; }
+.stopMid { stop-color: var(--c-ink); stop-opacity: 0.95; }
+.stream { cursor: pointer; animation: pour 0.55s var(--ease) calc(var(--at) * 35ms) backwards; }
+.ribbon { opacity: 0.55; transition: opacity 0.2s, d 0.5s var(--ease); stroke: var(--c-ink); stroke-width: 0; }
+.stream[data-lit] .ribbon { opacity: 0.95; filter: drop-shadow(0 0 10px color-mix(in srgb, var(--c-ink) 55%, transparent)); }
+.current { fill: none; stroke: var(--c-sheet); stroke-width: 2; stroke-dasharray: 3 15; vector-effect: non-scaling-stroke; opacity: 0; }
+.stream[data-lit] .current { opacity: 0.7; animation: run 0.9s linear infinite; }
+.knot { fill: var(--c-ink); filter: drop-shadow(0 0 8px var(--c-ink)); }
+
+.detail { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 20px; min-height: 44px; margin-top: 8px !important; padding: 0 var(--corner, 0px) !important; font-size: 16px; color: var(--c-ink-2); text-align: center; }
+.detail b { color: var(--c-ink); font-weight: var(--w-strong, 700); }
+.detail span:last-child:not(:only-child) { flex: 0 1 auto; }
+
+@container (max-width: 640px) {
+  .flow { grid-template-columns: 132px minmax(0, 1fr) 132px; }
+  .now, .after { font-size: 18px; }
+  .after { text-align: right; }
+  .slab { width: 10px; }
+  .left .label { right: 15px; }
+  .right .label { left: 15px; }
+  .name { font-size: 15px; }
+  .pct { font-size: 15px; }
+  .unit { display: none; }
+  .detail { justify-content: flex-start; padding: 0 !important; text-align: left; }
+}
+
+@keyframes pour { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { clip-path: inset(-20% -20% -20% -20%); } }
+@keyframes run { from { stroke-dashoffset: 18; } }
+.face[data-still] * { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .face * { animation: none !important; transition: none !important; } }

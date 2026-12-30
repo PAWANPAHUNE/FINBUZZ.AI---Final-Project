@@ -1,0 +1,23 @@
+id: income-dividend-weekly
+title: Dividend shares of the week
+does: Looks for dividend shares, puts yours through the five steps, reviews what you hold and keeps the good ones as ideas after your yes
+items: ["workflow:kanchi-dividend-weekly", "skillset:dividend-income"]
+inputs:
+  symbols: {type: array, items: {type: string}, minItems: 1, maxItems: 30, description: "Shares to look at, one on each line"}
+  market: {type: string, enum: [IN, US], default: IN, description: IN for India or US for the United States}
+  aim: {type: string, enum: ["income now", balanced, "growth first"], default: balanced, description: "Least yield: 4% for income now, 3% balanced, 1.5% growth first"}
+  looked_up: {type: string, default: "", description: "What you read yourself about one-time gains and large events, one share on each line, as: INFY, none, none. Without it no share passes"}
+  holdings: {type: string, default: "", description: "Dividend shares you hold, one on each line, as: INFY, 100. Empty: no review"}
+  specials: {type: string, default: "", description: "Dividends you know to be special, one on each line, as: TCS, 2023-01-16, 67. For one that looks special but is ordinary: TCS, 2023-01-16, ordinary: yes"}
+  us_holdings: {type: string, default: "", description: "US holdings for the tax check, one on each line, as: JNJ, stock, taxable, days: 75. Empty: no check"}
+required: [symbols]
+example: {symbols: [INFY, TCS]}
+steps:
+  - {id: high_yield, uses: income.value_screen, given: {symbols: $input.symbols, market: $input.market, specials: $input.specials}, if_missing: skip}
+  - {id: pullback, uses: income.pullback_screen, given: {symbols: $input.symbols, market: $input.market, specials: $input.specials}, if_missing: skip}
+  - {id: five_steps, uses: income.five_steps, given: {symbols: $input.symbols, market: $input.market, aim: $input.aim, looked_up: $input.looked_up, specials: $input.specials}, after: [high_yield, pullback]}
+  - {id: us_tax, uses: income.us_tax, given: {holdings: $input.us_holdings}, when: {value: $input.us_holdings, is: "!=", than: ""}, if_missing: skip}
+  - {id: review, uses: income.review, given: {holdings: $input.holdings, market: $input.market, specials: $input.specials}, when: {value: $input.holdings, is: "!=", than: ""}, if_missing: skip}
+  - {id: keep, uses: journal.new_ideas, given: {ideas: $five_steps.ideas}, when: {value: $five_steps.passed, is: ">", than: 0}, says: "Keep these shares as ideas in your journal? Nothing is bought.", after: [us_tax, review], if_missing: skip}
+shows: [five_steps, high_yield, pullback, review, us_tax, keep]
+headline: five_steps

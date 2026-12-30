@@ -1,0 +1,102 @@
+/* The room of the picture. It has no box of its own: the light of the page stands behind the gold. */
+.face { container-type: inline-size; position: relative; color: var(--c-ink); }
+.face p, .face h2, .face ol { margin: 0; }
+.column, .years button, .detail button { font: inherit; color: inherit; cursor: pointer; }
+.face button:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 3px; }
+
+.head { display: flex; justify-content: space-between; align-items: center; gap: 14px 24px; min-height: 84px; }
+.says { flex: 1 1 0; min-width: 0; display: flex; flex-direction: row-reverse; flex-wrap: wrap-reverse; justify-content: flex-end; align-items: center; gap: 2px 28px; }
+.verdict { font-size: clamp(22px, 2.35cqi, 30px); font-weight: var(--w-light, 500); line-height: 1.25; text-wrap: balance; max-width: 11.5em; }
+.face[data-bad] .verdict { max-width: 9em; }
+.face[data-bad] .says { gap: 2px 20px; }
+.big { font-size: clamp(46px, 6.4cqi, 80px); font-weight: var(--w-light, 500); line-height: 1.12; letter-spacing: -0.03em; color: var(--c-yours); font-feature-settings: "pnum", "lnum"; }
+.big[data-loss] { color: var(--c-loss); }
+.years { flex: none; display: inline-flex; gap: 2px; padding: 4px; border: 1px solid var(--c-line-2); border-radius: 26px; background: color-mix(in srgb, var(--c-land) 55%, transparent); }
+.years button { min-height: 44px; padding: 0 15px; border: 0; border-radius: 99px; background: none; color: var(--c-ink-2); transition: background-color 0.14s, color 0.14s; }
+.years button:hover { color: var(--c-ink); background: var(--c-press-tint); }
+.years button[aria-pressed="true"] { color: var(--c-on-press); background: var(--c-press); font-weight: 650; }
+
+/* One body of metal: the columns stand side by side and their feet run together in one pool. */
+.stage { --track: calc(100cqh - 76px); --line: var(--c-ink-2); container-type: size; position: relative; height: clamp(300px, 48vh, 470px); margin-top: 8px; }
+.stage[data-own] { --line: var(--c-yours); }
+.body { list-style: none; padding: 0; position: relative; z-index: 1;
+  display: grid; grid-template-columns: repeat(var(--count), minmax(0, 1fr)); }
+.cell { display: grid; }
+.column { display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding: 0; border: 0; background: none; min-width: 0; }
+.track { position: relative; display: block; height: var(--track); }
+
+.gold, .ghost { position: absolute; left: 4%; right: 4%; bottom: 0; height: calc(var(--left) * 100%); border-radius: 30px 30px 0 0; }
+.gold { z-index: 1; transform-origin: bottom; background: var(--metal); transition: height 0.6s var(--ease); animation: rise 0.6s var(--ease) calc(var(--at) * 35ms) backwards; }
+.foot { position: absolute; left: -1px; right: -1px; bottom: -10px; height: 18px; background: var(--metal); }
+.cell:first-child .foot { left: 3%; }
+.cell:last-child .foot { right: 3%; }
+.stage[data-forged] :is(.gold, .foot, .over i) { background: none; }
+.ghost { height: calc(var(--h) * 100%); border: 2px dashed var(--c-loss); border-bottom: 0;
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--c-loss) 22%, transparent) 0 6px, transparent 6px 13px); }
+.lost { position: absolute; left: -10px; right: -10px; bottom: calc(max(var(--h), var(--left)) * 100% + 6px); text-align: center; font-weight: 650; font-size: 19px; color: var(--c-loss); white-space: nowrap; }
+.lost[data-up] { color: var(--c-gain); }
+
+/* The line runs through every column. It is silver unless the person set it. */
+.line { position: absolute; z-index: 2; left: 0; right: 0; bottom: calc(var(--mark) * 100%); height: 2px; background: var(--line);
+  box-shadow: 0 0 12px var(--line); pointer-events: none; transition: opacity 0.3s; }
+[data-bad] .line { opacity: 0.2; }
+
+/* Its word stands at the right end, over the last column, once. */
+.rule { position: absolute; z-index: 3; right: 0; top: calc((1 - var(--mark)) * var(--track) - 28px); pointer-events: none; }
+.rule { font-size: 15px; color: var(--line); }
+
+/* Over the mark it is the same metal: a lip over both sides, and two runs down below the line. */
+.over { position: absolute; inset: 0; animation: swell 0.5s var(--ease) 0.4s backwards; }
+.over i { position: absolute; border-radius: 99px; background: var(--metal); }
+.over i:nth-child(1) { left: -3%; right: -3%; bottom: calc(var(--mark) * 100% - 4px); height: calc((var(--h) - var(--mark)) * 100% + 6px); min-height: 22px; border-radius: 14px; }
+.over i:nth-child(2) { left: -2%; width: 13px; bottom: calc(var(--mark) * 100% - 58px); height: 70px; }
+.over i:nth-child(3) { left: calc(-2% - 4px); width: 21px; bottom: calc(var(--mark) * 100% - 66px); height: 22px; }
+.over i:nth-child(4) { right: -2%; width: 10px; bottom: calc(var(--mark) * 100% - 26px); height: 36px; }
+[data-over] .line { opacity: 0; }
+
+.label { position: relative; z-index: 2; margin-top: 8px; display: grid; justify-items: center; align-content: start; padding: 0 3px; text-align: center; line-height: 1.25; }
+.name { font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+.share { font-size: 22px; font-weight: 300; color: var(--c-ink-2); }
+[data-over] .share { color: var(--c-ink); font-weight: 650; }
+.detail { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 22px; min-height: 44px; margin-top: 6px !important; padding: 0 var(--corner, 0px); font-size: 17px; }
+.detail b { font-weight: 650; }
+.detail button { padding: 0 2px; min-height: 44px; border: 0; background: none; text-decoration: underline 1px color-mix(in srgb, var(--c-ink) 45%, transparent); text-underline-offset: 0.26em; }
+.detail button:hover { text-decoration-color: currentColor; }
+.yours { color: var(--c-yours); }
+[data-direction="1"] { color: var(--c-gain); }
+[data-direction="-1"] { color: var(--c-loss); }
+.quiet { font-size: 15px; color: var(--c-ink-2); text-align: center; }
+
+/* Narrow: the same body lies on its side, and the line stands upright. */
+@container (max-width: 640px) {
+  .stage { container-type: inline-size; height: auto; }
+  .body { grid-template-columns: minmax(0, 1fr); }
+  .column { gap: 8px; flex-direction: column-reverse; padding-bottom: 12px; }
+  .label { margin: 0; display: flex; justify-content: flex-start; align-items: baseline; text-align: left; padding: 0 0 0 20px; gap: 12px; }
+  .share { font-size: 19px; }
+  .track { height: 30px; }
+  .foot, .cell:first-child .foot, .cell:last-child .foot { inset: -46px auto -2px 0; width: 10px; height: auto; }
+  .gold, .ghost { left: 4px; right: auto; bottom: 0; top: 0; height: auto; width: calc(var(--left) * 100% - 4px); border-radius: 0 16px 16px 0; }
+  .ghost { width: calc(var(--h) * 100% - 4px); border: 2px dashed var(--c-loss); border-left: 0; }
+  .gold { transition: width 0.6s var(--ease); animation-name: run; }
+  .lost { left: auto; right: 0; bottom: calc(100% + 8px); }
+  [data-lost] .label { padding-right: 100px; flex-wrap: wrap; row-gap: 0; }
+  .line { left: calc(var(--mark) * 100%); right: auto; top: -3px; bottom: -3px; width: 2px; height: auto; }
+  .over i:nth-child(1) { left: calc(var(--mark) * 100% - 4px); right: auto; width: calc((var(--h) - var(--mark)) * 100% + 8px); min-height: 0; top: -4px; bottom: -4px; height: auto; }
+  .over i:nth-child(2) { left: auto; right: calc((1 - var(--h)) * 100%); width: 8px; top: 22px; bottom: auto; height: 24px; }
+  .over i:nth-child(3) { left: auto; right: calc((1 - var(--h)) * 100% - 3px); width: 14px; top: 36px; bottom: auto; height: 16px; }
+  .over i:nth-child(4) { display: none; }
+  .detail { justify-content: start; padding: 0; }
+  .head { flex-wrap: wrap; }
+  .says { flex-basis: 100%; }
+  .years { flex: 0 1 auto; flex-wrap: wrap; }
+  .verdict { max-width: none; }
+  .big { flex-basis: 100%; }
+  .rule { display: none; }
+}
+
+@keyframes rise { from { transform: scaleY(0.04); } }
+@keyframes run { from { transform: scaleX(0.04); transform-origin: left; } }
+@keyframes swell { from { opacity: 0; transform: translateY(12px) scale(0.86); } }
+.face[data-still] *, .face[data-still] *::before, .face[data-still] *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .face *, .face *::before, .face *::after { animation: none !important; transition: none !important; } }

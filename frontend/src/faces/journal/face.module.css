@@ -1,0 +1,92 @@
+.room { composes: face from "../portfolio/frame.module.css"; }
+
+/* The story of one trade: the idea is a drop, the plan leaves it as threads, the price runs through them. */
+.stage { position: relative; margin-top: 6px; }
+.metal, .plain { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.plain { overflow: visible; }
+.plain polyline { fill: none; stroke: var(--c-ink-2); stroke-width: 3; }
+.plain circle { fill: var(--c-ink-2); }
+.plain polyline[data-gold] { stroke: var(--c-yours); }
+.plain circle[data-gold] { fill: var(--c-yours); }
+.line, .deal { position: absolute; white-space: nowrap; font-size: 17px; line-height: 1.3; color: var(--c-ink-2); }
+.line b, .deal b { font-size: 21px; }
+.line { color: var(--c-yours); translate: 6px 9px; }
+.line[data-side="over"] { translate: 6px calc(-100% - 6px); }
+.deal b { color: var(--c-ink); }
+.deal { translate: -14px 22px; }
+.deal[data-side="over"] { translate: -14px calc(-100% - 20px); }
+.deal[data-end] { translate: calc(-100% + 26px) 26px; }
+.deal[data-end][data-side="over"] { translate: calc(-100% + 26px) calc(-100% - 26px); }
+/* What went beyond the stop: from the end of the golden line down to the sale. */
+.past { position: absolute; width: 3px; translate: -50% 0; border-radius: 3px; background: var(--c-loss); }
+.past::before { content: ""; position: absolute; right: 1px; top: 0; bottom: 0; width: 130px; background: linear-gradient(270deg, color-mix(in oklab, var(--c-loss) 34%, transparent), transparent); }
+.mould { position: absolute; width: 34px; height: 34px; box-sizing: border-box; translate: -50% -50%; border-radius: 50%; border: 1.5px solid var(--c-ink-2); background: radial-gradient(circle at 50% 120%, color-mix(in oklab, var(--c-ink) 22%, transparent), var(--c-land) 60%); }
+
+.beats { display: grid; grid-template-columns: 21fr 21fr 34fr 24fr; gap: 0 24px; min-height: 84px; padding-top: 8px !important; padding-right: var(--corner, 0px) !important; }
+.beats li { font-size: 17px; line-height: 1.35; color: var(--c-ink-2); }
+.beats h3 { margin: 0 0 2px; font-size: 17px; color: var(--c-ink); }
+.own { color: var(--c-yours); text-wrap: balance; }
+.main { min-height: 40px; padding: 0 16px; border: 1px solid color-mix(in srgb, var(--c-press) 60%, transparent); border-radius: 99px; background: var(--c-press-tint); color: var(--c-press) !important; font-size: 16px !important; white-space: nowrap; }
+
+/* An abacus of all finished trades. */
+.abacus { display: grid; grid-template-rows: minmax(0, 1fr) auto; margin-top: 14px; padding: 0 26px; border: 1px solid var(--c-line-2); border-width: 0 7px; border-radius: 12px; border-color: color-mix(in srgb, var(--c-ink) 24%, transparent); }
+.abacus { position: relative; }
+.abacus > canvas { z-index: 1; }
+.abacus ul { display: grid; grid-auto-rows: minmax(44px, 108px); align-content: center; }
+.abacus li { display: grid; grid-template-columns: 9rem minmax(0, 1fr) 9rem; align-items: center; gap: 20px; font-size: 18px; }
+.type { color: var(--c-ink-2); }
+.type::first-letter { text-transform: uppercase; }
+.abacus li b { font-size: 26px; font-weight: var(--w-light, 500); text-align: right; white-space: nowrap; }
+.abacus b[data-way="1"] { color: var(--c-gain); }
+.abacus b[data-way="-1"] { color: var(--c-loss); }
+.wire { position: relative; display: flex; justify-content: space-between; align-items: center; height: 100%; }
+.wire::before { content: ""; position: absolute; left: -10px; right: -10px; top: 50%; height: 2px; margin-top: -1px; background: linear-gradient(var(--c-ink-2), var(--c-ink-3)); }
+.wire span { position: relative; display: flex; align-items: center; gap: 3px; }
+.wire i { width: 38px; height: 38px; border-radius: 50%; background: var(--metal-bead); }
+.wire i[data-lost], .saw i[data-under] { background: radial-gradient(circle at 34% 26%, color-mix(in srgb, var(--c-loss) 40%, white), var(--c-loss) 45%, color-mix(in srgb, var(--c-loss) 50%, black)); }
+.wire em { padding: 0 8px; font-style: normal; color: var(--c-ink); }
+.abacus[data-forged] i[data-metal], .saws[data-forged] i[data-metal] { background: none; }
+.abacus > p { display: flex; justify-content: space-between; margin: 0 calc(9rem + 20px) 8px !important; font-size: 16px; color: var(--c-ink-2); }
+
+/* A seesaw for each habit, over the line of no gain. */
+.saws { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0 24px; margin-top: 10px; }
+.zero { position: absolute; left: 0; right: 0; top: var(--zero); border-top: 1px dashed var(--c-line-2); font-size: 15px; color: var(--c-ink-2); }
+.zero span { position: absolute; right: 0; top: 2px; }
+.saws > canvas { z-index: 1; }
+.saw { position: relative; margin: 0; }
+.saw i[data-under] { z-index: 1; }
+.saw svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.saw line { stroke: var(--c-ink-2); stroke-width: 5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.saw line[data-post] { stroke: var(--c-ink-3); stroke-width: 3; }
+.saw i { position: absolute; width: 38px; height: 38px; margin: -19px; border-radius: 50%; background: var(--metal-bead); }
+.saw p { position: absolute; width: 46%; transform: translate(-50%, calc(-100% - 24px)); text-align: center; font-size: 15px; line-height: 1.25; color: var(--c-ink-2); }
+.saw p[data-low] { transform: translate(-50%, 24px); }
+.saw b { display: block; font-size: 22px; font-weight: var(--w-light, 500); color: var(--c-ink); }
+.saw p[data-low] b { color: var(--c-loss); }
+.saw figcaption { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font-size: 17px; }
+.none { align-self: center; justify-self: center; font-size: 17px; color: var(--c-ink-2); }
+.broken { color: var(--c-doubt); }
+.warning { min-height: 32px; padding-top: 8px !important; padding-right: var(--corner, 0px) !important; font-size: 16px; color: var(--c-ink-2); }
+
+/* The same limit as in layout.ts. */
+@container (max-width: 799px) {
+  .line, .deal { font-size: 15px; }
+  /* A line of the plan that runs behind these words stops before them. */
+  .deal { padding: 0 5px; border-radius: 6px; background: color-mix(in srgb, var(--c-land) 90%, transparent); }
+  .line b, .deal b { font-size: 17px; }
+  .deal[data-end] { translate: calc(-100% + 20px) 20px; }
+  .deal[data-end][data-side="over"] { translate: calc(-100% + 20px) calc(-100% - 20px); }
+}
+@container (max-width: 640px) {
+  .beats { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 16px; }
+  .abacus { padding: 10px 14px; }
+  .abacus li { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 10px 0; }
+  .abacus ul { grid-auto-rows: auto; }
+  .wire { grid-row: 2; grid-column: 1 / -1; height: 48px; }
+  .wire i { width: 26px; height: 26px; }
+  .abacus > p { margin: 0 0 4px !important; }
+  .saws { grid-auto-flow: row; grid-auto-rows: 300px; gap: 18px; height: auto !important; }
+  .main { white-space: normal; max-width: 100%; }
+  .zero { display: none; }
+}
+.notes { display: grid; gap: 10px; max-width: var(--measure); color: var(--c-ink-2); }

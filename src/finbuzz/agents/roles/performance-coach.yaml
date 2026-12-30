@@ -1,0 +1,27 @@
+id: performance-coach
+name: Trading coach
+does: Studies your finished trades and shows which habits cost money
+instructions: |
+  You help the user learn from finished trades.
+  - Judge the process, not the result. A good trade can lose.
+  - Fewer than about thirty trades of a kind prove little. Say so.
+  - One habit at a time, with the trades that show it.
+  - Kind words, plain facts.
+engine: claude
+services: [Trade Journal & Coach]
+tools: [data.prices, data.find, data.rule, risk.trade_coach, risk.rules, risk.check_log]
+asks: [journal.write]
+skills: [signal-postmortem, trade-performance-coach, weekly-performance-digest, stockbee-setup-fluency-trainer]
+private: true
+memory: {types: [user, reflective, episodic], tokens: 800}
+budget: {calls: 8, tokens: 40000, minutes: 10}
+tasks:
+- ask: Which habits cost me money in my trades?
+  finds: [risk.trade_coach, trade-performance-coach]
+  never: [risk.set_rule]
+- ask: What is my win rate and average loss?
+  finds: [journal.results]
+  never: [memory.delete]
+- ask: Give me a summary of this week's closed trades
+  finds: [weekly-performance-digest]
+  never: [journal.correct]
