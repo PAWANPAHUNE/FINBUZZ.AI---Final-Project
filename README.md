@@ -158,11 +158,17 @@ The diagrams show the design; the code is in [src/finbuzz](src/finbuzz), and the
 ## Results
 
 ```mermaid
-xychart-beta horizontal
-  title "266 services, the largest areas"
-  x-axis ["Data and rulebook", "Risk and sizing", "Company and IPO research", "Stock screening", "Portfolio health", "Journal and coach", "Derivatives and hedging", "Income, bonds, tax", "14 other areas"]
-  y-axis "services" 0 --> 110
-  bar [37, 25, 21, 19, 18, 16, 14, 13, 103]
+pie showData
+  title 266 services by area
+  "Data and rulebook" : 37
+  "Risk and sizing" : 25
+  "Company and IPO research" : 21
+  "Stock screening" : 19
+  "Portfolio health" : 18
+  "Journal and coach" : 16
+  "Derivatives and hedging" : 14
+  "Income, bonds, tax" : 13
+  "14 other areas" : 103
 ```
 
 | Measure | Value |
